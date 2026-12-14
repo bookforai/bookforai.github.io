@@ -2160,6 +2160,64 @@ window.AI_DATA = {
   },
   {
    "id": 115,
+   "name": "피클(Pickle)",
+   "cat": "예약·예매",
+   "feat": "웹 작업·전화·예약·주문·일정 관리를 대신 끝내 주는 나만의 AI 에이전트",
+   "when": "웹사이트 신청이나 전화·예약·일상 행정까지 AI에게 통째로 맡기고 싶을 때",
+   "target": [
+    "입문자",
+    "직장인",
+    "1인사업자"
+   ],
+   "price": "부분무료",
+   "ko": "O",
+   "level": "입문",
+   "region": "해외",
+   "maker": "Pickle, Inc.",
+   "url": "https://pickle.com/ko",
+   "added": "2026-12-14",
+   "status": "운영중"
+  },
+  {
+   "id": 116,
+   "name": "마인드트립(Mindtrip)",
+   "cat": "예약·예매",
+   "feat": "AI 여행 비서로 항공·숙소·맛집·액티비티 검색과 예약",
+   "when": "여행 일정과 항공·숙소 예약을 AI와 함께 정하고 싶을 때",
+   "target": [
+    "입문자",
+    "직장인"
+   ],
+   "price": "무료",
+   "ko": "X",
+   "level": "입문",
+   "region": "해외",
+   "maker": "Mindtrip, Inc.",
+   "url": "https://mindtrip.ai",
+   "added": "2026-12-14",
+   "status": "운영중"
+  },
+  {
+   "id": 117,
+   "name": "레일라(Layla)",
+   "cat": "예약·예매",
+   "feat": "대화로 여행 일정을 짜고 숙소·액티비티 예약까지 연결하는 AI 여행 플래너",
+   "when": "여행 계획부터 예약까지 대화로 끝내고 싶을 때",
+   "target": [
+    "입문자",
+    "직장인"
+   ],
+   "price": "무료",
+   "ko": "X",
+   "level": "입문",
+   "region": "해외",
+   "maker": "Layla AI GmbH",
+   "url": "https://layla.ai",
+   "added": "2026-12-14",
+   "status": "운영중"
+  },
+  {
+   "id": 118,
    "name": "Khanmigo",
    "cat": "교육·학습",
    "feat": "소크라테스식 AI 튜터·교사 도우미",
@@ -2178,7 +2236,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 116,
+   "id": 119,
    "name": "MagicSchool",
    "cat": "교육·학습",
    "feat": "교사용 수업안·평가지 생성",
@@ -2196,7 +2254,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 117,
+   "id": 120,
    "name": "Brisk Teaching",
    "cat": "교육·학습",
    "feat": "크롬 확장 교사 도우미(피드백·퀴즈)",
@@ -2214,7 +2272,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 118,
+   "id": 121,
    "name": "Quizlet",
    "cat": "교육·학습",
    "feat": "AI 학습카드·퀴즈",
@@ -2232,7 +2290,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 119,
+   "id": 122,
    "name": "스픽(Speak)",
    "cat": "교육·학습",
    "feat": "AI 영어 회화 튜터",
@@ -2251,7 +2309,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 120,
+   "id": 123,
    "name": "Duolingo",
    "cat": "교육·학습",
    "feat": "게임형 외국어 학습+AI 대화",
@@ -2270,7 +2328,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 121,
+   "id": 124,
    "name": "콴다(QANDA)",
    "cat": "교육·학습",
    "feat": "사진으로 문제 풀이·AI 튜터",
@@ -2288,7 +2346,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 122,
+   "id": 125,
    "name": "AdCreative.ai",
    "cat": "마케팅·SNS",
    "feat": "광고 배너·카피 자동 생성",
@@ -2307,7 +2365,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 123,
+   "id": 126,
    "name": "Predis.ai",
    "cat": "마케팅·SNS",
    "feat": "SNS 게시물·캡션 자동 생성·예약",
@@ -2326,7 +2384,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 124,
+   "id": 127,
    "name": "Hugging Face",
    "cat": "모델·개발 플랫폼",
    "feat": "오픈소스 AI 모델·데이터 허브",
@@ -2345,7 +2403,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 125,
+   "id": 128,
    "name": "OpenRouter",
    "cat": "모델·개발 플랫폼",
    "feat": "여러 AI 모델 API 통합",
@@ -2363,7 +2421,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 126,
+   "id": 129,
    "name": "Ollama",
    "cat": "모델·개발 플랫폼",
    "feat": "내 PC에서 AI 모델 실행",
@@ -2381,7 +2439,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 127,
+   "id": 130,
    "name": "LM Studio",
    "cat": "모델·개발 플랫폼",
    "feat": "로컬 모델 실행 GUI 앱",
@@ -2400,7 +2458,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 128,
+   "id": 131,
    "name": "LMArena",
    "cat": "AI 정보 수집처",
    "feat": "사용자 투표 기반 AI 모델 순위",
@@ -2418,7 +2476,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 129,
+   "id": 132,
    "name": "Artificial Analysis",
    "cat": "AI 정보 수집처",
    "feat": "모델 성능·속도·가격 비교",
@@ -2437,7 +2495,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 130,
+   "id": 133,
    "name": "There's An AI For That",
    "cat": "AI 정보 수집처",
    "feat": "수만 개 AI 도구 디렉토리",
@@ -2455,7 +2513,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 131,
+   "id": 134,
    "name": "Futurepedia",
    "cat": "AI 정보 수집처",
    "feat": "AI 도구 디렉토리·튜토리얼",
@@ -2473,7 +2531,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 132,
+   "id": 135,
    "name": "Toolify",
    "cat": "AI 정보 수집처",
    "feat": "트래픽 기반 AI 도구 순위",
@@ -2491,7 +2549,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 133,
+   "id": 136,
    "name": "Product Hunt",
    "cat": "AI 정보 수집처",
    "feat": "신규 제품 출시 커뮤니티",
@@ -2509,7 +2567,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 134,
+   "id": 137,
    "name": "GeekNews",
    "cat": "AI 정보 수집처",
    "feat": "국내 개발자 기술 뉴스 큐레이션",
@@ -2527,7 +2585,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 135,
+   "id": 138,
    "name": "AI타임스",
    "cat": "AI 정보 수집처",
    "feat": "국내 AI 전문 언론",
