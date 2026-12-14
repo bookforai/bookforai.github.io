@@ -455,20 +455,25 @@
     var page = parts[0] || "home";
     var params = parseQuery(parts[1]);
     main.onclick = null;
-    var titles = { home: "", tools: "전체 목록", guide: "니즈별 가이드", sets: "유형별 세트", finder: "AI 추천받기", saved: "찜 목록" };
+    var titles = { home: "", tools: "전체 AI 목록", guide: "니즈별 AI 가이드", sets: "유형별 AI 세트", finder: "AI 추천받기", saved: "찜 목록" };
+    var HOME_TITLE = "AI 대백과사전 | 목적별 AI 사이트 추천·무료 AI 모음";
+    var pageTitle = "";
     if (page === "tools") viewTools(params, false);
     else if (page === "saved") viewTools(params, true);
     else if (page === "guide") viewGuide();
     else if (page === "sets") viewSets();
     else if (page === "finder") viewFinder(params);
     else if (page.indexOf("tool/") === 0) {
+      var tid = page.split("/")[1];
+      var tt = T.filter(function (x) { return x.id === +tid; })[0];
+      pageTitle = tt ? tt.name + " 정보" : "";
       viewHome();
-      openTool(page.split("/")[1]);
+      openTool(tid);
     } else {
       page = "home";
       viewHome();
     }
-    document.title = (titles[page] ? titles[page] + " | " : "") + "AI 대백과사전";
+    document.title = pageTitle ? pageTitle + " | AI 대백과사전" : (titles[page] ? titles[page] + " | AI 대백과사전" : HOME_TITLE);
     document.querySelectorAll("[data-nav]").forEach(function (a) {
       a.classList.toggle("on", a.getAttribute("data-nav") === page);
     });

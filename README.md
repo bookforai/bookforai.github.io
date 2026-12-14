@@ -56,7 +56,17 @@ Cloudflare Pages는 Build command에 `node scripts/build-data.mjs`, Output direc
 3. 데이터 다시 만들기
    - Netlify(GitHub 연결)·Vercel·Cloudflare: 저장소에 올리면 자동으로 `data/data.js`가 다시 만들어집니다.
    - Netlify Drop·GitHub Pages: 컴퓨터에 Node.js를 설치하고 폴더에서 `node scripts/build-data.mjs`를 실행한 뒤 올립니다.
-4. 오프라인 캐시를 새로 고치려면 `sw.js`의 `VERSION` 값을 `aiwiki-v2`처럼 올립니다.
+4. 오프라인 캐시를 새로 고치려면 `sw.js`의 `VERSION` 값을 `aiwiki-v10`처럼 올립니다.
+5. AI를 추가·삭제했다면 `index.html`의 세 곳도 함께 손봅니다.
+   - `<noscript>` 안의 분류별 목록(도구 개수만큼 `<li>`가 있어야 함)
+   - 구조화 데이터(JSON-LD)의 `ItemList` — `numberOfItems`와 `itemListElement`(서비스명·URL)
+   - 자주 묻는 질문(FAQ)의 개수·통계 문구와 그 아래 `FAQPage`의 같은 문장
+
+## 검색엔진 최적화(SEO) 메모
+- `index.html`의 title·description·Open Graph 문구는 핵심 검색어(AI 대백과사전, AI 사이트 추천, 무료 AI 모음, 목적별 AI 툴)를 자연스럽게 담고 있습니다. 화면 이동 시 제목을 바꾸는 코드는 `assets/app.js`의 `route()`에 있습니다.
+- 구조화 데이터는 `WebSite`(사이트 정보), `CollectionPage`+`ItemList`(138개 목록), `FAQPage`(하단 자주 묻는 질문) 세 가지이며, 화면에 보이는 문장과 같아야 합니다.
+- 공유용 대표 이미지는 `assets/og-cover.png`(1200×630)입니다. 문구를 바꿀 때 이미지도 함께 바꾸면 좋습니다.
+- 검색엔진 등록: Google Search Console·네이버 서치어드바이저에 `https://bookforai.github.io/` 등록, `sitemap.xml` 제출, robots.txt 확인.
 
 ## 노션과 함께 쓰기
 노션 데이터베이스를 원본으로 쓰고 싶다면, 노션 데이터베이스 → `...` → 내보내기 → CSV로 받은 뒤

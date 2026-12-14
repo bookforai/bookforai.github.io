@@ -92,6 +92,20 @@ tr:last-child td{border-bottom:none}
 .dl dd{margin:0}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .foot{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:13px}
+.foot p{margin:0 0 4px}
+.foot .foot-copy{font-size:12px}
+.foot a{color:var(--pri)}
+.faq-block{border-top:1px solid var(--line);background:var(--card);padding:30px 0 34px;margin-top:8px}
+.faq-block h2{margin:0 0 6px;font-size:20px}
+.faq-lead{color:var(--muted);margin:0 0 14px}
+.faq-steps{margin:0 0 20px;padding-left:20px;font-size:14px}
+.faq-steps li{margin:4px 0;color:var(--muted)}
+.faq-steps b{color:var(--fg)}
+.faq-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.faq-item{border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;background:var(--bg)}
+.faq-item h3{font-size:15px;margin:0 0 6px}
+.faq-item p{margin:0;font-size:14px;color:var(--muted)}
+.faq-note{margin:18px 0 0;font-size:13px;color:var(--muted)}
 .note{font-size:13px;color:var(--muted)}
 @media (max-width:860px){
  .layout{grid-template-columns:1fr}
@@ -100,6 +114,7 @@ tr:last-child td{border-bottom:none}
  .filter-toggle{display:inline-block}
  .hero{padding:20px 16px}
  .hero h1,h1{font-size:23px}
+ .faq-grid{grid-template-columns:1fr}
  .top-in{gap:8px}
  .logo span:last-child{display:none}
  table.resp thead{display:none}
