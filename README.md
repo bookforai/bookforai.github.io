@@ -28,6 +28,11 @@ netlify.toml, vercel.json    호스팅 설정
 `index.html`을 더블클릭하면 바로 열립니다.
 
 ## 온라인에 올리기
+### 공식 주소 (현재 운영 중)
+- 사이트: **https://bookforai.github.io/**
+- 저장소: **https://github.com/bookforai/bookforai.github.io** (GitHub 조직 `bookforai`, 공개, `main` 브랜치 `/ (root)`를 GitHub Pages로 배포)
+- `main`에 푸시하면 1분 안에 자동 반영됩니다. 검색엔진용 주소(canonical·og:url·JSON-LD·sitemap.xml·robots.txt)는 모두 이 주소 기준입니다.
+
 ### 방법 1. Netlify Drop (가장 쉬움, 코딩 불필요)
 1. https://app.netlify.com/drop 에 접속해 무료 가입합니다.
 2. 압축을 푼 `ai-encyclopedia-web` 폴더를 화면에 끌어다 놓습니다.
