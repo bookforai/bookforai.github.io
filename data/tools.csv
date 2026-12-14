@@ -1,0 +1,133 @@
+﻿서비스명,대분류,주요 기능,이럴 때 추천,추천 대상,요금,한국어 지원,난이도,국내/해외,운영사,URL,등록일,상태
+ChatGPT,대화형 AI,대화·글쓰기·이미지 생성·파일 분석·에이전트,"무엇이든 처음 AI를 써볼 때, 만능 비서가 필요할 때","입문자,직장인,학생,1인사업자",부분무료,O,입문,해외,OpenAI,https://chatgpt.com,2026-12-14,운영중
+Claude,대화형 AI,"긴 문서 분석, 자연스러운 글쓰기, 코딩",보고서·논문 등 긴 자료를 읽고 정리하거나 글 품질이 중요할 때,"직장인,연구자,개발자,상담·코칭",부분무료,O,입문,해외,Anthropic,https://claude.ai,2026-12-14,운영중
+Gemini,대화형 AI,"구글 서비스(Gmail·드라이브·유튜브) 연동, 멀티모달",구글 계정 자료와 연결해 쓰고 싶을 때,"입문자,직장인,학생",부분무료,O,입문,해외,Google,https://gemini.google.com,2026-12-14,운영중
+Microsoft Copilot,대화형 AI,윈도우·Edge·오피스 연동 대화형 AI,윈도우/MS 오피스 환경에서 바로 쓰고 싶을 때,"직장인,입문자",부분무료,O,입문,해외,Microsoft,https://copilot.microsoft.com,2026-12-14,운영중
+Grok,대화형 AI,X(트위터) 실시간 정보 기반 대화,실시간 이슈·트렌드를 빠르게 파악할 때,"마케터,크리에이터",부분무료,O,입문,해외,xAI,https://grok.com,2026-12-14,운영중
+DeepSeek,대화형 AI,"추론 특화 오픈 모델, 저비용","수학·논리 문제, 저렴한 API가 필요할 때","개발자,학생",부분무료,O,중급,해외,DeepSeek,https://chat.deepseek.com,2026-12-14,운영중
+Meta AI,대화형 AI,인스타그램·왓츠앱 연동 AI,SNS 안에서 가볍게 AI를 쓸 때,입문자,무료,△,입문,해외,Meta,https://www.meta.ai,2026-12-14,운영중
+Le Chat,대화형 AI,빠른 응답의 유럽산 AI 챗봇,유럽 데이터 규정 친화 서비스가 필요할 때,"직장인,개발자",부분무료,O,입문,해외,Mistral AI,https://chat.mistral.ai,2026-12-14,운영중
+Qwen Chat,대화형 AI,알리바바 오픈 모델 기반 챗봇,무료로 고성능 모델을 비교해볼 때,개발자,무료,O,중급,해외,Alibaba,https://chat.qwen.ai,2026-12-14,운영중
+Kimi,대화형 AI,초장문 문서 처리 특화 챗봇,매우 긴 문서를 한 번에 넣고 싶을 때,"연구자,직장인",부분무료,△,중급,해외,Moonshot AI,https://www.kimi.com,2026-12-14,운영중
+Poe,대화형 AI,여러 회사 AI 모델을 한곳에서 사용,여러 AI를 비교해보고 싶을 때,"입문자,개발자",부분무료,O,입문,해외,Quora,https://poe.com,2026-12-14,운영중
+뤼튼(wrtn),대화형 AI,국내형 AI 챗봇·캐릭터·검색,한국어 중심으로 무료로 쓰고 싶을 때,"입문자,학생",무료,O,입문,국내,뤼튼테크놀로지스,https://wrtn.ai,2026-12-14,운영중
+CLOVA X,대화형 AI,네이버 HyperCLOVA X 기반 대화,한국 문화·네이버 생태계 정보가 필요할 때,"입문자,직장인",무료,O,입문,국내,NAVER,https://clova-x.naver.com,2026-12-14,운영중
+에이닷(A.),대화형 AI,통화 요약·일정 등 개인비서,휴대폰 통화·일상 관리에 AI를 쓰고 싶을 때,"입문자,직장인",무료,O,입문,국내,SK텔레콤,https://www.adot.ai,2026-12-14,운영중
+Character.AI,대화형 AI,캐릭터와의 역할극 대화,"외국어 연습, 재미있는 캐릭터 대화","입문자,학생",부분무료,△,입문,해외,Character.AI,https://character.ai,2026-12-14,운영중
+Perplexity,AI 검색·리서치,출처가 달린 AI 웹검색,정확한 출처와 최신 정보가 필요한 검색,"직장인,학생,연구자",부분무료,O,입문,해외,Perplexity AI,https://www.perplexity.ai,2026-12-14,운영중
+NotebookLM,AI 검색·리서치,내 자료 기반 요약·Q&A·오디오 개요 생성,내가 올린 자료만으로 공부·정리할 때,"학생,연구자,교사,상담·코칭",부분무료,O,입문,해외,Google,https://notebooklm.google.com,2026-12-14,운영중
+Genspark,AI 검색·리서치,검색 결과를 한 페이지 리포트로 정리하는 에이전트 검색,조사 결과를 보고서 형태로 받고 싶을 때,"직장인,1인사업자",부분무료,O,입문,해외,Genspark,https://www.genspark.ai,2026-12-14,운영중
+Liner,AI 검색·리서치,신뢰 출처 기반 AI 검색·하이라이트,학술적 신뢰도가 필요한 검색,"학생,연구자",부분무료,O,입문,국내,라이너,https://liner.com,2026-12-14,운영중
+Felo,AI 검색·리서치,"다국어 AI 검색, 검색결과로 슬라이드 생성",해외 자료를 한국어로 찾아볼 때,"직장인,학생",부분무료,O,입문,해외,Felo,https://felo.ai,2026-12-14,운영중
+Consensus,AI 검색·리서치,논문 근거 기반 답변,"""이게 과학적으로 맞나?"" 근거를 찾을 때","연구자,학생,상담·코칭",부분무료,△,중급,해외,Consensus,https://consensus.app,2026-12-14,운영중
+Elicit,AI 검색·리서치,논문 검색·데이터 추출·문헌 리뷰,"체계적 문헌고찰, 논문 비교표 작성",연구자,부분무료,△,중급,해외,Elicit,https://elicit.com,2026-12-14,운영중
+SciSpace,AI 검색·리서치,논문 읽기 도우미·설명,어려운 논문을 쉽게 이해하고 싶을 때,"연구자,학생",부분무료,△,중급,해외,SciSpace,https://scispace.com,2026-12-14,운영중
+Scite,AI 검색·리서치,논문 인용 맥락(지지/반박) 분석,논문의 신뢰도를 확인할 때,연구자,유료,X,고급,해외,Scite,https://scite.ai,2026-12-14,운영중
+Semantic Scholar,AI 검색·리서치,AI 기반 무료 논문 검색 엔진,무료로 논문을 찾을 때,"연구자,학생",무료,X,중급,해외,Allen AI,https://www.semanticscholar.org,2026-12-14,운영중
+Connected Papers,AI 검색·리서치,논문 관계를 그래프로 시각화,연구 분야 전체 흐름을 파악할 때,연구자,부분무료,X,중급,해외,Connected Papers,https://www.connectedpapers.com,2026-12-14,운영중
+DeepL,글쓰기·번역,자연스러운 고품질 번역·문장 다듬기,외국어 문서·메일을 번역할 때,"직장인,연구자,학생",부분무료,O,입문,해외,DeepL,https://www.deepl.com,2026-12-14,운영중
+파파고,글쓰기·번역,한국어 특화 번역(이미지·음성 포함),"여행, 일상 한국어 번역","입문자,학생",무료,O,입문,국내,NAVER,https://papago.naver.com,2026-12-14,운영중
+Grammarly,글쓰기·번역,영어 문법·어조 교정,영어 메일·에세이 교정,"직장인,학생",부분무료,X,입문,해외,Grammarly,https://www.grammarly.com,2026-12-14,운영중
+QuillBot,글쓰기·번역,영어 문장 바꿔쓰기·요약,영어 문장을 다양하게 표현하고 싶을 때,"학생,연구자",부분무료,X,입문,해외,QuillBot,https://quillbot.com,2026-12-14,운영중
+Wordtune,글쓰기·번역,문장 재작성·톤 조정,글의 톤을 바꾸고 싶을 때,직장인,부분무료,X,입문,해외,AI21 Labs,https://www.wordtune.com,2026-12-14,운영중
+Jasper,글쓰기·번역,브랜드 톤 맞춤 마케팅 카피,광고·마케팅 문구를 대량 작성할 때,"마케터,1인사업자",유료,O,중급,해외,Jasper,https://www.jasper.ai,2026-12-14,운영중
+Copy.ai,글쓰기·번역,영업·마케팅 문구 자동화,"세일즈 메일, 광고 카피 작성",마케터,부분무료,O,중급,해외,Copy.ai,https://www.copy.ai,2026-12-14,운영중
+Sudowrite,글쓰기·번역,소설·창작 글쓰기 보조,웹소설·창작 아이디어 확장,크리에이터,유료,△,중급,해외,Sudowrite,https://www.sudowrite.com,2026-12-14,운영중
+Midjourney,이미지 생성·편집,예술적 고품질 이미지 생성,감성적이고 완성도 높은 이미지가 필요할 때,"크리에이터,마케터",유료,△,중급,해외,Midjourney,https://www.midjourney.com,2026-12-14,운영중
+Gemini 이미지(Nano Banana),이미지 생성·편집,대화로 사진 편집·합성·인물 일관성 유지,사진을 말로 수정하고 싶을 때,"입문자,크리에이터",부분무료,O,입문,해외,Google,https://gemini.google.com,2026-12-14,운영중
+ChatGPT 이미지,이미지 생성·편집,대화형 이미지 생성·글자 포함 이미지,포스터·삽화를 대화로 만들 때,"입문자,교사,마케터",부분무료,O,입문,해외,OpenAI,https://chatgpt.com,2026-12-14,운영중
+Adobe Firefly,이미지 생성·편집,상업적 사용 안전한 이미지 생성·포토샵 연동,저작권 걱정 없는 상업용 이미지,"마케터,크리에이터",부분무료,O,중급,해외,Adobe,https://firefly.adobe.com,2026-12-14,운영중
+Ideogram,이미지 생성·편집,글자(타이포그래피)가 정확한 이미지,로고·포스터 등 문구가 들어간 이미지,"마케터,1인사업자",부분무료,△,입문,해외,Ideogram,https://ideogram.ai,2026-12-14,운영중
+Leonardo.Ai,이미지 생성·편집,게임·캐릭터 에셋 이미지 생성,캐릭터·일러스트 대량 제작,크리에이터,부분무료,△,중급,해외,Canva,https://leonardo.ai,2026-12-14,운영중
+FLUX,이미지 생성·편집,사실적인 오픈 이미지 모델,사진처럼 사실적인 이미지,"크리에이터,개발자",부분무료,X,고급,해외,Black Forest Labs,https://bfl.ai,2026-12-14,운영중
+Krea,이미지 생성·편집,실시간 이미지 생성·업스케일·영상,실시간으로 그리며 이미지 만들기,"크리에이터,디자이너",부분무료,X,중급,해외,Krea,https://www.krea.ai,2026-12-14,운영중
+Recraft,이미지 생성·편집,벡터·아이콘·브랜드 일러스트 생성,로고·아이콘 등 벡터 디자인,"디자이너,1인사업자",부분무료,X,중급,해외,Recraft,https://www.recraft.ai,2026-12-14,운영중
+Freepik AI,이미지 생성·편집,여러 이미지·영상 모델 통합 스튜디오,다양한 모델을 한곳에서 쓰고 싶을 때,"디자이너,마케터",부분무료,O,중급,해외,Freepik,https://www.freepik.com,2026-12-14,운영중
+Photoroom,이미지 생성·편집,배경 제거·상품 사진 연출,쇼핑몰 상품 사진 만들기,"1인사업자,마케터",부분무료,O,입문,해외,Photoroom,https://www.photoroom.com,2026-12-14,운영중
+remove.bg,이미지 생성·편집,원클릭 배경 제거,사진 배경만 빠르게 지울 때,입문자,부분무료,O,입문,해외,Canva,https://www.remove.bg,2026-12-14,운영중
+Magnific,이미지 생성·편집,AI 업스케일·디테일 복원,저화질 이미지를 고화질로,"디자이너,크리에이터",유료,X,중급,해외,Freepik,https://magnific.ai,2026-12-14,운영중
+Google Veo(Flow),영상 생성·편집,고품질 영상+사운드 생성,광고·영화 같은 장면 생성,"크리에이터,마케터",유료,O,중급,해외,Google,https://labs.google/flow,2026-12-14,운영중
+Sora,영상 생성·편집,텍스트·이미지로 영상 생성,상상한 장면을 짧은 영상으로,크리에이터,부분무료,O,중급,해외,OpenAI,https://sora.com,2026-12-14,운영중
+Runway,영상 생성·편집,영상 생성·편집 전문 툴,전문적 영상 효과·편집,"크리에이터,디자이너",부분무료,△,고급,해외,Runway,https://runwayml.com,2026-12-14,운영중
+Kling,영상 생성·편집,사실적인 움직임의 영상 생성,사진을 자연스럽게 움직이게 할 때,"크리에이터,마케터",부분무료,△,중급,해외,Kuaishou,https://klingai.com,2026-12-14,운영중
+Pika,영상 생성·편집,재미있는 효과 중심 짧은 영상,SNS용 짧고 재미있는 영상,크리에이터,부분무료,X,입문,해외,Pika Labs,https://pika.art,2026-12-14,운영중
+Luma Dream Machine,영상 생성·편집,영상 생성·3D 캡처,부드러운 카메라 무빙 영상,크리에이터,부분무료,X,중급,해외,Luma AI,https://lumalabs.ai,2026-12-14,운영중
+Hailuo,영상 생성·편집,가성비 영상 생성,저렴하게 영상 여러 개 뽑을 때,크리에이터,부분무료,△,입문,해외,MiniMax,https://hailuoai.video,2026-12-14,운영중
+Higgsfield,영상 생성·편집,영화식 카메라 무빙 프리셋 영상,광고·뮤직비디오 느낌 연출,"크리에이터,마케터",부분무료,X,중급,해외,Higgsfield,https://higgsfield.ai,2026-12-14,운영중
+HeyGen,영상 생성·편집,AI 아바타 영상·영상 번역(립싱크),"얼굴 없이 강의·홍보 영상, 다국어 더빙","교사,마케터,상담·코칭",부분무료,O,입문,해외,HeyGen,https://www.heygen.com,2026-12-14,운영중
+Synthesia,영상 생성·편집,기업용 AI 아바타 교육영상,사내 교육·매뉴얼 영상,"직장인,교사",부분무료,O,입문,해외,Synthesia,https://www.synthesia.io,2026-12-14,운영중
+CapCut,영상 생성·편집,AI 자막·템플릿 기반 영상 편집,쇼츠·릴스 편집을 쉽게,"크리에이터,입문자",부분무료,O,입문,해외,ByteDance,https://www.capcut.com,2026-12-14,운영중
+Vrew,영상 생성·편집,음성 인식 자막·텍스트로 영상 편집,"자막 넣기, 유튜브 영상 편집","크리에이터,교사",부분무료,O,입문,국내,보이저엑스,https://vrew.ai,2026-12-14,운영중
+Descript,영상 생성·편집,문서처럼 고치는 영상·팟캐스트 편집,인터뷰·팟캐스트 편집,크리에이터,부분무료,X,중급,해외,Descript,https://www.descript.com,2026-12-14,운영중
+OpusClip,영상 생성·편집,긴 영상을 쇼츠로 자동 편집,강의·라이브 영상을 쇼츠로 재가공,"크리에이터,마케터",부분무료,O,입문,해외,OpusClip,https://www.opus.pro,2026-12-14,운영중
+Invideo,영상 생성·편집,프롬프트로 유튜브 영상 완성,대본 한 줄로 완성 영상 만들기,"크리에이터,1인사업자",부분무료,O,입문,해외,Invideo,https://invideo.io,2026-12-14,운영중
+ElevenLabs,음성·음악,자연스러운 음성 합성·목소리 복제·더빙,내레이션·오디오북·다국어 더빙,"크리에이터,교사",부분무료,O,입문,해외,ElevenLabs,https://elevenlabs.io,2026-12-14,운영중
+Typecast,음성·음악,한국어 AI 성우·감정 표현,한국어 내레이션·유튜브 더빙,"크리에이터,교사",부분무료,O,입문,국내,네오사피엔스,https://typecast.ai,2026-12-14,운영중
+CLOVA Dubbing,음성·음악,네이버 AI 보이스 더빙,간단한 한국어 영상 더빙,"입문자,교사",부분무료,O,입문,국내,NAVER,https://clovadubbing.naver.com,2026-12-14,운영중
+Suno,음성·음악,가사 포함 노래 생성,노래·CM송·배경음악 만들기,"크리에이터,입문자",부분무료,O,입문,해외,Suno,https://suno.com,2026-12-14,운영중
+Udio,음성·음악,고음질 음악 생성,음악적 완성도가 높은 곡,크리에이터,부분무료,△,중급,해외,Udio,https://www.udio.com,2026-12-14,운영중
+Stable Audio,음성·음악,효과음·배경음 생성,영상 효과음·루프 음원,크리에이터,부분무료,X,중급,해외,Stability AI,https://stableaudio.com,2026-12-14,운영중
+Adobe Podcast,음성·음악,녹음 음질 개선(잡음 제거),휴대폰 녹음을 스튜디오 음질로,"크리에이터,교사",부분무료,O,입문,해외,Adobe,https://podcast.adobe.com,2026-12-14,운영중
+Krisp,음성·음악,실시간 통화 소음 제거·회의 기록,화상회의 잡음 제거,"직장인,상담·코칭",부분무료,X,입문,해외,Krisp,https://krisp.ai,2026-12-14,운영중
+Speechify,음성·음악,문서를 음성으로 읽어주기,글을 귀로 듣고 싶을 때,"학생,입문자",부분무료,O,입문,해외,Speechify,https://speechify.com,2026-12-14,운영중
+Gamma,프레젠테이션·디자인,프롬프트로 PPT·문서·웹페이지 생성,발표자료 초안을 빠르게 만들 때,"직장인,교사,학생,상담·코칭",부분무료,O,입문,해외,Gamma,https://gamma.app,2026-12-14,운영중
+Canva,프레젠테이션·디자인,디자인 템플릿+AI(매직 스튜디오),카드뉴스·포스터·PPT를 쉽게,"입문자,마케터,교사",부분무료,O,입문,해외,Canva,https://www.canva.com,2026-12-14,운영중
+미리캔버스,프레젠테이션·디자인,국내 템플릿 디자인+AI 기능,한국형 템플릿의 상세페이지·카드뉴스,"마케터,1인사업자,교사",부분무료,O,입문,국내,미리디,https://www.miricanvas.com,2026-12-14,운영중
+Beautiful.ai,프레젠테이션·디자인,자동 레이아웃 정리 PPT,깔끔한 비즈니스 슬라이드,직장인,유료,△,입문,해외,Beautiful.ai,https://www.beautiful.ai,2026-12-14,운영중
+Napkin,프레젠테이션·디자인,글을 도식·다이어그램으로 변환,개념도·프로세스 도식화,"직장인,교사,상담·코칭",부분무료,O,입문,해외,Napkin AI,https://www.napkin.ai,2026-12-14,운영중
+Pitch,프레젠테이션·디자인,협업형 발표자료 제작,팀이 함께 덱을 만들 때,"직장인,1인사업자",부분무료,X,입문,해외,Pitch,https://pitch.com,2026-12-14,운영중
+Figma,프레젠테이션·디자인,UI 디자인+AI 시안·프로토타입,앱·웹 화면 디자인,"디자이너,개발자",부분무료,△,고급,해외,Figma,https://www.figma.com,2026-12-14,운영중
+Looka,프레젠테이션·디자인,AI 로고·브랜드 키트,창업 시 로고를 빠르게,1인사업자,유료,X,입문,해외,Looka,https://looka.com,2026-12-14,운영중
+Microsoft 365 Copilot,업무 생산성,워드·엑셀·PPT·아웃룩 AI,회사 MS 오피스 업무 자동화,직장인,유료,O,입문,해외,Microsoft,https://www.microsoft.com/microsoft-365/copilot,2026-12-14,운영중
+Notion AI,업무 생산성,노션 문서 작성·요약·워크스페이스 검색,노션에서 정리·요약·회의록,"직장인,1인사업자,상담·코칭",유료,O,입문,해외,Notion,https://www.notion.com/product/ai,2026-12-14,운영중
+클로바노트,업무 생산성,한국어 음성 기록·요약,회의·강의·상담 녹음 텍스트화,"직장인,학생,상담·코칭",부분무료,O,입문,국내,NAVER,https://clovanote.naver.com,2026-12-14,운영중
+다글로,업무 생산성,음성·영상 받아쓰기·요약,한국어 녹취록 작성,"직장인,크리에이터",부분무료,O,입문,국내,액션파워,https://daglo.ai,2026-12-14,운영중
+Otter.ai,업무 생산성,영어 회의 실시간 기록,영어 회의·인터뷰 기록,직장인,부분무료,X,입문,해외,Otter.ai,https://otter.ai,2026-12-14,운영중
+Fireflies,업무 생산성,화상회의 자동 녹음·요약,줌·팀즈 회의록 자동화,직장인,부분무료,△,입문,해외,Fireflies.ai,https://fireflies.ai,2026-12-14,운영중
+tl;dv,업무 생산성,구글밋·줌 회의 녹화·요약,회의 하이라이트 공유,직장인,부분무료,O,입문,해외,tl;dv,https://tldv.io,2026-12-14,운영중
+Granola,업무 생산성,봇 없이 회의 메모 보강,내 메모+AI 회의록,"직장인,1인사업자",부분무료,△,입문,해외,Granola,https://www.granola.ai,2026-12-14,운영중
+릴리스(Lilys AI),업무 생산성,유튜브·PDF·웹 요약 노트,긴 영상·문서를 요약 노트로,"학생,직장인",부분무료,O,입문,국내,릴리스AI,https://lilys.ai,2026-12-14,운영중
+ChatPDF,업무 생산성,PDF와 대화하며 질의응답,PDF 내용을 빠르게 파악,"학생,연구자",부분무료,O,입문,해외,ChatPDF,https://www.chatpdf.com,2026-12-14,운영중
+Motion,업무 생산성,할 일 기반 자동 일정 배치,일정·업무 우선순위 자동 관리,"직장인,1인사업자",유료,X,중급,해외,Motion,https://www.usemotion.com,2026-12-14,운영중
+Reclaim,업무 생산성,구글 캘린더 일정 자동 최적화,집중 시간·습관 확보,직장인,부분무료,X,중급,해외,Reclaim.ai,https://reclaim.ai,2026-12-14,운영중
+Julius AI,데이터 분석,엑셀·CSV 업로드 후 대화로 분석·차트,코딩 없이 데이터 분석,"직장인,연구자",부분무료,O,입문,해외,Julius AI,https://julius.ai,2026-12-14,운영중
+Rows,데이터 분석,AI 내장 스프레드시트,표 정리·분석 자동화,"직장인,마케터",부분무료,X,중급,해외,Rows,https://rows.com,2026-12-14,운영중
+Google AI Studio,코딩·개발,구글 최신 모델 무료 테스트·앱 빌드,"최신 Gemini 모델 실험, API 키 발급",개발자,무료,O,중급,해외,Google,https://aistudio.google.com,2026-12-14,운영중
+GitHub Copilot,코딩·개발,코드 자동완성·코딩 에이전트,개발 중 코드 작성 보조,개발자,부분무료,O,중급,해외,GitHub/Microsoft,https://github.com/features/copilot,2026-12-14,운영중
+Cursor,코딩·개발,AI 중심 코드 에디터,프로젝트 전체를 AI와 함께 개발,개발자,부분무료,O,중급,해외,Anysphere,https://cursor.com,2026-12-14,운영중
+Claude Code,코딩·개발,터미널 기반 코딩 에이전트,큰 코드베이스 수정·자동화,개발자,유료,O,고급,해외,Anthropic,https://www.anthropic.com/claude-code,2026-12-14,운영중
+OpenAI Codex,코딩·개발,클라우드 코딩 에이전트,여러 개발 작업을 병렬로 위임,개발자,유료,O,고급,해외,OpenAI,https://openai.com/codex,2026-12-14,운영중
+Windsurf,코딩·개발,에이전트형 코드 에디터,AI와 대화하며 코딩,개발자,부분무료,O,중급,해외,Windsurf,https://windsurf.com,2026-12-14,운영중
+Replit,코딩·개발,브라우저에서 앱 개발·배포 에이전트,설치 없이 앱을 만들어 배포,"입문자,개발자,1인사업자",부분무료,O,입문,해외,Replit,https://replit.com,2026-12-14,운영중
+Lovable,코딩·개발,말로 웹앱 만들기(노코드),코딩 몰라도 서비스 시제품 만들기,"1인사업자,입문자",부분무료,O,입문,해외,Lovable,https://lovable.dev,2026-12-14,운영중
+Bolt,코딩·개발,프롬프트로 풀스택 웹앱 생성,빠른 웹앱 프로토타입,"1인사업자,개발자",부분무료,O,입문,해외,StackBlitz,https://bolt.new,2026-12-14,운영중
+v0,코딩·개발,프롬프트로 웹 UI·앱 생성,랜딩페이지·화면 시안 제작,"개발자,디자이너",부분무료,O,입문,해외,Vercel,https://v0.app,2026-12-14,운영중
+Manus,AI 에이전트·자동화,조사·자료 작성 등 복합 업무를 스스로 수행,여러 단계 업무를 통째로 맡길 때,"직장인,1인사업자",부분무료,O,입문,해외,Manus,https://manus.im,2026-12-14,운영중
+ChatGPT 에이전트,AI 에이전트·자동화,웹 탐색·예약·자료 작성 자동 수행,웹에서 해야 할 일을 대신 처리,직장인,유료,O,입문,해외,OpenAI,https://chatgpt.com,2026-12-14,운영중
+GPTs / Gems,AI 에이전트·자동화,나만의 맞춤 챗봇 만들기,반복 업무용 전용 AI 비서 만들기,"교사,상담·코칭,1인사업자",부분무료,O,입문,해외,OpenAI / Google,https://chatgpt.com/gpts,2026-12-14,운영중
+Zapier,AI 에이전트·자동화,앱 연결 업무 자동화+AI 에이전트,메일·시트·슬랙 자동 연결,"직장인,마케터,1인사업자",부분무료,X,중급,해외,Zapier,https://zapier.com,2026-12-14,운영중
+Make,AI 에이전트·자동화,시각적 시나리오 자동화,복잡한 업무 흐름 자동화,"직장인,1인사업자",부분무료,X,중급,해외,Make,https://www.make.com,2026-12-14,운영중
+n8n,AI 에이전트·자동화,오픈소스 워크플로·AI 에이전트 구축,자체 서버에서 자동화 구축,개발자,부분무료,X,고급,해외,n8n,https://n8n.io,2026-12-14,운영중
+Lindy,AI 에이전트·자동화,메일·일정 처리 AI 직원,메일 응대·일정 조율 위임,"직장인,1인사업자",부분무료,X,중급,해외,Lindy,https://www.lindy.ai,2026-12-14,운영중
+Dify,AI 에이전트·자동화,노코드 AI 챗봇·에이전트 빌더,사내용 AI 챗봇 만들기,"개발자,직장인",부분무료,O,중급,해외,LangGenius,https://dify.ai,2026-12-14,운영중
+Khanmigo,교육·학습,소크라테스식 AI 튜터·교사 도우미,스스로 생각하게 돕는 학습,"학생,교사",부분무료,X,입문,해외,Khan Academy,https://www.khanmigo.ai,2026-12-14,운영중
+MagicSchool,교육·학습,교사용 수업안·평가지 생성,수업 준비·루브릭 제작,교사,부분무료,△,입문,해외,MagicSchool,https://www.magicschool.ai,2026-12-14,운영중
+Brisk Teaching,교육·학습,크롬 확장 교사 도우미(피드백·퀴즈),"학생 글 피드백, 퀴즈 제작",교사,부분무료,△,입문,해외,Brisk,https://www.briskteaching.com,2026-12-14,운영중
+Quizlet,교육·학습,AI 학습카드·퀴즈,암기·시험 대비,학생,부분무료,O,입문,해외,Quizlet,https://quizlet.com,2026-12-14,운영중
+스픽(Speak),교육·학습,AI 영어 회화 튜터,영어 말하기 연습,"학생,직장인",유료,O,입문,해외,Speak,https://www.speak.com,2026-12-14,운영중
+Duolingo,교육·학습,게임형 외국어 학습+AI 대화,외국어를 재미있게 꾸준히,"입문자,학생",부분무료,O,입문,해외,Duolingo,https://www.duolingo.com,2026-12-14,운영중
+콴다(QANDA),교육·학습,사진으로 문제 풀이·AI 튜터,수학 문제 풀이 도움,학생,부분무료,O,입문,국내,매스프레소,https://qanda.ai,2026-12-14,운영중
+AdCreative.ai,마케팅·SNS,광고 배너·카피 자동 생성,성과형 광고 소재 대량 제작,"마케터,1인사업자",유료,△,입문,해외,AdCreative.ai,https://www.adcreative.ai,2026-12-14,운영중
+Predis.ai,마케팅·SNS,SNS 게시물·캡션 자동 생성·예약,인스타·SNS 콘텐츠 운영,"마케터,크리에이터",부분무료,△,입문,해외,Predis.ai,https://predis.ai,2026-12-14,운영중
+Hugging Face,모델·개발 플랫폼,오픈소스 AI 모델·데이터 허브,새 오픈 모델 찾기·데모 체험,"개발자,연구자",무료,X,고급,해외,Hugging Face,https://huggingface.co,2026-12-14,운영중
+OpenRouter,모델·개발 플랫폼,여러 AI 모델 API 통합,하나의 API로 여러 모델 쓰기,개발자,부분무료,X,고급,해외,OpenRouter,https://openrouter.ai,2026-12-14,운영중
+Ollama,모델·개발 플랫폼,내 PC에서 AI 모델 실행,인터넷·보안 걱정 없이 로컬 AI,개발자,무료,X,고급,해외,Ollama,https://ollama.com,2026-12-14,운영중
+LM Studio,모델·개발 플랫폼,로컬 모델 실행 GUI 앱,코딩 없이 PC에서 오픈모델 실행,"개발자,입문자",무료,X,중급,해외,LM Studio,https://lmstudio.ai,2026-12-14,운영중
+LMArena,AI 정보 수집처,사용자 투표 기반 AI 모델 순위,지금 가장 성능 좋은 모델 확인,전체,무료,X,입문,해외,LMArena,https://lmarena.ai,2026-12-14,운영중
+Artificial Analysis,AI 정보 수집처,모델 성능·속도·가격 비교,모델별 가성비 비교,"개발자,전체",무료,X,중급,해외,Artificial Analysis,https://artificialanalysis.ai,2026-12-14,운영중
+There's An AI For That,AI 정보 수집처,수만 개 AI 도구 디렉토리,새 AI 도구를 목적별로 찾기,전체,무료,X,입문,해외,TAAFT,https://theresanaiforthat.com,2026-12-14,운영중
+Futurepedia,AI 정보 수집처,AI 도구 디렉토리·튜토리얼,카테고리별 신규 도구 탐색,전체,무료,X,입문,해외,Futurepedia,https://www.futurepedia.io,2026-12-14,운영중
+Toolify,AI 정보 수집처,트래픽 기반 AI 도구 순위,요즘 뜨는 AI 도구 확인,전체,무료,X,입문,해외,Toolify,https://www.toolify.ai,2026-12-14,운영중
+Product Hunt,AI 정보 수집처,신규 제품 출시 커뮤니티,오늘 출시된 AI 서비스 확인,전체,무료,X,입문,해외,Product Hunt,https://www.producthunt.com,2026-12-14,운영중
+GeekNews,AI 정보 수집처,국내 개발자 기술 뉴스 큐레이션,한국어로 AI·기술 소식 받기,전체,무료,O,입문,국내,GeekNews,https://news.hada.io,2026-12-14,운영중
+AI타임스,AI 정보 수집처,국내 AI 전문 언론,국내 AI 산업·서비스 뉴스,전체,무료,O,입문,국내,AI타임스,https://www.aitimes.com,2026-12-14,운영중

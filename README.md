@@ -1,2 +1,62 @@
-# AI
-AI 대백과사전
+# AI 대백과사전 웹사이트
+
+공개된 AI 서비스 132개를 15개 분류로 정리하고, 하고 싶은 일과 사용자 유형에 맞춰 AI를 추천하는 웹사이트입니다.
+서버나 데이터베이스가 필요 없는 정적 사이트라서 무료 호스팅에 그대로 올릴 수 있습니다.
+
+## 기능
+- 홈: 검색, 자주 찾는 일, 15개 분류 카드, 유형별 기본 세트
+- AI 추천받기: "어떤 분인가요 → 무엇을 하고 싶나요 → 조건(무료·한국어·입문)" 3단계 질문으로 1순위·대안·무료 대안 추천
+- 전체 목록: 분류·요금·한국어·난이도·국내/해외·추천 대상 필터, 정렬, 검색(필터 상태가 주소에 남아 공유 가능)
+- 니즈별 가이드, 유형별 세트, 서비스 상세 창, 링크 복사
+- 찜 목록(브라우저에 저장), 다크 모드, 모바일 화면, 오프라인 사용(PWA), 검색엔진용 메타 정보
+
+## 폴더 구조
+```
+index.html               화면 뼈대
+assets/styles.css        디자인
+assets/app.js            검색·필터·추천 기능
+data/tools.csv           AI 목록 (여기를 고치면 됩니다)
+data/needs.csv           니즈별 추천표
+data/sets.csv            유형별 기본 세트
+data/data.js             사이트가 읽는 데이터 (CSV에서 자동 생성)
+scripts/build-data.mjs   CSV → data.js 변환
+sw.js, manifest.webmanifest  오프라인·앱 설치용
+netlify.toml, vercel.json    호스팅 설정
+```
+
+## 내 컴퓨터에서 열어 보기
+`index.html`을 더블클릭하면 바로 열립니다.
+
+## 온라인에 올리기
+### 방법 1. Netlify Drop (가장 쉬움, 코딩 불필요)
+1. https://app.netlify.com/drop 에 접속해 무료 가입합니다.
+2. 압축을 푼 `ai-encyclopedia-web` 폴더를 화면에 끌어다 놓습니다.
+3. 몇 초 뒤 `https://이름.netlify.app` 주소가 생깁니다. Site settings에서 주소 이름을 바꿀 수 있습니다.
+4. 내용을 고친 뒤에는 Deploys 탭에 폴더를 다시 끌어다 놓으면 됩니다.
+
+### 방법 2. GitHub Pages (무료, 수정 이력 관리)
+1. GitHub에서 새 저장소를 만들고 폴더 안의 파일을 모두 올립니다.
+2. Settings → Pages → Branch를 `main`, 폴더를 `/ (root)`로 고르고 저장합니다.
+3. `https://아이디.github.io/저장소이름/` 주소로 공개됩니다.
+
+### 방법 3. Vercel / Cloudflare Pages
+GitHub 저장소를 연결하면 자동 배포됩니다. 설정 파일(vercel.json)이 들어 있어 추가 설정이 필요 없습니다.
+Cloudflare Pages는 Build command에 `node scripts/build-data.mjs`, Output directory에 `/`를 넣습니다.
+
+## 새 AI 추가·수정하는 법 (주 1회 업데이트)
+1. `data/tools.csv`를 엑셀이나 구글 시트로 열어 한 줄을 추가합니다. 서비스를 내릴 때는 `상태`를 `종료`로 바꿉니다.
+   - 대분류는 기존 15개 중 하나, 요금은 무료/부분무료/유료, 한국어 지원은 O/△/X, 난이도는 입문/중급/고급, 국내/해외 중 하나로 씁니다.
+   - 추천 대상은 쉼표로 구분합니다. 예: `직장인,학생`
+2. CSV(UTF-8)로 저장합니다.
+3. 데이터 다시 만들기
+   - Netlify(GitHub 연결)·Vercel·Cloudflare: 저장소에 올리면 자동으로 `data/data.js`가 다시 만들어집니다.
+   - Netlify Drop·GitHub Pages: 컴퓨터에 Node.js를 설치하고 폴더에서 `node scripts/build-data.mjs`를 실행한 뒤 올립니다.
+4. 오프라인 캐시를 새로 고치려면 `sw.js`의 `VERSION` 값을 `aiwiki-v2`처럼 올립니다.
+
+## 노션과 함께 쓰기
+노션 데이터베이스를 원본으로 쓰고 싶다면, 노션 데이터베이스 → `...` → 내보내기 → CSV로 받은 뒤
+열 이름이 tools.csv와 같은지 확인하고 `data/tools.csv`를 덮어쓰면 됩니다.
+
+## 알아둘 점
+- 요금과 한국어 지원 여부는 자주 바뀌므로 공개 전에 각 공식 사이트에서 확인해 주세요.
+- 찜 목록은 방문자 각자의 브라우저에만 저장됩니다.

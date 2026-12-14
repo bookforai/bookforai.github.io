@@ -1,0 +1,41 @@
+﻿분류,하고 싶은 일,1순위,대안,무료·국내 대안
+일상·업무 전반,아무거나 물어보고 도움받기,ChatGPT,"Gemini, Claude","뤼튼, CLOVA X"
+일상·업무 전반,긴 보고서·계약서 읽고 요약,Claude,"NotebookLM, ChatGPT",릴리스
+일상·업무 전반,이메일·공문 작성,ChatGPT,"Claude, Copilot",뤼튼
+일상·업무 전반,외국어 번역,DeepL,ChatGPT,파파고
+일상·업무 전반,영어 문장 교정,Grammarly,"QuillBot, Wordtune",ChatGPT 무료
+정보 찾기·공부·연구,출처가 있는 최신 정보 검색,Perplexity,"Genspark, Felo",Liner
+정보 찾기·공부·연구,내 자료로만 공부·정리,NotebookLM,ChatPDF,릴리스
+정보 찾기·공부·연구,논문 근거 찾기,Consensus,"Elicit, Scite",Semantic Scholar
+정보 찾기·공부·연구,연구 흐름 파악,Connected Papers,SciSpace,Semantic Scholar
+정보 찾기·공부·연구,유튜브 강의 요약,릴리스,Gemini,NotebookLM
+콘텐츠 제작,감성적인 고품질 이미지,Midjourney,"FLUX, Leonardo",Gemini 이미지
+콘텐츠 제작,사진을 말로 편집·합성,Gemini 이미지(Nano Banana),ChatGPT 이미지,Adobe Firefly
+콘텐츠 제작,글자가 들어간 포스터·로고,Ideogram,"Recraft, ChatGPT 이미지",Canva
+콘텐츠 제작,상품 사진·배경 제거,Photoroom,remove.bg,미리캔버스
+콘텐츠 제작,텍스트로 영상 생성,Google Veo,"Sora, Kling",Hailuo
+콘텐츠 제작,사진을 움직이는 영상으로,Kling,"Runway, Luma",Pika
+콘텐츠 제작,얼굴 없이 강의·홍보 영상,HeyGen,Synthesia,Vrew
+콘텐츠 제작,"쇼츠·릴스 편집, 자막 넣기",CapCut,"OpusClip, Descript",Vrew
+콘텐츠 제작,내레이션·더빙,ElevenLabs,Typecast,CLOVA Dubbing
+콘텐츠 제작,노래·배경음악,Suno,Udio,Stable Audio
+콘텐츠 제작,녹음 음질 개선,Adobe Podcast,Krisp,Adobe Podcast 무료
+발표·디자인,PPT 초안 자동 생성,Gamma,"Beautiful.ai, Pitch",Canva
+발표·디자인,카드뉴스·상세페이지,미리캔버스,Canva,미리캔버스 무료
+발표·디자인,개념도·도식,Napkin,Gamma,Napkin 무료
+발표·디자인,로고·브랜드,Looka,"Recraft, Ideogram",Canva
+회의·업무 자동화,한국어 회의·상담 녹취,클로바노트,다글로,클로바노트 무료
+회의·업무 자동화,화상회의 자동 회의록,tl;dv,"Fireflies, Otter",Granola
+회의·업무 자동화,노션 문서 정리·요약,Notion AI,ChatGPT,-
+회의·업무 자동화,엑셀 데이터 분석,Julius AI,"ChatGPT, Microsoft 365 Copilot",Rows
+회의·업무 자동화,여러 단계 업무 통째로 맡기기,Manus,ChatGPT 에이전트,Genspark
+회의·업무 자동화,앱끼리 연결해 자동화,Zapier,Make,n8n(자체 설치)
+회의·업무 자동화,나만의 업무용 챗봇,GPTs / Gems,Dify,Gems
+개발·서비스 만들기,코딩 몰라도 웹앱 만들기,Lovable,"Bolt, Replit",v0
+개발·서비스 만들기,개발자 코드 보조,Cursor,"GitHub Copilot, Windsurf",Google AI Studio
+개발·서비스 만들기,큰 프로젝트 위임,Claude Code,OpenAI Codex,-
+개발·서비스 만들기,내 PC에서 AI 실행,Ollama,LM Studio,Ollama
+교육 현장,수업안·평가지 제작,MagicSchool,Brisk,ChatGPT
+교육 현장,학생 스스로 생각하게 돕기,Khanmigo,NotebookLM,-
+교육 현장,외국어 회화 연습,스픽,Duolingo,Character.AI
+교육 현장,수학 문제 풀이,콴다,ChatGPT,콴다 무료
