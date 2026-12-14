@@ -6,7 +6,7 @@ window.AI_DATA = {
    "id": 1,
    "name": "ChatGPT",
    "cat": "대화형 AI",
-   "feat": "대화·글쓰기·이미지 생성·파일 분석·에이전트",
+   "feat": "대화·글쓰기·이미지 생성·오디오·영상 이해·에이전트(GPT-6.3 Astra)",
    "when": "무엇이든 처음 AI를 써볼 때, 만능 비서가 필요할 때",
    "target": [
     "입문자",
@@ -673,7 +673,7 @@ window.AI_DATA = {
    "id": 36,
    "name": "Gemini 이미지(Nano Banana)",
    "cat": "이미지 생성·편집",
-   "feat": "대화로 사진 편집·합성·인물 일관성 유지",
+   "feat": "Nano Banana 3 기반 객체 단위 편집·합성·인물 일관성 유지",
    "when": "사진을 말로 수정하고 싶을 때",
    "target": [
     "입문자",
@@ -2103,6 +2103,63 @@ window.AI_DATA = {
   },
   {
    "id": 112,
+   "name": "Claude Duet",
+   "cat": "AI 에이전트·자동화",
+   "feat": "메일·캘린더 연동 선제 업무 비서(Claude Opus 5.5 기반)",
+   "when": "요청 전에 할 일을 먼저 찾아 처리하는 AI 비서가 필요할 때",
+   "target": [
+    "직장인",
+    "1인사업자"
+   ],
+   "price": "유료",
+   "ko": "O",
+   "level": "입문",
+   "region": "해외",
+   "maker": "Anthropic",
+   "url": "https://claude.ai",
+   "added": "2026-12-14",
+   "status": "운영중"
+  },
+  {
+   "id": 113,
+   "name": "Meta 뮤즈(Muse)",
+   "cat": "AI 에이전트·자동화",
+   "feat": "11번가·무신사·요기요 등 국내 서비스 연동 개인 AI 에이전트",
+   "when": "쇼핑·여행·배달 등 일상 예약과 주문을 AI에 맡기고 싶을 때",
+   "target": [
+    "입문자",
+    "직장인"
+   ],
+   "price": "부분무료",
+   "ko": "O",
+   "level": "입문",
+   "region": "해외",
+   "maker": "Meta",
+   "url": "https://muse.ai",
+   "added": "2026-12-14",
+   "status": "운영중"
+  },
+  {
+   "id": 114,
+   "name": "Google Gemini 에이전트",
+   "cat": "AI 에이전트·자동화",
+   "feat": "Gmail·Workspace 연동 반복 업무 자동 처리(Minis 포함)",
+   "when": "구글 워크스페이스 안에서 여러 단계 업무를 자동화하고 싶을 때",
+   "target": [
+    "직장인",
+    "1인사업자"
+   ],
+   "price": "유료",
+   "ko": "O",
+   "level": "입문",
+   "region": "해외",
+   "maker": "Google",
+   "url": "https://gemini.google.com",
+   "added": "2026-12-14",
+   "status": "운영중"
+  },
+  {
+   "id": 115,
    "name": "Khanmigo",
    "cat": "교육·학습",
    "feat": "소크라테스식 AI 튜터·교사 도우미",
@@ -2121,7 +2178,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 113,
+   "id": 116,
    "name": "MagicSchool",
    "cat": "교육·학습",
    "feat": "교사용 수업안·평가지 생성",
@@ -2139,7 +2196,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 114,
+   "id": 117,
    "name": "Brisk Teaching",
    "cat": "교육·학습",
    "feat": "크롬 확장 교사 도우미(피드백·퀴즈)",
@@ -2157,7 +2214,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 115,
+   "id": 118,
    "name": "Quizlet",
    "cat": "교육·학습",
    "feat": "AI 학습카드·퀴즈",
@@ -2175,7 +2232,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 116,
+   "id": 119,
    "name": "스픽(Speak)",
    "cat": "교육·학습",
    "feat": "AI 영어 회화 튜터",
@@ -2194,7 +2251,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 117,
+   "id": 120,
    "name": "Duolingo",
    "cat": "교육·학습",
    "feat": "게임형 외국어 학습+AI 대화",
@@ -2213,7 +2270,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 118,
+   "id": 121,
    "name": "콴다(QANDA)",
    "cat": "교육·학습",
    "feat": "사진으로 문제 풀이·AI 튜터",
@@ -2231,7 +2288,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 119,
+   "id": 122,
    "name": "AdCreative.ai",
    "cat": "마케팅·SNS",
    "feat": "광고 배너·카피 자동 생성",
@@ -2250,7 +2307,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 120,
+   "id": 123,
    "name": "Predis.ai",
    "cat": "마케팅·SNS",
    "feat": "SNS 게시물·캡션 자동 생성·예약",
@@ -2269,7 +2326,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 121,
+   "id": 124,
    "name": "Hugging Face",
    "cat": "모델·개발 플랫폼",
    "feat": "오픈소스 AI 모델·데이터 허브",
@@ -2288,7 +2345,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 122,
+   "id": 125,
    "name": "OpenRouter",
    "cat": "모델·개발 플랫폼",
    "feat": "여러 AI 모델 API 통합",
@@ -2306,7 +2363,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 123,
+   "id": 126,
    "name": "Ollama",
    "cat": "모델·개발 플랫폼",
    "feat": "내 PC에서 AI 모델 실행",
@@ -2324,7 +2381,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 124,
+   "id": 127,
    "name": "LM Studio",
    "cat": "모델·개발 플랫폼",
    "feat": "로컬 모델 실행 GUI 앱",
@@ -2343,7 +2400,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 125,
+   "id": 128,
    "name": "LMArena",
    "cat": "AI 정보 수집처",
    "feat": "사용자 투표 기반 AI 모델 순위",
@@ -2361,7 +2418,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 126,
+   "id": 129,
    "name": "Artificial Analysis",
    "cat": "AI 정보 수집처",
    "feat": "모델 성능·속도·가격 비교",
@@ -2380,7 +2437,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 127,
+   "id": 130,
    "name": "There's An AI For That",
    "cat": "AI 정보 수집처",
    "feat": "수만 개 AI 도구 디렉토리",
@@ -2398,7 +2455,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 128,
+   "id": 131,
    "name": "Futurepedia",
    "cat": "AI 정보 수집처",
    "feat": "AI 도구 디렉토리·튜토리얼",
@@ -2416,7 +2473,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 129,
+   "id": 132,
    "name": "Toolify",
    "cat": "AI 정보 수집처",
    "feat": "트래픽 기반 AI 도구 순위",
@@ -2434,7 +2491,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 130,
+   "id": 133,
    "name": "Product Hunt",
    "cat": "AI 정보 수집처",
    "feat": "신규 제품 출시 커뮤니티",
@@ -2452,7 +2509,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 131,
+   "id": 134,
    "name": "GeekNews",
    "cat": "AI 정보 수집처",
    "feat": "국내 개발자 기술 뉴스 큐레이션",
@@ -2470,7 +2527,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 132,
+   "id": 135,
    "name": "AI타임스",
    "cat": "AI 정보 수집처",
    "feat": "국내 AI 전문 언론",
