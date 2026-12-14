@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://love2eric.github.io/AI/sitemap.xml
+Sitemap: https://bookforai.github.io/sitemap.xml
