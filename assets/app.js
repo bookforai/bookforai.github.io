@@ -331,8 +331,8 @@
           if (terms.length) parts.push("<b>" + esc(tok) + "</b> → " + terms.map(esc).join(" · "));
         });
         if (parts.length) html += '<p class="search-syn">이렇게도 찾았어요 — ' + parts.join(" &nbsp;|&nbsp; ") + "</p>";
-        if (search.relaxed) html += '<p class="search-syn">‘' + esc(search.tokens.join(" ")) + "’와 정확히 맞는 AI가 없어, 일부만 맞는 결과도 함께 보여 드립니다.</p>";
-        if (!search.count) html += '<p class="search-syn">찾는 AI가 없습니다. 이런 말로 다시 찾아보세요.</p>' + popChips();
+        if (search.count && search.relaxed) html += '<p class="search-syn">‘' + esc(search.tokens.join(" ")) + "’에 딱 맞는 AI가 없어, 일부만 맞는 결과도 함께 보여 드립니다.</p>";
+        if (!search.count) html += '<p class="search-syn">이런 말로 다시 찾아보세요.</p>' + popChips();
       }
       box.innerHTML = html;
       box.hidden = !html;
