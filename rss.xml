@@ -5,8 +5,16 @@
     <link>https://bookforai.github.io/</link>
     <description>AI 대백과사전이 정리한 AI 서비스 소식과 실전 활용 팁. 새 글을 이 피드로 받아 보세요.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://bookforai.github.io/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI가 내 이메일로 대신 답장한다 — 챗GPT &apos;닷츠&apos; 메일 활용법</title>
+      <link>https://bookforai.github.io/#/news?id=chatgpt-dots-email</link>
+      <guid isPermaLink="false">https://bookforai.github.io/#/news?id=chatgpt-dots-email</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+      <category>활용 팁</category>
+      <description>12월 15일 챗GPT의 개인 비서 &apos;닷츠&apos;가 자기 이메일 주소를 받았습니다. 식당·업체에 대신 메일을 보내고, 돌아온 답장을 읽어 가격과 날짜를 비교해 줍니다. 내 메일함을 넘기지 않고 쓰는 법과 조심할 점을 정리했습니다.</description>
+    </item>
     <item>
       <title>오늘 열린 &apos;모두의 AI&apos; 3종 완벽 활용법 — 에이닷올·톡톡박사·이음큐브</title>
       <link>https://bookforai.github.io/#/news?id=modu-ai-3</link>
@@ -29,7 +37,7 @@
       <guid isPermaLink="false">https://bookforai.github.io/#/news?id=free-ai-122</guid>
       <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
       <category>활용 팁</category>
-      <description>이 사이트에 정리한 147개 가운데 125개가 무료이거나 무료로 시작할 수 있습니다. 같은 값을 내지 않고도 어디까지 가능한지, 어떤 순서로 써 보고 결제를 결정하면 좋은지 정리했습니다.</description>
+      <description>이 사이트에 정리한 148개 가운데 126개가 무료이거나 무료로 시작할 수 있습니다. 같은 값을 내지 않고도 어디까지 가능한지, 어떤 순서로 써 보고 결제를 결정하면 좋은지 정리했습니다.</description>
     </item>
     <item>
       <title>목적별 회의록·문서 정리 AI 고르는 법</title>

@@ -50,7 +50,8 @@ news = news
   }))
   .sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
-const updated = new Date().toISOString().slice(0, 10);
+// 기준일은 한국 시간 날짜로 적습니다. (예전에는 UTC 기준이라 새벽 2~3시 실행이 전날로 찍혔습니다)
+const updated = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date());
 writeFileSync(new URL("../data/data.js", import.meta.url),
   "/* 자동 생성 파일: scripts/build-data.mjs 로 다시 만드세요. */\nwindow.AI_DATA = " + JSON.stringify({ updated, tools, needs, sets, news }, null, 1) + ";\n");
 
