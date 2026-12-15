@@ -324,7 +324,9 @@ if (!JSDOM) {
   ok(!!main.querySelector('[data-share-kind="balance"]'), "[DOM] 결과 공유 버튼 없음");
   const cmpHref = (main.querySelector("[data-bal-compare]") || {}).getAttribute && main.querySelector("[data-bal-compare]").getAttribute("href");
   ok(/^#\/compare\?ids=\d+,\d+,\d+$/.test(cmpHref || ""), `[DOM] 3종 비교 링크: ${cmpHref}`);
-  ok(norm(main.textContent).includes("#/balance?t=" + ans), "[DOM] 결과 링크 안내 없음");
+  ok(norm(main.textContent).includes("https://bookforai.github.io/#/balance?t=" + ans), "[DOM] 결과 링크 안내가 공식 주소가 아닙니다");
+  ok(!norm(main.textContent).includes("동점로"), "[DOM] '동점로' 라는 어색한 문구가 남아 있습니다");
+  if (want.tie) ok(norm(main.textContent).includes("성향과 동점이에요"), "[DOM] 동점 안내 문구가 없습니다");
 
   /* 결과 공유: 공유 패널에 결과 주소가 들어가야 함 */
   main.querySelector('[data-share-kind="balance"]').click();

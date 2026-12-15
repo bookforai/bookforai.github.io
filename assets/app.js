@@ -1033,14 +1033,16 @@
     var maxScore = r.max || 1;
     var second = r.top.length > 1 ? r.top[1] : null;
     var close = r.tie || (second && r.max - second.score <= 1);
-    var link = location.href.split("#")[0] + "#/balance?t=" + r.ans;
+    var link = (SHARE ? SHARE.base() : location.href.split("#")[0]) + "#/balance?t=" + r.ans;
     main.innerHTML = '<div class="quiz-result bal-result"><span class="step-n">성향 발견</span>' +
       '<h1><span class="bal-emoji" aria-hidden="true">' + r.type.emoji + "</span> " + esc(r.type.name) + "</h1>" +
       '<p class="lead">' + esc(r.type.tag) + "</p>" +
       '<div class="bal-desc"><p>' + esc(r.type.desc) + '</p><p class="bal-tip"><b>오늘 하나만 해 본다면</b> ' + esc(r.type.tip) + "</p></div>" +
       '<div class="bal-map"><h2>내 성향 지도</h2>' + r.top.map(function (s) {
         return '<div class="bal-bar"><span class="bal-bar-name">' + s.type.emoji + " " + esc(s.type.name) + '</span><div class="bal-bar-track"><i style="width:' + Math.max(6, Math.round((s.score / maxScore) * 100)) + '%"></i></div><b>' + s.score + "점</b></div>";
-      }).join("") + (close && second ? '<p class="note">' + (r.tie ? "동점" : "1점 차") + '로 <b>' + esc(second.type.emoji + " " + second.type.name) + "</b> 기질도 함께 있어요. 두 성향의 AI를 섞어 쓰면 딱 맞습니다.</p>" : "") + "</div>" +
+      }).join("") + (close && second ? '<p class="note">' + (r.tie
+        ? '<b>' + esc(second.type.emoji + " " + second.type.name) + "</b> 성향과 동점이에요. 두 성향의 AI를 섞어 쓰면 딱 맞습니다."
+        : "1점 차로 <b>" + esc(second.type.emoji + " " + second.type.name) + "</b> 기질도 함께 있어요. 두 성향의 AI를 섞어 쓰면 딱 맞습니다.") + "</p>" : "") + "</div>" +
       '<h2>이 성향에 어울리는 AI 3종</h2><p class="note" style="margin-top:-6px">카드를 누르면 자세한 설명과 바로 써 볼 첫 질문 3개가 나옵니다.</p>' +
       '<div class="rank">' + picks.map(function (x, k) {
         return card(x, ["1순위", "2순위", "3순위"][k] || "");
