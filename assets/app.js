@@ -700,7 +700,7 @@
     var parts = [];
     var mainP = picks[0] || null;
     var freeP = picks[2] || null;
-    if (mainP) parts.push("주로 <b>" + esc(JOB_LABEL[st.job]) + "</b>에 쓰신다고 하셔서 <b>" + esc(mainP.t.name) + "</b>을 메인으로 두었습니다.");
+    if (mainP) parts.push("주로 <b>" + esc(JOB_LABEL[st.job]) + "</b>에 쓰신다고 하셔서 메인 추천은 <b>" + esc(mainP.t.name) + "</b>입니다.");
     if (st.budget === "free") parts.push("결제 없이 쓰고 싶다는 조건에 맞춰, 무료로 시작할 수 있는 서비스만 골랐습니다.");
     else if (st.budget === "paid") parts.push("값보다 결과물의 완성도를 우선할 수 있는 조합으로 짰습니다.");
     else parts.push("무료로 시작하되 아쉬울 때만 결제해도 되는 서비스로 짰습니다.");
@@ -708,7 +708,7 @@
     else parts.push("한국어 지원에 얽매이지 않고 성능이 좋은 쪽을 앞에 두었습니다.");
     if (st.exp === "new") parts.push("이제 시작하는 단계라면 난이도 '입문'인 것부터 손에 익히는 편이 좋습니다.");
     else if (st.exp === "pro") parts.push("매일 쓰신다면 단축키와 연동 기능이 있는 쪽으로 옮겨도 좋습니다.");
-    if (freeP) parts.push("세 번째 <b>" + esc(freeP.t.name) + "</b>은 예산이 빠듯할 때 바로 대신 쓸 수 있는 대안입니다.");
+    if (freeP) parts.push("세 번째는 <b>" + esc(freeP.t.name) + "</b>입니다. 예산이 빠듯할 때 바로 대신 쓸 수 있는 대안입니다.");
     return parts.join(" ");
   }
   function viewQuiz(params) {
