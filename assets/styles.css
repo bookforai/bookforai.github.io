@@ -94,7 +94,7 @@ tr:last-child td{border-bottom:none}
 .modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
 .modal[hidden]{display:none}
 .modal-back{position:absolute;inset:0;background:rgba(0,0,0,.45)}
-.modal-box{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:22px}
+.modal-box{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;max-width:620px;width:100%;max-height:90vh;overflow:auto;padding:22px}
 .dl{display:grid;grid-template-columns:96px 1fr;gap:8px 12px;font-size:14px;margin:14px 0}
 .dl dt{color:var(--muted)}
 .dl dd{margin:0}
@@ -116,6 +116,44 @@ tr:last-child td{border-bottom:none}
 .faq-item p{margin:0;font-size:14px;color:var(--muted)}
 .faq-note{margin:18px 0 0;font-size:13px;color:var(--muted)}
 .note{font-size:13px;color:var(--muted)}
+/* 느린 상세: 첫 질문·짝꿍 AI·찜 */
+.sec-h{font-size:15px;margin:24px 0 6px;padding-top:14px;border-top:1px solid var(--line)}
+.modal-box .sec-h:first-of-type{margin-top:20px}
+.prompt-list{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px;counter-reset:p}
+.prompt{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
+.prompt p{margin:0;font-size:14px;line-height:1.55;flex:1;min-width:0}
+.prompt p::before{counter-increment:p;content:counter(p);display:inline-block;width:18px;height:18px;margin-right:6px;border-radius:50%;background:var(--pri-soft);color:var(--pri);font-size:11px;font-weight:700;text-align:center;line-height:18px;vertical-align:1px}
+.prompt .btn.copy{flex:0 0 auto;white-space:nowrap}
+.prompt .btn.copy.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.pair-grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-top:8px}
+.pair-card{display:flex;flex-direction:column;gap:3px;text-align:left;font:inherit;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;color:var(--fg);cursor:pointer}
+.pair-card:hover{border-color:var(--pri);background:var(--pri-soft)}
+.pair-cat{font-size:11px;color:var(--muted);font-weight:600}
+.pair-name{font-weight:700;font-size:15px}
+.pair-why{font-size:13px;color:var(--muted);line-height:1.5}
+.pair-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:2px}
+.pair-go{font-size:12px;color:var(--pri);font-weight:600;margin-top:2px}
+.saved-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.saved-chip{background:var(--card)}
+.saved-chip.on{background:#fef3c7;border-color:#eab308;color:#92400e}
+[data-theme=dark] .saved-chip.on{background:#3a2f0b;border-color:#eab308;color:#fde68a}
+.nav-badge{display:inline-block;margin-left:4px;min-width:17px;padding:0 5px;border-radius:99px;background:var(--pri);color:#fff;font-size:11px;font-weight:700;line-height:17px;text-align:center}
+.nav-badge[hidden]{display:none}
+/* 칼럼 하단 연쇄 추천 */
+.cmp-promo{display:flex;flex-direction:column;gap:4px;margin:22px 0 6px;padding:16px 18px;border:1px solid var(--pri);border-radius:var(--r);background:var(--pri-soft);color:var(--fg)}
+.cmp-promo:hover{text-decoration:none;box-shadow:0 4px 14px rgba(37,99,235,.16)}
+.cmp-promo-tag{font-size:12px;font-weight:700;color:var(--pri);letter-spacing:.02em}
+.cmp-promo-name{font-size:17px;font-weight:800;line-height:1.45}
+.cmp-promo-name .vs{font-weight:400;color:var(--muted);font-size:13px;padding:0 2px}
+.cmp-promo-note{font-size:13px;color:var(--muted);line-height:1.55}
+.cmp-promo-go{font-size:13px;font-weight:700;color:var(--pri);margin-top:2px}
+.next-read{margin-top:26px;border-top:1px solid var(--line);padding-top:4px}
+.next-read h2{margin:18px 0 4px}
+.next-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));margin-top:10px}
+a.next-card{color:var(--fg);gap:8px;padding:20px}
+a.next-card h3{font-size:18px;line-height:1.4}
+a.next-card .news-sum{font-size:14px;line-height:1.6}
+a.next-card:hover{border-color:var(--pri);text-decoration:none}
 /* 비교 */
 .cmp-btn{border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:6px;font:inherit;font-size:12px;padding:3px 9px;cursor:pointer;white-space:nowrap}
 .cmp-btn:hover{border-color:var(--pri);color:var(--pri)}
@@ -202,6 +240,10 @@ a.news-card{color:var(--fg);gap:8px}
  .cmp-bar-act{width:100%;margin-left:0}
  .cmp-bar-act .btn{flex:1;text-align:center}
  .quiz,.article{padding:16px}
+ .prompt{flex-direction:column;align-items:stretch}
+ .prompt .btn.copy{align-self:flex-end}
+ .cmp-promo{padding:14px}
+ .cmp-promo-name{font-size:15px}
  .quiz-q{font-size:19px}
  .article h1{font-size:22px}
  .cmp-table .cmp-key{width:76px}

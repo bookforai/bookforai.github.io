@@ -66,7 +66,21 @@
       } catch (e) {}
     }
   };
-  var saved = store.get("saved", []);
+  /* 찜하기 저장소(window.AI_ENGAGE) — localStorage 'aiwiki:saved' */
+  var ENGAGE = window.AI_ENGAGE || null;
+  var SAVED = ENGAGE ? ENGAGE.saved(window.localStorage) : (function () {
+    var list = [];
+    return {
+      list: function () { return list.slice(); },
+      has: function (id) { return list.indexOf(+id) >= 0; },
+      count: function () { return list.length; },
+      toggle: function (id) {
+        var i = list.indexOf(+id);
+        if (i >= 0) list.splice(i, 1); else list.push(+id);
+        return i < 0;
+      }
+    };
+  })();
   var N = D.news || [];
   var MAX_CMP = 3;
   var cmp = store.get("cmp", []).filter(function (id) {
@@ -152,11 +166,11 @@
     return '<button class="cmp-btn' + (on ? " on" : "") + '" data-cmp="' + t.id + '" aria-pressed="' + on + '">' + (on ? "✓ 비교 중" : "+ 비교") + "</button>";
   }
   function card(t, label) {
-    var on = saved.indexOf(t.id) >= 0;
+    var on = SAVED.has(t.id);
     return '<article class="card click" data-tool="' + t.id + '">' +
       (label ? '<div class="label">' + esc(label) + "</div>" : "") +
       '<div class="tool-head"><div><div class="tool-name">' + esc(t.name) + '</div><div class="tool-cat">' + esc(t.cat) + " · " + esc(t.maker) + "</div></div>" +
-      '<button class="star' + (on ? " on" : "") + '" data-star="' + t.id + '" aria-label="찜하기" aria-pressed="' + on + '">' + (on ? "★" : "☆") + "</button></div>" +
+      '<button class="star' + (on ? " on" : "") + '" data-star="' + t.id + '" aria-label="' + esc(t.name) + (on ? " 찜 해제" : " 찜하기") + '" aria-pressed="' + on + '">' + (on ? "★" : "☆") + "</button></div>" +
       '<div class="tool-when">' + esc(t.when) + "</div>" +
       '<div class="tool-feat">' + esc(t.feat) + "</div>" +
       '<div class="tags">' + priceTag(t.price) + koTag(t.ko) + '<span class="tag">' + esc(t.level) + '</span><span class="tag">' + esc(t.region) + "</span></div>" +
@@ -166,16 +180,37 @@
   /* ---------- 상세 모달 ---------- */
   var modal = document.getElementById("modal");
   var lastFocus = null;
+  var currentTool = null;
+  var modalPrompts = [];
+  var toolReturnHash = "#/";
+  function pairCard(t, why, kind) {
+    return '<button class="pair-card" data-tool="' + t.id + '" data-kind="' + kind + '">' +
+      '<span class="pair-cat">' + esc(t.cat) + (t.region === "국내" ? " · 국내" : "") + "</span>" +
+      '<span class="pair-name">' + esc(t.name) + "</span>" +
+      '<span class="pair-why">' + esc(why) + "</span>" +
+      '<span class="pair-tags">' + priceTag(t.price) + koTag(t.ko) + "</span>" +
+      '<span class="pair-go">자세히 보기 →</span></button>';
+  }
+  function promptBlock(t) {
+    var list = ENGAGE ? ENGAGE.prompts(t) : [];
+    modalPrompts = list.slice();
+    if (!list.length) return "";
+    return '<h3 class="sec-h">바로 따라 해볼 첫 질문 3개</h3>' +
+      '<p class="note">복사해서 ' + esc(t.name) + '에 그대로 붙여 넣어 보세요. 괄호 안은 내 상황으로 바꿔도 됩니다.</p>' +
+      '<ol class="prompt-list">' + list.map(function (q, i) {
+        return '<li class="prompt"><p>' + esc(q) + '</p><button class="btn sm copy" data-copy-prompt="' + i + '" aria-label="' + (i + 1) + '번째 질문 복사">복사</button></li>';
+      }).join("") + "</ol>";
+  }
   function openTool(id) {
     var t = T.filter(function (x) {
       return x.id === +id;
     })[0];
     if (!t) return;
+    currentTool = t;
     lastFocus = document.activeElement;
-    var same = T.filter(function (x) {
-      return x.cat === t.cat && x.id !== t.id;
-    }).slice(0, 6);
-    var on = saved.indexOf(t.id) >= 0;
+    var on = SAVED.has(t.id);
+    var part = ENGAGE ? ENGAGE.partners(t, T) : [];
+    var alts = ENGAGE ? ENGAGE.alternatives(t, T, part.map(function (p) { return p.tool.id; })) : [];
     document.getElementById("modalBody").innerHTML =
       '<div class="tool-head"><div><div class="tool-cat">' + esc(t.cat) + '</div><h2 id="mTitle" style="margin:2px 0">' + esc(t.name) + '</h2></div><button class="icon-btn" data-close aria-label="닫기">닫기</button></div>' +
       '<p style="margin:10px 0 0">' + esc(t.when) + "</p>" +
@@ -188,21 +223,48 @@
       "<dt>운영사</dt><dd>" + esc(t.maker) + " (" + esc(t.region) + ")</dd>" +
       "<dt>등록일</dt><dd>" + esc(t.added) + "</dd></dl>" +
       '<div class="row"><a class="btn pri" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">공식 사이트 열기</a>' +
-      '<button class="btn" data-star="' + t.id + '">' + (on ? "찜 해제" : "찜하기") + "</button>" +
+      '<button class="btn' + (on ? " on" : "") + '" data-star="' + t.id + '" aria-pressed="' + on + '">' + (on ? "★ 찜 해제" : "☆ 찜하기") + "</button>" +
       '<button class="btn' + (cmp.indexOf(t.id) >= 0 ? " on" : "") + '" data-cmp="' + t.id + '">' + (cmp.indexOf(t.id) >= 0 ? "비교에서 빼기" : "비교에 담기") + "</button>" +
       '<button class="btn" data-share="' + t.id + '">링크 복사</button></div>' +
-      (same.length ? '<h3 style="margin-top:22px">같은 분류의 다른 AI</h3><div class="chips">' + same.map(function (s) {
-        return '<button class="chip" data-tool="' + s.id + '">' + esc(s.name) + "</button>";
-      }).join("") + "</div>" : "");
+      promptBlock(t) +
+      (part.length ? '<h3 class="sec-h">같이 쓰면 좋은 짝꿍 AI</h3><p class="note">' + esc(t.name) + '에서 만든 결과를 다음 단계로 넘겨 보세요.</p><div class="pair-grid">' +
+        part.map(function (p) { return pairCard(p.tool, p.why, "partner"); }).join("") + "</div>" : "") +
+      (alts.length ? '<h3 class="sec-h">비슷한 무료·대체 AI</h3><p class="note">같은 분류에서 조건이 다를 때 바꿔 쓸 수 있는 서비스입니다.</p><div class="pair-grid">' +
+        alts.map(function (p) { return pairCard(p.tool, p.why, "alternative"); }).join("") + "</div>" : "");
     modal.hidden = false;
     document.body.style.overflow = "hidden";
+    var box = modal.querySelector(".modal-box");
+    if (box) box.scrollTop = 0;
     var c = modal.querySelector("[data-close].icon-btn");
     if (c) c.focus();
+    if (location.hash.indexOf("#/tool/") !== 0) {
+      toolReturnHash = location.hash || "#/";
+      history.replaceState(null, "", "#/tool/" + t.id);
+    }
   }
   function closeModal() {
     modal.hidden = true;
     document.body.style.overflow = "";
+    currentTool = null;
+    if (location.hash.indexOf("#/tool/") === 0) history.replaceState(null, "", toolReturnHash);
     if (lastFocus) lastFocus.focus();
+  }
+
+  function refreshSavedLabels() {
+    var n = SAVED.count();
+    document.querySelectorAll("[data-saved-count]").forEach(function (el) {
+      var kind = el.getAttribute("data-saved-count");
+      if (kind === "nav") {
+        el.textContent = n ? String(n) : "";
+        el.hidden = !n;
+      } else if (kind === "chip") {
+        var on = el.getAttribute("aria-pressed") === "true";
+        el.textContent = "⭐ 찜한 AI만 보기 (" + n + ")";
+        el.classList.toggle("on", on);
+      } else {
+        el.textContent = "⭐ 찜한 AI (" + n + ")";
+      }
+    });
   }
 
   /* ---------- 화면: 홈 ---------- */
@@ -231,7 +293,7 @@
       '<p class="lead">공개된 AI 서비스 ' + T.length + "개를 " + CAT_ORDER.length + "개 분류로 정리했습니다. 이름이나 하고 싶은 일을 검색하거나, 몇 가지 질문에 답하고 추천을 받아 보세요.</p>" +
       '<form class="search" id="homeSearch" role="search"><input id="homeQ" type="search" placeholder="예: 챗지피티, 누끼, 피피티, 회의록처럼 편한 말로" aria-label="AI 검색"><button class="btn pri" type="submit">검색</button></form>' +
       '<p class="note home-search-tip">‘지피티’, ‘누끼’, ‘공짜 그림’, ‘회의 받아쓰기’처럼 일상어로 찾아도 됩니다. 띄어쓰기와 대소문자는 상관없어요.</p>' +
-      '<div class="row"><a class="btn" href="#/finder">질문에 답하고 추천받기</a><a class="btn pri" href="#/quiz">1분 AI 조합 테스트</a><a class="btn" href="#/compare">AI 나란히 비교</a><a class="btn" href="#/guide">니즈별 가이드 보기</a></div>' +
+      '<div class="row"><a class="btn" href="#/finder">질문에 답하고 추천받기</a><a class="btn pri" href="#/quiz">1분 AI 조합 테스트</a><a class="btn" href="#/compare">AI 나란히 비교</a><a class="btn" href="#/saved" data-saved-count="link">⭐ 찜한 AI (0)</a><a class="btn" href="#/guide">니즈별 가이드 보기</a></div>' +
       '<div class="stats"><div class="stat"><b>' + T.length + '</b><span>등록된 AI</span></div><div class="stat"><b>' + CAT_ORDER.length + '</b><span>분류</span></div>' +
       '<div class="stat"><b>' + free + '</b><span>무료로 시작 가능</span></div><div class="stat"><b>' + kr + '</b><span>국내 서비스</span></div>' +
       '<div class="stat"><b>' + D.needs.length + "</b><span>니즈별 추천</span></div></div></section>" +
@@ -282,22 +344,25 @@
     }
     return true;
   }
+  var redrawList = null;
   function viewTools(params, savedOnly) {
     var st = { q: params.q || "", sort: params.sort || "default" };
     FILTERS.forEach(function (f) {
       st[f.key] = params[f.key] ? params[f.key].split("|") : [];
     });
     main.innerHTML =
-      "<h1>" + (savedOnly ? "찜 목록" : "전체 AI 목록") + "</h1>" +
-      '<p class="lead">' + (savedOnly ? "별표를 누른 AI가 이 브라우저에 저장됩니다." : "왼쪽 조건을 고르면 바로 걸러집니다. 카드를 누르면 자세한 정보가 나옵니다.") + "</p>" +
+      "<h1>" + (savedOnly ? "⭐ 내가 찜한 AI" : "전체 AI 목록") + "</h1>" +
+      '<p class="lead">' + (savedOnly ? "찜한 AI는 이 브라우저에 저장되어 다음에 올 때도 그대로 남습니다. 별표를 다시 누르면 빠집니다." : "왼쪽 조건을 고르면 바로 걸러집니다. 카드를 누르면 자세한 정보가 나옵니다.") + "</p>" +
       '<div class="layout"><aside class="side" id="side" aria-label="필터"></aside><section>' +
       '<div class="toolbar"><input id="q" type="search" placeholder="이름·기능·편한 말로 검색 (예: 챗지피티, 누끼, 피피티, 회의록)" value="' + esc(st.q) + '" aria-label="검색">' +
       '<select id="sort" aria-label="정렬"><option value="default">관련도·분류순</option><option value="name">이름순</option><option value="free">무료 우선</option><option value="easy">쉬운 순</option><option value="recent">최근 등록순</option></select>' +
       '<button class="btn filter-toggle" id="ft">필터</button><button class="btn" id="reset">초기화</button></div>' +
+      '<div class="saved-row"><button class="chip saved-chip' + (savedOnly ? " on" : "") + '" id="savedChip" data-saved-count="chip" aria-pressed="' + savedOnly + '">⭐ 찜한 AI만 보기 (' + SAVED.count() + ')</button>' +
+      (savedOnly ? '<a class="note saved-back" href="#/tools">전체 목록으로 돌아가기</a>' : '<span class="note">카드 오른쪽 ☆를 누르면 나만의 AI 함에 담깁니다.</span>') + "</div>" +
       '<div class="search-hint" id="sHint" hidden></div>' +
       '<div class="count" id="count"></div><div class="grid" id="list"></div></section></div>';
     document.getElementById("sort").value = st.sort;
-    var base = savedOnly ? T.filter(function (t) { return saved.indexOf(t.id) >= 0; }) : T;
+    var base = savedOnly ? T.filter(function (t) { return SAVED.has(t.id); }) : T;
 
     function drawSide() {
       document.getElementById("side").innerHTML = FILTERS.map(function (f) {
@@ -358,7 +423,7 @@
       document.getElementById("count").textContent = list.length + "개 / 전체 " + base.length + "개" + (rank && st.sort === "default" ? " · 관련도 높은 순" : "");
       drawHint(search);
       document.getElementById("list").innerHTML = list.length ? list.map(function (t) { return card(t); }).join("") :
-        '<div class="empty">' + (savedOnly && !base.length ? "아직 찜한 AI가 없습니다. 카드의 ☆를 눌러 보세요." : (search ? "조건에 맞는 AI가 없습니다. 다른 말로 검색하거나 조건을 줄여 보세요." : "조건에 맞는 AI가 없습니다. 조건을 줄여 보세요.")) + "</div>";
+        '<div class="empty">' + (savedOnly && !base.length ? "아직 찜한 AI가 없습니다.<br>마음에 드는 AI의 ☆ 버튼을 눌러 나만의 AI 함을 채워 보세요.<br><a class=\"btn pri\" href=\"#/tools\" style=\"margin-top:12px;display:inline-block\">전체 목록 둘러보기</a>" : (search ? "조건에 맞는 AI가 없습니다. 다른 말로 검색하거나 조건을 줄여 보세요." : "조건에 맞는 AI가 없습니다. 조건을 줄여 보세요.")) + "</div>";
       var qs = [];
       if (st.q) qs.push("q=" + encodeURIComponent(st.q));
       if (st.sort !== "default") qs.push("sort=" + st.sort);
@@ -369,6 +434,7 @@
       if (location.hash !== h) history.replaceState(null, "", h);
     }
     drawSide();
+    redrawList = draw;
     draw();
     function bindKw(el) {
       if (!el) return;
@@ -409,6 +475,15 @@
     });
     document.getElementById("reset").addEventListener("click", function () {
       location.hash = savedOnly ? "#/saved?r=" + Date.now() : "#/tools?r=" + Date.now();
+    });
+    document.getElementById("savedChip").addEventListener("click", function () {
+      var qs = [];
+      if (st.q) qs.push("q=" + encodeURIComponent(st.q));
+      FILTERS.forEach(function (f) {
+        if (st[f.key].length) qs.push(f.key + "=" + encodeURIComponent(st[f.key].join("|")));
+      });
+      track("saved_filter", { on: !savedOnly, count: SAVED.count() });
+      location.hash = "#/" + (savedOnly ? "tools" : "saved") + (qs.length ? "?" + qs.join("&") : "");
     });
   }
 
@@ -900,9 +975,30 @@
       (N.length ? '<div class="news-grid">' + N.map(newsCard).join("") + "</div>" : '<div class="empty">아직 등록된 글이 없습니다.</div>') +
       '<div class="row"><a class="btn pri" href="#/quiz">1분 조합 테스트 해보기</a><a class="btn" href="#/compare">AI 나란히 비교</a></div>';
   }
+  function artCompareCard(a) {
+    var ids = ENGAGE ? ENGAGE.articleCompare(a.tools, findTool, MAX_CMP) : [];
+    if (ids.length < 2) return "";
+    var items = ids.map(byId).filter(Boolean);
+    var more = (a.tools || []).length - ids.length;
+    return '<a class="cmp-promo" href="#/compare?ids=' + ids.join(",") + '" data-art-compare="' + esc(a.id) + '">' +
+      '<span class="cmp-promo-tag">이 글 속 AI 나란히 비교하기</span>' +
+      '<span class="cmp-promo-name">' + items.map(function (t) { return esc(t.name); }).join(' <b class="vs">vs</b> ') + "</span>" +
+      '<span class="cmp-promo-note">' + items.length + '개 서비스의 요금·한국어·난이도·추천 상황을 한 표에서 비교합니다.' + (more > 0 ? " 이 글에 나온 AI " + (ids.length + more) + "개 중 " + ids.length + "개를 담았습니다." : "") + "</span>" +
+      '<span class="cmp-promo-go">비교표 바로가기 →</span></a>';
+  }
+  function nextReadBlock(a) {
+    var list = ENGAGE ? ENGAGE.nextArticles(N, a, 2) : [];
+    if (!list.length) return "";
+    return '<section class="next-read"><h2>다음 읽을 글</h2><p class="note">이 글에서 이어 읽기 좋은 두 편을 골탔습니다.</p><div class="next-grid">' +
+      list.map(function (x) {
+        return '<a class="card next-card" href="#/news?id=' + encodeURIComponent(x.id) + '" data-next-read="' + esc(a.id) + '">' +
+          '<div class="news-meta"><span class="tag kr">' + esc(x.cat) + '</span><span>' + esc(fmtDate(x.date)) + '</span>' + (x.minutes ? "<span>· 약 " + x.minutes + "분</span>" : "") + "</div>" +
+          "<h3>" + esc(x.title) + '</h3><p class="news-sum">' + esc(x.summary) + "</p>" +
+          '<span class="promo-more">이어 읽기 →</span></a>';
+      }).join("") + "</div></section>";
+  }
   function viewArticle(a) {
     track("news_view", { id: a.id, cat: a.cat });
-    var others = N.filter(function (x) { return x.id !== a.id; }).slice(0, 3);
     var share = location.href.split("#")[0] + "#/news?id=" + encodeURIComponent(a.id);
     main.innerHTML = '<article class="article">' +
       '<div class="news-meta"><span class="tag kr">' + esc(a.cat) + "</span><span>" + esc(fmtDate(a.date)) + "</span>" + (a.minutes ? "<span>· 약 " + a.minutes + "분</span>" : "") + "</div>" +
@@ -910,9 +1006,10 @@
       '<p class="lead">' + esc(a.summary) + "</p>" +
       '<div class="article-body">' + (a.body || []).map(newsBlock).join("") + "</div>" +
       (a.tools && a.tools.length ? '<div class="rel"><h3>이 글에 나온 AI 바로가기</h3><div class="chips">' + a.tools.map(function (n) { return toolLink(n); }).join("") + "</div></div>" : "") +
+      artCompareCard(a) +
       '<div class="row"><button class="btn" data-copy-link>이 글 링크 복사</button><a class="btn" href="#/news">목록으로</a></div>' +
       "</article>" +
-      (others.length ? '<h2>다른 글</h2><div class="news-grid">' + others.map(newsCard).join("") + "</div>" : "");
+      nextReadBlock(a);
   }
 
   /* ---------- 라우터 ---------- */
@@ -923,7 +1020,8 @@
     var page = parts[0] || "home";
     var params = parseQuery(parts[1]);
     main.onclick = null;
-    var titles = { home: "", tools: "전체 AI 목록", guide: "니즈별 AI 가이드", sets: "유형별 AI 세트", finder: "AI 추천받기", saved: "찜 목록", quiz: "1분 AI 조합 진단 테스트", compare: "AI 나란히 비교", news: "AI 소식·팁" };
+    redrawList = null;
+    var titles = { home: "", tools: "전체 AI 목록", guide: "니즈별 AI 가이드", sets: "유형별 AI 세트", finder: "AI 추천받기", saved: "내가 찜한 AI", quiz: "1분 AI 조합 진단 테스트", compare: "AI 나란히 비교", news: "AI 소식·팁" };
     var HOME_TITLE = "AI 대백과사전 | 목적별 AI 사이트 추천·무료 AI 모음";
     var pageTitle = "";
     if (page === "tools") viewTools(params, false);
@@ -938,7 +1036,7 @@
       var tid = page.split("/")[1];
       var tt = T.filter(function (x) { return x.id === +tid; })[0];
       pageTitle = tt ? tt.name + " 정보" : "";
-      viewHome();
+      if (!document.getElementById("homeSearch")) viewHome();
       openTool(tid);
     } else {
       page = "home";
@@ -950,6 +1048,7 @@
     });
     if (!/^(tools|saved|finder)/.test(page) || !parts[1]) window.scrollTo(0, 0);
     syncCmp();
+    refreshSavedLabels();
     if (page !== "home") track("page_view", { page_title: document.title, page_location: location.href });
   }
 
@@ -988,22 +1087,51 @@
       copyText(location.href, "링크를 복사했습니다");
       return;
     }
+    var cp = e.target.closest("[data-copy-prompt]");
+    if (cp) {
+      e.preventDefault();
+      e.stopPropagation();
+      var pi = +cp.getAttribute("data-copy-prompt");
+      var ptext = modalPrompts[pi];
+      if (!ptext) return;
+      copyText(ptext, "첫 질문을 복사했습니다");
+      cp.textContent = "복사됨 ✓";
+      cp.classList.add("ok");
+      clearTimeout(cp.__t);
+      (function (btn) {
+        btn.__t = setTimeout(function () {
+          btn.textContent = "복사";
+          btn.classList.remove("ok");
+        }, 1800);
+      })(cp);
+      if (currentTool) track("prompt_copy", { tool_id: currentTool.id, index: pi + 1 });
+      return;
+    }
+    var artCmp = e.target.closest("[data-art-compare]");
+    if (artCmp) track("news_compare_click", { article_id: artCmp.getAttribute("data-art-compare") });
+    var nextRead = e.target.closest("[data-next-read]");
+    if (nextRead) track("news_next_click", { article_id: nextRead.getAttribute("data-next-read") });
     var star = e.target.closest("[data-star]");
     if (star) {
+      e.preventDefault();
       e.stopPropagation();
       var id = +star.getAttribute("data-star");
-      var i = saved.indexOf(id);
-      if (i >= 0) saved.splice(i, 1);
-      else saved.push(id);
-      store.set("saved", saved);
+      var on = SAVED.toggle(id);
+      track("save_toggle", { tool_id: id, on: on, count: SAVED.count() });
       document.querySelectorAll('[data-star="' + id + '"]').forEach(function (s) {
-        var on = saved.indexOf(id) >= 0;
         if (s.classList.contains("star")) {
           s.classList.toggle("on", on);
           s.textContent = on ? "★" : "☆";
           s.setAttribute("aria-pressed", on);
-        } else s.textContent = on ? "찜 해제" : "찜하기";
+        } else {
+          s.classList.toggle("on", on);
+          s.setAttribute("aria-pressed", on);
+          s.textContent = on ? "★ 찜 해제" : "☆ 찜하기";
+        }
       });
+      refreshSavedLabels();
+      toast(on ? "찜한 AI에 담았습니다 (⭐ " + SAVED.count() + ")" : "찜에서 뺐습니다");
+      if (redrawList && location.hash.indexOf("#/saved") === 0) redrawList();
       return;
     }
     var share = e.target.closest("[data-share]");
@@ -1024,7 +1152,11 @@
       return;
     }
     var tool = e.target.closest("[data-tool]");
-    if (tool && !e.target.closest("a[href]")) openTool(tool.getAttribute("data-tool"));
+    if (tool && !e.target.closest("a[href]")) {
+      var kind = tool.getAttribute("data-kind");
+      if (kind && currentTool) track("next_ai_click", { tool_id: currentTool.id, target_id: +tool.getAttribute("data-tool"), kind: kind });
+      openTool(tool.getAttribute("data-tool"));
+    }
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !modal.hidden) closeModal();
