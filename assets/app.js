@@ -1080,7 +1080,7 @@
         '<span class="sub-price"><b>' + esc(s.usdText) + '</b><span>약 ' + esc(s.krwText) + "</span></span></button>";
     }).join("");
     main.innerHTML = '<h1>💸 내 AI 구독료 절약 계산기</h1>' +
-      '<p class="lead">지금 쓰고 있거나 고민 중인 유료 AI를 체크해 보세요. 한 달·1년 구독료와, 무료·부분무료 대안으로 바꿈을 때 아낄 수 있는 돈을 바로 계산해 드립니다.</p>' +
+      '<p class="lead">지금 쓰고 있거나 고민 중인 유료 AI를 체크해 보세요. 한 달·1년 구독료와, 무료·부분무료 대안으로 바꿨을 때 아낄 수 있는 돈을 바로 계산해 드립니다.</p>' +
       '<div class="saver-layout"><section><h2>유료로 쓰고 있는 AI</h2><p class="note" style="margin-top:-8px">체크할 때마다 오른쪽(휴대폰은 아래) 합계가 바뀝니다. 요금은 2026년 12월 기준 월 결제 대표 요금제입니다.</p>' +
       '<div class="sub-list">' + rows + "</div></section>" +
       '<aside class="saver-sum" id="saverSum"></aside></div>' +
