@@ -64,6 +64,37 @@
     }
   };
   var saved = store.get("saved", []);
+  var N = D.news || [];
+  var MAX_CMP = 3;
+  var cmp = store.get("cmp", []).filter(function (id) {
+    return T.some(function (t) { return t.id === id; });
+  }).slice(0, MAX_CMP);
+
+  function byId(id) {
+    for (var i = 0; i < T.length; i++) if (T[i].id === +id) return T[i];
+    return null;
+  }
+  function track(name, params) {
+    try {
+      if (typeof window.gtag === "function") window.gtag("event", name, params || {});
+    } catch (e) {}
+  }
+  function copyText(text, okMsg) {
+    function fallback() {
+      try { window.prompt("아래 주소를 복사하세요", text); } catch (e) {}
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, fallback);
+    } else fallback();
+  }
+  function toast(msg) {
+    var el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toast.t);
+    toast.t = setTimeout(function () { el.hidden = true; }, 2000);
+  }
 
   /* ---------- 서비스명 매칭 (가이드 표의 이름 → 데이터베이스) ---------- */
   var IDX = {};
@@ -113,6 +144,10 @@
     var label = k === "O" ? "한국어 지원" : k === "△" ? "한국어 일부" : "영어 위주";
     return '<span class="tag ' + (k === "O" ? "kr" : "") + '">' + label + "</span>";
   }
+  function cmpBtn(t) {
+    var on = cmp.indexOf(t.id) >= 0;
+    return '<button class="cmp-btn' + (on ? " on" : "") + '" data-cmp="' + t.id + '" aria-pressed="' + on + '">' + (on ? "✓ 비교 중" : "+ 비교") + "</button>";
+  }
   function card(t, label) {
     var on = saved.indexOf(t.id) >= 0;
     return '<article class="card click" data-tool="' + t.id + '">' +
@@ -121,7 +156,8 @@
       '<button class="star' + (on ? " on" : "") + '" data-star="' + t.id + '" aria-label="찜하기" aria-pressed="' + on + '">' + (on ? "★" : "☆") + "</button></div>" +
       '<div class="tool-when">' + esc(t.when) + "</div>" +
       '<div class="tool-feat">' + esc(t.feat) + "</div>" +
-      '<div class="tags">' + priceTag(t.price) + koTag(t.ko) + '<span class="tag">' + esc(t.level) + '</span><span class="tag">' + esc(t.region) + "</span></div></article>";
+      '<div class="tags">' + priceTag(t.price) + koTag(t.ko) + '<span class="tag">' + esc(t.level) + '</span><span class="tag">' + esc(t.region) + "</span></div>" +
+      '<div class="card-act">' + cmpBtn(t) + "</div></article>";
   }
 
   /* ---------- 상세 모달 ---------- */
@@ -150,6 +186,7 @@
       "<dt>등록일</dt><dd>" + esc(t.added) + "</dd></dl>" +
       '<div class="row"><a class="btn pri" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">공식 사이트 열기</a>' +
       '<button class="btn" data-star="' + t.id + '">' + (on ? "찜 해제" : "찜하기") + "</button>" +
+      '<button class="btn' + (cmp.indexOf(t.id) >= 0 ? " on" : "") + '" data-cmp="' + t.id + '">' + (cmp.indexOf(t.id) >= 0 ? "비교에서 빼기" : "비교에 담기") + "</button>" +
       '<button class="btn" data-share="' + t.id + '">링크 복사</button></div>' +
       (same.length ? '<h3 style="margin-top:22px">같은 분류의 다른 AI</h3><div class="chips">' + same.map(function (s) {
         return '<button class="chip" data-tool="' + s.id + '">' + esc(s.name) + "</button>";
@@ -190,7 +227,7 @@
       '<section class="hero"><h1>하고 싶은 일로 찾는 AI 대백과사전</h1>' +
       '<p class="lead">공개된 AI 서비스 ' + T.length + "개를 " + CAT_ORDER.length + "개 분류로 정리했습니다. 이름이나 하고 싶은 일을 검색하거나, 몇 가지 질문에 답하고 추천을 받아 보세요.</p>" +
       '<form class="search" id="homeSearch" role="search"><input id="homeQ" type="search" placeholder="예: 회의록, 영상 자막, 논문, PPT, ChatGPT" aria-label="AI 검색"><button class="btn pri" type="submit">검색</button></form>' +
-      '<div class="row"><a class="btn" href="#/finder">질문에 답하고 추천받기</a><a class="btn" href="#/guide">니즈별 가이드 보기</a></div>' +
+      '<div class="row"><a class="btn" href="#/finder">질문에 답하고 추천받기</a><a class="btn pri" href="#/quiz">1분 AI 조합 테스트</a><a class="btn" href="#/compare">AI 나란히 비교</a><a class="btn" href="#/guide">니즈별 가이드 보기</a></div>' +
       '<div class="stats"><div class="stat"><b>' + T.length + '</b><span>등록된 AI</span></div><div class="stat"><b>' + CAT_ORDER.length + '</b><span>분류</span></div>' +
       '<div class="stat"><b>' + free + '</b><span>무료로 시작 가능</span></div><div class="stat"><b>' + kr + '</b><span>국내 서비스</span></div>' +
       '<div class="stat"><b>' + D.needs.length + "</b><span>니즈별 추천</span></div></div></section>" +
@@ -200,7 +237,12 @@
       "<h2>분류별로 보기</h2><div class=\"grid cats\">" + cats + "</div>" +
       '<h2>나에게 맞는 기본 세트</h2><div class="grid">' + D.sets.map(function (s) {
         return '<div class="card"><h3>' + esc(s.type) + "</h3><div>" + linkSet(s.set) + "</div></div>";
-      }).join("") + "</div>";
+      }).join("") + "</div>" +
+      '<h2>1분이면 끝나는 AI 조합 테스트</h2><div class="grid">' +
+      '<a class="card promo" href="#/quiz"><h3>나에게 맞는 AI 3종 세트</h3><div class="note">네 가지만 고르면 메인 추천·작업 보조·무료 대안을 골라 드리고, 왜 맞는지도 설명해 드립니다.</div><span class="promo-more">테스트 시작하기 →</span></a>' +
+      '<a class="card promo" href="#/compare"><h3>AI 나란히 비교하기</h3><div class="note">요금·한국어·난이도·추천 상황을 2~3개 나란히 놓고 한 표에서 비교합니다.</div><span class="promo-more">비교해 보기 →</span></a>' +
+      "</div>" +
+      (N.length ? '<h2>AI 소식·팁</h2><p class="note" style="margin-top:-6px">새로 나온 AI 기능과 실전 활용법을 짧게 정리합니다. <a href="#/news">전체 글 보기 →</a></p><div class="news-grid">' + N.slice(0, 3).map(newsCard).join("") + "</div>" : "");
     document.getElementById("homeSearch").addEventListener("submit", function (e) {
       e.preventDefault();
       location.hash = "#/tools?q=" + encodeURIComponent(document.getElementById("homeQ").value.trim());
@@ -447,6 +489,376 @@
     };
   }
 
+  /* ---------- 비교 ---------- */
+  function renderCmpBar() {
+    var bar = document.getElementById("cmpBar");
+    if (!bar) return;
+    var onCmp = location.hash.indexOf("#/compare") === 0;
+    var items = cmp.map(byId).filter(Boolean);
+    if (!items.length || onCmp) {
+      bar.hidden = true;
+      document.body.classList.remove("has-cmp");
+      return;
+    }
+    bar.innerHTML = '<div class="cmp-bar-in"><div class="cmp-bar-list">' +
+      '<span class="cmp-bar-label">비교 ' + items.length + "/" + MAX_CMP + "</span>" +
+      items.map(function (t) {
+        return '<span class="cmp-chip">' + esc(t.name) + '<button data-cmp-del="' + t.id + '" aria-label="' + esc(t.name) + ' 비교에서 빼기">×</button></span>';
+      }).join("") +
+      (items.length < 2 ? '<span class="cmp-hint">1개 더 담으면 비교표가 열립니다</span>' : "") +
+      '</div><div class="cmp-bar-act">' +
+      '<a class="btn pri' + (items.length < 2 ? " off" : "") + '" href="' + (items.length < 2 ? "#/compare" : "#/compare?ids=" + items.map(function (t) { return t.id; }).join(",")) + '" data-cmp-go aria-disabled="' + (items.length < 2) + '">비교하기</a>' +
+      '<button class="btn" data-cmp-clear>비우기</button></div>' +
+      '<p class="cmp-flash" hidden></p></div>';
+    bar.hidden = false;
+    document.body.classList.add("has-cmp");
+  }
+  function syncCmp() {
+    document.querySelectorAll("[data-cmp]").forEach(function (b) {
+      var on = cmp.indexOf(+b.getAttribute("data-cmp")) >= 0;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on);
+      if (b.classList.contains("cmp-btn")) b.textContent = on ? "✓ 비교 중" : "+ 비교";
+      else if (b.classList.contains("btn")) b.textContent = on ? "비교에서 빼기" : "비교에 담기";
+      else b.textContent = "×";
+    });
+    renderCmpBar();
+  }
+  function flashCmp(msg) {
+    var el = document.querySelector("#cmpBar .cmp-flash");
+    if (!el) return;
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(flashCmp.t);
+    flashCmp.t = setTimeout(function () { el.hidden = true; }, 2400);
+  }
+  function cmpSyncUrl() {
+    if (location.hash.indexOf("#/compare") === 0) {
+      history.replaceState(null, "", "#/compare" + (cmp.length ? "?ids=" + cmp.join(",") : ""));
+      route();
+      return true;
+    }
+    return false;
+  }
+  function cmpToggle(id) {
+    id = +id;
+    var i = cmp.indexOf(id);
+    if (i >= 0) {
+      cmp.splice(i, 1);
+      track("compare_remove", { tool_id: id, count: cmp.length });
+    } else {
+      if (cmp.length >= MAX_CMP) {
+        flashCmp("비교는 최대 " + MAX_CMP + "개까지 담을 수 있습니다. 하나를 빼고 담아 주세요.");
+        return;
+      }
+      cmp.push(id);
+      track("compare_add", { tool_id: id, count: cmp.length });
+    }
+    store.set("cmp", cmp);
+    if (!cmpSyncUrl()) syncCmp();
+  }
+  function cmpClear() {
+    cmp = [];
+    store.set("cmp", cmp);
+    if (!cmpSyncUrl()) syncCmp();
+  }
+  var PRESETS = [
+    { label: "ChatGPT vs Claude vs Gemini", desc: "대화형 AI 3대장", names: ["ChatGPT", "Claude", "Gemini"] },
+    { label: "Midjourney vs Gemini 이미지 vs Ideogram", desc: "이미지 생성", names: ["Midjourney", "Gemini 이미지(Nano Banana)", "Ideogram"] },
+    { label: "Cursor vs Claude Code vs Windsurf", desc: "코딩·개발", names: ["Cursor", "Claude Code", "Windsurf"] },
+    { label: "뤼튼 vs CLOVA X vs 톡톡박사", desc: "한국어 무료", names: ["뤼튼(wrtn)", "CLOVA X", "톡톡박사"] }
+  ];
+  function presetIds(p) {
+    return p.names.map(function (n) {
+      var t = findTool(n);
+      return t ? t.id : null;
+    }).filter(Boolean);
+  }
+  function presetChips() {
+    return '<div class="presets">' + PRESETS.map(function (p, i) {
+      var ids = presetIds(p);
+      return '<a class="preset" href="#/compare?ids=' + ids.join(",") + '" data-preset="' + esc(p.label) + '"><b>' + esc(p.label) + '</b><span>' + esc(p.desc) + " · " + ids.length + "개</span></a>";
+    }).join("") + "</div>";
+  }
+  function cmpIds(v) {
+    return String(v || "").split(",").map(function (x) { return +x; }).filter(function (id) { return id && byId(id); }).slice(0, MAX_CMP);
+  }
+  function viewCompare(params) {
+    if (params.ids) {
+      cmp = cmpIds(params.ids);
+      store.set("cmp", cmp);
+    }
+    var items = cmp.map(byId).filter(Boolean);
+    track("compare_view", { ids: items.map(function (t) { return t.id; }).join(","), count: items.length });
+    var html = '<h1>AI 나란히 비교하기</h1><p class="lead">카드의 <b>+ 비교</b> 버튼으로 2~3개를 담으면 분류·요금·한국어·난이도·추천 상황을 한 표에서 볼 수 있습니다.</p>';
+    if (items.length < 2) {
+      html += '<div class="empty">비교하려면 AI를 2개 이상 담아야 합니다. 지금 ' + items.length + "개 담겨 있습니다.<br><a class=\"btn pri\" href=\"#/tools\" style=\"margin-top:12px;display:inline-block\">전체 목록에서 고르기</a></div>";
+    } else {
+      var rows = [
+        { k: "분류", f: function (t) { return esc(t.cat); } },
+        { k: "요금제", f: function (t) { return esc(t.price) + (t.price === "부분무료" ? ' <span class="note">무료로 시작</span>' : ""); } },
+        { k: "한국어 지원", f: function (t) { return t.ko === "O" ? "지원" : t.ko === "△" ? "일부 지원" : "영어 위주"; } },
+        { k: "국내/해외", f: function (t) { return esc(t.region); } },
+        { k: "난이도", f: function (t) { return esc(t.level); } },
+        { k: "추천 상황", f: function (t) { return esc(t.when); } },
+        { k: "핵심 특징", f: function (t) { return esc(t.feat); } },
+        { k: "추천 대상", f: function (t) { return esc(t.target.join(", ")); } },
+        { k: "공식 링크", f: function (t) { return '<a class="btn pri sm" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">' + esc(t.name) + " 열기</a>"; } }
+      ];
+      html += '<div class="cmp-scroll"><table class="cmp-table"><thead><tr><th class="cmp-key">항목</th>' +
+        items.map(function (t) {
+          return '<th><div class="cmp-name"><button class="tlink" data-tool="' + t.id + '">' + esc(t.name) + '</button><button class="cmp-x" data-cmp-del="' + t.id + '" aria-label="' + esc(t.name) + ' 비교에서 빼기">×</button></div><div class="tool-cat">' + esc(t.maker) + "</div></th>";
+        }).join("") + "</tr></thead><tbody>" +
+        rows.map(function (r) {
+          return '<tr><th class="cmp-key">' + r.k + "</th>" + items.map(function (t) { return "<td>" + r.f(t) + "</td>"; }).join("") + "</tr>";
+        }).join("") + "</tbody></table></div>" +
+        '<div class="row"><button class="btn" data-copy-link>이 비교표 링크 복사</button><a class="btn" href="#/tools">다른 AI 더 보기</a><button class="btn" data-cmp-clear>비교 비우기</button></div>';
+    }
+    html += '<h2>인기 비교 조합</h2><p class="note" style="margin-top:-6px">한 번 누르면 바로 그 조합으로 비교표가 열립니다.</p>' + presetChips();
+    main.innerHTML = html;
+  }
+
+  /* ---------- 1분 조합 진단 ---------- */
+  var QUIZ = [
+    { key: "job", q: "요즘 AI로 가장 하고 싶은 일은?", hint: "가장 중요한 하나만 골라 주세요.", opts: [
+      { v: "chat", label: "대화·글쓰기 (보고서·메일·요약)" },
+      { v: "image", label: "이미지·영상 만들기" },
+      { v: "work", label: "회의록·업무 자동화" },
+      { v: "dev", label: "코딩·앱 만들기" },
+      { v: "study", label: "공부·자료 조사" }
+    ] },
+    { key: "budget", q: "요금은 어떻게 쓰고 싶으세요?", hint: "나중에 바꿔도 됩니다.", opts: [
+      { v: "free", label: "무료만 쓸래요" },
+      { v: "mix", label: "무료로 시작하고, 필요하면 결제" },
+      { v: "paid", label: "유료 결제도 괜찮아요" }
+    ] },
+    { key: "lang", q: "한국어가 얼마나 중요하세요?", hint: "한국어 지원 여부로 추천이 갈립니다.", opts: [
+      { v: "ko", label: "한국어가 꼭 필요해요" },
+      { v: "en", label: "영어도 괜찮아요" }
+    ] },
+    { key: "exp", q: "AI를 얼마나 써 보셨나요?", hint: "난이도를 맞추는 데 씁니다.", opts: [
+      { v: "new", label: "이제 시작해요" },
+      { v: "mid", label: "가끔 써 봤어요" },
+      { v: "pro", label: "매일 씁니다" }
+    ] }
+  ];
+  var JOB_LABEL = { chat: "대화·글쓰기", image: "이미지·영상", work: "회의록·업무 자동화", dev: "코딩·앱 만들기", study: "공부·자료 조사" };
+  var BUDGET_LABEL = { free: "무료만", mix: "무료로 시작 후 필요 시 결제", paid: "유료 결제 가능" };
+  var LANG_LABEL = { ko: "한국어 우선", en: "영어도 무관" };
+  var EXP_LABEL = { new: "처음 시작", mid: "가끔 사용", pro: "매일 사용" };
+  var ROLE = {
+    chat: { main: ["ChatGPT", "Claude", "Gemini"], assist: ["NotebookLM", "릴리스(Lilys AI)", "Gamma"], free: ["CLOVA X", "뤼튼(wrtn)", "Gemini"], why: "읽은 자료와 쓴 글을 다시 노트·발표자료로 정리할 때" },
+    image: { main: ["Midjourney", "Gemini 이미지(Nano Banana)", "ChatGPT 이미지"], assist: ["Canva", "CapCut", "Vrew"], free: ["Ideogram", "Canva", "Leonardo.Ai"], why: "만든 이미지를 카드뉴스·영상으로 묶을 때" },
+    work: { main: ["클로바노트", "ChatGPT", "Claude"], assist: ["Gamma", "Notion AI", "Zapier"], free: ["다글로", "Granola", "릴리스(Lilys AI)"], why: "정리한 회의 내용을 보고서·발표자료로 바꿀 때" },
+    dev: { main: ["Cursor", "Claude Code", "GitHub Copilot"], assist: ["ChatGPT", "Claude", "Google AI Studio"], free: ["Google AI Studio", "GitHub Copilot", "Cursor"], why: "막힌 코드를 설명하고 오류를 찾을 때" },
+    study: { main: ["NotebookLM", "Perplexity", "ChatGPT"], assist: ["릴리스(Lilys AI)", "SciSpace", "Consensus"], free: ["Perplexity", "Semantic Scholar", "NotebookLM"], why: "찾은 자료를 노트·논문 형태로 정리할 때" }
+  };
+  function parseR(r) {
+    var p = String(r || "").split("-");
+    if (p.length !== 4) return null;
+    var o = { job: p[0], budget: p[1], lang: p[2], exp: p[3] };
+    if (!ROLE[o.job] || !BUDGET_LABEL[o.budget] || !LANG_LABEL[o.lang] || !EXP_LABEL[o.exp]) return null;
+    return o;
+  }
+  var LEVELS = { "입문": 0, "중급": 1, "고급": 2 };
+  function quizPick(names, st, used) {
+    var list = names.map(findTool).filter(function (t) { return t && !used[t.id]; });
+    var tiers = [
+      function (t) { return (st.budget !== "free" || t.price !== "유료") && (st.lang !== "ko" || t.ko !== "X"); },
+      function (t) { return st.budget !== "free" || t.price !== "유료"; },
+      function (t) { return st.lang !== "ko" || t.ko !== "X"; },
+      function () { return true; }
+    ];
+    for (var i = 0; i < tiers.length; i++) {
+      var cands = list.filter(tiers[i]);
+      if (st.exp === "new") {
+        cands = cands.slice(0).sort(function (a, b) { return LEVELS[a.level] - LEVELS[b.level]; });
+      }
+      if (cands.length) return { t: cands[0], relaxed: i };
+    }
+    return null;
+  }
+  function quizResult(st) {
+    var used = {}, out = [];
+    [["main", "메인 추천"], ["assist", "작업 보조"], ["free", "무료 대안"]].forEach(function (r) {
+      var p = quizPick(ROLE[st.job][r[0]], st, used);
+      if (p) {
+        used[p.t.id] = 1;
+        out.push({ role: r[1], t: p.t, relaxed: p.relaxed });
+      }
+    });
+    return out;
+  }
+  function roleWhy(p, st) {
+    var t = p.t;
+    if (p.role === "메인 추천") return "주로 " + JOB_LABEL[st.job] + "에 쓰신다고 하셔서 메인으로 골랐습니다. " + esc(t.when) + ".";
+    if (p.role === "작업 보조") return ROLE[st.job].why + " 이어 붙이면 결과물을 바로 손볼 수 있습니다. " + esc(t.when) + ".";
+    if (st.budget === "free") return "돈을 들이지 않고 시작하고 싶다고 하셔서 무료 대안으로 넣었습니다. " + esc(t.when) + ".";
+    return "예산이 빠듯할 때 바로 대신 쓸 수 있는 대안입니다. " + esc(t.when) + ".";
+  }
+  function whyText(st, picks) {
+    var parts = [];
+    var mainP = picks[0] || null;
+    var freeP = picks[2] || null;
+    if (mainP) parts.push("주로 <b>" + esc(JOB_LABEL[st.job]) + "</b>에 쓰신다고 하셔서 <b>" + esc(mainP.t.name) + "</b>을 메인으로 두었습니다.");
+    if (st.budget === "free") parts.push("결제 없이 쓰고 싶다는 조건에 맞춰, 무료로 시작할 수 있는 서비스만 골랐습니다.");
+    else if (st.budget === "paid") parts.push("값보다 결과물의 완성도를 우선할 수 있는 조합으로 짰습니다.");
+    else parts.push("무료로 시작하되 아쉬울 때만 결제해도 되는 서비스로 짰습니다.");
+    if (st.lang === "ko") parts.push("한국어 지원이 확실한 서비스를 앞에 두었습니다.");
+    else parts.push("한국어 지원에 얽매이지 않고 성능이 좋은 쪽을 앞에 두었습니다.");
+    if (st.exp === "new") parts.push("이제 시작하는 단계라면 난이도 '입문'인 것부터 손에 익히는 편이 좋습니다.");
+    else if (st.exp === "pro") parts.push("매일 쓰신다면 단축키와 연동 기능이 있는 쪽으로 옮겨도 좋습니다.");
+    if (freeP) parts.push("세 번째 <b>" + esc(freeP.t.name) + "</b>은 예산이 빠듯할 때 바로 대신 쓸 수 있는 대안입니다.");
+    return parts.join(" ");
+  }
+  function viewQuiz(params) {
+    var shared = parseR(params.r);
+    if (shared) {
+      drawQuizResult(shared, params.r, true);
+      return;
+    }
+    var a = { job: "", budget: "", lang: "", exp: "" };
+    var i = 0;
+    track("quiz_start", {});
+    function start() {
+      i = 0;
+      a = { job: "", budget: "", lang: "", exp: "" };
+      drawStep();
+    }
+    function drawStep() {
+      var q = QUIZ[i];
+      var pct = Math.round((i / QUIZ.length) * 100);
+      main.innerHTML = '<h1>1분 AI 조합 진단 테스트</h1>' +
+        '<p class="lead">네 가지만 고르면 나에게 맞는 AI 3종 세트(메인 추천·작업 보조·무료 대안)를 골라 드립니다.</p>' +
+        '<div class="quiz"><div class="quiz-top"><span class="step-n">질문 ' + (i + 1) + " / " + QUIZ.length + '</span><div class="quiz-track"><i style="width:' + pct + '%"></i></div></div>' +
+        '<h2 class="quiz-q">' + esc(q.q) + '</h2><p class="note" style="margin-top:-8px">' + esc(q.hint) + "</p>" +
+        '<div class="quiz-opts">' + q.opts.map(function (o) {
+          return '<button class="quiz-opt" data-q="' + o.v + '"><span>' + esc(o.label) + '</span><b aria-hidden="true">→</b></button>';
+        }).join("") + "</div>" +
+        (i > 0 ? '<div class="row"><button class="btn" id="qBack">← 이전 질문</button></div>' : "") +
+        '<p class="note" style="margin-top:18px">진행 중인 내용은 저장되지 않습니다. 마지막에 결과 링크를 복사해 두면 다시 볼 수 있습니다.</p></div>';
+      main.onclick = function (e) {
+        var b = e.target.closest("[data-q]");
+        if (b) {
+          a[q.key] = b.getAttribute("data-q");
+          track("quiz_answer", { step: i + 1, key: q.key, value: a[q.key] });
+          if (i < QUIZ.length - 1) {
+            i++;
+            drawStep();
+          } else finish();
+          return;
+        }
+        if (e.target.closest("#qBack") && i > 0) {
+          i--;
+          drawStep();
+        }
+      };
+    }
+    function finish() {
+      var r = [a.job, a.budget, a.lang, a.exp].join("-");
+      history.replaceState(null, "", "#/quiz?r=" + r);
+      track("quiz_complete", { r: r, job: a.job, budget: a.budget, lang: a.lang, exp: a.exp });
+      drawQuizResult(a, r, false);
+    }
+    window.__quizGo = finish;
+    start();
+  }
+  function drawQuizResult(st, r, fromLink) {
+    var picks = quizResult(st);
+    if (!picks.length) {
+      main.innerHTML = '<h1>1분 AI 조합 진단 결과</h1><div class="empty">결과를 만들 수 없습니다. <a href="#/quiz">다시 해 보기</a></div>';
+      return;
+    }
+    if (fromLink) track("quiz_view_shared", { r: r });
+    var share = location.href.split("#")[0] + "#/quiz?r=" + r;
+    var ids = picks.map(function (p) { return p.t.id; }).join(",");
+    var relaxed = picks.filter(function (p) { return p.relaxed > 0; }).length;
+    main.innerHTML = '<div class="quiz-result"><span class="step-n">진단 완료</span>' +
+      '<h1>나의 AI 3종 세트</h1>' +
+      '<p class="lead">' + esc(JOB_LABEL[st.job]) + " · " + esc(BUDGET_LABEL[st.budget]) + " · " + esc(LANG_LABEL[st.lang]) + " · " + esc(EXP_LABEL[st.exp]) + "</p>" +
+      '<div class="rank">' + picks.map(function (p) {
+        return '<article class="card pick"><div class="label">' + esc(p.role) + '</div>' +
+          '<div class="tool-head"><div><div class="tool-name"><button class="tlink" data-tool="' + p.t.id + '">' + esc(p.t.name) + '</button></div><div class="tool-cat">' + esc(p.t.cat) + " · " + esc(p.t.maker) + "</div></div></div>" +
+          '<div class="tool-when">' + roleWhy(p, st) + "</div>" +
+          '<div class="tags">' + priceTag(p.t.price) + koTag(p.t.ko) + '<span class="tag">' + esc(p.t.level) + '</span><span class="tag">' + esc(p.t.region) + "</span></div>" +
+          '<div class="card-act">' + cmpBtn(p.t) + "</div></article>";
+      }).join("") + "</div>" +
+      '<div class="why"><h2>왜 이 조합일까요?</h2><p>' + whyText(st, picks) + "</p>" +
+      (relaxed ? '<p class="note">조건을 모두 만족하는 후보가 없어 일부 조건을 넓혀 골랐습니다. 카드의 요금·한국어 태그를 확인해 주세요.</p>' : "") + "</div>" +
+      '<div class="row"><button class="btn pri" data-share-result>결과 링크 복사</button>' +
+      (navigator.share ? '<button class="btn" data-share-native>공유하기</button>' : "") +
+      '<a class="btn" href="#/compare?ids=' + ids + '" data-to-compare>이 조합 비교표로 보기</a>' +
+      '<button class="btn" id="qAgain">다시 테스트</button></div>' +
+      '<p class="note" style="margin-top:14px">결과 링크: ' + esc(share) + "</p></div>";
+    syncCmp();
+    main.onclick = function (e) {
+      if (e.target.closest("[data-share-result]")) {
+        copyText(share, "결과 링크를 복사했습니다");
+        track("quiz_share", { r: r });
+        return;
+      }
+      if (e.target.closest("[data-share-native]")) {
+        track("quiz_share", { r: r, method: "native" });
+        navigator.share({ title: "나의 AI 3종 세트", text: "1분 AI 조합 테스트 결과", url: share }).catch(function () {});
+        return;
+      }
+      if (e.target.closest("[data-to-compare]")) {
+        track("quiz_to_compare", { r: r, ids: ids });
+        return;
+      }
+      if (e.target.closest("#qAgain")) {
+        history.replaceState(null, "", "#/quiz");
+        viewQuiz({});
+      }
+    };
+  }
+
+  /* ---------- AI 소식·팁 ---------- */
+  function fmtDate(d) {
+    return String(d || "").replace(/-/g, ".");
+  }
+  function newsCard(a) {
+    return '<a class="card news-card" href="#/news?id=' + encodeURIComponent(a.id) + '">' +
+      '<div class="news-meta"><span class="tag kr">' + esc(a.cat) + "</span><span>" + esc(fmtDate(a.date)) + "</span>" + (a.minutes ? "<span>· " + a.minutes + "분</span>" : "") + "</div>" +
+      "<h3>" + esc(a.title) + "</h3>" +
+      '<p class="news-sum">' + esc(a.summary) + "</p>" +
+      '<span class="promo-more">읽어 보기 →</span></a>';
+  }
+  function newsBlock(b) {
+    if (!b) return "";
+    if (b.type === "h") return "<h2>" + esc(b.text) + "</h2>";
+    if (b.type === "ul") return "<ul>" + (b.items || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+    if (b.type === "tip") return '<div class="tip">' + esc(b.text) + "</div>";
+    return "<p>" + esc(b.text) + "</p>";
+  }
+  function viewNews(params) {
+    if (params.id) {
+      var found = N.filter(function (x) { return x.id === params.id; })[0];
+      if (found) {
+        viewArticle(found);
+        return;
+      }
+    }
+    track("news_list", { count: N.length });
+    main.innerHTML = '<h1>AI 소식·팁</h1><p class="lead">새로 나온 AI 기능과 실전 활용법을 짧게 정리합니다. 새 글은 매일 새벽 자동 업데이트 때 함께 추가됩니다.</p>' +
+      (N.length ? '<div class="news-grid">' + N.map(newsCard).join("") + "</div>" : '<div class="empty">아직 등록된 글이 없습니다.</div>') +
+      '<div class="row"><a class="btn pri" href="#/quiz">1분 조합 테스트 해보기</a><a class="btn" href="#/compare">AI 나란히 비교</a></div>';
+  }
+  function viewArticle(a) {
+    track("news_view", { id: a.id, cat: a.cat });
+    var others = N.filter(function (x) { return x.id !== a.id; }).slice(0, 3);
+    var share = location.href.split("#")[0] + "#/news?id=" + encodeURIComponent(a.id);
+    main.innerHTML = '<article class="article">' +
+      '<div class="news-meta"><span class="tag kr">' + esc(a.cat) + "</span><span>" + esc(fmtDate(a.date)) + "</span>" + (a.minutes ? "<span>· 약 " + a.minutes + "분</span>" : "") + "</div>" +
+      "<h1>" + esc(a.title) + "</h1>" +
+      '<p class="lead">' + esc(a.summary) + "</p>" +
+      '<div class="article-body">' + (a.body || []).map(newsBlock).join("") + "</div>" +
+      (a.tools && a.tools.length ? '<div class="rel"><h3>이 글에 나온 AI 바로가기</h3><div class="chips">' + a.tools.map(function (n) { return toolLink(n); }).join("") + "</div></div>" : "") +
+      '<div class="row"><button class="btn" data-copy-link>이 글 링크 복사</button><a class="btn" href="#/news">목록으로</a></div>' +
+      "</article>" +
+      (others.length ? '<h2>다른 글</h2><div class="news-grid">' + others.map(newsCard).join("") + "</div>" : "");
+  }
+
   /* ---------- 라우터 ---------- */
   function route() {
     var h = location.hash.replace(/^#\/?/, "");
@@ -455,7 +867,7 @@
     var page = parts[0] || "home";
     var params = parseQuery(parts[1]);
     main.onclick = null;
-    var titles = { home: "", tools: "전체 AI 목록", guide: "니즈별 AI 가이드", sets: "유형별 AI 세트", finder: "AI 추천받기", saved: "찜 목록" };
+    var titles = { home: "", tools: "전체 AI 목록", guide: "니즈별 AI 가이드", sets: "유형별 AI 세트", finder: "AI 추천받기", saved: "찜 목록", quiz: "1분 AI 조합 진단 테스트", compare: "AI 나란히 비교", news: "AI 소식·팁" };
     var HOME_TITLE = "AI 대백과사전 | 목적별 AI 사이트 추천·무료 AI 모음";
     var pageTitle = "";
     if (page === "tools") viewTools(params, false);
@@ -463,6 +875,9 @@
     else if (page === "guide") viewGuide();
     else if (page === "sets") viewSets();
     else if (page === "finder") viewFinder(params);
+    else if (page === "quiz") viewQuiz(params);
+    else if (page === "compare") viewCompare(params);
+    else if (page === "news") viewNews(params);
     else if (page.indexOf("tool/") === 0) {
       var tid = page.split("/")[1];
       var tt = T.filter(function (x) { return x.id === +tid; })[0];
@@ -478,10 +893,45 @@
       a.classList.toggle("on", a.getAttribute("data-nav") === page);
     });
     if (!/^(tools|saved|finder)/.test(page) || !parts[1]) window.scrollTo(0, 0);
+    syncCmp();
+    if (page !== "home") track("page_view", { page_title: document.title, page_location: location.href });
   }
 
   /* ---------- 공통 이벤트 ---------- */
   document.addEventListener("click", function (e) {
+    var cmpBtnEl = e.target.closest("[data-cmp]");
+    if (cmpBtnEl) {
+      e.preventDefault();
+      e.stopPropagation();
+      cmpToggle(cmpBtnEl.getAttribute("data-cmp"));
+      return;
+    }
+    var cmpDel = e.target.closest("[data-cmp-del]");
+    if (cmpDel) {
+      e.preventDefault();
+      e.stopPropagation();
+      cmpToggle(cmpDel.getAttribute("data-cmp-del"));
+      return;
+    }
+    if (e.target.closest("[data-cmp-clear]") || e.target.closest("[data-cmp-clear-all]")) {
+      e.preventDefault();
+      e.stopPropagation();
+      cmpClear();
+      return;
+    }
+    var cmpGo = e.target.closest("[data-cmp-go]");
+    if (cmpGo && cmpGo.getAttribute("aria-disabled") === "true") {
+      e.preventDefault();
+      flashCmp("비교하려면 AI를 2개 이상 담아야 합니다.");
+      return;
+    }
+    var preset = e.target.closest("[data-preset]");
+    if (preset) track("compare_preset", { label: preset.getAttribute("data-preset") });
+    if (e.target.closest("[data-copy-link]")) {
+      e.preventDefault();
+      copyText(location.href, "링크를 복사했습니다");
+      return;
+    }
     var star = e.target.closest("[data-star]");
     if (star) {
       e.stopPropagation();

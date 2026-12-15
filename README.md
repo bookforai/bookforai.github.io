@@ -4,11 +4,15 @@
 서버나 데이터베이스가 필요 없는 정적 사이트라서 무료 호스팅에 그대로 올릴 수 있습니다.
 
 ## 기능
-- 홈: 검색, 자주 찾는 일, 16개 분류 카드, 유형별 기본 세트
+- 홈: 검색, 자주 찾는 일, 16개 분류 카드, 유형별 기본 세트, 최신 AI 소식·팁 미리보기
 - AI 추천받기: "어떤 분인가요 → 무엇을 하고 싶나요 → 조건(무료·한국어·입문)" 3단계 질문으로 1순위·대안·무료 대안 추천
 - 전체 목록: 분류·요금·한국어·난이도·국내/해외·추천 대상 필터, 정렬, 검색(필터 상태가 주소에 남아 공유 가능)
+- **AI 나란히 비교**: 카드의 `+ 비교` 버튼으로 2~3개를 담으면 하단 비교 바가 뜨고, `#/compare`에서 분류·요금·한국어·난이도·추천 상황·핵심 특징·공식 링크를 한 표로 비교. 인기 조합 프리셋 4개 제공
+- **1분 AI 조합 진단**: `#/quiz`에서 4문항(하는 일·예산·한국어·경험)에 답하면 메인 추천·작업 보조·무료 대안 3종 세트와 이유를 제시. `#/quiz?r=job-budget-lang-exp` 주소로 결과가 공유됩니다(예: `#/quiz?r=work-free-ko-new`)
+- **AI 소식·팁 칼럼**: `#/news` 목록과 `#/news?id=...` 본문. `data/news.json`만 고치면 새 글을 추가할 수 있습니다
 - 니즈별 가이드, 유형별 세트, 서비스 상세 창, 링크 복사
 - 찜 목록(브라우저에 저장), 다크 모드, 모바일 화면, 오프라인 사용(PWA), 검색엔진용 메타 정보
+- GA4 이벤트: `compare_add`·`compare_view`·`quiz_start`·`quiz_answer`·`quiz_complete`·`quiz_share`·`news_view` 등
 
 ## 폴더 구조
 ```
@@ -18,8 +22,9 @@ assets/app.js            검색·필터·추천 기능
 data/tools.csv           AI 목록 (여기를 고치면 됩니다)
 data/needs.csv           니즈별 추천표
 data/sets.csv            유형별 기본 세트
-data/data.js             사이트가 읽는 데이터 (CSV에서 자동 생성)
-scripts/build-data.mjs   CSV → data.js 변환
+data/news.json           AI 소식·팁 칼럼 원본 (새 글은 여기에)
+data/data.js             사이트가 읽는 데이터 (CSV·news.json에서 자동 생성)
+scripts/build-data.mjs   CSV + news.json → data.js 변환
 sw.js, manifest.webmanifest  오프라인·앱 설치용
 netlify.toml, vercel.json    호스팅 설정
 ```
@@ -56,11 +61,28 @@ Cloudflare Pages는 Build command에 `node scripts/build-data.mjs`, Output direc
 3. 데이터 다시 만들기
    - Netlify(GitHub 연결)·Vercel·Cloudflare: 저장소에 올리면 자동으로 `data/data.js`가 다시 만들어집니다.
    - Netlify Drop·GitHub Pages: 컴퓨터에 Node.js를 설치하고 폴더에서 `node scripts/build-data.mjs`를 실행한 뒤 올립니다.
-4. 오프라인 캐시를 새로 고치려면 `sw.js`의 `VERSION` 값을 `aiwiki-v11`처럼 올립니다.
+4. 오프라인 캐시를 새로 고치려면 `sw.js`의 `VERSION` 값을 `aiwiki-v14`처럼 올립니다.
 5. AI를 추가·삭제했다면 `index.html`의 세 곳도 함께 손봅니다.
    - `<noscript>` 안의 분류별 목록(도구 개수만큼 `<li>`가 있어야 함)
    - 구조화 데이터(JSON-LD)의 `ItemList` — `numberOfItems`와 `itemListElement`(서비스명·URL)
    - 자주 묻는 질문(FAQ)의 개수·통계 문구와 그 아래 `FAQPage`의 같은 문장
+
+## AI 소식·팁 칼럼 추가하는 법
+1. `data/news.json`의 `articles` 배열 **맨 앞**에 한 건을 추가합니다.
+   ```json
+   {
+     "id": "고유-영문-슬러그",
+     "date": "2026-12-16",
+     "cat": "AI 소식",
+     "title": "제목",
+     "summary": "한두 줄 요약",
+     "minutes": 3,
+     "tools": ["ChatGPT", "Claude"],
+     "body": [ { "type": "p", "text": "문단" }, { "type": "h", "text": "소제목" }, { "type": "ul", "items": ["항목1", "항목2"] }, { "type": "tip", "text": "강조 상자" } ]
+   }
+   ```
+2. `tools`에 넣은 이름은 `data/tools.csv`의 `서비스명`과 같아야 본문 아래 '바로가기' 버튼이 생깁니다.
+3. `node scripts/build-data.mjs`를 실행하고 `sw.js`의 `VERSION`을 올린 뒤 커밋·푸시합니다.
 
 ## 검색엔진 최적화(SEO) 메모
 - `index.html`의 title·description·Open Graph 문구는 핵심 검색어(AI 대백과사전, AI 사이트 추천, 무료 AI 모음, 목적별 AI 툴)를 자연스럽게 담고 있습니다. 화면 이동 시 제목을 바꾸는 코드는 `assets/app.js`의 `route()`에 있습니다.
