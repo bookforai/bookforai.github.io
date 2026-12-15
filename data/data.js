@@ -2369,6 +2369,25 @@ window.AI_DATA = {
   },
   {
    "id": 126,
+   "name": "노라(Nora)",
+   "cat": "교육·학습",
+   "feat": "8개 언어 실시간 음성 회화 튜터·말하는 대로 교정",
+   "when": "영어·일본어 등 외국어 말하기·회화 연습과 발음 교정",
+   "target": [
+    "학생",
+    "직장인"
+   ],
+   "price": "유료",
+   "ko": "△",
+   "level": "입문",
+   "region": "해외",
+   "maker": "Nora Languages AB",
+   "url": "https://www.hellonora.ai",
+   "added": "2026-12-15",
+   "status": "운영중"
+  },
+  {
+   "id": 127,
    "name": "콴다(QANDA)",
    "cat": "교육·학습",
    "feat": "사진으로 문제 풀이·AI 튜터",
@@ -2386,7 +2405,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 127,
+   "id": 128,
    "name": "AdCreative.ai",
    "cat": "마케팅·SNS",
    "feat": "광고 배너·카피 자동 생성",
@@ -2405,7 +2424,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 128,
+   "id": 129,
    "name": "Predis.ai",
    "cat": "마케팅·SNS",
    "feat": "SNS 게시물·캡션 자동 생성·예약",
@@ -2424,7 +2443,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 129,
+   "id": 130,
    "name": "Hugging Face",
    "cat": "모델·개발 플랫폼",
    "feat": "오픈소스 AI 모델·데이터 허브",
@@ -2443,7 +2462,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 130,
+   "id": 131,
    "name": "OpenRouter",
    "cat": "모델·개발 플랫폼",
    "feat": "여러 AI 모델 API 통합",
@@ -2461,7 +2480,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 131,
+   "id": 132,
    "name": "Ollama",
    "cat": "모델·개발 플랫폼",
    "feat": "내 PC에서 AI 모델 실행",
@@ -2479,7 +2498,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 132,
+   "id": 133,
    "name": "LM Studio",
    "cat": "모델·개발 플랫폼",
    "feat": "로컬 모델 실행 GUI 앱",
@@ -2498,7 +2517,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 133,
+   "id": 134,
    "name": "LMArena",
    "cat": "AI 정보 수집처",
    "feat": "사용자 투표 기반 AI 모델 순위",
@@ -2516,7 +2535,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 134,
+   "id": 135,
    "name": "Artificial Analysis",
    "cat": "AI 정보 수집처",
    "feat": "모델 성능·속도·가격 비교",
@@ -2535,7 +2554,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 135,
+   "id": 136,
    "name": "There's An AI For That",
    "cat": "AI 정보 수집처",
    "feat": "수만 개 AI 도구 디렉토리",
@@ -2553,7 +2572,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 136,
+   "id": 137,
    "name": "Futurepedia",
    "cat": "AI 정보 수집처",
    "feat": "AI 도구 디렉토리·튜토리얼",
@@ -2571,7 +2590,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 137,
+   "id": 138,
    "name": "Toolify",
    "cat": "AI 정보 수집처",
    "feat": "트래픽 기반 AI 도구 순위",
@@ -2589,7 +2608,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 138,
+   "id": 139,
    "name": "Product Hunt",
    "cat": "AI 정보 수집처",
    "feat": "신규 제품 출시 커뮤니티",
@@ -2607,7 +2626,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 139,
+   "id": 140,
    "name": "GeekNews",
    "cat": "AI 정보 수집처",
    "feat": "국내 개발자 기술 뉴스 큐레이션",
@@ -2625,7 +2644,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 140,
+   "id": 141,
    "name": "AI타임스",
    "cat": "AI 정보 수집처",
    "feat": "국내 AI 전문 언론",
@@ -2914,7 +2933,7 @@ window.AI_DATA = {
    "group": "교육 현장",
    "task": "외국어 회화 연습",
    "first": "스픽",
-   "alt": "Duolingo",
+   "alt": "Duolingo, 노라(Nora)",
    "free": "Character.AI"
   },
   {

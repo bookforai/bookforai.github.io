@@ -1,6 +1,6 @@
 # AI 대백과사전 웹사이트
 
-공개된 AI 서비스 140개를 16개 분류로 정리하고, 하고 싶은 일과 사용자 유형에 맞춰 AI를 추천하는 웹사이트입니다.
+공개된 AI 서비스 141개를 16개 분류로 정리하고, 하고 싶은 일과 사용자 유형에 맞춰 AI를 추천하는 웹사이트입니다.
 서버나 데이터베이스가 필요 없는 정적 사이트라서 무료 호스팅에 그대로 올릴 수 있습니다.
 
 ## 기능
@@ -94,7 +94,7 @@ Cloudflare Pages는 Build command에 `node scripts/build-data.mjs`, Output direc
 
 ## 검색엔진 최적화(SEO) 메모
 - `index.html`의 title·description·Open Graph 문구는 핵심 검색어(AI 대백과사전, AI 사이트 추천, 무료 AI 모음, 목적별 AI 툴)를 자연스럽게 담고 있습니다. 화면 이동 시 제목을 바꾸는 코드는 `assets/app.js`의 `route()`에 있습니다.
-- 구조화 데이터는 `WebSite`(사이트 정보), `CollectionPage`+`ItemList`(140개 목록), `FAQPage`(하단 자주 묻는 질문) 세 가지이며, 화면에 보이는 문장과 같아야 합니다.
+- 구조화 데이터는 `WebSite`(사이트 정보), `CollectionPage`+`ItemList`(141개 목록), `FAQPage`(하단 자주 묻는 질문) 세 가지이며, 화면에 보이는 문장과 같아야 합니다.
 - 공유용 대표 이미지는 `assets/og-cover.png`(1200×630)입니다. 문구를 바꿀 때 이미지도 함께 바꾸면 좋습니다.
 - 검색엔진 등록: Google Search Console·네이버 서치어드바이저에 `https://bookforai.github.io/` 등록, `sitemap.xml` 제출, robots.txt 확인.
 
