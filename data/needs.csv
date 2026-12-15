@@ -4,6 +4,7 @@
 일상·업무 전반,이메일·공문 작성,ChatGPT,"Claude, Copilot",뤼튼
 일상·업무 전반,외국어 번역,DeepL,ChatGPT,파파고
 일상·업무 전반,영어 문장 교정,Grammarly,"QuillBot, Wordtune",ChatGPT 무료
+일상·업무 전반,직장인 비즈니스 영어 회화,링글 AI 스피킹(Ringle),"말해보카(Epop), ELSA Speak",ChatGPT
 정보 찾기·공부·연구,출처가 있는 최신 정보 검색,Perplexity,"Genspark, Felo",Liner
 정보 찾기·공부·연구,내 자료로만 공부·정리,NotebookLM,ChatPDF,릴리스
 정보 찾기·공부·연구,논문 근거 찾기,Consensus,"Elicit, Scite",Semantic Scholar
@@ -37,5 +38,7 @@
 개발·서비스 만들기,내 PC에서 AI 실행,Ollama,LM Studio,Ollama
 교육 현장,수업안·평가지 제작,MagicSchool,Brisk,ChatGPT
 교육 현장,학생 스스로 생각하게 돕기,Khanmigo,NotebookLM,-
-교육 현장,외국어 회화 연습,스픽,"Duolingo, 노라(Nora)",Character.AI
 교육 현장,수학 문제 풀이,콴다,ChatGPT,콴다 무료
+교육 현장,외국어 회화 연습,스픽,"Duolingo, 노라(Nora), Talkpal",Character.AI
+교육 현장,영어 발음·억양 교정,ELSA Speak,"플랭(Plang), 링글 AI 스피킹(Ringle)",ChatGPT 음성 대화
+교육 현장,단어부터 영어 회화까지 한 번에,말해보카(Epop),"플랭(Plang), 스픽(Speak)",Quizlet

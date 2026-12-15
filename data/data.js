@@ -2388,6 +2388,119 @@ window.AI_DATA = {
   },
   {
    "id": 127,
+   "name": "말해보카(Epop)",
+   "cat": "교육·학습",
+   "feat": "어휘·문법·리스닝·AI 실전 회화 종합 학습",
+   "when": "단어 암기부터 상황별 영어 말하기 연습까지 한 번에",
+   "target": [
+    "학생",
+    "직장인"
+   ],
+   "price": "유료",
+   "ko": "O",
+   "level": "입문",
+   "region": "국내",
+   "maker": "이팝소프트",
+   "url": "https://epop.ai/ko",
+   "added": "2026-12-15",
+   "status": "운영중"
+  },
+  {
+   "id": 128,
+   "name": "플랭(Plang)",
+   "cat": "교육·학습",
+   "feat": "20만 현지 영상·AI 영어식 사고·발음 교정",
+   "when": "한국어가 아닌 영어로 바로 생각하고 말하기 훈련",
+   "target": [
+    "학생",
+    "직장인"
+   ],
+   "price": "유료",
+   "ko": "O",
+   "level": "입문",
+   "region": "국내",
+   "maker": "플랭",
+   "url": "https://www.plang.ai",
+   "added": "2026-12-15",
+   "status": "운영중"
+  },
+  {
+   "id": 129,
+   "name": "링글 AI 스피킹(Ringle)",
+   "cat": "교육·학습",
+   "feat": "직무 맞춤 영어 회화·AI 롤플레잉·AI 전화영어",
+   "when": "비즈니스 회의·면접 등 직장인 실무 영어 말하기 연습",
+   "target": [
+    "직장인"
+   ],
+   "price": "유료",
+   "ko": "O",
+   "level": "중급",
+   "region": "국내",
+   "maker": "링글",
+   "url": "https://www.ringleplus.com/ko/aitutor",
+   "added": "2026-12-15",
+   "status": "운영중"
+  },
+  {
+   "id": 130,
+   "name": "Talkpal",
+   "cat": "교육·학습",
+   "feat": "130개 이상 언어 AI 롤플레이·토론·전화 회화",
+   "when": "매일 10분 무료로 다양한 언어 말하기 연습",
+   "target": [
+    "입문자",
+    "학생"
+   ],
+   "price": "부분무료",
+   "ko": "O",
+   "level": "입문",
+   "region": "해외",
+   "maker": "Talkpal",
+   "url": "https://talkpal.ai",
+   "added": "2026-12-15",
+   "status": "운영중"
+  },
+  {
+   "id": 131,
+   "name": "ELSA Speak",
+   "cat": "교육·학습",
+   "feat": "음소 단위 영어 발음·억양 교정 AI 코치",
+   "when": "원어민에 가까운 영어 발음·강세·면접 스피킹 연습",
+   "target": [
+    "학생",
+    "직장인"
+   ],
+   "price": "부분무료",
+   "ko": "O",
+   "level": "입문",
+   "region": "해외",
+   "maker": "ELSA",
+   "url": "https://elsaspeak.com/en",
+   "added": "2026-12-15",
+   "status": "운영중"
+  },
+  {
+   "id": 132,
+   "name": "Praktika",
+   "cat": "교육·학습",
+   "feat": "14개 언어 실사 아바타 AI 튜터 실시간 회화",
+   "when": "원어민 아바타와 부담 없이 외국어 말하기 연습",
+   "target": [
+    "입문자",
+    "학생"
+   ],
+   "price": "부분무료",
+   "ko": "O",
+   "level": "입문",
+   "region": "해외",
+   "maker": "Praktika.ai",
+   "url": "https://praktika.ai",
+   "added": "2026-12-15",
+   "status": "운영중"
+  },
+  {
+   "id": 133,
    "name": "콴다(QANDA)",
    "cat": "교육·학습",
    "feat": "사진으로 문제 풀이·AI 튜터",
@@ -2405,7 +2518,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 128,
+   "id": 134,
    "name": "AdCreative.ai",
    "cat": "마케팅·SNS",
    "feat": "광고 배너·카피 자동 생성",
@@ -2424,7 +2537,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 129,
+   "id": 135,
    "name": "Predis.ai",
    "cat": "마케팅·SNS",
    "feat": "SNS 게시물·캡션 자동 생성·예약",
@@ -2443,7 +2556,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 130,
+   "id": 136,
    "name": "Hugging Face",
    "cat": "모델·개발 플랫폼",
    "feat": "오픈소스 AI 모델·데이터 허브",
@@ -2462,7 +2575,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 131,
+   "id": 137,
    "name": "OpenRouter",
    "cat": "모델·개발 플랫폼",
    "feat": "여러 AI 모델 API 통합",
@@ -2480,7 +2593,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 132,
+   "id": 138,
    "name": "Ollama",
    "cat": "모델·개발 플랫폼",
    "feat": "내 PC에서 AI 모델 실행",
@@ -2498,7 +2611,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 133,
+   "id": 139,
    "name": "LM Studio",
    "cat": "모델·개발 플랫폼",
    "feat": "로컬 모델 실행 GUI 앱",
@@ -2517,7 +2630,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 134,
+   "id": 140,
    "name": "LMArena",
    "cat": "AI 정보 수집처",
    "feat": "사용자 투표 기반 AI 모델 순위",
@@ -2535,7 +2648,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 135,
+   "id": 141,
    "name": "Artificial Analysis",
    "cat": "AI 정보 수집처",
    "feat": "모델 성능·속도·가격 비교",
@@ -2554,7 +2667,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 136,
+   "id": 142,
    "name": "There's An AI For That",
    "cat": "AI 정보 수집처",
    "feat": "수만 개 AI 도구 디렉토리",
@@ -2572,7 +2685,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 137,
+   "id": 143,
    "name": "Futurepedia",
    "cat": "AI 정보 수집처",
    "feat": "AI 도구 디렉토리·튜토리얼",
@@ -2590,7 +2703,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 138,
+   "id": 144,
    "name": "Toolify",
    "cat": "AI 정보 수집처",
    "feat": "트래픽 기반 AI 도구 순위",
@@ -2608,7 +2721,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 139,
+   "id": 145,
    "name": "Product Hunt",
    "cat": "AI 정보 수집처",
    "feat": "신규 제품 출시 커뮤니티",
@@ -2626,7 +2739,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 140,
+   "id": 146,
    "name": "GeekNews",
    "cat": "AI 정보 수집처",
    "feat": "국내 개발자 기술 뉴스 큐레이션",
@@ -2644,7 +2757,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 141,
+   "id": 147,
    "name": "AI타임스",
    "cat": "AI 정보 수집처",
    "feat": "국내 AI 전문 언론",
@@ -2697,6 +2810,13 @@ window.AI_DATA = {
    "first": "Grammarly",
    "alt": "QuillBot, Wordtune",
    "free": "ChatGPT 무료"
+  },
+  {
+   "group": "일상·업무 전반",
+   "task": "직장인 비즈니스 영어 회화",
+   "first": "링글 AI 스피킹(Ringle)",
+   "alt": "말해보카(Epop), ELSA Speak",
+   "free": "ChatGPT"
   },
   {
    "group": "정보 찾기·공부·연구",
@@ -2931,17 +3051,31 @@ window.AI_DATA = {
   },
   {
    "group": "교육 현장",
-   "task": "외국어 회화 연습",
-   "first": "스픽",
-   "alt": "Duolingo, 노라(Nora)",
-   "free": "Character.AI"
-  },
-  {
-   "group": "교육 현장",
    "task": "수학 문제 풀이",
    "first": "콴다",
    "alt": "ChatGPT",
    "free": "콴다 무료"
+  },
+  {
+   "group": "교육 현장",
+   "task": "외국어 회화 연습",
+   "first": "스픽",
+   "alt": "Duolingo, 노라(Nora), Talkpal",
+   "free": "Character.AI"
+  },
+  {
+   "group": "교육 현장",
+   "task": "영어 발음·억양 교정",
+   "first": "ELSA Speak",
+   "alt": "플랭(Plang), 링글 AI 스피킹(Ringle)",
+   "free": "ChatGPT 음성 대화"
+  },
+  {
+   "group": "교육 현장",
+   "task": "단어부터 영어 회화까지 한 번에",
+   "first": "말해보카(Epop)",
+   "alt": "플랭(Plang), 스픽(Speak)",
+   "free": "Quizlet"
   }
  ],
  "sets": [
@@ -3107,8 +3241,8 @@ window.AI_DATA = {
    "id": "free-ai-122",
    "date": "2026-12-14",
    "cat": "활용 팁",
-   "title": "결제 전에 무료 AI 122개로 어디까지 해볼까",
-   "summary": "이 사이트에 정리한 141개 가운데 122개가 무료이거나 무료로 시작할 수 있습니다. 같은 값을 내지 않고도 어디까지 가능한지, 어떤 순서로 써 보고 결제를 결정하면 좋은지 정리했습니다.",
+   "title": "결제 전에 무료 AI 125개로 어디까지 해볼까",
+   "summary": "이 사이트에 정리한 147개 가운데 125개가 무료이거나 무료로 시작할 수 있습니다. 같은 값을 내지 않고도 어디까지 가능한지, 어떤 순서로 써 보고 결제를 결정하면 좋은지 정리했습니다.",
    "minutes": 5,
    "tools": [
     "ChatGPT",
@@ -3122,7 +3256,7 @@ window.AI_DATA = {
    "body": [
     {
      "type": "p",
-     "text": "AI를 처음 쓸 때 가장 망설여지는 부분은 결제입니다. 그런데 지금 정리해 둔 141개 서비스 가운데 완전 무료가 23개, 무료로 시작하고 많이 쓰면 유료가 되는 '부분무료'가 99개입니다. 처음부터 결제해야 하는 곳은 19개뿐입니다. 다시 말해 122개는 지갑을 열지 않고 시작할 수 있습니다."
+     "text": "AI를 처음 쓸 때 가장 망설여지는 부분은 결제입니다. 그런데 지금 정리해 둔 147개 서비스 가운데 완전 무료가 23개, 무료로 시작하고 많이 쓰면 유료가 되는 '부분무료'가 102개입니다. 처음부터 결제해야 하는 곳은 22개뿐입니다. 다시 말해 125개는 지갑을 열지 않고 시작할 수 있습니다."
     },
     {
      "type": "h",
