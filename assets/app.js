@@ -70,6 +70,8 @@
   var ENGAGE = window.AI_ENGAGE || null;
   /* 공유 모듈(window.AI_SHARE) — URL 복사·카카오톡 등 타 앱 공유 */
   var SHARE = window.AI_SHARE || null;
+  /* 즐길거리 모듈(window.AI_FUN) — 성향 밸런스 게임·구독료 절약 계산기 계산 로직 */
+  var FUN = window.AI_FUN || null;
   var SAVED = ENGAGE ? ENGAGE.saved(window.localStorage) : (function () {
     var list = [];
     return {
@@ -312,6 +314,8 @@
       }).join("") + "</div>" +
       '<h2>1분이면 끝나는 AI 조합 테스트</h2><div class="grid">' +
       '<a class="card promo" href="#/quiz"><h3>나에게 맞는 AI 3종 세트</h3><div class="note">네 가지만 고르면 메인 추천·작업 보조·무료 대안을 골라 드리고, 왜 맞는지도 설명해 드립니다.</div><span class="promo-more">테스트 시작하기 →</span></a>' +
+      '<a class="card promo" href="#/balance"><h3>🧠 AI 성향 밸런스 게임</h3><div class="note">여섯 번 고르면 내 AI 성향 타입과 어울리는 AI 3종을 알려 드립니다. 1분이면 끝나요.</div><span class="promo-more">게임 시작하기 →</span></a>' +
+      '<a class="card promo" href="#/saver"><h3>💸 내 AI 구독료 절약 계산기</h3><div class="note">유료로 쓰는 AI를 체크하면 한 달·1년 구독료와 무료 대안으로 바꿨을 때 아끼는 돈을 계산해 드립니다.</div><span class="promo-more">계산해 보기 →</span></a>' +
       '<a class="card promo" href="#/compare"><h3>AI 나란히 비교하기</h3><div class="note">요금·한국어·난이도·추천 상황을 2~3개 나란히 놓고 한 표에서 비교합니다.</div><span class="promo-more">비교해 보기 →</span></a>' +
       "</div>" +
       (N.length ? '<h2>AI 소식·팁</h2><p class="note" style="margin-top:-6px">새로 나온 AI 기능과 실전 활용법을 짧게 정리합니다. <a href="#/news">전체 글 보기 →</a></p><div class="news-grid">' + N.slice(0, 3).map(newsCard).join("") + "</div>" : "");
@@ -962,6 +966,227 @@
     });
   }
 
+  /* ---------- 🧠 AI 성향 밸런스 게임 ---------- */
+  /* 마지막으로 본 결과 — 공유 버튼이 이 값을 씁니다(#/balance?t=...). */
+  var balanceAns = "";
+  function viewBalance(params) {
+    if (!FUN) {
+      main.innerHTML = '<h1>AI 성향 밸런스 게임</h1><div class="empty">게임을 불러오지 못했습니다. 새로고침한 뒤 다시 시도해 주세요.</div>';
+      return;
+    }
+    var B = FUN.BALANCE;
+    var shared = params.t ? B.parse(params.t) : null;
+    if (shared) {
+      drawBalanceResult(shared.join(""), true);
+      return;
+    }
+    var i = 0;
+    var ans = [];
+    track("balance_start", {});
+    function drawStep() {
+      var q = B.questions[i];
+      var pct = Math.round((i / B.size) * 100);
+      main.innerHTML = '<h1>🧠 AI 성향 밸런스 게임</h1>' +
+        '<p class="lead">여섯 번 고르면 내 AI 성향 타입과 어울리는 AI 3종을 알려 드립니다. 정답은 없으니 끌리는 쪽을 눌러 주세요.</p>' +
+        '<div class="quiz bal"><div class="quiz-top"><span class="step-n">질문 ' + (i + 1) + " / " + B.size + '</span><div class="quiz-track"><i style="width:' + pct + '%"></i></div></div>' +
+        '<h2 class="quiz-q">' + esc(q.q) + '</h2><p class="note" style="margin-top:-8px">' + esc(q.hint) + '</p>' +
+        '<div class="bal-grid">' + q.opts.map(function (o, k) {
+          return '<button class="bal-opt" data-bal="' + o.v + '"><span class="bal-key" aria-hidden="true">' + (k === 0 ? "A" : "B") + '</span><span class="bal-text">' + esc(o.label) + "</span></button>";
+        }).join("") + "</div>" +
+        (i > 0 ? '<div class="row"><button class="btn" id="balBack">← 이전 질문</button></div>' : "") +
+        '<p class="note" style="margin-top:18px">답은 저장되지 않습니다. 마지막에 나오는 결과 링크를 복사해 두면 다시 볼 수 있어요.</p></div>';
+      main.onclick = function (e) {
+        var b = e.target.closest("[data-bal]");
+        if (b) {
+          ans[i] = b.getAttribute("data-bal");
+          track("balance_answer", { step: i + 1, value: ans[i] });
+          if (i < B.size - 1) {
+            i++;
+            drawStep();
+          } else {
+            var t = B.encode(ans);
+            history.replaceState(null, "", "#/balance?t=" + t);
+            track("balance_complete", { t: t });
+            drawBalanceResult(t, false);
+          }
+          return;
+        }
+        if (e.target.closest("#balBack") && i > 0) {
+          i--;
+          drawStep();
+        }
+      };
+    }
+    drawStep();
+  }
+  function drawBalanceResult(t, fromLink) {
+    var B = FUN.BALANCE;
+    var r = B.result(t);
+    if (!r) {
+      main.innerHTML = '<h1>AI 성향 밸런스 게임</h1><div class="empty">결과를 읽을 수 없습니다. <a href="#/balance">다시 해 보기</a></div>';
+      return;
+    }
+    balanceAns = r.ans;
+    if (fromLink) track("balance_view_shared", { t: r.ans });
+    var picks = r.type.tools.map(findTool).filter(Boolean);
+    var ids = picks.map(function (x) { return x.id; }).join(",");
+    var maxScore = r.max || 1;
+    var second = r.top.length > 1 ? r.top[1] : null;
+    var close = r.tie || (second && r.max - second.score <= 1);
+    var link = location.href.split("#")[0] + "#/balance?t=" + r.ans;
+    main.innerHTML = '<div class="quiz-result bal-result"><span class="step-n">성향 발견</span>' +
+      '<h1><span class="bal-emoji" aria-hidden="true">' + r.type.emoji + "</span> " + esc(r.type.name) + "</h1>" +
+      '<p class="lead">' + esc(r.type.tag) + "</p>" +
+      '<div class="bal-desc"><p>' + esc(r.type.desc) + '</p><p class="bal-tip"><b>오늘 하나만 해 본다면</b> ' + esc(r.type.tip) + "</p></div>" +
+      '<div class="bal-map"><h2>내 성향 지도</h2>' + r.top.map(function (s) {
+        return '<div class="bal-bar"><span class="bal-bar-name">' + s.type.emoji + " " + esc(s.type.name) + '</span><div class="bal-bar-track"><i style="width:' + Math.max(6, Math.round((s.score / maxScore) * 100)) + '%"></i></div><b>' + s.score + "점</b></div>";
+      }).join("") + (close && second ? '<p class="note">' + (r.tie ? "동점" : "1점 차") + '로 <b>' + esc(second.type.emoji + " " + second.type.name) + "</b> 기질도 함께 있어요. 두 성향의 AI를 섞어 쓰면 딱 맞습니다.</p>" : "") + "</div>" +
+      '<h2>이 성향에 어울리는 AI 3종</h2><p class="note" style="margin-top:-6px">카드를 누르면 자세한 설명과 바로 써 볼 첫 질문 3개가 나옵니다.</p>' +
+      '<div class="rank">' + picks.map(function (x, k) {
+        return card(x, ["1순위", "2순위", "3순위"][k] || "");
+      }).join("") + "</div>" +
+      '<div class="row">' + (SHARE ? SHARE.control("balance", null, { cls: "btn pri", label: "내 성향 공유하기" }) : '<button class="btn pri" data-copy-link>결과 링크 복사</button>') +
+      (picks.length > 1 ? '<a class="btn" href="#/compare?ids=' + ids + '" data-bal-compare>3종 나란히 비교</a>' : "") +
+      '<a class="btn" href="#/saver">내 구독료도 계산해 보기</a>' +
+      '<button class="btn" id="balAgain">다시 해 보기</button></div>' +
+      '<p class="note" style="margin-top:14px">결과 링크: ' + esc(link) + "</p></div>";
+    syncCmp();
+    main.onclick = function (e) {
+      if (e.target.closest("[data-bal-compare]")) {
+        track("balance_to_compare", { t: r.ans, ids: ids });
+        return;
+      }
+      if (e.target.closest("#balAgain")) {
+        history.replaceState(null, "", "#/balance");
+        viewBalance({});
+      }
+    };
+  }
+
+  /* ---------- 💸 내 AI 구독료 절약 계산기 ---------- */
+  var saverKeys = [];
+  function viewSaver(params) {
+    if (!FUN) {
+      main.innerHTML = '<h1>내 AI 구독료 절약 계산기</h1><div class="empty">계산기를 불러오지 못했습니다. 새로고침한 뒤 다시 시도해 주세요.</div>';
+      return;
+    }
+    var S = FUN.SAVER;
+    saverKeys = S.parseKeys(params.s || "");
+    var rows = S.subs.map(function (s) {
+      var on = saverKeys.indexOf(s.key) >= 0;
+      return '<button type="button" class="sub-row' + (on ? " on" : "") + '" data-sub="' + s.key + '" aria-pressed="' + on + '">' +
+        '<span class="sub-chk" aria-hidden="true">' + (on ? "✓" : "") + "</span>" +
+        '<span class="sub-main"><b>' + esc(s.name) + '</b><span class="sub-cat">' + esc(s.cat) + "</span></span>" +
+        '<span class="sub-price"><b>' + esc(s.usdText) + '</b><span>약 ' + esc(s.krwText) + "</span></span></button>";
+    }).join("");
+    main.innerHTML = '<h1>💸 내 AI 구독료 절약 계산기</h1>' +
+      '<p class="lead">지금 쓰고 있거나 고민 중인 유료 AI를 체크해 보세요. 한 달·1년 구독료와, 무료·부분무료 대안으로 바꿈을 때 아낄 수 있는 돈을 바로 계산해 드립니다.</p>' +
+      '<div class="saver-layout"><section><h2>유료로 쓰고 있는 AI</h2><p class="note" style="margin-top:-8px">체크할 때마다 오른쪽(휴대폰은 아래) 합계가 바뀝니다. 요금은 2026년 12월 기준 월 결제 대표 요금제입니다.</p>' +
+      '<div class="sub-list">' + rows + "</div></section>" +
+      '<aside class="saver-sum" id="saverSum"></aside></div>' +
+      '<div id="saverAlts"></div>';
+    drawSaverSum();
+    drawSaverAlts();
+    if (saverKeys.length) {
+      var s0 = S.summary(saverKeys);
+      track("saver_calculate", { count: s0.count, monthly_krw: s0.krwMonthly, yearly_krw: s0.krwYearly, keys: saverKeys.join(","), source: "link" });
+    } else {
+      track("saver_view", { count: 0 });
+    }
+    main.onclick = function (e) {
+      var b = e.target.closest("[data-sub]");
+      if (b) {
+        toggleSub(b.getAttribute("data-sub"));
+        return;
+      }
+      var cmp = e.target.closest("[data-saver-compare]");
+      if (cmp) track("saver_to_compare", { key: cmp.getAttribute("data-saver-compare"), count: saverKeys.length });
+    };
+  }
+  function toggleSub(key) {
+    var S = FUN.SAVER;
+    var i = saverKeys.indexOf(key);
+    if (i >= 0) saverKeys.splice(i, 1);
+    else saverKeys.push(key);
+    saverKeys = S.parseKeys(saverKeys);
+    var s = S.summary(saverKeys);
+    document.querySelectorAll("[data-sub]").forEach(function (b) {
+      var on = saverKeys.indexOf(b.getAttribute("data-sub")) >= 0;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on);
+      var chk = b.querySelector(".sub-chk");
+      if (chk) chk.textContent = on ? "✓" : "";
+    });
+    history.replaceState(null, "", "#/saver" + (saverKeys.length ? "?s=" + saverKeys.join(",") : ""));
+    track("saver_calculate", { count: s.count, monthly_krw: s.krwMonthly, yearly_krw: s.krwYearly, keys: saverKeys.join(","), source: "toggle" });
+    drawSaverSum();
+    drawSaverAlts();
+  }
+  function drawSaverSum() {
+    var S = FUN.SAVER;
+    var box = document.getElementById("saverSum");
+    if (!box) return;
+    var s = S.summary(saverKeys);
+    box.innerHTML = '<div class="sum-card"><div class="sum-head">체크한 구독 <b>' + s.count + "개</b></div>" +
+      (s.count
+        ? '<div class="sum-big">지금 한 달 <b>' + S.won(s.krwMonthly) + "</b></div>" +
+          '<div class="sum-line">1년이면 <b>' + S.won(s.krwYearly) + "</b> · " + esc(s.usdText) + '/월</div>' +
+          '<div class="sum-save"><span class="sum-save-tag">무료 대안으로 바꾸면</span><b>월 ' + S.won(s.saveMonthly) + " · 연 " + S.won(s.saveYearly) + "</b><span>하루 " + S.won(s.perDay) + "씩 아끼는 셈</span></div>" +
+          '<p class="note">바꿨을 때의 최대 금액이에요. 무료 한도나 기능 차이 때문에 실제로는 일부만 아낄 수도 있습니다.</p>'
+        : '<div class="sum-empty">구독을 하나 이상 체크하면 계산이 시작됩니다. 지금은 0원이에요.</div>') +
+      (SHARE ? SHARE.control("saver", null, { cls: "btn pri", label: s.count ? "절약 결과 공유" : "이 계산기 공유" }) : "") +
+      '<p class="note">환율 ' + S.fmt(S.rate) + "원/달러로 계산한 대략 금액입니다. 실제 결제액은 환율·부가세에 따라 달라집니다.</p></div>";
+  }
+  function drawSaverAlts() {
+    var S = FUN.SAVER;
+    var box = document.getElementById("saverAlts");
+    if (!box) return;
+    var s = S.summary(saverKeys);
+    if (!s.count) {
+      box.innerHTML = "";
+      return;
+    }
+    var allIds = [];
+    box.innerHTML = '<h2>체크한 구독의 무료·부분무료 대안</h2><p class="note" style="margin-top:-6px">카드를 누르면 자세한 설명과 바로 써 볼 첫 질문 3개가 나옵니다. 이름은 AI 대백과사전에 등록된 서비스입니다.</p>' +
+      s.items.map(function (it) {
+        var alts = it.alts.map(findTool).filter(Boolean);
+        var ids = alts.map(function (t) { return t.id; });
+        ids.forEach(function (id) {
+          if (allIds.indexOf(id) < 0) allIds.push(id);
+        });
+        return '<article class="saver-alt"><div class="saver-alt-head"><div><b>' + esc(it.sub.name) + '</b><span class="tool-cat">' + esc(it.sub.cat) + "</span></div>" +
+          '<span class="tag paid">' + esc(it.sub.usdText) + " · 약 " + esc(it.sub.krwText) + "/월</span></div>" +
+          '<p class="note">이 구독을 그만두면 월 ' + S.won(it.krw) + "을 아낄 수 있어요. 대신 쓸 수 있는 무료 대안입니다.</p>" +
+          '<div class="pair-grid">' + alts.map(function (t) { return pairCard(t, t.when, "saver"); }).join("") + "</div>" +
+          (ids.length > 1 ? '<div class="row"><a class="btn sm" href="#/compare?ids=' + ids.slice(0, MAX_CMP).join(",") + '" data-saver-compare="' + it.key + '">대안 나란히 비교</a></div>' : "") +
+          "</article>";
+      }).join("") +
+      '<div class="row">' + (allIds.length > 1 ? '<a class="btn pri" href="#/compare?ids=' + allIds.slice(0, MAX_CMP).join(",") + '" data-saver-compare="all">대안 ' + Math.min(allIds.length, MAX_CMP) + '개 한 표에서 비교</a>' : "") +
+      '<a class="btn" href="#/balance">내 AI 성향도 알아보기</a></div>';
+  }
+
+  /* 즐길거리 공유 내용 — 화면의 마지막 상태(결과·체크한 구독)로 만듭니다. */
+  if (SHARE && SHARE.register) {
+    SHARE.register("balance", function () {
+      if (!FUN) return null;
+      var t = balanceAns;
+      if (!t) {
+        var parts = location.hash.replace(/^#\/?/, "").split("?");
+        if (parts[0] === "balance") t = parseQuery(parts[1]).t || "";
+      }
+      return FUN.BALANCE.share(t, SHARE.base());
+    });
+    SHARE.register("saver", function () {
+      if (!FUN) return null;
+      var keys = saverKeys.slice();
+      if (!keys.length) {
+        var parts = location.hash.replace(/^#\/?/, "").split("?");
+        if (parts[0] === "saver") keys = FUN.SAVER.parseKeys(parseQuery(parts[1]).s);
+      }
+      return FUN.SAVER.share(keys, SHARE.base());
+    });
+  }
+
   /* ---------- AI 소식·팁 ---------- */
   function fmtDate(d) {
     return String(d || "").replace(/-/g, ".");
@@ -1034,7 +1259,7 @@
   }
 
   /* ---------- 라우터 ---------- */
-  var TITLES = { home: "", tools: "전체 AI 목록", guide: "니즈별 AI 가이드", sets: "유형별 AI 세트", finder: "AI 추천받기", saved: "내가 찜한 AI", quiz: "1분 AI 조합 진단 테스트", compare: "AI 나란히 비교", news: "AI 소식·팁" };
+  var TITLES = { home: "", tools: "전체 AI 목록", guide: "니즈별 AI 가이드", sets: "유형별 AI 세트", finder: "AI 추천받기", saved: "내가 찜한 AI", quiz: "1분 AI 조합 진단 테스트", balance: "AI 성향 밸런스 게임", saver: "내 AI 구독료 절약 계산기", compare: "AI 나란히 비교", news: "AI 소식·팁" };
   var HOME_TITLE_ = "AI 대백과사전 | 목적별 AI 사이트 추천·무료 AI 모음";
   function route() {
     var h = location.hash.replace(/^#\/?/, "");
@@ -1057,6 +1282,8 @@
     else if (page === "sets") viewSets();
     else if (page === "finder") viewFinder(params);
     else if (page === "quiz") viewQuiz(params);
+    else if (page === "balance") viewBalance(params);
+    else if (page === "saver") viewSaver(params);
     else if (page === "compare") viewCompare(params);
     else if (page === "news") viewNews(params);
     else if (page.indexOf("tool/") === 0) {

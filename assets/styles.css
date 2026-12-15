@@ -196,6 +196,58 @@ body.has-cmp{padding-bottom:78px}
 .quiz-opt:hover{border-color:var(--pri);background:var(--pri-soft)}
 .quiz-opt b{color:var(--pri);font-weight:400}
 .card.pick .label{font-size:12px;font-weight:700;color:var(--pri)}
+/* 🧠 성향 밸런스 게임 */
+.bal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.bal-opt{display:flex;align-items:flex-start;gap:10px;text-align:left;font:inherit;font-size:15px;line-height:1.5;padding:18px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--fg);cursor:pointer;min-height:78px}
+.bal-opt:hover,.bal-opt:focus-visible{border-color:var(--pri);background:var(--pri-soft)}
+.bal-key{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--pri);color:#fff;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.bal-text{font-weight:600}
+.bal-result h1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bal-emoji{font-size:30px;line-height:1}
+.bal-desc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:16px 0 0}
+.bal-desc p{margin:0 0 8px;font-size:15px}
+.bal-desc p:last-child{margin:0}
+.bal-tip{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.bal-tip b{color:var(--pri)}
+.bal-map{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-top:16px}
+.bal-map h2{margin:0 0 10px;font-size:17px}
+.bal-bar{display:grid;grid-template-columns:1fr 120px 42px;align-items:center;gap:10px;margin:8px 0;font-size:14px}
+.bal-bar-name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bal-bar-track{height:8px;background:var(--bg);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.bal-bar-track i{display:block;height:100%;background:var(--pri);border-radius:99px}
+.bal-bar b{font-size:13px;color:var(--muted);text-align:right}
+/* 💸 구독료 절약 계산기 */
+.saver-layout{display:grid;grid-template-columns:1fr 330px;gap:20px;align-items:start}
+.saver-layout h2{margin-top:4px}
+.sub-list{display:grid;gap:8px}
+.sub-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--fg);cursor:pointer}
+.sub-row:hover{border-color:var(--pri)}
+.sub-row.on{border-color:var(--pri);background:var(--pri-soft)}
+.sub-chk{flex:0 0 auto;width:22px;height:22px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);font-size:13px;font-weight:700;color:#fff;display:inline-flex;align-items:center;justify-content:center}
+.sub-row.on .sub-chk{background:var(--pri);border-color:var(--pri)}
+.sub-main{flex:1;display:flex;flex-direction:column;min-width:0}
+.sub-main b{font-size:15px}
+.sub-cat{font-size:12px;color:var(--muted)}
+.sub-price{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;line-height:1.35}
+.sub-price b{font-size:14px}
+.sub-price span{font-size:12px;color:var(--muted)}
+.saver-sum{position:sticky;top:76px}
+.sum-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.sum-head{font-size:13px;color:var(--muted);margin-bottom:6px}
+.sum-head b{color:var(--fg);font-size:15px}
+.sum-big{font-size:15px;margin:2px 0}
+.sum-big b{display:block;font-size:26px;line-height:1.25;color:var(--fg)}
+.sum-line{font-size:13px;color:var(--muted);margin-bottom:10px}
+.sum-save{display:flex;flex-direction:column;gap:2px;background:var(--pri-soft);border-radius:8px;padding:12px 14px;margin:4px 0 10px}
+.sum-save-tag{font-size:12px;font-weight:700;color:var(--pri)}
+.sum-save b{font-size:16px}
+.sum-save span{font-size:12px;color:var(--muted)}
+.sum-empty{background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:14px;font-size:14px;color:var(--muted)}
+.saver-alt{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:12px}
+.saver-alt-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:4px}
+.saver-alt-head b{font-size:16px}
+.saver-alt-head .tool-cat{display:block}
+
 .why{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-top:18px}
 .why h2{margin:0 0 8px;font-size:17px}
 .why p{margin:0 0 6px;font-size:14px}
@@ -278,6 +330,12 @@ a.news-card{color:var(--fg);gap:8px}
  .cmp-promo{padding:14px}
  .cmp-promo-name{font-size:15px}
  .quiz-q{font-size:19px}
+ .bal-grid{grid-template-columns:1fr;gap:8px}
+ .bal-opt{padding:15px 14px;min-height:0}
+ .saver-layout{grid-template-columns:1fr}
+ .saver-sum{position:static}
+ .sub-price b{font-size:13px}
+ .bal-bar{grid-template-columns:1fr 70px 38px;font-size:13px}
  .article h1{font-size:22px}
  .cmp-table .cmp-key{width:76px}
  .share-modal{align-items:flex-end;padding:0}
