@@ -11,15 +11,19 @@
 - **AI 나란히 비교**: 카드의 `+ 비교` 버튼으로 2~3개를 담으면 하단 비교 바가 뜨고, `#/compare`에서 분류·요금·한국어·난이도·추천 상황·핵심 특징·공식 링크를 한 표로 비교. 인기 조합 프리셋 4개 제공
 - **1분 AI 조합 진단**: `#/quiz`에서 4문항(하는 일·예산·한국어·경험)에 답하면 메인 추천·작업 보조·무료 대안 3종 세트와 이유를 제시. `#/quiz?r=job-budget-lang-exp` 주소로 결과가 공유됩니다(예: `#/quiz?r=work-free-ko-new`)
 - **AI 소식·팁 칼럼**: `#/news` 목록과 `#/news?id=...` 본문. `data/news.json`만 고치면 새 글을 추가할 수 있습니다
+- **상세 화면 강화**: 모든 AI 상세 창에 ① 분류·기능에 맞는 '바로 따라 해볼 첫 질문 3개'(문장마다 복사 버튼·토스트·`prompt_copy` 이벤트) ② 같은 일의 다음 단계로 이어 쓰는 '같이 쓰면 좋은 짝꿍 AI' 2~3개 ③ 같은 분류의 '비슷한 무료·대체 AI' 2~3개를 카드로 연결해 상세→상세 탐색이 이어집니다 (`assets/engage.js`)
+- **칼럼 끝 연쇄 추천**: 글 본문 맨 아래에 '이 글 속 AI 나란히 비교하기' 카드(`#/compare?ids=...`로 바로 이동)와 다음 읽을 칼럼 2편(제목·요약·읽는 시간) 카드
+- **⭐ 찜한 AI 저장함**: 카드·상세의 ☆ 토글을 `localStorage`(`aiwiki:saved`)에 저장하고, 전체 목록의 `⭐ 찜한 AI만 보기 (N)` 칩·상단 메뉴 배지·홈 링크에 개수가 표시됩니다. 0개일 때는 안내 문구와 전체 목록 링크를 보여 줍니다
 - 니즈별 가이드, 유형별 세트, 서비스 상세 창, 링크 복사
 - 찜 목록(브라우저에 저장), 다크 모드, 모바일 화면, 오프라인 사용(PWA), 검색엔진용 메타 정보
-- GA4 이벤트: `compare_add`·`compare_view`·`quiz_start`·`quiz_answer`·`quiz_complete`·`quiz_share`·`news_view` 등
+- GA4 이벤트: `compare_add`·`compare_view`·`quiz_start`·`quiz_answer`·`quiz_complete`·`quiz_share`·`news_view`·`prompt_copy`·`next_ai_click`·`save_toggle`·`saved_filter`·`news_compare_click`·`news_next_click` 등
 
 ## 폴더 구조
 ```
 index.html               화면 뼈대
 assets/styles.css        디자인
 assets/app.js            화면·필터·추천 기능
+assets/engage.js         첫 질문 3개·짝꿍 AI·대체 AI·찜 저장·칼럼 연쇄 추천 데이터
 assets/search.js         스마트 검색 엔진(부분어·음차·유의어·관련도 점수)
 data/tools.csv           AI 목록 (여기를 고치면 됩니다)
 data/needs.csv           니즈별 추천표
@@ -28,6 +32,7 @@ data/news.json           AI 소식·팁 칼럼 원본 (새 글은 여기에)
 data/data.js             사이트가 읽는 데이터 (CSV·news.json에서 자동 생성)
 scripts/build-data.mjs   CSV + news.json → data.js 변환
 scripts/test-search.mjs  검색 엔진 자동 테스트 (node scripts/test-search.mjs)
+scripts/test-engage.mjs  첫 질문·짝꿍 AI·찜 저장·칼럼 비교표 자동 테스트 (node scripts/test-engage.mjs)
 sw.js, manifest.webmanifest  오프라인·앱 설치용
 netlify.toml, vercel.json    호스팅 설정
 ```

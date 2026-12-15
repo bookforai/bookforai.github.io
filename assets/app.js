@@ -995,7 +995,7 @@
   function nextReadBlock(a) {
     var list = ENGAGE ? ENGAGE.nextArticles(N, a, 2) : [];
     if (!list.length) return "";
-    return '<section class="next-read"><h2>다음 읽을 글</h2><p class="note">이 글에서 이어 읽기 좋은 두 편을 골탔습니다.</p><div class="next-grid">' +
+    return '<section class="next-read"><h2>다음 읽을 글</h2><p class="note">이 글에서 이어 읽기 좋은 두 편을 골랐습니다.</p><div class="next-grid">' +
       list.map(function (x) {
         return '<a class="card next-card" href="#/news?id=' + encodeURIComponent(x.id) + '" data-next-read="' + esc(a.id) + '">' +
           '<div class="news-meta"><span class="tag kr">' + esc(x.cat) + '</span><span>' + esc(fmtDate(x.date)) + '</span>' + (x.minutes ? "<span>· 약 " + x.minutes + "분</span>" : "") + "</div>" +

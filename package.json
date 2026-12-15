@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build-data.mjs"
+    "build": "node scripts/build-data.mjs",
+    "test": "node scripts/test-search.mjs && node scripts/test-engage.mjs"
   }
 }
