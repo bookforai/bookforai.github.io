@@ -237,16 +237,19 @@
     if (box) box.scrollTop = 0;
     var c = modal.querySelector("[data-close].icon-btn");
     if (c) c.focus();
-    if (location.hash.indexOf("#/tool/") !== 0) {
-      toolReturnHash = location.hash || "#/";
-      history.replaceState(null, "", "#/tool/" + t.id);
-    }
+    if (location.hash.indexOf("#/tool/") !== 0) toolReturnHash = location.hash || "#/";
+    if (location.hash !== "#/tool/" + t.id) history.replaceState(null, "", "#/tool/" + t.id);
+    document.title = t.name + " 정보 | AI 대백과사전";
   }
   function closeModal() {
     modal.hidden = true;
     document.body.style.overflow = "";
     currentTool = null;
-    if (location.hash.indexOf("#/tool/") === 0) history.replaceState(null, "", toolReturnHash);
+    if (location.hash.indexOf("#/tool/") === 0) {
+      history.replaceState(null, "", toolReturnHash);
+      var back = toolReturnHash.replace(/^#\/?/, "").split("?")[0] || "home";
+      document.title = TITLES[back] ? TITLES[back] + " | AI 대백과사전" : HOME_TITLE;
+    }
     if (lastFocus) lastFocus.focus();
   }
 
@@ -362,12 +365,14 @@
       '<div class="search-hint" id="sHint" hidden></div>' +
       '<div class="count" id="count"></div><div class="grid" id="list"></div></section></div>';
     document.getElementById("sort").value = st.sort;
-    var base = savedOnly ? T.filter(function (t) { return SAVED.has(t.id); }) : T;
+    function baseList() {
+      return savedOnly ? T.filter(function (t) { return SAVED.has(t.id); }) : T;
+    }
 
     function drawSide() {
       document.getElementById("side").innerHTML = FILTERS.map(function (f) {
         return "<h3>" + f.label + "</h3>" + f.opts().map(function (o) {
-          var c = count(base, function (t) {
+          var c = count(baseList(), function (t) {
             var v = t[f.field];
             return Array.isArray(v) ? v.indexOf(o) >= 0 : v === o;
           });
@@ -403,6 +408,7 @@
       box.hidden = !html;
     }
     function draw() {
+      var base = baseList();
       var search = st.q && SEARCH ? SEARCH.scoreMap(base, st.q) : null;
       var rank = search ? search.map : null;
       var list = base.filter(function (t) {
@@ -434,7 +440,7 @@
       if (location.hash !== h) history.replaceState(null, "", h);
     }
     drawSide();
-    redrawList = draw;
+    redrawList = function () { drawSide(); draw(); };
     draw();
     function bindKw(el) {
       if (!el) return;
@@ -1013,6 +1019,8 @@
   }
 
   /* ---------- 라우터 ---------- */
+  var TITLES = { home: "", tools: "전체 AI 목록", guide: "니즈별 AI 가이드", sets: "유형별 AI 세트", finder: "AI 추천받기", saved: "내가 찜한 AI", quiz: "1분 AI 조합 진단 테스트", compare: "AI 나란히 비교", news: "AI 소식·팁" };
+  var HOME_TITLE_ = "AI 대백과사전 | 목적별 AI 사이트 추천·무료 AI 모음";
   function route() {
     var h = location.hash.replace(/^#\/?/, "");
     if (/^g\d+$/.test(h)) return;
@@ -1021,8 +1029,13 @@
     var params = parseQuery(parts[1]);
     main.onclick = null;
     redrawList = null;
-    var titles = { home: "", tools: "전체 AI 목록", guide: "니즈별 AI 가이드", sets: "유형별 AI 세트", finder: "AI 추천받기", saved: "내가 찜한 AI", quiz: "1분 AI 조합 진단 테스트", compare: "AI 나란히 비교", news: "AI 소식·팁" };
-    var HOME_TITLE = "AI 대백과사전 | 목적별 AI 사이트 추천·무료 AI 모음";
+    if (!modal.hidden && page.indexOf("tool/") !== 0) {
+      modal.hidden = true;
+      document.body.style.overflow = "";
+      currentTool = null;
+    }
+    var titles = TITLES;
+    var HOME_TITLE = HOME_TITLE_;
     var pageTitle = "";
     if (page === "tools") viewTools(params, false);
     else if (page === "saved") viewTools(params, true);
