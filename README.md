@@ -14,9 +14,11 @@
 - **상세 화면 강화**: 모든 AI 상세 창에 ① 분류·기능에 맞는 '바로 따라 해볼 첫 질문 3개'(문장마다 복사 버튼·토스트·`prompt_copy` 이벤트) ② 같은 일의 다음 단계로 이어 쓰는 '같이 쓰면 좋은 짝꿍 AI' 2~3개 ③ 같은 분류의 '비슷한 무료·대체 AI' 2~3개를 카드로 연결해 상세→상세 탐색이 이어집니다 (`assets/engage.js`)
 - **칼럼 끝 연쇄 추천**: 글 본문 맨 아래에 '이 글 속 AI 나란히 비교하기' 카드(`#/compare?ids=...`로 바로 이동)와 다음 읽을 칼럼 2편(제목·요약·읽는 시간) 카드
 - **⭐ 찜한 AI 저장함**: 카드·상세의 ☆ 토글을 `localStorage`(`aiwiki:saved`)에 저장하고, 전체 목록의 `⭐ 찜한 AI만 보기 (N)` 칩·상단 메뉴 배지·홈 링크에 개수가 표시됩니다. 0개일 때는 안내 문구와 전체 목록 링크를 보여 줍니다
-- 니즈별 가이드, 유형별 세트, 서비스 상세 창, 링크 복사
+- **공유하기(URL 복사·카카오톡 등 타 앱 공유)**: 상단 헤더·홈·AI 상세·칼럼·비교표·1분 진단 결과에 같은 모양의 공유 버튼. 휴대폰은 버튼 한 번에 OS 공유 시트(카카오톡·문자·메모)가 열리고, PC는 공유 패널에서 `링크 복사`·`제목+링크 복사`·`X`·`네이버`·`페이스북`을 고릅니다. 옆의 `⋯`는 어느 기기에서든 패널을 엽니다 (`assets/share.js`, `scripts/test-share.mjs`로 검증)
+- 니즈별 가이드, 유형별 세트, 서비스 상세 창
 - 찜 목록(브라우저에 저장), 다크 모드, 모바일 화면, 오프라인 사용(PWA), 검색엔진용 메타 정보
-- GA4 이벤트: `compare_add`·`compare_view`·`quiz_start`·`quiz_answer`·`quiz_complete`·`quiz_share`·`news_view`·`prompt_copy`·`next_ai_click`·`save_toggle`·`saved_filter`·`news_compare_click`·`news_next_click` 등
+- GA4 이벤트: `compare_add`·`compare_view`·`quiz_start`·`quiz_answer`·`quiz_complete`·`news_view`·`prompt_copy`·`next_ai_click`·`save_toggle`·`saved_filter`·`news_compare_click`·`news_next_click`·`share_click` 등
+  - `share_click` 파라미터: `share_type`(`site`/`tool`/`news`/`compare`/`quiz`) · `target_url`(공유한 주소) · `method`(`native` 공유 시트 / `panel` 패널 열기 / `more` 더 많은 공유 / `copy_link` / `copy_title` / `x` / `naver` / `facebook`)
 
 ## 폴더 구조
 ```
@@ -25,6 +27,7 @@ assets/styles.css        디자인
 assets/app.js            화면·필터·추천 기능
 assets/engage.js         첫 질문 3개·짝꿍 AI·대체 AI·찜 저장·칼럼 연쇄 추천 데이터
 assets/search.js         스마트 검색 엔진(부분어·음차·유의어·관련도 점수)
+assets/share.js          공유 버튼·공유 패널·링크 복사·웹 공유 시트·SNS 공유
 data/tools.csv           AI 목록 (여기를 고치면 됩니다)
 data/needs.csv           니즈별 추천표
 data/sets.csv            유형별 기본 세트
@@ -33,6 +36,7 @@ data/data.js             사이트가 읽는 데이터 (CSV·news.json에서 자
 scripts/build-data.mjs   CSV + news.json → data.js, rss.xml 생성
 scripts/test-search.mjs  검색 엔진 자동 테스트 (node scripts/test-search.mjs)
 scripts/test-engage.mjs  첫 질문·짝꿍 AI·찜 저장·칼럼 비교표 자동 테스트 (node scripts/test-engage.mjs)
+scripts/test-share.mjs   공유 기능 자동 테스트 — 공유 내용·SNS 링크·복사·패널 동작·GA4 이벤트 (node scripts/test-share.mjs)
 scripts/test-seo.mjs     SEO 점검 자동 테스트 — 메타·JSON-LD·robots·sitemap·rss·버전 (node scripts/test-seo.mjs)
 rss.xml                  AI 소식·팁 RSS 피드 (news.json에서 자동 생성, 손으로 고치지 않음)
 sw.js, manifest.webmanifest  오프라인·앱 설치용

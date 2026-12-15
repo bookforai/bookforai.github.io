@@ -68,6 +68,8 @@
   };
   /* 찜하기 저장소(window.AI_ENGAGE) — localStorage 'aiwiki:saved' */
   var ENGAGE = window.AI_ENGAGE || null;
+  /* 공유 모듈(window.AI_SHARE) — URL 복사·카카오톡 등 타 앱 공유 */
+  var SHARE = window.AI_SHARE || null;
   var SAVED = ENGAGE ? ENGAGE.saved(window.localStorage) : (function () {
     var list = [];
     return {
@@ -225,7 +227,7 @@
       '<div class="row"><a class="btn pri" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">공식 사이트 열기</a>' +
       '<button class="btn' + (on ? " on" : "") + '" data-star="' + t.id + '" aria-pressed="' + on + '">' + (on ? "★ 찜 해제" : "☆ 찜하기") + "</button>" +
       '<button class="btn' + (cmp.indexOf(t.id) >= 0 ? " on" : "") + '" data-cmp="' + t.id + '">' + (cmp.indexOf(t.id) >= 0 ? "비교에서 빼기" : "비교에 담기") + "</button>" +
-      '<button class="btn" data-share="' + t.id + '">링크 복사</button></div>' +
+      (SHARE ? SHARE.control("tool", t.id, { label: "공유하기" }) : '<button class="btn" data-copy-link>링크 복사</button>') + "</div>" +
       promptBlock(t) +
       (part.length ? '<h3 class="sec-h">같이 쓰면 좋은 짝꿍 AI</h3><p class="note">' + esc(t.name) + '에서 만든 결과를 다음 단계로 넘겨 보세요.</p><div class="pair-grid">' +
         part.map(function (p) { return pairCard(p.tool, p.why, "partner"); }).join("") + "</div>" : "") +
@@ -296,7 +298,8 @@
       '<p class="lead">공개된 AI 서비스 ' + T.length + "개를 " + CAT_ORDER.length + "개 분류로 정리했습니다. 이름이나 하고 싶은 일을 검색하거나, 몇 가지 질문에 답하고 추천을 받아 보세요.</p>" +
       '<form class="search" id="homeSearch" role="search"><input id="homeQ" type="search" placeholder="예: 챗지피티, 누끼, 피피티, 회의록처럼 편한 말로" aria-label="AI 검색"><button class="btn pri" type="submit">검색</button></form>' +
       '<p class="note home-search-tip">‘지피티’, ‘누끼’, ‘공짜 그림’, ‘회의 받아쓰기’처럼 일상어로 찾아도 됩니다. 띄어쓰기와 대소문자는 상관없어요.</p>' +
-      '<div class="row"><a class="btn" href="#/finder">질문에 답하고 추천받기</a><a class="btn pri" href="#/quiz">1분 AI 조합 테스트</a><a class="btn" href="#/compare">AI 나란히 비교</a><a class="btn" href="#/saved" data-saved-count="link">⭐ 찜한 AI (0)</a><a class="btn" href="#/guide">니즈별 가이드 보기</a></div>' +
+      '<div class="row"><a class="btn" href="#/finder">질문에 답하고 추천받기</a><a class="btn pri" href="#/quiz">1분 AI 조합 테스트</a><a class="btn" href="#/compare">AI 나란히 비교</a><a class="btn" href="#/saved" data-saved-count="link">⭐ 찜한 AI (0)</a><a class="btn" href="#/guide">니즈별 가이드 보기</a>' +
+      (SHARE ? SHARE.control("site", null, { label: "사이트 공유" }) : "") + "</div>" +
       '<div class="stats"><div class="stat"><b>' + T.length + '</b><span>등록된 AI</span></div><div class="stat"><b>' + CAT_ORDER.length + '</b><span>분류</span></div>' +
       '<div class="stat"><b>' + free + '</b><span>무료로 시작 가능</span></div><div class="stat"><b>' + kr + '</b><span>국내 서비스</span></div>' +
       '<div class="stat"><b>' + D.needs.length + "</b><span>니즈별 추천</span></div></div></section>" +
@@ -749,7 +752,8 @@
         rows.map(function (r) {
           return '<tr><th class="cmp-key">' + r.k + "</th>" + items.map(function (t) { return "<td>" + r.f(t) + "</td>"; }).join("") + "</tr>";
         }).join("") + "</tbody></table></div>" +
-        '<div class="row"><button class="btn" data-copy-link>이 비교표 링크 복사</button><a class="btn" href="#/tools">다른 AI 더 보기</a><button class="btn" data-cmp-clear>비교 비우기</button></div>';
+        '<div class="row">' + (SHARE ? SHARE.control("compare", null, { ids: items.map(function (t) { return t.id; }), label: "이 비교표 공유" }) : '<button class="btn" data-copy-link>이 비교표 링크 복사</button>') +
+        '<a class="btn" href="#/tools">다른 AI 더 보기</a><button class="btn" data-cmp-clear>비교 비우기</button></div>';
     }
     html += '<h2>인기 비교 조합</h2><p class="note" style="margin-top:-6px">한 번 누르면 바로 그 조합으로 비교표가 열립니다.</p>' + presetChips();
     main.innerHTML = html;
@@ -922,23 +926,12 @@
       }).join("") + "</div>" +
       '<div class="why"><h2>왜 이 조합일까요?</h2><p>' + whyText(st, picks) + "</p>" +
       (relaxed ? '<p class="note">조건을 모두 만족하는 후보가 없어 일부 조건을 넓혀 골랐습니다. 카드의 요금·한국어 태그를 확인해 주세요.</p>' : "") + "</div>" +
-      '<div class="row"><button class="btn pri" data-share-result>결과 링크 복사</button>' +
-      (navigator.share ? '<button class="btn" data-share-native>공유하기</button>' : "") +
+      '<div class="row">' + (SHARE ? SHARE.control("quiz", null, { cls: "btn pri", label: "결과 공유하기" }) : '<button class="btn pri" data-copy-link>결과 링크 복사</button>') +
       '<a class="btn" href="#/compare?ids=' + ids + '" data-to-compare>이 조합 비교표로 보기</a>' +
       '<button class="btn" id="qAgain">다시 테스트</button></div>' +
       '<p class="note" style="margin-top:14px">결과 링크: ' + esc(share) + "</p></div>";
     syncCmp();
     main.onclick = function (e) {
-      if (e.target.closest("[data-share-result]")) {
-        copyText(share, "결과 링크를 복사했습니다");
-        track("quiz_share", { r: r });
-        return;
-      }
-      if (e.target.closest("[data-share-native]")) {
-        track("quiz_share", { r: r, method: "native" });
-        navigator.share({ title: "나의 AI 3종 세트", text: "1분 AI 조합 테스트 결과", url: share }).catch(function () {});
-        return;
-      }
       if (e.target.closest("[data-to-compare]")) {
         track("quiz_to_compare", { r: r, ids: ids });
         return;
@@ -948,6 +941,25 @@
         viewQuiz({});
       }
     };
+  }
+
+  /* 진단 결과 공유 내용 — 주소(#/quiz?r=...)의 답변으로 3종 세트를 다시 계산해 담습니다. */
+  if (SHARE && SHARE.register) {
+    SHARE.register("quiz", function () {
+      var parts = location.hash.replace(/^#\/?/, "").split("?");
+      if (parts[0] !== "quiz") return null;
+      var r = parseQuery(parts[1]).r;
+      var st = parseR(r);
+      if (!st) return null;
+      var picks = quizResult(st);
+      if (!picks.length) return null;
+      return {
+        title: "나의 AI 3종 세트 — " + JOB_LABEL[st.job] + " 조합 | AI 대백과사전",
+        text: picks.map(function (p) { return p.role + " " + p.t.name; }).join(" · ") +
+          " (" + BUDGET_LABEL[st.budget] + " · " + LANG_LABEL[st.lang] + ")",
+        url: location.href.split("#")[0] + "#/quiz?r=" + r
+      };
+    });
   }
 
   /* ---------- AI 소식·팁 ---------- */
@@ -1013,7 +1025,8 @@
       '<div class="article-body">' + (a.body || []).map(newsBlock).join("") + "</div>" +
       (a.tools && a.tools.length ? '<div class="rel"><h3>이 글에 나온 AI 바로가기</h3><div class="chips">' + a.tools.map(function (n) { return toolLink(n); }).join("") + "</div></div>" : "") +
       artCompareCard(a) +
-      '<div class="row"><button class="btn" data-copy-link>이 글 링크 복사</button><a class="btn" href="#/news">목록으로</a></div>' +
+      '<div class="row">' + (SHARE ? SHARE.control("news", a.id, { label: "이 글 공유" }) : '<button class="btn" data-copy-link>이 글 링크 복사</button>') +
+      '<a class="btn" href="#/news">목록으로</a></div>' +
       "</article>" +
       nextReadBlock(a);
   }
@@ -1094,6 +1107,7 @@
     }
     var preset = e.target.closest("[data-preset]");
     if (preset) track("compare_preset", { label: preset.getAttribute("data-preset") });
+    /* 공유 모듈을 불러오지 못했을 때 쓰는 대체 링크 복사 버튼 */
     if (e.target.closest("[data-copy-link]")) {
       e.preventDefault();
       copyText(location.href, "링크를 복사했습니다");
@@ -1144,13 +1158,6 @@
       refreshSavedLabels();
       toast(on ? "찜한 AI에 담았습니다 (⭐ " + SAVED.count() + ")" : "찜에서 뺐습니다");
       if (redrawList && location.hash.indexOf("#/saved") === 0) redrawList();
-      return;
-    }
-    var share = e.target.closest("[data-share]");
-    if (share) {
-      var url = location.href.split("#")[0] + "#/tool/" + share.getAttribute("data-share");
-      if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { share.textContent = "복사됨"; });
-      else prompt("아래 주소를 복사하세요", url);
       return;
     }
     var jump = e.target.closest("[data-jump]");
