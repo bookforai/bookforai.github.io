@@ -82,9 +82,11 @@
       base() + "#/tool/" + t.id
     );
   }
+  /* 칼럼은 공유할 때 검색·공유용 고정 주소(news/{id}.html)를 씁니다.
+     사이트 안 인터랙티브 뷰(#/news?id=)는 그대로 두고, 공유 링크만 색인되는 정적 페이지로 보냅니다. */
   function newsPayload(a) {
     if (!a) return null;
-    return make(a.title + " | AI 대백과사전", a.summary || "", base() + "#/news?id=" + enc(a.id));
+    return make(a.title + " | AI 대백과사전", a.summary || "", CANON + "news/" + enc(a.id) + ".html");
   }
   function comparePayload(items) {
     items = (items || []).filter(Boolean);

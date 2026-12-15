@@ -68,7 +68,7 @@ for (const a of N) {
   const p = S.newsPayload(a);
   ok(p.title.indexOf(a.title) === 0, `[칼럼 제목] ${a.id} → ${p.title}`);
   ok(p.text === a.summary, `[칼럼 요약] ${a.id}`);
-  ok(p.url === "https://bookforai.github.io/#/news?id=" + encodeURIComponent(a.id), `[칼럼 주소] ${a.id} → ${p.url}`);
+  ok(p.url === "https://bookforai.github.io/news/" + encodeURIComponent(a.id) + ".html", `[칼럼 주소(정적)] ${a.id} → ${p.url}`);
   ok(!/undefined|null/.test(json(p)), `[칼럼 빈 값] ${a.id} → ${json(p)}`);
 }
 
@@ -184,7 +184,7 @@ const tid = T[5].id;
 const fromTool = S.payloadFrom(el({ "data-share-kind": "tool", "data-share-id": String(tid) }));
 ok(fromTool.kind === "tool" && fromTool.p.url.endsWith("#/tool/" + tid), `[연결] 상세 버튼 → ${fromTool.p.url}`);
 const fromNews = S.payloadFrom(el({ "data-share-kind": "news", "data-share-id": String(N[0].id) }));
-ok(fromNews.kind === "news" && fromNews.p.url.includes("#/news?id="), `[연결] 칼럼 버튼 → ${fromNews.p.url}`);
+ok(fromNews.kind === "news" && fromNews.p.url.includes("/news/" + N[0].id + ".html"), `[연결] 칼럼 버튼 → ${fromNews.p.url}`);
 const ids3 = [T[1].id, T[2].id, T[3].id];
 const fromCmp = S.payloadFrom(el({ "data-share-kind": "compare", "data-share-ids": ids3.join(",") }));
 ok(fromCmp.kind === "compare" && fromCmp.p.url.endsWith("#/compare?ids=" + ids3.join(",")), `[연결] 비교 버튼 → ${fromCmp.p.url}`);

@@ -1017,7 +1017,8 @@
   }
   function viewArticle(a) {
     track("news_view", { id: a.id, cat: a.cat });
-    var share = location.href.split("#")[0] + "#/news?id=" + encodeURIComponent(a.id);
+    /* 검색·공유용 고정 주소(정적 페이지). 공유 버튼도 이 주소를 씁니다(assets/share.js). */
+    var staticHref = "news/" + encodeURIComponent(a.id) + ".html";
     main.innerHTML = '<article class="article">' +
       '<div class="news-meta"><span class="tag kr">' + esc(a.cat) + "</span><span>" + esc(fmtDate(a.date)) + "</span>" + (a.minutes ? "<span>· 약 " + a.minutes + "분</span>" : "") + "</div>" +
       "<h1>" + esc(a.title) + "</h1>" +
@@ -1027,6 +1028,7 @@
       artCompareCard(a) +
       '<div class="row">' + (SHARE ? SHARE.control("news", a.id, { label: "이 글 공유" }) : '<button class="btn" data-copy-link>이 글 링크 복사</button>') +
       '<a class="btn" href="#/news">목록으로</a></div>' +
+      '<p class="note">이 글의 고정 주소: <a href="' + staticHref + '" data-static-news="' + esc(a.id) + '">' + esc("news/" + a.id + ".html") + "</a> — 검색·공유에 쓰는 페이지입니다. <a href=\"#/news\">AI 소식·팁 전체 보기</a></p>" +
       "</article>" +
       nextReadBlock(a);
   }

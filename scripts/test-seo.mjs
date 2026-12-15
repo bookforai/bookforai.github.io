@@ -4,7 +4,7 @@
 //  - 구조화 데이터(JSON-LD): WebSite(SearchAction)·CollectionPage(ItemList)·FAQPage
 //  - <h1> 1개, <noscript> 147개 목록, robots.txt, sitemap.xml, rss.xml
 //  - 정적 자산 버전(?v=)과 sw.js 캐시 버전 일치
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 
 const root = new URL("../", import.meta.url);
 const read = (f) => readFileSync(new URL(f, root), "utf8");
@@ -242,7 +242,8 @@ check(`rss.xml 글 ${news.length}건 전부`, () => {
   items.forEach((it, i) => {
     const a = news[i];
     if (field(it, "title") !== a.title) bad.push(`title 불일치: ${field(it, "title")}`);
-    if (!field(it, "link").includes("#/news?id=" + a.id)) bad.push(`link 불일치: ${a.id}`);
+    if (field(it, "link") !== "https://bookforai.github.io/news/" + a.id + ".html") bad.push(`link 불일치: ${a.id} → ${field(it, "link")}`);
+    if (field(it, "guid") !== "https://bookforai.github.io/news/" + a.id + ".html") bad.push(`guid 불일치: ${a.id}`);
     if (!field(it, "guid")) bad.push(`guid 없음: ${a.id}`);
     if (isNaN(Date.parse(field(it, "pubDate")))) bad.push(`pubDate 형식 오류: ${a.id}`);
     if (!field(it, "description")) bad.push(`description 없음: ${a.id}`);
@@ -263,6 +264,150 @@ check("sw.js VERSION 이 ?v= 와 일치", () => {
   const v = (html.match(/\?v=(\d+)/) || [])[1];
   const m = sw.match(/var VERSION = "aiwiki-v(\d+)"/);
   return m && m[1] === v ? true : { ok: false, why: `sw=${m && m[1]} / ?v=${v}` };
+});
+
+/* ---------- 7. 칼럼 정적 페이지(news/{id}.html) ---------- */
+const decodeEnt = (s) => String(s).split("&lt;").join("<").split("&gt;").join(">")
+  .split("&quot;").join(String.fromCharCode(34)).split("&#39;").join(String.fromCharCode(39))
+  .split("&apos;").join(String.fromCharCode(39)).split("&amp;").join("&");
+const canonOf = (a) => "https://bookforai.github.io/news/" + a.id + ".html";
+const pages = new Map();
+
+check(`news/*.html ${news.length}편 데이터와 일치`, () => {
+  const dir = new URL("news/", root);
+  if (!existsSync(dir)) return { ok: false, why: "news 폴더 없음" };
+  const files = readdirSync(dir).filter((f) => /\.html$/i.test(f)).sort();
+  const want = news.map((a) => a.id + ".html").sort();
+  if (JSON.stringify(files) !== JSON.stringify(want)) return { ok: false, why: `파일 [${files.join(", ")}] / 기대 [${want.join(", ")}]` };
+  news.forEach((a) => pages.set(a.id, read("news/" + a.id + ".html")));
+  return true;
+});
+
+check("칼럼 페이지 title·description·canonical·OG·Twitter", () => {
+  const bad = [];
+  news.forEach((a) => {
+    const h = pages.get(a.id) || "";
+    if (!h) { bad.push(a.id + ": 파일 없음"); return; }
+    const canon = canonOf(a);
+    const t = (h.match(/<title>([^<]*)<\/title>/) || [])[1] || "";
+    if (!decodeEnt(t).includes(a.title)) bad.push(a.id + ": title");
+    if (!t.includes("AI 대백과사전")) bad.push(a.id + ": title 브랜드");
+    const d = (h.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
+    if (decodeEnt(d).length < 50) bad.push(a.id + ": description 짧음");
+    if (!h.includes('<link rel="canonical" href="' + canon + '">')) bad.push(a.id + ": canonical");
+    const og = (k) => (h.match(new RegExp('<meta property="og:' + k + '" content="([^"]*)"')) || [])[1] || "";
+    if (og("type") !== "article") bad.push(a.id + ": og:type");
+    if (og("url") !== canon) bad.push(a.id + ": og:url");
+    if (!og("title") || !og("description")) bad.push(a.id + ": og:title/description");
+    if (og("image") !== "https://bookforai.github.io/assets/og-cover.png") bad.push(a.id + ": og:image");
+    const tw = (k) => (h.match(new RegExp('<meta name="twitter:' + k + '" content="([^"]*)"')) || [])[1] || "";
+    if (tw("card") !== "summary_large_image" || !tw("title") || !tw("image")) bad.push(a.id + ": twitter 카드");
+    if (!/index,\s*follow/.test((h.match(/<meta name="robots" content="([^"]*)"/) || [])[1] || "")) bad.push(a.id + ": robots meta");
+  });
+  return bad.length ? { ok: false, why: bad.slice(0, 5).join(" / ") } : true;
+});
+
+check("칼럼 페이지 GA4·애드센스·소유확인 메타", () => {
+  const bad = [];
+  news.forEach((a) => {
+    const h = pages.get(a.id) || "";
+    if (!h) return bad.push(a.id + ": 파일 없음");
+    const ga = (html.match(/googletagmanager\.com\/gtag\/js\?id=([\w-]+)/) || [])[1] || "";
+    if (!ga || !h.includes("googletagmanager.com/gtag/js?id=" + ga)) bad.push(a.id + ": GA4 로더");
+    if (!/gtag\(\s*'config'\s*,\s*'G-SNBJVCD7XH'\s*\)/.test(h)) bad.push(a.id + ": GA4 config");
+    if (!h.includes("pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3098318581184970")) bad.push(a.id + ": 애드센스");
+    if (!h.includes('name="naver-site-verification" content="' + meta("naver-site-verification") + '"')) bad.push(a.id + ": 네이버 소유확인");
+    if (!h.includes('name="google-site-verification"')) bad.push(a.id + ": 구글 소유확인");
+  });
+  return bad.length ? { ok: false, why: bad.slice(0, 5).join(" / ") } : true;
+});
+
+check("칼럼 페이지 JSON-LD Article·BreadcrumbList", () => {
+  const bad = [];
+  news.forEach((a) => {
+    const h = pages.get(a.id) || "";
+    const canon = canonOf(a);
+    let blocks2 = [];
+    try { blocks2 = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])); }
+    catch (e) { return bad.push(a.id + ": JSON-LD 파싱 실패"); }
+    const art = blocks2.find((b) => b["@type"] === "Article");
+    const bc = blocks2.find((b) => b["@type"] === "BreadcrumbList");
+    if (!art) bad.push(a.id + ": Article 없음");
+    else {
+      if (art.headline !== a.title) bad.push(a.id + ": headline");
+      if (art.articleSection !== a.cat) bad.push(a.id + ": articleSection");
+      if (!String(art.datePublished || "").startsWith(a.date)) bad.push(a.id + ": datePublished");
+      if (!art.publisher || !art.publisher.logo) bad.push(a.id + ": publisher/logo");
+      if (art.mainEntityOfPage && String(art.mainEntityOfPage["@id"] || "") !== canon) bad.push(a.id + ": mainEntityOfPage");
+    }
+    if (!bc) bad.push(a.id + ": BreadcrumbList 없음");
+    else {
+      const items = bc.itemListElement || [];
+      if (items.length < 3) bad.push(a.id + ": breadcrumb 항목 " + items.length);
+      const last = items[items.length - 1] || {};
+      if (last.item !== canon) bad.push(a.id + ": breadcrumb 마지막 URL");
+      if (!items.some((x) => x.item === "https://bookforai.github.io/")) bad.push(a.id + ": breadcrumb 홈");
+    }
+  });
+  return bad.length ? { ok: false, why: bad.slice(0, 5).join(" / ") } : true;
+});
+
+check("칼럼 페이지 본문·AI 카드·비교표·다른 글 링크", () => {
+  const bad = [];
+  const toolIdx = new Map(T.map((t) => [t.name, t]));
+  news.forEach((a) => {
+    const h = pages.get(a.id) || "";
+    if (!h) return bad.push(a.id + ": 파일 없음");
+    const plain = decodeEnt(h).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
+    const h1s = (h.match(/<h1[\s>]/g) || []).length;
+    if (h1s !== 1) bad.push(a.id + ": h1 " + h1s + "개");
+    (a.body || []).forEach((b) => {
+      if (b.type === "ul") (b.items || []).forEach((x) => { if (!plain.includes(x.replace(/\s+/g, " "))) bad.push(a.id + ": 목록 항목 누락"); });
+      else if (b.text && !plain.includes(String(b.text).replace(/\s+/g, " "))) bad.push(a.id + ": 본문 누락(" + b.type + ")");
+    });
+    const related = (a.tools || []).map((n) => toolIdx.get(n)).filter(Boolean);
+    related.forEach((t) => { if (!h.includes('../#/tool/' + t.id)) bad.push(a.id + ": AI 카드 " + t.name); });
+    if (related.length >= 2) {
+      const ids = related.slice(0, 3).map((t) => t.id).join(",");
+      if (!h.includes('../#/compare?ids=' + ids)) bad.push(a.id + ": 비교표 링크(" + ids + ")");
+      if (!h.includes("<table")) bad.push(a.id + ": 비교표");
+    }
+    if (!h.includes('href="../#/news"')) bad.push(a.id + ": 목록 링크");
+    if (!h.includes('href="../"')) bad.push(a.id + ": 홈 링크");
+    const others = news.filter((x) => x.id !== a.id);
+    if (others.length && !others.some((x) => h.includes('href="' + x.id + '.html"'))) bad.push(a.id + ": 다른 글 링크");
+    if (!h.includes('../assets/styles.css?v=' + (html.match(/\?v=(\d+)/) || [])[1])) bad.push(a.id + ": 정적 자산 버전");
+    if (/undefined|\[object Object\]/.test(h)) bad.push(a.id + ": 빈 값");
+  });
+  return bad.length ? { ok: false, why: bad.slice(0, 5).join(" / ") } : true;
+});
+
+check(`sitemap.xml URL ${news.length + 2}개(홈·privacy·칼럼)`, () => {
+  const locs = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
+  const want = ["https://bookforai.github.io/", "https://bookforai.github.io/privacy.html"].concat(news.map(canonOf));
+  if (locs.length !== want.length) return { ok: false, why: `${locs.length}개 (기대 ${want.length}개)` };
+  const missing = want.filter((u) => !locs.includes(u));
+  if (missing.length) return { ok: false, why: "빠짐: " + missing.join(", ") };
+  const bad = [];
+  news.forEach((a) => {
+    const re = new RegExp("<loc>" + canonOf(a).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "</loc>\\s*<lastmod>(\\d{4}-\\d{2}-\\d{2})</lastmod>");
+    const m = sitemap.match(re);
+    if (!m) bad.push(a.id + ": lastmod 없음");
+    else if (m[1] !== a.date) bad.push(a.id + ": lastmod " + m[1]);
+  });
+  return bad.length ? { ok: false, why: bad.slice(0, 5).join(" / ") } : true;
+});
+
+check("rss.xml 칼럼 주소가 정적 URL", () => {
+  const items = [...rss.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1]);
+  const bad = [];
+  news.forEach((a) => {
+    const it = items.find((x) => decodeEnt(field(x, "title")) === a.title);
+    if (!it) return bad.push(a.id + ": item 없음");
+    if (field(it, "link") !== canonOf(a)) bad.push(a.id + ": link");
+    if (field(it, "guid") !== canonOf(a)) bad.push(a.id + ": guid");
+  });
+  return bad.length ? { ok: false, why: bad.slice(0, 5).join(" / ") } : true;
 });
 
 /* ---------- 결과 ---------- */

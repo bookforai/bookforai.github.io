@@ -11,6 +11,7 @@
 - **AI 나란히 비교**: 카드의 `+ 비교` 버튼으로 2~3개를 담으면 하단 비교 바가 뜨고, `#/compare`에서 분류·요금·한국어·난이도·추천 상황·핵심 특징·공식 링크를 한 표로 비교. 인기 조합 프리셋 4개 제공
 - **1분 AI 조합 진단**: `#/quiz`에서 4문항(하는 일·예산·한국어·경험)에 답하면 메인 추천·작업 보조·무료 대안 3종 세트와 이유를 제시. `#/quiz?r=job-budget-lang-exp` 주소로 결과가 공유됩니다(예: `#/quiz?r=work-free-ko-new`)
 - **AI 소식·팁 칼럼**: `#/news` 목록과 `#/news?id=...` 본문. `data/news.json`만 고치면 새 글을 추가할 수 있습니다
+- **칼럼 개별 정적 페이지**: 글마다 `news/{id}.html`을 자동 생성합니다(제목·설명·canonical·OG·Twitter 카드·GA4·애드센스·JSON-LD `Article`/`BreadcrumbList`·본문 전체·AI 카드·비교표·다른 글 링크). 검색엔진이 글 하나씩 색인하고, 공유 링크도 이 고정 주소로 나갑니다. `sitemap.xml`(홈·privacy·칼럼 6편)과 `rss.xml`의 `<link>`/`<guid>`도 같은 주소로 함께 갱신됩니다
 - **상세 화면 강화**: 모든 AI 상세 창에 ① 분류·기능에 맞는 '바로 따라 해볼 첫 질문 3개'(문장마다 복사 버튼·토스트·`prompt_copy` 이벤트) ② 같은 일의 다음 단계로 이어 쓰는 '같이 쓰면 좋은 짝꿍 AI' 2~3개 ③ 같은 분류의 '비슷한 무료·대체 AI' 2~3개를 카드로 연결해 상세→상세 탐색이 이어집니다 (`assets/engage.js`)
 - **칼럼 끝 연쇄 추천**: 글 본문 맨 아래에 '이 글 속 AI 나란히 비교하기' 카드(`#/compare?ids=...`로 바로 이동)와 다음 읽을 칼럼 2편(제목·요약·읽는 시간) 카드
 - **⭐ 찜한 AI 저장함**: 카드·상세의 ☆ 토글을 `localStorage`(`aiwiki:saved`)에 저장하고, 전체 목록의 `⭐ 찜한 AI만 보기 (N)` 칩·상단 메뉴 배지·홈 링크에 개수가 표시됩니다. 0개일 때는 안내 문구와 전체 목록 링크를 보여 줍니다
@@ -33,12 +34,14 @@ data/needs.csv           니즈별 추천표
 data/sets.csv            유형별 기본 세트
 data/news.json           AI 소식·팁 칼럼 원본 (새 글은 여기에)
 data/data.js             사이트가 읽는 데이터 (CSV·news.json에서 자동 생성)
-scripts/build-data.mjs   CSV + news.json → data.js, rss.xml 생성
+scripts/build-data.mjs   CSV + news.json → data.js, rss.xml, sitemap.xml, news/{id}.html 생성
 scripts/test-search.mjs  검색 엔진 자동 테스트 (node scripts/test-search.mjs)
 scripts/test-engage.mjs  첫 질문·짝꿍 AI·찜 저장·칼럼 비교표 자동 테스트 (node scripts/test-engage.mjs)
 scripts/test-share.mjs   공유 기능 자동 테스트 — 공유 내용·SNS 링크·복사·패널 동작·GA4 이벤트 (node scripts/test-share.mjs)
 scripts/test-seo.mjs     SEO 점검 자동 테스트 — 메타·JSON-LD·robots·sitemap·rss·버전 (node scripts/test-seo.mjs)
 rss.xml                  AI 소식·팁 RSS 피드 (news.json에서 자동 생성, 손으로 고치지 않음)
+sitemap.xml              검색엔진용 주소 목록 (홈·privacy.html·칼럼 정적 페이지, 자동 생성)
+news/{id}.html           칼럼 개별 정적 페이지 (자동 생성, 손으로 고치지 않음. 글을 지우면 다음 빌드에서 함께 정리됨)
 sw.js, manifest.webmanifest  오프라인·앱 설치용
 netlify.toml, vercel.json    호스팅 설정
 ```
@@ -96,11 +99,12 @@ Cloudflare Pages는 Build command에 `node scripts/build-data.mjs`, Output direc
    }
    ```
 2. `tools`에 넣은 이름은 `data/tools.csv`의 `서비스명`과 같아야 본문 아래 '바로가기' 버튼이 생깁니다.
-3. `node scripts/build-data.mjs`를 실행하고 `sw.js`의 `VERSION`을 올린 뒤 커밋·푸시합니다. 이때 `rss.xml`도 함께 다시 만들어집니다.
+3. `node scripts/build-data.mjs`를 실행하고 `sw.js`의 `VERSION`을 올린 뒤 커밋·푸시합니다. 이때 `news/{id}.html` 정적 페이지·`rss.xml`·`sitemap.xml`도 함께 다시 만들어집니다(사라진 글의 옛 페이지는 자동 정리). `npm test`로 `scripts/test-seo.mjs`의 칼럼 페이지 검사까지 통과하는지 확인하세요.
 
 ## 검색엔진 최적화(SEO) 메모
 - `index.html`의 title·description·Open Graph 문구는 핵심 검색어(AI 대백과사전, AI 백과사전, AI 사이트 추천, 무료 AI)를 자연스럽게 담고 있습니다. description은 검색 결과에서 잘리지 않도록 90자 안쪽으로 유지하세요. 화면 이동 시 제목을 바꾸는 코드는 `assets/app.js`의 `route()`에 있습니다.
 - 구조화 데이터는 `WebSite`(사이트 정보 + `SearchAction`), `CollectionPage`+`ItemList`(148개 목록), `FAQPage`(하단 자주 묻는 질문) 세 가지이며, 화면에 보이는 문장과 같아야 합니다. `?q=검색어` 주소는 전체 목록 검색으로 이어집니다.
+- 칼럼 정적 페이지: `news/{id}.html`은 `data/news.json`에서 자동 생성되며, 칼럼 하나가 검색 결과에서 독립된 문서로 잡히도록 `Article`·`BreadcrumbList` 구조화 데이터와 고유 canonical을 넣습니다. 사이트 안의 `#/news?id=...` 화면은 그대로 두고, **공유 버튼은 정적 주소**를 씁니다.
 - RSS 피드: `rss.xml`은 `data/news.json`에서 자동 생성되며 `index.html` head의 `<link rel="alternate" type="application/rss+xml">`로 알립니다. 네이버 서치어드바이저·구글 서치콘솔의 RSS 제출에 이 주소를 쓰세요.
 - 공유용 대표 이미지는 `assets/og-cover.png`(1200×630)입니다. 문구를 바꿀 때 이미지도 함께 바꾸면 좋습니다.
 - 검색엔진 등록: Google Search Console·네이버 서치어드바이저에 `https://bookforai.github.io/` 등록, `sitemap.xml`·`rss.xml` 제출, robots.txt 확인(`Yeti`·`*` 모두 허용).
