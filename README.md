@@ -30,9 +30,11 @@ data/needs.csv           니즈별 추천표
 data/sets.csv            유형별 기본 세트
 data/news.json           AI 소식·팁 칼럼 원본 (새 글은 여기에)
 data/data.js             사이트가 읽는 데이터 (CSV·news.json에서 자동 생성)
-scripts/build-data.mjs   CSV + news.json → data.js 변환
+scripts/build-data.mjs   CSV + news.json → data.js, rss.xml 생성
 scripts/test-search.mjs  검색 엔진 자동 테스트 (node scripts/test-search.mjs)
 scripts/test-engage.mjs  첫 질문·짝꿍 AI·찜 저장·칼럼 비교표 자동 테스트 (node scripts/test-engage.mjs)
+scripts/test-seo.mjs     SEO 점검 자동 테스트 — 메타·JSON-LD·robots·sitemap·rss·버전 (node scripts/test-seo.mjs)
+rss.xml                  AI 소식·팁 RSS 피드 (news.json에서 자동 생성, 손으로 고치지 않음)
 sw.js, manifest.webmanifest  오프라인·앱 설치용
 netlify.toml, vercel.json    호스팅 설정
 ```
@@ -90,13 +92,15 @@ Cloudflare Pages는 Build command에 `node scripts/build-data.mjs`, Output direc
    }
    ```
 2. `tools`에 넣은 이름은 `data/tools.csv`의 `서비스명`과 같아야 본문 아래 '바로가기' 버튼이 생깁니다.
-3. `node scripts/build-data.mjs`를 실행하고 `sw.js`의 `VERSION`을 올린 뒤 커밋·푸시합니다.
+3. `node scripts/build-data.mjs`를 실행하고 `sw.js`의 `VERSION`을 올린 뒤 커밋·푸시합니다. 이때 `rss.xml`도 함께 다시 만들어집니다.
 
 ## 검색엔진 최적화(SEO) 메모
-- `index.html`의 title·description·Open Graph 문구는 핵심 검색어(AI 대백과사전, AI 사이트 추천, 무료 AI 모음, 목적별 AI 툴)를 자연스럽게 담고 있습니다. 화면 이동 시 제목을 바꾸는 코드는 `assets/app.js`의 `route()`에 있습니다.
-- 구조화 데이터는 `WebSite`(사이트 정보), `CollectionPage`+`ItemList`(147개 목록), `FAQPage`(하단 자주 묻는 질문) 세 가지이며, 화면에 보이는 문장과 같아야 합니다.
+- `index.html`의 title·description·Open Graph 문구는 핵심 검색어(AI 대백과사전, AI 백과사전, AI 사이트 추천, 무료 AI)를 자연스럽게 담고 있습니다. description은 검색 결과에서 잘리지 않도록 90자 안쪽으로 유지하세요. 화면 이동 시 제목을 바꾸는 코드는 `assets/app.js`의 `route()`에 있습니다.
+- 구조화 데이터는 `WebSite`(사이트 정보 + `SearchAction`), `CollectionPage`+`ItemList`(147개 목록), `FAQPage`(하단 자주 묻는 질문) 세 가지이며, 화면에 보이는 문장과 같아야 합니다. `?q=검색어` 주소는 전체 목록 검색으로 이어집니다.
+- RSS 피드: `rss.xml`은 `data/news.json`에서 자동 생성되며 `index.html` head의 `<link rel="alternate" type="application/rss+xml">`로 알립니다. 네이버 서치어드바이저·구글 서치콘솔의 RSS 제출에 이 주소를 쓰세요.
 - 공유용 대표 이미지는 `assets/og-cover.png`(1200×630)입니다. 문구를 바꿀 때 이미지도 함께 바꾸면 좋습니다.
-- 검색엔진 등록: Google Search Console·네이버 서치어드바이저에 `https://bookforai.github.io/` 등록, `sitemap.xml` 제출, robots.txt 확인.
+- 검색엔진 등록: Google Search Console·네이버 서치어드바이저에 `https://bookforai.github.io/` 등록, `sitemap.xml`·`rss.xml` 제출, robots.txt 확인(`Yeti`·`*` 모두 허용).
+- 커밋 전 `npm test`로 검색·찜 기능과 SEO 점검(`scripts/test-seo.mjs`)을 한 번에 확인하세요.
 
 ## 노션과 함께 쓰기
 노션 데이터베이스를 원본으로 쓰고 싶다면, 노션 데이터베이스 → `...` → 내보내기 → CSV로 받은 뒤

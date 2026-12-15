@@ -1195,6 +1195,14 @@
   applyTheme();
   document.getElementById("updated").textContent = D.updated || "";
 
+  // 검색엔진 사이트링크 검색창·외부 링크가 넘겨준 ?q= 검색어를 전체 목록 검색으로 연결합니다.
+  // (구조화 데이터 SearchAction 의 urlTemplate 과 짝을 이룹니다.)
+  if (!location.hash) {
+    var q0 = "";
+    try { q0 = (new URLSearchParams(location.search).get("q") || "").trim(); } catch (e) { q0 = ""; }
+    if (q0) history.replaceState(null, "", "#/tools?q=" + encodeURIComponent(q0));
+  }
+
   window.addEventListener("hashchange", route);
   route();
 

@@ -53,4 +53,51 @@ news = news
 const updated = new Date().toISOString().slice(0, 10);
 writeFileSync(new URL("../data/data.js", import.meta.url),
   "/* 자동 생성 파일: scripts/build-data.mjs 로 다시 만드세요. */\nwindow.AI_DATA = " + JSON.stringify({ updated, tools, needs, sets, news }, null, 1) + ";\n");
+
+// ---------- RSS 피드(rss.xml) 생성 ----------
+// 네이버 서치어드바이저와 구글 모두 rss.xml 이 있으면 콘텐츠 수집·최신화 신호가 좋아집니다.
+// data/news.json 을 고치고 이 스크립트를 실행하면 rss.xml 도 함께 갱신됩니다.
+const SITE = "https://bookforai.github.io/";
+const FEED_TITLE = "AI 대백과사전 소식·팁";
+const FEED_DESC = "AI 대백과사전이 정리한 AI 서비스 소식과 실전 활용 팁. 새 글을 이 피드로 받아 보세요.";
+const xmlEsc = (s) => String(s == null ? "" : s)
+  .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+  .replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+const rfc822 = (date) => {
+  const d = /^\d{4}-\d{2}-\d{2}$/.test(String(date || ""))
+    ? new Date(String(date) + "T09:00:00+09:00")   // 한국 시간 오전 9시 발행으로 표기
+    : new Date(updated + "T09:00:00+09:00");
+  return d.toUTCString();
+};
+const feedItems = news.map((a) => {
+  const url = SITE + "#/news?id=" + encodeURIComponent(a.id);
+  return [
+    "    <item>",
+    "      <title>" + xmlEsc(a.title) + "</title>",
+    "      <link>" + xmlEsc(url) + "</link>",
+    '      <guid isPermaLink="false">' + xmlEsc(url) + "</guid>",
+    "      <pubDate>" + rfc822(a.date) + "</pubDate>",
+    "      <category>" + xmlEsc(a.cat) + "</category>",
+    "      <description>" + xmlEsc(a.summary) + "</description>",
+    "    </item>"
+  ].join("\n");
+}).join("\n");
+const rss = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+  "  <channel>",
+  "    <title>" + xmlEsc(FEED_TITLE) + "</title>",
+  "    <link>" + SITE + "</link>",
+  "    <description>" + xmlEsc(FEED_DESC) + "</description>",
+  "    <language>ko-KR</language>",
+  "    <lastBuildDate>" + rfc822(news[0] && news[0].date) + "</lastBuildDate>",
+  '    <atom:link href="' + SITE + 'rss.xml" rel="self" type="application/rss+xml" />',
+  feedItems,
+  "  </channel>",
+  "</rss>",
+  ""
+].join("\n");
+writeFileSync(new URL("../rss.xml", import.meta.url), rss);
+
 console.log(`완료: AI ${tools.length}개, 니즈 ${needs.length}개, 세트 ${sets.length}개, 칼럼 ${news.length}편 (기준일 ${updated})`);
+console.log(`rss.xml 생성: ${news.length}건`);
