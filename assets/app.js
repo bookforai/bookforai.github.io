@@ -31,6 +31,9 @@
       if (TARGETS.indexOf(g) < 0) TARGETS.push(g);
     });
   });
+  /* 스마트 검색 엔진(assets/search.js): 부분어·음차·유의어·관련도 점수 */
+  var SEARCH = window.AI_SEARCH || null;
+  if (SEARCH) SEARCH.prepare(T);
 
   /* ---------- 유틸 ---------- */
   function esc(s) {
@@ -226,7 +229,8 @@
     main.innerHTML =
       '<section class="hero"><h1>하고 싶은 일로 찾는 AI 대백과사전</h1>' +
       '<p class="lead">공개된 AI 서비스 ' + T.length + "개를 " + CAT_ORDER.length + "개 분류로 정리했습니다. 이름이나 하고 싶은 일을 검색하거나, 몇 가지 질문에 답하고 추천을 받아 보세요.</p>" +
-      '<form class="search" id="homeSearch" role="search"><input id="homeQ" type="search" placeholder="예: 회의록, 영상 자막, 논문, PPT, ChatGPT" aria-label="AI 검색"><button class="btn pri" type="submit">검색</button></form>' +
+      '<form class="search" id="homeSearch" role="search"><input id="homeQ" type="search" placeholder="예: 챗지피티, 누끼, 피피티, 회의록처럼 편한 말로" aria-label="AI 검색"><button class="btn pri" type="submit">검색</button></form>' +
+      '<p class="note home-search-tip">‘지피티’, ‘누끼’, ‘공짜 그림’, ‘회의 받아쓰기’처럼 일상어로 찾아도 됩니다. 띄어쓰기와 대소문자는 상관없어요.</p>' +
       '<div class="row"><a class="btn" href="#/finder">질문에 답하고 추천받기</a><a class="btn pri" href="#/quiz">1분 AI 조합 테스트</a><a class="btn" href="#/compare">AI 나란히 비교</a><a class="btn" href="#/guide">니즈별 가이드 보기</a></div>' +
       '<div class="stats"><div class="stat"><b>' + T.length + '</b><span>등록된 AI</span></div><div class="stat"><b>' + CAT_ORDER.length + '</b><span>분류</span></div>' +
       '<div class="stat"><b>' + free + '</b><span>무료로 시작 가능</span></div><div class="stat"><b>' + kr + '</b><span>국내 서비스</span></div>' +
@@ -267,14 +271,7 @@
     });
     return o;
   }
-  function matchTool(t, st) {
-    if (st.q) {
-      var hay = norm([t.name, t.cat, t.feat, t.when, t.maker, t.target.join(" ")].join(" "));
-      var words = st.q.split(/\s+/).filter(Boolean);
-      for (var i = 0; i < words.length; i++) {
-        if (hay.indexOf(norm(words[i])) < 0) return false;
-      }
-    }
+  function matchFilters(t, st) {
     for (var j = 0; j < FILTERS.length; j++) {
       var f = FILTERS[j];
       var sel = st[f.key];
@@ -294,9 +291,10 @@
       "<h1>" + (savedOnly ? "찜 목록" : "전체 AI 목록") + "</h1>" +
       '<p class="lead">' + (savedOnly ? "별표를 누른 AI가 이 브라우저에 저장됩니다." : "왼쪽 조건을 고르면 바로 걸러집니다. 카드를 누르면 자세한 정보가 나옵니다.") + "</p>" +
       '<div class="layout"><aside class="side" id="side" aria-label="필터"></aside><section>' +
-      '<div class="toolbar"><input id="q" type="search" placeholder="이름, 기능, 하고 싶은 일로 검색" value="' + esc(st.q) + '" aria-label="검색">' +
-      '<select id="sort" aria-label="정렬"><option value="default">분류순</option><option value="name">이름순</option><option value="free">무료 우선</option><option value="easy">쉬운 순</option><option value="recent">최근 등록순</option></select>' +
+      '<div class="toolbar"><input id="q" type="search" placeholder="이름·기능·편한 말로 검색 (예: 챗지피티, 누끼, 피피티, 회의록)" value="' + esc(st.q) + '" aria-label="검색">' +
+      '<select id="sort" aria-label="정렬"><option value="default">관련도·분류순</option><option value="name">이름순</option><option value="free">무료 우선</option><option value="easy">쉬운 순</option><option value="recent">최근 등록순</option></select>' +
       '<button class="btn filter-toggle" id="ft">필터</button><button class="btn" id="reset">초기화</button></div>' +
+      '<div class="search-hint" id="sHint" hidden></div>' +
       '<div class="count" id="count"></div><div class="grid" id="list"></div></section></div>';
     document.getElementById("sort").value = st.sort;
     var base = savedOnly ? T.filter(function (t) { return saved.indexOf(t.id) >= 0; }) : T;
@@ -314,17 +312,53 @@
         }).join("");
       }).join("");
     }
+    function popChips() {
+      var kw = SEARCH ? SEARCH.popular : [];
+      return '<div class="chips kw-chips">' + kw.map(function (k) {
+        return '<button class="chip" data-kw="' + esc(k) + '">' + esc(k) + "</button>";
+      }).join("") + "</div>";
+    }
+    function drawHint(search) {
+      var box = document.getElementById("sHint");
+      if (!box) return;
+      var html = "";
+      if (search) {
+        var parts = [];
+        search.tokens.forEach(function (tok) {
+          var h = search.hints[tok];
+          if (!h) return;
+          var terms = Object.keys(h).sort(function (a, b) { return h[b] - h[a]; }).slice(0, 3);
+          if (terms.length) parts.push("<b>" + esc(tok) + "</b> → " + terms.map(esc).join(" · "));
+        });
+        if (parts.length) html += '<p class="search-syn">이렇게도 찾았어요 — ' + parts.join(" &nbsp;|&nbsp; ") + "</p>";
+        if (search.relaxed) html += '<p class="search-syn">‘' + esc(search.tokens.join(" ")) + "’와 정확히 맞는 AI가 없어, 일부만 맞는 결과도 함께 보여 드립니다.</p>";
+        if (!search.count) html += '<p class="search-syn">찾는 AI가 없습니다. 이런 말로 다시 찾아보세요.</p>' + popChips();
+      }
+      box.innerHTML = html;
+      box.hidden = !html;
+    }
     function draw() {
-      var list = base.filter(function (t) { return matchTool(t, st); });
+      var search = st.q && SEARCH ? SEARCH.scoreMap(base, st.q) : null;
+      var rank = search ? search.map : null;
+      var list = base.filter(function (t) {
+        if (rank && !rank[t.id]) return false;
+        return matchFilters(t, st);
+      });
       var lv = { "입문": 0, "중급": 1, "고급": 2 };
       var pr = { "무료": 0, "부분무료": 1, "유료": 2 };
-      if (st.sort === "name") list.sort(function (a, b) { return a.name.localeCompare(b.name, "ko"); });
-      if (st.sort === "free") list.sort(function (a, b) { return pr[a.price] - pr[b.price] || a.id - b.id; });
-      if (st.sort === "easy") list.sort(function (a, b) { return lv[a.level] - lv[b.level] || a.id - b.id; });
-      if (st.sort === "recent") list.sort(function (a, b) { return b.added.localeCompare(a.added) || b.id - a.id; });
-      document.getElementById("count").textContent = list.length + "개 / 전체 " + base.length + "개";
+      if (rank && st.sort === "default") {
+        list.sort(function (a, b) {
+          var x = rank[a.id], y = rank[b.id];
+          return (y.matched - x.matched) || (y.score - x.score) || (a.id - b.id);
+        });
+      } else if (st.sort === "name") list.sort(function (a, b) { return a.name.localeCompare(b.name, "ko"); });
+      else if (st.sort === "free") list.sort(function (a, b) { return pr[a.price] - pr[b.price] || a.id - b.id; });
+      else if (st.sort === "easy") list.sort(function (a, b) { return lv[a.level] - lv[b.level] || a.id - b.id; });
+      else if (st.sort === "recent") list.sort(function (a, b) { return b.added.localeCompare(a.added) || b.id - a.id; });
+      document.getElementById("count").textContent = list.length + "개 / 전체 " + base.length + "개" + (rank && st.sort === "default" ? " · 관련도 높은 순" : "");
+      drawHint(search);
       document.getElementById("list").innerHTML = list.length ? list.map(function (t) { return card(t); }).join("") :
-        '<div class="empty">' + (savedOnly && !base.length ? "아직 찜한 AI가 없습니다. 카드의 ☆를 눌러 보세요." : "조건에 맞는 AI가 없습니다. 조건을 줄여 보세요.") + "</div>";
+        '<div class="empty">' + (savedOnly && !base.length ? "아직 찜한 AI가 없습니다. 카드의 ☆를 눌러 보세요." : (search ? "조건에 맞는 AI가 없습니다. 다른 말로 검색하거나 조건을 줄여 보세요." : "조건에 맞는 AI가 없습니다. 조건을 줄여 보세요.")) + "</div>";
       var qs = [];
       if (st.q) qs.push("q=" + encodeURIComponent(st.q));
       if (st.sort !== "default") qs.push("sort=" + st.sort);
@@ -336,6 +370,19 @@
     }
     drawSide();
     draw();
+    function bindKw(el) {
+      if (!el) return;
+      el.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-kw]");
+        if (!b) return;
+        st.q = b.getAttribute("data-kw");
+        var qEl = document.getElementById("q");
+        if (qEl) qEl.value = st.q;
+        draw();
+      });
+    }
+    bindKw(document.getElementById("sHint"));
+    bindKw(document.getElementById("list"));
     document.getElementById("side").addEventListener("change", function (e) {
       var k = e.target.getAttribute("data-f");
       if (!k) return;
@@ -404,6 +451,7 @@
     });
     function render() {
       main.innerHTML = '<h1>AI 추천받기</h1><p class="lead">세 가지 질문에 답하면 알맞은 AI를 순서대로 보여 드립니다.</p>' +
+        '<form class="search finder-search" id="finderSearch" role="search"><input id="finderQ" type="search" placeholder="질문 대신 편한 말로 바로 검색 (예: 누끼, 피피티, 자소서)" aria-label="AI 검색"><button class="btn" type="submit">검색</button></form>' +
         '<div class="step"><div class="step-n">질문 1</div><h3>어떤 분이신가요?</h3><div class="chips">' +
         TARGETS.map(function (g) {
           return '<button class="chip' + (st.who === g ? " on" : "") + '" data-who="' + esc(g) + '">' + esc(g) + "</button>";
@@ -420,6 +468,14 @@
         '<button class="chip' + (st.ko ? " on" : "") + '" data-opt="ko">한국어 지원</button>' +
         '<button class="chip' + (st.easy ? " on" : "") + '" data-opt="easy">입문자용</button></div></div>' +
         '<div id="result"></div>';
+      var fs = document.getElementById("finderSearch");
+      if (fs) {
+        fs.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var v = document.getElementById("finderQ").value.trim();
+          if (v) location.hash = "#/tools?q=" + encodeURIComponent(v);
+        });
+      }
       drawResult();
     }
     function ok(t) {

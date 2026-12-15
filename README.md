@@ -7,6 +7,7 @@
 - 홈: 검색, 자주 찾는 일, 16개 분류 카드, 유형별 기본 세트, 최신 AI 소식·팁 미리보기
 - AI 추천받기: "어떤 분인가요 → 무엇을 하고 싶나요 → 조건(무료·한국어·입문)" 3단계 질문으로 1순위·대안·무료 대안 추천
 - 전체 목록: 분류·요금·한국어·난이도·국내/해외·추천 대상 필터, 정렬, 검색(필터 상태가 주소에 남아 공유 가능)
+- **똑똑한 검색**: 띄어쓰기·대소문자를 무시한 부분 단어 검색, `지피티`↔ChatGPT 같은 한글 음차·별칭, `누끼`·`피피티`·`쇼츠`·`공짜 그림` 같은 유의어 확장, 서비스명→분류→기능→유의어 순의 관련도 정렬, 결과 위 유의어 안내와 결과가 없을 때 인기 키워드 칩 (`assets/search.js`, `scripts/test-search.mjs`로 검증)
 - **AI 나란히 비교**: 카드의 `+ 비교` 버튼으로 2~3개를 담으면 하단 비교 바가 뜨고, `#/compare`에서 분류·요금·한국어·난이도·추천 상황·핵심 특징·공식 링크를 한 표로 비교. 인기 조합 프리셋 4개 제공
 - **1분 AI 조합 진단**: `#/quiz`에서 4문항(하는 일·예산·한국어·경험)에 답하면 메인 추천·작업 보조·무료 대안 3종 세트와 이유를 제시. `#/quiz?r=job-budget-lang-exp` 주소로 결과가 공유됩니다(예: `#/quiz?r=work-free-ko-new`)
 - **AI 소식·팁 칼럼**: `#/news` 목록과 `#/news?id=...` 본문. `data/news.json`만 고치면 새 글을 추가할 수 있습니다
@@ -18,13 +19,15 @@
 ```
 index.html               화면 뼈대
 assets/styles.css        디자인
-assets/app.js            검색·필터·추천 기능
+assets/app.js            화면·필터·추천 기능
+assets/search.js         스마트 검색 엔진(부분어·음차·유의어·관련도 점수)
 data/tools.csv           AI 목록 (여기를 고치면 됩니다)
 data/needs.csv           니즈별 추천표
 data/sets.csv            유형별 기본 세트
 data/news.json           AI 소식·팁 칼럼 원본 (새 글은 여기에)
 data/data.js             사이트가 읽는 데이터 (CSV·news.json에서 자동 생성)
 scripts/build-data.mjs   CSV + news.json → data.js 변환
+scripts/test-search.mjs  검색 엔진 자동 테스트 (node scripts/test-search.mjs)
 sw.js, manifest.webmanifest  오프라인·앱 설치용
 netlify.toml, vercel.json    호스팅 설정
 ```
