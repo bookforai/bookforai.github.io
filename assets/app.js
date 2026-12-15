@@ -248,7 +248,7 @@
     if (location.hash.indexOf("#/tool/") === 0) {
       history.replaceState(null, "", toolReturnHash);
       var back = toolReturnHash.replace(/^#\/?/, "").split("?")[0] || "home";
-      document.title = TITLES[back] ? TITLES[back] + " | AI 대백과사전" : HOME_TITLE;
+      document.title = TITLES[back] ? TITLES[back] + " | AI 대백과사전" : HOME_TITLE_;
     }
     if (lastFocus) lastFocus.focus();
   }
@@ -1035,7 +1035,6 @@
       currentTool = null;
     }
     var titles = TITLES;
-    var HOME_TITLE = HOME_TITLE_;
     var pageTitle = "";
     if (page === "tools") viewTools(params, false);
     else if (page === "saved") viewTools(params, true);
@@ -1055,7 +1054,7 @@
       page = "home";
       viewHome();
     }
-    document.title = pageTitle ? pageTitle + " | AI 대백과사전" : (titles[page] ? titles[page] + " | AI 대백과사전" : HOME_TITLE);
+    document.title = pageTitle ? pageTitle + " | AI 대백과사전" : (titles[page] ? titles[page] + " | AI 대백과사전" : HOME_TITLE_);
     document.querySelectorAll("[data-nav]").forEach(function (a) {
       a.classList.toggle("on", a.getAttribute("data-nav") === page);
     });
