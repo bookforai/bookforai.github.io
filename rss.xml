@@ -5,8 +5,16 @@
     <link>https://bookforai.github.io/</link>
     <description>AI 대백과사전이 정리한 AI 서비스 소식과 실전 활용 팁. 새 글을 이 피드로 받아 보세요.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://bookforai.github.io/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>제미나이 에이전트, 한국에 무료로 왔다 — 아침 브리핑부터 맥 화면 조작까지</title>
+      <link>https://bookforai.github.io/news/gemini-agent-free-korea.html</link>
+      <guid isPermaLink="true">https://bookforai.github.io/news/gemini-agent-free-korea.html</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <category>AI 소식</category>
+      <description>12월 14일 구글이 개인용 &apos;제미나이 에이전트&apos;를 미국·한국·캐나다·호주에 무료로 풀었습니다. 비영어권에서는 한국이 유일한 첫 출시국입니다. 다음 날에는 맥용 제미나이 앱의 &apos;컴퓨터 사용&apos;까지 구독 없이 열렸습니다. 한국에서 되는 기능과 빠진 기능, 지금 켜는 법을 정리했습니다.</description>
+    </item>
     <item>
       <title>AI가 내 이메일로 대신 답장한다 — 챗GPT &apos;닷츠&apos; 메일 활용법</title>
       <link>https://bookforai.github.io/news/chatgpt-dots-email.html</link>
