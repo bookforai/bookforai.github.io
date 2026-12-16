@@ -305,6 +305,79 @@ a.news-card{color:var(--fg);gap:8px}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#111827;color:#fff;padding:9px 16px;border-radius:99px;font-size:13px;z-index:80;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .toast[hidden]{display:none}
 [data-theme=dark] .toast{background:#e5e7eb;color:#111827}
+/* 🧬 MBTI별 나만의 AI */
+.mbti-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--pri);background:var(--pri-soft);border-radius:99px;padding:4px 11px}
+.mbti-quiz-wrap h1{margin-top:10px}
+.mbti-quiz{border-top:3px solid var(--pri);margin-top:14px}
+.mbti-progress{font-size:12px;color:var(--muted);min-width:34px;text-align:right;font-weight:600}
+.mbti-track i{background:linear-gradient(90deg,#7c3aed,#2563eb,#059669,#ea580c)}
+.mbti-step{animation:mbtiIn .26s ease both}
+.mbti-hint{margin:-4px 0 0}
+.mbti-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.mbti-opt{display:flex;align-items:flex-start;gap:11px;text-align:left;font:inherit;font-size:15px;line-height:1.5;padding:18px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);cursor:pointer;min-height:78px;transition:transform .15s ease,border-color .15s ease,background .15s ease,box-shadow .15s ease}
+.mbti-opt:hover,.mbti-opt:focus-visible{border-color:var(--pri);background:var(--pri-soft);transform:translateY(-2px);box-shadow:0 6px 16px rgba(37,99,235,.10);outline:none}
+.mbti-opt.on{border-color:var(--pri);background:var(--pri-soft);box-shadow:0 0 0 2px var(--pri) inset}
+.mbti-opt.picked{animation:mbtiPick .16s ease}
+.mbti-opt-key{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.mbti-opt-text{font-weight:600}
+.mbti-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap}
+.mbti-nav .note{margin:0}
+@keyframes mbtiIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes mbtiPick{0%{transform:scale(1)}50%{transform:scale(.97)}100%{transform:scale(1)}}
+.mbti-result{animation:mbtiIn .3s ease both}
+.mbti-result.mbti-grp-nt{--mbti:#7c3aed;--mbti-soft:#f3e8ff;--mbti-soft2:#ede9fe}
+.mbti-result.mbti-grp-nf{--mbti:#059669;--mbti-soft:#d1fae5;--mbti-soft2:#ecfdf5}
+.mbti-result.mbti-grp-sj{--mbti:#2563eb;--mbti-soft:#dbeafe;--mbti-soft2:#eff6ff}
+.mbti-result.mbti-grp-sp{--mbti:#ea580c;--mbti-soft:#ffedd5;--mbti-soft2:#fff7ed}
+[data-theme=dark] .mbti-result.mbti-grp-nt{--mbti:#a78bfa;--mbti-soft:#2e2252;--mbti-soft2:#221a3d}
+[data-theme=dark] .mbti-result.mbti-grp-nf{--mbti:#34d399;--mbti-soft:#123a2c;--mbti-soft2:#0f2c22}
+[data-theme=dark] .mbti-result.mbti-grp-sj{--mbti:#60a5fa;--mbti-soft:#1c2f4d;--mbti-soft2:#16243b}
+[data-theme=dark] .mbti-result.mbti-grp-sp{--mbti:#fb923c;--mbti-soft:#472812;--mbti-soft2:#33200f}
+.mbti-hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--mbti-soft) 0%,var(--card) 62%,var(--mbti-soft2) 100%);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;margin-top:8px}
+.mbti-hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:var(--mbti);opacity:.10;pointer-events:none}
+.mbti-hero-top{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.mbti-emoji{font-size:52px;line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.12))}
+.mbti-code{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.18em;color:#fff;background:var(--mbti);border-radius:99px;padding:3px 12px 3px 14px}
+.mbti-hero h1{display:block;margin:8px 0 4px;font-size:28px;line-height:1.25}
+.mbti-tag{margin:6px 0 0;font-size:16px;font-weight:600;color:var(--fg)}
+.mbti-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;position:relative;z-index:1}
+.mbti-chips span{font-size:12px;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--mbti)}
+.mbti-panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:14px}
+.mbti-panel h2{margin:0 0 10px;font-size:17px}
+.mbti-axes{display:grid;gap:14px}
+.mbti-axis-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);margin-bottom:6px}
+.mbti-axis-side{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.mbti-axis-side b{display:inline-flex;width:22px;height:22px;border-radius:50%;align-items:center;justify-content:center;background:var(--bg);border:1px solid var(--line);color:var(--muted);font-size:12px}
+.mbti-axis-side em{font-style:normal;font-weight:600;color:var(--muted)}
+.mbti-axis-side.on{color:var(--fg);font-weight:700}
+.mbti-axis-side.on b{background:var(--mbti);border-color:var(--mbti);color:#fff}
+.mbti-axis-side.on em{color:var(--mbti);font-weight:800}
+.mbti-axis-side.right{justify-content:flex-end}
+.mbti-axis-label{font-size:12px;color:var(--muted);text-align:center;flex:1;white-space:nowrap}
+.mbti-axis-bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--bg);border:1px solid var(--line);position:relative}
+.mbti-axis-bar::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--card);opacity:.9}
+.mbti-seg{display:block;height:100%;animation:mbtiGrow .8s cubic-bezier(.22,1,.36,1) both}
+.mbti-seg.left{background:var(--mbti);transform-origin:left}
+.mbti-seg.right{background:var(--line);transform-origin:right}
+.mbti-approx{margin:12px 0 0;font-size:12px;color:var(--muted)}
+.mbti-style p{margin:0 0 10px;font-size:15px}
+.mbti-tip{background:var(--mbti-soft);border-left:3px solid var(--mbti);border-radius:8px;padding:10px 14px;font-size:14px;margin:0!important}
+.mbti-tip b{display:block;font-size:12px;color:var(--mbti);margin-bottom:2px}
+.mbti-match-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;transition:border-color .15s,transform .15s}
+.mbti-match-card:hover{border-color:var(--mbti);transform:translateY(-2px)}
+.mbti-match-emoji{font-size:34px;line-height:1;flex:0 0 auto}
+.mbti-match-main{flex:1;display:flex;flex-direction:column;min-width:0}
+.mbti-match-code{font-weight:800;font-size:15px}
+.mbti-match-tag{font-size:13px;color:var(--muted)}
+.mbti-match-go{font-size:12px;font-weight:700;color:var(--mbti);white-space:nowrap}
+.mbti-type-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.mbti-type-chip{display:flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:13px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 6px;cursor:pointer}
+.mbti-type-chip b{font-weight:700;letter-spacing:.04em}
+.mbti-type-chip:hover{border-color:var(--mbti);background:var(--mbti-soft)}
+.mbti-type-chip.on{border-color:var(--mbti);background:var(--mbti-soft);color:var(--mbti);box-shadow:0 0 0 1px var(--mbti) inset}
+.mbti-actions{margin-top:16px}
+.mbti-link-note{word-break:break-all;margin-top:12px}
+@keyframes mbtiGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (max-width:860px){
  .layout{grid-template-columns:1fr}
  .side{position:static;max-height:none;display:none}
@@ -343,4 +416,18 @@ a.news-card{color:var(--fg);gap:8px}
  .share-top-txt{display:none}
  .share-top{padding:7px 9px}
  .share-set .share-btn{padding:7px 11px}
+ .mbti-opts{grid-template-columns:1fr;gap:8px}
+ .mbti-opt{padding:14px;min-height:0}
+ .mbti-hero{padding:18px 16px}
+ .mbti-emoji{font-size:40px}
+ .mbti-hero h1{font-size:21px}
+ .mbti-tag{font-size:14px}
+ .mbti-panel{padding:15px 14px}
+ .mbti-axis-label{display:none}
+ .mbti-axis-head{font-size:12px}
+ .mbti-type-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mbti-match-card{flex-wrap:wrap}
+ .mbti-match-go{width:100%;text-align:right}
+ .mbti-actions .share-set{flex:1 1 100%}
+ .mbti-actions .share-set .share-btn{flex:1;justify-content:center}
 }

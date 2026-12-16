@@ -301,7 +301,7 @@
       '<p class="lead">공개된 AI 서비스 ' + T.length + "개를 " + CAT_ORDER.length + "개 분류로 정리했습니다. 이름이나 하고 싶은 일을 검색하거나, 몇 가지 질문에 답하고 추천을 받아 보세요.</p>" +
       '<form class="search" id="homeSearch" role="search"><input id="homeQ" type="search" placeholder="예: 챗지피티, 누끼, 피피티, 회의록처럼 편한 말로" aria-label="AI 검색"><button class="btn pri" type="submit">검색</button></form>' +
       '<p class="note home-search-tip">‘지피티’, ‘누끼’, ‘공짜 그림’, ‘회의 받아쓰기’처럼 일상어로 찾아도 됩니다. 띄어쓰기와 대소문자는 상관없어요.</p>' +
-      '<div class="row"><a class="btn" href="#/finder">질문에 답하고 추천받기</a><a class="btn pri" href="#/quiz">1분 AI 조합 테스트</a><a class="btn" href="#/compare">AI 나란히 비교</a><a class="btn" href="#/saved" data-saved-count="link">⭐ 찜한 AI (0)</a><a class="btn" href="#/guide">니즈별 가이드 보기</a>' +
+      '<div class="row"><a class="btn" href="#/finder">질문에 답하고 추천받기</a><a class="btn pri" href="#/quiz">1분 AI 조합 테스트</a><a class="btn" href="#/mbti">🧬 MBTI AI 테스트</a><a class="btn" href="#/compare">AI 나란히 비교</a><a class="btn" href="#/saved" data-saved-count="link">⭐ 찜한 AI (0)</a><a class="btn" href="#/guide">니즈별 가이드 보기</a>' +
       (SHARE ? SHARE.control("site", null, { label: "사이트 공유" }) : "") + "</div>" +
       '<div class="stats"><div class="stat"><b>' + T.length + '</b><span>등록된 AI</span></div><div class="stat"><b>' + CAT_ORDER.length + '</b><span>분류</span></div>' +
       '<div class="stat"><b>' + free + '</b><span>무료로 시작 가능</span></div><div class="stat"><b>' + kr + '</b><span>국내 서비스</span></div>' +
@@ -316,6 +316,7 @@
       '<h2>1분이면 끝나는 AI 조합 테스트</h2><div class="grid">' +
       '<a class="card promo" href="#/quiz"><h3>나에게 맞는 AI 3종 세트</h3><div class="note">네 가지만 고르면 메인 추천·작업 보조·무료 대안을 골라 드리고, 왜 맞는지도 설명해 드립니다.</div><span class="promo-more">테스트 시작하기 →</span></a>' +
       '<a class="card promo" href="#/balance"><h3>🧠 AI 성향 밸런스 게임</h3><div class="note">여섯 번 고르면 내 AI 성향 타입과 어울리는 AI 3종을 알려 드립니다. 1분이면 끝나요.</div><span class="promo-more">게임 시작하기 →</span></a>' +
+      '<a class="card promo" href="#/mbti"><h3>🧬 MBTI별 나만의 AI</h3><div class="note">15개의 질문에 답하면 16가지 MBTI 유형 중 내 AI 활용 스타일, 성향 비율, 찰떡 AI 3종을 알려 드립니다. 결과는 링크로 공유할 수 있어요.</div><span class="promo-more">내 유형 알아보기 →</span></a>' +
       '<a class="card promo" href="#/saver"><h3>💸 내 AI 구독료 절약 계산기</h3><div class="note">유료로 쓰는 AI를 체크하면 한 달·1년 구독료와 무료 대안으로 바꿨을 때 아끼는 돈을 계산해 드립니다.</div><span class="promo-more">계산해 보기 →</span></a>' +
       '<a class="card promo" href="#/compare"><h3>AI 나란히 비교하기</h3><div class="note">요금·한국어·난이도·추천 상황을 2~3개 나란히 놓고 한 표에서 비교합니다.</div><span class="promo-more">비교해 보기 →</span></a>' +
       "</div>" +
@@ -1168,6 +1169,208 @@
       '<a class="btn" href="#/balance">내 AI 성향도 알아보기</a></div>';
   }
 
+  /* ---------- 🧬 MBTI별 나만의 AI ---------- */
+  var mbtiLast = { t: "", s: "" };
+  function viewMbti(params) {
+    if (!FUN || !FUN.MBTI) {
+      main.innerHTML = '<h1>🧬 MBTI별 나만의 AI</h1><div class="empty">테스트를 불러오지 못했습니다. 새로고침한 뒤 다시 시도해 주세요.</div>';
+      return;
+    }
+    var M = FUN.MBTI;
+    var t = String(params.t || "").trim().toUpperCase();
+    if (t) {
+      if (M.typeOf(t)) {
+        drawMbtiResult(t, params.s || "", true);
+        return;
+      }
+      main.innerHTML = '<div class="empty"><h1>🧬 MBTI별 나만의 AI</h1><p>알 수 없는 유형이에요. 테스트를 다시 해 보면 나에게 딱 맞는 유형을 찾아 드릴게요.</p><a class="btn pri" href="#/mbti">테스트 시작하기</a></div>';
+      main.onclick = null;
+      return;
+    }
+    startMbtiQuiz();
+  }
+  function startMbtiQuiz() {
+    var M = FUN.MBTI;
+    var i = 0;
+    var ans = [];
+    var busy = false;
+    track("mbti_start", { size: M.size });
+    function finish() {
+      var answers = M.encode(ans);
+      var r = M.result(answers);
+      if (!r) return;
+      history.replaceState(null, "", "#/mbti?t=" + r.code + "&s=" + r.s);
+      track("mbti_complete", { t: r.code, s: r.s });
+      drawMbtiResult(r.code, r.s, false);
+    }
+    function drawStep() {
+      var q = M.questions[i];
+      var pct = Math.round(((i + 1) / M.size) * 100);
+      var prev = ans[i];
+      main.innerHTML =
+        '<div class="mbti-quiz-wrap">' +
+        '<span class="mbti-badge">🧬 MBTI별 나만의 AI</span>' +
+        '<h1>나에게 맞는 AI는 어떤 성격일까?</h1>' +
+        '<p class="lead">15개의 양자택일 질문이에요. 정답은 없으니 손이 먼저 가는 쪽을 눌러 주세요. 마지막에 16가지 MBTI 유형 중 내 스타일과 찰떡 AI 3종을 알려 드립니다.</p>' +
+        '<div class="quiz mbti-quiz">' +
+        '<div class="quiz-top"><span class="step-n">질문 ' + (i + 1) + ' / ' + M.size + '</span>' +
+        '<div class="quiz-track mbti-track"><i style="width:' + pct + '%"></i></div><span class="mbti-progress">' + pct + '%</span></div>' +
+        '<div class="mbti-step">' +
+        '<h2 class="quiz-q">' + esc(q.q) + '</h2>' +
+        '<p class="note mbti-hint">' + esc(q.hint) + '</p>' +
+        '<div class="mbti-opts">' + q.opts.map(function (o, k) {
+          var on = prev === o.v;
+          return '<button type="button" class="mbti-opt' + (on ? " on" : "") + '" data-mbti-opt="' + o.v + '" aria-pressed="' + on + '">' +
+            '<span class="mbti-opt-key" aria-hidden="true">' + (k === 0 ? "A" : "B") + '</span>' +
+            '<span class="mbti-opt-text">' + esc(o.label) + '</span></button>';
+        }).join("") + '</div></div>' +
+        '<div class="mbti-nav">' +
+        (i > 0 ? '<button type="button" class="btn" id="mbtiBack">← 이전 질문</button>' : '<span></span>') +
+        '<span class="note">답은 저장되지 않아요. 결과는 링크로 복사해 언제든 다시 볼 수 있어요.</span>' +
+        '</div></div></div>';
+      main.onclick = function (e) {
+        var b = e.target.closest && e.target.closest("[data-mbti-opt]");
+        if (b) {
+          if (busy) return;
+          var v = b.getAttribute("data-mbti-opt");
+          ans[i] = v;
+          track("mbti_answer", { step: i + 1, value: v });
+          busy = true;
+          document.querySelectorAll("[data-mbti-opt]").forEach(function (x) {
+            var chosen = x === b;
+            x.classList.toggle("on", chosen);
+            x.setAttribute("aria-pressed", chosen);
+          });
+          b.classList.add("picked");
+          setTimeout(function () {
+            busy = false;
+            if (location.hash.split("?")[0] !== "#/mbti") return;
+            if (i < M.size - 1) {
+              i++;
+              drawStep();
+            } else {
+              finish();
+            }
+          }, 150);
+          return;
+        }
+        if (e.target.closest && e.target.closest("#mbtiBack") && i > 0 && !busy) {
+          i--;
+          track("mbti_back", { step: i + 1 });
+          drawStep();
+        }
+      };
+    }
+    drawStep();
+  }
+  function drawMbtiResult(code, sRaw, fromLink) {
+    var M = FUN.MBTI;
+    var r = M.byType(code, sRaw);
+    if (!r) {
+      main.innerHTML = '<h1>🧬 MBTI별 나만의 AI</h1><div class="empty">결과를 읽을 수 없습니다. <a href="#/mbti">다시 해 보기</a></div>';
+      return;
+    }
+    mbtiLast = { t: r.code, s: r.s };
+    if (fromLink) track("mbti_view_shared", { t: r.code, s: r.s || "type" });
+    var picks = r.type.tools.map(findTool).filter(Boolean);
+    var ids = picks.map(function (x) { return x.id; }).join(",");
+    var match = r.match;
+    var base = SHARE ? SHARE.base() : location.href.split("#")[0];
+    var link = base + "#/mbti?t=" + r.code + (r.s ? "&s=" + r.s : "");
+    var share = M.share(r.code, r.s, base);
+    var axesHTML = r.axes.map(function (a) {
+      var leftOn = a.dominant === a.left;
+      return '<div class="mbti-axis" data-axis="' + a.key + '">' +
+        '<div class="mbti-axis-head">' +
+        '<span class="mbti-axis-side' + (leftOn ? " on" : "") + '"><b>' + a.left + '</b>' + esc(a.leftName) + ' <em>' + a.leftPct + '%</em></span>' +
+        '<span class="mbti-axis-label">' + esc(a.label) + '</span>' +
+        '<span class="mbti-axis-side right' + (leftOn ? "" : " on") + '"><em>' + a.rightPct + '%</em>' + esc(a.rightName) + ' <b>' + a.right + '</b></span>' +
+        '</div>' +
+        '<div class="mbti-axis-bar" role="img" aria-label="' + esc(a.leftName) + ' ' + a.leftPct + '%, ' + esc(a.rightName) + ' ' + a.rightPct + '%">' +
+        '<span class="mbti-seg left" style="width:' + a.leftPct + '%"></span>' +
+        '<span class="mbti-seg right" style="width:' + a.rightPct + '%"></span>' +
+        '</div></div>';
+    }).join("");
+    var allTypes = M.types.map(function (t) {
+      return '<button type="button" class="mbti-type-chip' + (t.key === r.code ? " on" : "") + '" data-mbti-preview="' + t.key + '" title="' + esc(t.name) + '">' +
+        '<span aria-hidden="true">' + t.emoji + '</span><b>' + t.key + '</b></button>';
+    }).join("");
+    main.innerHTML =
+      '<div class="mbti-result mbti-grp-' + r.family + '">' +
+      '<section class="mbti-hero">' +
+      '<div class="mbti-hero-top"><span class="mbti-emoji" aria-hidden="true">' + r.type.emoji + '</span>' +
+      '<div><span class="mbti-code">' + r.code + '</span><h1>' + r.code + ' · ' + esc(r.type.name) + '</h1>' +
+      '<p class="mbti-tag">' + esc(r.type.tag) + '</p></div></div>' +
+      '<div class="mbti-chips"><span>' + esc(r.familyName) + '</span><span>' + esc(match.emoji + ' 찰떡 짝꿍 ' + match.key) + '</span><span>추천 AI ' + picks.length + '종</span></div>' +
+      '</section>' +
+      '<section class="mbti-panel">' +
+      '<h2>🧭 나의 4가지 성향 지도</h2>' +
+      '<div class="mbti-axes">' + axesHTML + '</div>' +
+      (r.approx ? '<p class="mbti-approx">유형만 담긴 링크라서 축 비율은 유형 기준(60:40)으로 보여요. 테스트를 해 보면 나의 실제 비율로 결과를 만들 수 있어요.</p>' : '') +
+      '</section>' +
+      '<section class="mbti-panel mbti-style">' +
+      '<h2>🤖 나의 AI 활용 스타일</h2>' +
+      '<p>' + esc(r.type.desc) + '</p>' +
+      '<p class="mbti-tip"><b>오늘 바로 써먹는 팁</b>' + esc(r.type.tip) + '</p>' +
+      '</section>' +
+      '<h2>🎯 나에게 딱 맞는 AI 3종</h2>' +
+      '<p class="note" style="margin-top:-6px">카드를 누르면 자세한 설명과 바로 써 볼 첫 질문 3개가 나옵니다.</p>' +
+      '<div class="rank">' + picks.map(function (x, k) {
+        return card(x, ["1순위", "2순위", "3순위"][k] || "");
+      }).join("") + '</div>' +
+      '<div class="row mbti-actions">' +
+      (SHARE ? SHARE.control("mbti", null, { cls: "btn pri", label: "내 결과 공유하기" }) : '<button class="btn pri" data-copy-link>결과 링크 복사</button>') +
+      '<button type="button" class="btn" id="mbtiCopyText">📋 결과 텍스트 복사</button>' +
+      (picks.length > 1 ? '<a class="btn" href="#/compare?ids=' + ids + '" data-mbti-compare>AI 3종 나란히 비교</a>' : "") +
+      '<button type="button" class="btn" id="mbtiAgain">🔄 다시 해 보기</button>' +
+      '</div>' +
+      '<p class="note mbti-link-note">결과 링크: ' + esc(link) + '</p>' +
+      '<section class="mbti-panel mbti-match">' +
+      '<h2>💞 찰떡 짝꿍 MBTI</h2>' +
+      '<p class="note" style="margin-top:-4px">성향이 서로를 채워 주는 조합이에요. 눌러서 상대 유형의 결과를 미리 볼 수 있어요.</p>' +
+      '<button type="button" class="mbti-match-card" data-mbti-preview="' + match.key + '">' +
+      '<span class="mbti-match-emoji" aria-hidden="true">' + match.emoji + '</span>' +
+      '<span class="mbti-match-main"><span class="mbti-match-code">' + match.key + ' · ' + esc(match.name) + '</span>' +
+      '<span class="mbti-match-tag">' + esc(match.tag) + '</span></span>' +
+      '<span class="mbti-match-go">결과 미리보기 →</span></button>' +
+      '</section>' +
+      '<section class="mbti-panel">' +
+      '<h2>🪞 다른 유형도 구경하기</h2>' +
+      '<p class="note" style="margin-top:-4px">친구·가족에게 물어보고 서로의 유형을 비교해 보세요.</p>' +
+      '<div class="mbti-type-grid">' + allTypes + '</div>' +
+      '</section>' +
+      '</div>';
+    syncCmp();
+    main.onclick = function (e) {
+      var prev = e.target.closest && e.target.closest("[data-mbti-preview]");
+      if (prev) {
+        var to = prev.getAttribute("data-mbti-preview");
+        if (to === r.code) return;
+        track("mbti_match_click", { from: r.code, to: to });
+        location.hash = "#/mbti?t=" + to;
+        return;
+      }
+      if (e.target.closest && e.target.closest("#mbtiCopyText")) {
+        track("mbti_copy_text", { t: r.code });
+        var done = function (ok) {
+          toast(ok ? "결과 문구를 복사했습니다" : "복사가 막혀 있어요. 결과 링크를 길게 눌러 복사해 주세요");
+        };
+        if (SHARE && SHARE.copy) SHARE.copy(share.fullText, done);
+        else copyText(share.fullText, "결과 문구를 복사했습니다");
+        return;
+      }
+      if (e.target.closest && e.target.closest("#mbtiAgain")) {
+        track("mbti_restart", { from: r.code });
+        history.replaceState(null, "", "#/mbti");
+        viewMbti({});
+        return;
+      }
+      if (e.target.closest && e.target.closest("[data-mbti-compare]")) {
+        track("mbti_to_compare", { t: r.code, ids: ids });
+      }
+    };
+  }
+
   /* 즐길거리 공유 내용 — 화면의 마지막 상태(결과·체크한 구독)로 만듭니다. */
   if (SHARE && SHARE.register) {
     SHARE.register("balance", function () {
@@ -1187,6 +1390,20 @@
         if (parts[0] === "saver") keys = FUN.SAVER.parseKeys(parseQuery(parts[1]).s);
       }
       return FUN.SAVER.share(keys, SHARE.base());
+    });
+    SHARE.register("mbti", function () {
+      if (!FUN || !FUN.MBTI) return null;
+      var t = mbtiLast.t;
+      var s = mbtiLast.s;
+      if (!t) {
+        var parts = location.hash.replace(/^#\/?/, "").split("?");
+        if (parts[0] === "mbti") {
+          var qp = parseQuery(parts[1]);
+          t = String(qp.t || "").trim().toUpperCase();
+          s = qp.s || "";
+        }
+      }
+      return FUN.MBTI.share(t, s, SHARE.base());
     });
   }
 
@@ -1262,7 +1479,7 @@
   }
 
   /* ---------- 라우터 ---------- */
-  var TITLES = { home: "", tools: "전체 AI 목록", guide: "니즈별 AI 가이드", sets: "유형별 AI 세트", finder: "AI 추천받기", saved: "내가 찜한 AI", quiz: "1분 AI 조합 진단 테스트", balance: "AI 성향 밸런스 게임", saver: "내 AI 구독료 절약 계산기", compare: "AI 나란히 비교", news: "AI 소식·팁" };
+  var TITLES = { home: "", tools: "전체 AI 목록", guide: "니즈별 AI 가이드", sets: "유형별 AI 세트", finder: "AI 추천받기", saved: "내가 찜한 AI", quiz: "1분 AI 조합 진단 테스트", balance: "AI 성향 밸런스 게임", saver: "내 AI 구독료 절약 계산기", mbti: "MBTI별 나만의 AI", compare: "AI 나란히 비교", news: "AI 소식·팁" };
   var HOME_TITLE_ = "AI 대백과사전 | 목적별 AI 사이트 추천·무료 AI 모음";
   function route() {
     var h = location.hash.replace(/^#\/?/, "");
@@ -1287,6 +1504,7 @@
     else if (page === "quiz") viewQuiz(params);
     else if (page === "balance") viewBalance(params);
     else if (page === "saver") viewSaver(params);
+    else if (page === "mbti") viewMbti(params);
     else if (page === "compare") viewCompare(params);
     else if (page === "news") viewNews(params);
     else if (page.indexOf("tool/") === 0) {

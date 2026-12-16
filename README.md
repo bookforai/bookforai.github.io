@@ -12,6 +12,7 @@
 - **1분 AI 조합 진단**: `#/quiz`에서 4문항(하는 일·예산·한국어·경험)에 답하면 메인 추천·작업 보조·무료 대안 3종 세트와 이유를 제시. `#/quiz?r=job-budget-lang-exp` 주소로 결과가 공유됩니다(예: `#/quiz?r=work-free-ko-new`)
 - **AI 소식·팁 칼럼**: `#/news` 목록과 `#/news?id=...` 본문. `data/news.json`만 고치면 새 글을 추가할 수 있습니다
 - **🧠 AI 성향 밸런스 게임**: `#/balance`에서 6문항 양자택일(새 AI 소식·글쓰기·이미지·검색·구독료·마감)에 답하면 ⚡ 효율형 AI 집사 / 🎨 감성형 창작러 / 🔍 팩트체커 탐정 / 💸 가성비 만렙러 / 🚀 얼리어답터 모험가 / 📚 공부 벌레 6가지 중 하나로 판정합니다. 성향 지도(상위 3개 점수 막대)와 어울리는 AI 3종 카드(상세·찜·비교 연결), `#/balance?t=ababab` 결과 주소와 공유 버튼, `#/compare?ids=...` 3종 비교까지 이어집니다 (`assets/fun.js`, `scripts/test-fun.mjs`로 검증 — 6문항 × 선택지 2개를 타입마다 정확히 2칸씩 나눠 어떤 성향도 '나올 수 없는 결과'가 되지 않습니다)
+- **🧬 MBTI별 나만의 AI**: `#/mbti`에서 일상·업무·AI 활용 상황의 15문항 양자택일(축별 EI·SN·TF 각 4문항+마지막 1문항 가중치 2 = 합 5, JP 3문항 = 합 3 → 축마다 가중치 합이 홀수라 **동점 불가**, 16유형 모두 도달)에 답하면 16가지 MBTI 유형 중 하나로 판정합니다. 각 유형마다 이모지·별명·한 줄 요약·AI 활용 스타일·팁과 **`data/tools.csv`에 실제로 있는 찰떡 AI 3종**(카드→상세·비교표 연결), 4개 축 성향 게이지 바, 찰떡 짝꿍 MBTI(클릭 시 해당 유형 결과 미리보기)를 보여 줍니다. 결과 주소는 `#/mbti?t=ENFP&s=60-35-30-45`(유형 코드 + 축 비율)로 복원되고 `#/mbti?t=ENFP`만으로도 열립니다. 결과 공유 버튼은 `assets/share.js`의 OS 공유 시트·공유 패널과 연결되고, `📋 결과 텍스트 복사`는 `나는 [ENFP · 아이디어 폭주 탐험가]! 찰떡 AI: 챗GPT, 감마, 수노 👉 https://bookforai.github.io/#/mbti?t=ENFP&s=...` 문구를 한 번에 복사합니다 (`assets/fun.js`, `scripts/test-mbti.mjs`로 32768가지 답 전수·공유 파라미터 복원·화면 흐름 검증)
 - **💸 내 AI 구독료 절약 계산기**: `#/saver`에서 유료 AI 13종(ChatGPT Plus·Claude Pro·Gemini Advanced·Perplexity Pro·Midjourney·Cursor·GitHub Copilot·Notion AI·Otter.ai·DeepL·Canva·ElevenLabs·Suno)을 체크하면 월/연 구독료와 무료·부분무료 대안으로 바꿨을 때의 예상 절약액(월·연·하루)을 바로 계산합니다. 체크한 구독마다 **실제 `data/tools.csv`의 무료 대안 1~2개**를 카드로 띄우고(상세·찜 연결), 대안 2~3개를 `#/compare?ids=...`로 한 표에서 비교할 수 있습니다. 체크 상태가 `#/saver?s=chatgpt-plus,suno-pro` 주소에 남아 공유 링크로 그대로 복원됩니다. 달러 요금은 환율 1,400원/달러 기준 대략 원화로 함께 표시하고, 화면에도 같은 기준과 주의 문구를 적었습니다 (`assets/fun.js`)
 - **칼럼 개별 정적 페이지**: 글마다 `news/{id}.html`을 자동 생성합니다(제목·설명·canonical·OG·Twitter 카드·GA4·애드센스·JSON-LD `Article`/`BreadcrumbList`·본문 전체·AI 카드·비교표·다른 글 링크). 검색엔진이 글 하나씩 색인하고, 공유 링크도 이 고정 주소로 나갑니다. `sitemap.xml`(홈·privacy·칼럼 6편)과 `rss.xml`의 `<link>`/`<guid>`도 같은 주소로 함께 갱신됩니다
 - **상세 화면 강화**: 모든 AI 상세 창에 ① 분류·기능에 맞는 '바로 따라 해볼 첫 질문 3개'(문장마다 복사 버튼·토스트·`prompt_copy` 이벤트) ② 같은 일의 다음 단계로 이어 쓰는 '같이 쓰면 좋은 짝꿍 AI' 2~3개 ③ 같은 분류의 '비슷한 무료·대체 AI' 2~3개를 카드로 연결해 상세→상세 탐색이 이어집니다 (`assets/engage.js`)
@@ -20,8 +21,8 @@
 - **공유하기(URL 복사·카카오톡 등 타 앱 공유)**: 상단 헤더·홈·AI 상세·칼럼·비교표·1분 진단 결과에 같은 모양의 공유 버튼. 휴대폰은 버튼 한 번에 OS 공유 시트(카카오톡·문자·메모)가 열리고, PC는 공유 패널에서 `링크 복사`·`제목+링크 복사`·`X`·`네이버`·`페이스북`을 고릅니다. 옆의 `⋯`는 어느 기기에서든 패널을 엽니다 (`assets/share.js`, `scripts/test-share.mjs`로 검증)
 - 니즈별 가이드, 유형별 세트, 서비스 상세 창
 - 찜 목록(브라우저에 저장), 다크 모드, 모바일 화면, 오프라인 사용(PWA), 검색엔진용 메타 정보
-- GA4 이벤트: `compare_add`·`compare_view`·`quiz_start`·`quiz_answer`·`quiz_complete`·`balance_start`·`balance_answer`·`balance_complete`·`balance_view_shared`·`balance_to_compare`·`saver_view`·`saver_calculate`·`saver_to_compare`·`news_view`·`prompt_copy`·`next_ai_click`·`save_toggle`·`saved_filter`·`news_compare_click`·`news_next_click`·`share_click` 등
-  - `share_click` 파라미터: `share_type`(`site`/`tool`/`news`/`compare`/`quiz`/`balance`/`saver`) · `target_url`(공유한 주소) · `method`(`native` 공유 시트 / `panel` 패널 열기 / `more` 더 많은 공유 / `copy_link` / `copy_title` / `x` / `naver` / `facebook`)
+- GA4 이벤트: `compare_add`·`compare_view`·`quiz_start`·`quiz_answer`·`quiz_complete`·`balance_start`·`balance_answer`·`balance_complete`·`balance_view_shared`·`balance_to_compare`·`saver_view`·`saver_calculate`·`saver_to_compare`·`mbti_start`·`mbti_answer`·`mbti_back`·`mbti_complete`·`mbti_view_shared`·`mbti_restart`·`mbti_copy_text`·`mbti_match_click`·`mbti_to_compare`·`news_view`·`prompt_copy`·`next_ai_click`·`save_toggle`·`saved_filter`·`news_compare_click`·`news_next_click`·`share_click` 등
+  - `share_click` 파라미터: `share_type`(`site`/`tool`/`news`/`compare`/`quiz`/`balance`/`saver`/`mbti`) · `target_url`(공유한 주소) · `method`(`native` 공유 시트 / `panel` 패널 열기 / `more` 더 많은 공유 / `copy_link` / `copy_title` / `x` / `naver` / `facebook`)
 
 ## 폴더 구조
 ```
@@ -31,7 +32,7 @@ assets/app.js            화면·필터·추천 기능
 assets/engage.js         첫 질문 3개·짝꿍 AI·대체 AI·찜 저장·칼럼 연쇄 추천 데이터
 assets/search.js         스마트 검색 엔진(부분어·음차·유의어·관련도 점수)
 assets/share.js          공유 버튼·공유 패널·링크 복사·웹 공유 시트·SNS 공유
-assets/fun.js            성향 밸런스 게임 문항·타입 판정, 구독료 절약 계산(요금·무료 대안·절약액)
+assets/fun.js            성향 밸런스 게임 문항·타입 판정, 구독료 절약 계산(요금·무료 대안·절약액), MBTI 15문항·16유형·공유
 data/tools.csv           AI 목록 (여기를 고치면 됩니다)
 data/needs.csv           니즈별 추천표
 data/sets.csv            유형별 기본 세트
@@ -43,6 +44,7 @@ scripts/test-engage.mjs  첫 질문·짝꿍 AI·찜 저장·칼럼 비교표 자
 scripts/test-share.mjs   공유 기능 자동 테스트 — 공유 내용·SNS 링크·복사·패널 동작·GA4 이벤트 (node scripts/test-share.mjs)
 scripts/test-seo.mjs     SEO 점검 자동 테스트 — 메타·JSON-LD·robots·sitemap·rss·버전 (node scripts/test-seo.mjs)
 scripts/test-fun.mjs     즐길거리 자동 테스트 — 64가지 답 판정·타입 도달성·절약 계산·공유 내용·화면 클릭 흐름(jsdom) (node scripts/test-fun.mjs)
+scripts/test-mbti.mjs    MBTI 자동 테스트 — 15문항 32768가지 답 전수 판정·16유형 도달성·동점 불가·공유 파라미터 복원·화면 흐름(jsdom) (node scripts/test-mbti.mjs)
 rss.xml                  AI 소식·팁 RSS 피드 (news.json에서 자동 생성, 손으로 고치지 않음)
 sitemap.xml              검색엔진용 주소 목록 (홈·privacy.html·칼럼 정적 페이지, 자동 생성)
 news/{id}.html           칼럼 개별 정적 페이지 (자동 생성, 손으로 고치지 않음. 글을 지우면 다음 빌드에서 함께 정리됨)
