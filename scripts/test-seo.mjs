@@ -85,8 +85,8 @@ check("title 핵심 키워드", () =>
   /AI 대백과사전/.test(title) && /AI 사이트 추천|무료 AI/.test(title) ? true : { ok: false, why: title });
 
 const desc = meta("description");
-check("description 50~110자", () =>
-  desc.length >= 50 && desc.length <= 110 ? true : { ok: false, why: `${desc.length}자` });
+check("description 50~80자 (네이버 기준)", () =>
+  desc.length >= 50 && desc.length <= 80 ? true : { ok: false, why: `${desc.length}자` });
 check("description 핵심 키워드 4종", () => {
   const missing = ["AI 대백과사전", "AI 백과사전", "AI 사이트 추천", "무료 AI"].filter((k) => !desc.includes(k));
   return missing.length ? { ok: false, why: "빠진 키워드: " + missing.join(", ") } : true;
