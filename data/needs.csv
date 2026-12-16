@@ -42,3 +42,8 @@
 교육 현장,외국어 회화 연습,스픽,"Duolingo, 노라(Nora), Talkpal",Character.AI
 교육 현장,영어 발음·억양 교정,ELSA Speak,"플랭(Plang), 링글 AI 스피킹(Ringle)",ChatGPT 음성 대화
 교육 현장,단어부터 영어 회화까지 한 번에,말해보카(Epop),"플랭(Plang), 스픽(Speak)",Quizlet
+일상·업무 전반,맛집·여행 예약과 주문을 대신 맡기기,Buffy(버피),"피클(Pickle), 마인드트립(Mindtrip)",피클(Pickle)
+콘텐츠 제작,포스터·메뉴 사진의 글자만 고치기,EditPhotoText(에디트포토텍스트),"ChatGPT 이미지, Gemini 이미지(Nano Banana)",미리캔버스
+콘텐츠 제작,설명·홍보용 애니메이션 영상,Agent Max(애니메이커),"Invideo, Canva",미리캔버스
+콘텐츠 제작,한국어 더빙·상담 음성을 API로 만들기,Cartesia(카테시아),"ElevenLabs, Typecast",CLOVA Dubbing
+개발·서비스 만들기,무료 오픈소스 코딩 에이전트,Kilo Code(킬로),"Cursor, Windsurf",Google AI Studio

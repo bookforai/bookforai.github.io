@@ -112,11 +112,21 @@
     "데어스": "There's An AI For That", "theresanaiforthat": "There's An AI For That",
     "퓨처피디아": "Futurepedia", "툴리파이": "Toolify",
     "프로덕트헌트": "Product Hunt", "긱뉴스": "GeekNews", "geeknews": "GeekNews",
-    "ai타임즈": "AI타임스", "에이아이타임스": "AI타임스", "aitimes": "AI타임스"
+    "ai타임즈": "AI타임스", "에이아이타임스": "AI타임스", "aitimes": "AI타임스",
+    "버피": "Buffy(버피)", "buffy": "Buffy(버피)", "프리버프": "Buffy(버피)", "freebuff": "Buffy(버피)",
+    "킬로": "Kilo Code(킬로)", "킬로코드": "Kilo Code(킬로)", "킬로code": "Kilo Code(킬로)", "kilocode": "Kilo Code(킬로)", "kilo": "Kilo Code(킬로)",
+    "애니메이커": "Agent Max(애니메이커)", "에니메이커": "Agent Max(애니메이커)", "animaker": "Agent Max(애니메이커)", "에이전트맥스": "Agent Max(애니메이커)", "agentmax": "Agent Max(애니메이커)",
+    "웰로우즈": "Wellows(웰로우즈)", "웰로즈": "Wellows(웰로우즈)", "wellows": "Wellows(웰로우즈)", "ai노출": "Wellows(웰로우즈)", "인용추적": "Wellows(웰로우즈)",
+    "카테시아": "Cartesia(카테시아)", "카르테시아": "Cartesia(카테시아)", "cartesia": "Cartesia(카테시아)", "소닉": "Cartesia(카테시아)", "sonic": "Cartesia(카테시아)",
+    "에디트포토텍스트": "EditPhotoText(에디트포토텍스트)", "editphototext": "EditPhotoText(에디트포토텍스트)", "사진글자수정": "EditPhotoText(에디트포토텍스트)", "글자만바꾸기": "EditPhotoText(에디트포토텍스트)"
   };
 
   /* ---------- 유의어 사전 (일상어 → 실제 데이터에 쓰인 말) ---------- */
   var SYN_GROUPS = [
+    {
+      k: ["geo", "지오", "ai검색최적화", "ai노출", "ai인용", "챗gpt노출", "생성형검색최적화", "ai브랜드노출"],
+      t: ["인용", "노출", "브랜드", "ai 검색", "개선안"]
+    },
     {
       k: ["피피티", "ppt", "pptx", "파워포인트", "파포", "슬라이드", "발표", "발표자료", "제안서", "카드뉴스", "장표", "덱", "프리젠테이션", "프레지"],
       t: ["프레젠테이션", "슬라이드", "발표", "ppt", "제안서", "카드뉴스", "디자인"]
