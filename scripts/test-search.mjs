@@ -110,7 +110,17 @@ check("영어 회화", "유의어-영어 회화", (l) => has(l, 5, "스픽(Speak
 check("언어공부", "유의어-언어공부", (l) => has(l, 2, "노라(Nora)"));
 check("일본어 회화", "유의어-일본어 회화", (l) => has(l, 3, "노라(Nora)"));
 check("논문", "유의어-논문", (l) => l.length > 0 && top(l, 3, (t) => t.cat === "AI 검색·리서치").ok);
-check("숙소 예약", "유의어-숙소 예약", (l) => top(l, 3, (t) => t.cat === "예약·예매").ok);
+check("숙소 예약", "유의어-숙소 예약", (l) => top(l, 3, (t) => t.cat === "예약·예매" || t.cat === "여행·여가").ok);
+check("여행계획", "유의어-여행계획", (l) => l.length > 0 && top(l, 5, (t) => t.cat === "여행·여가").ok);
+check("코스추천", "유의어-코스추천", (l) => l.length > 0 && top(l, 5, (t) => t.cat === "여행·여가").ok);
+check("국내여행", "유의어-국내여행", (l) => has(l, 3, "AI콕콕 플래너"));
+check("여가", "유의어-여가", (l) => l.length > 0 && top(l, 5, (t) => t.cat === "여행·여가").ok);
+check("가이드긱", "음차-가이드긱", (l) => l[0] && l[0].tool.name === "가이드긱(GuideGeek)");
+check("guidegeek", "음차-guidegeek", (l) => l[0] && l[0].tool.name === "가이드긱(GuideGeek)");
+check("원더플랜", "음차-원더플랜", (l) => l[0] && l[0].tool.name === "원더플랜(Wonderplan)");
+check("원더로그", "음차-원더로그", (l) => l[0] && l[0].tool.name === "원더로그(Wanderlog)");
+check("로밍어라운드", "음차-로밍어라운드", (l) => l[0] && l[0].tool.name === "로밍어라운드(Roam Around)");
+check("콕콕", "음차-콕콕", (l) => l[0] && l[0].tool.name === "AI콕콕 플래너");
 check("맛집", "유의어-맛집", (l) => l.length > 0 && has(l, 5, "마인드트립(Mindtrip)"));
 check("작곡", "유의어-작곡", (l) => has(l, 3, "Suno") || has(l, 3, "Udio"));
 check("더빙", "유의어-더빙", (l) => l[0] && l[0].tool.name === "CLOVA Dubbing" && top(l, 3, (t) => t.cat === "음성·음악" || t.cat === "영상 생성·편집").ok);

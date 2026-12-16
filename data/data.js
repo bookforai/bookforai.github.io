@@ -2317,44 +2317,6 @@ window.AI_DATA = {
   },
   {
    "id": 123,
-   "name": "마인드트립(Mindtrip)",
-   "cat": "예약·예매",
-   "feat": "AI 여행 비서로 항공·숙소·맛집·액티비티 검색과 예약",
-   "when": "여행 일정과 항공·숙소 예약을 AI와 함께 정하고 싶을 때",
-   "target": [
-    "입문자",
-    "직장인"
-   ],
-   "price": "무료",
-   "ko": "X",
-   "level": "입문",
-   "region": "해외",
-   "maker": "Mindtrip, Inc.",
-   "url": "https://mindtrip.ai",
-   "added": "2026-12-14",
-   "status": "운영중"
-  },
-  {
-   "id": 124,
-   "name": "레일라(Layla)",
-   "cat": "예약·예매",
-   "feat": "대화로 여행 일정을 짜고 숙소·액티비티 예약까지 연결하는 AI 여행 플래너",
-   "when": "여행 계획부터 예약까지 대화로 끝내고 싶을 때",
-   "target": [
-    "입문자",
-    "직장인"
-   ],
-   "price": "무료",
-   "ko": "X",
-   "level": "입문",
-   "region": "해외",
-   "maker": "Layla AI GmbH",
-   "url": "https://layla.ai",
-   "added": "2026-12-14",
-   "status": "운영중"
-  },
-  {
-   "id": 125,
    "name": "Buffy(버피)",
    "cat": "예약·예매",
    "feat": "맛집·여행 예약과 주문·메일 회신을 대신 처리(결제는 내가 승인), Gmail·캘린더·Slack 연결",
@@ -2374,7 +2336,139 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
+   "id": 124,
+   "name": "마인드트립(Mindtrip)",
+   "cat": "여행·여가",
+   "feat": "AI 여행 비서로 항공·숙소·맛집·액티비티 검색과 예약",
+   "when": "여행 일정과 항공·숙소 예약을 AI와 함께 정하고 싶을 때",
+   "target": [
+    "입문자",
+    "직장인"
+   ],
+   "price": "무료",
+   "ko": "X",
+   "level": "입문",
+   "region": "해외",
+   "maker": "Mindtrip, Inc.",
+   "url": "https://mindtrip.ai",
+   "added": "2026-12-14",
+   "status": "운영중"
+  },
+  {
+   "id": 125,
+   "name": "레일라(Layla)",
+   "cat": "여행·여가",
+   "feat": "대화로 여행 일정을 짜고 숙소·액티비티 예약까지 연결하는 AI 여행 플래너",
+   "when": "여행 계획부터 예약까지 대화로 끝내고 싶을 때",
+   "target": [
+    "입문자",
+    "직장인"
+   ],
+   "price": "무료",
+   "ko": "X",
+   "level": "입문",
+   "region": "해외",
+   "maker": "Layla AI GmbH",
+   "url": "https://layla.ai",
+   "added": "2026-12-14",
+   "status": "운영중"
+  },
+  {
    "id": 126,
+   "name": "원더플랜(Wonderplan)",
+   "cat": "여행·여가",
+   "feat": "여행지·기간·예산·취향을 넣으면 AI가 하루 일정을 짜 주는 무료 여행 플래너",
+   "when": "예산에 맞는 해외 여행 일정 초안을 무료로 빨리 받고 싶을 때",
+   "target": [
+    "입문자",
+    "직장인"
+   ],
+   "price": "무료",
+   "ko": "X",
+   "level": "입문",
+   "region": "해외",
+   "maker": "Wonderplan",
+   "url": "https://wonderplan.ai",
+   "added": "2026-12-16",
+   "status": "운영중"
+  },
+  {
+   "id": 127,
+   "name": "가이드긱(GuideGeek)",
+   "cat": "여행·여가",
+   "feat": "WhatsApp·인스타그램·메신저·웹 대화로 여행지·일정·항공·숙소·맛집 정보를 알려 주는 무료 AI 여행 비서",
+   "when": "여행 중 현지 정보를 메신저로 바로 물어보고 싶을 때",
+   "target": [
+    "입문자",
+    "직장인"
+   ],
+   "price": "무료",
+   "ko": "O",
+   "level": "입문",
+   "region": "해외",
+   "maker": "Matador Network",
+   "url": "https://guidegeek.com",
+   "added": "2026-12-16",
+   "status": "운영중"
+  },
+  {
+   "id": 128,
+   "name": "원더로그(Wanderlog)",
+   "cat": "여행·여가",
+   "feat": "AI 일정 생성·AI 어시스턴트·경로 최적화·예약 가져오기·공동 편집을 갖춘 여행 계획 앱",
+   "when": "여러 명이 함께 일정·예약·예산을 한 지도에서 정리하고 싶을 때",
+   "target": [
+    "입문자",
+    "직장인"
+   ],
+   "price": "부분무료",
+   "ko": "O",
+   "level": "입문",
+   "region": "해외",
+   "maker": "Travelchime Inc.",
+   "url": "https://wanderlog.com/trip-planner-ai",
+   "added": "2026-12-16",
+   "status": "운영중"
+  },
+  {
+   "id": 129,
+   "name": "로밍어라운드(Roam Around)",
+   "cat": "여행·여가",
+   "feat": "도시·기간·취향을 입력하면 AI가 하루 단위 일정을 짜 주는 여행 플래너(하루 2개 무료)",
+   "when": "짧게 다녀올 도시의 일정 초안을 빠르게 뽑고 싶을 때",
+   "target": [
+    "입문자"
+   ],
+   "price": "부분무료",
+   "ko": "X",
+   "level": "입문",
+   "region": "해외",
+   "maker": "Omnivision Solutions Ltd",
+   "url": "https://roamaround.app",
+   "added": "2026-12-16",
+   "status": "운영중"
+  },
+  {
+   "id": 130,
+   "name": "AI콕콕 플래너",
+   "cat": "여행·여가",
+   "feat": "국내 여행지·기간·동행·취향에 맞춰 공식 관광 데이터로 코스를 짜 주는 AI 플래너",
+   "when": "국내 여행·나들이 코스를 무료로 지도와 함께 짜고 싶을 때",
+   "target": [
+    "입문자",
+    "직장인"
+   ],
+   "price": "무료",
+   "ko": "O",
+   "level": "입문",
+   "region": "국내",
+   "maker": "한국관광공사",
+   "url": "https://korean.visitkorea.or.kr/list/travelcourse.do?service=abc&detailType=area",
+   "added": "2026-12-16",
+   "status": "운영중"
+  },
+  {
+   "id": 131,
    "name": "Khanmigo",
    "cat": "교육·학습",
    "feat": "소크라테스식 AI 튜터·교사 도우미",
@@ -2393,7 +2487,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 127,
+   "id": 132,
    "name": "MagicSchool",
    "cat": "교육·학습",
    "feat": "교사용 수업안·평가지 생성",
@@ -2411,7 +2505,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 128,
+   "id": 133,
    "name": "Brisk Teaching",
    "cat": "교육·학습",
    "feat": "크롬 확장 교사 도우미(피드백·퀴즈)",
@@ -2429,7 +2523,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 129,
+   "id": 134,
    "name": "Quizlet",
    "cat": "교육·학습",
    "feat": "AI 학습카드·퀴즈",
@@ -2447,7 +2541,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 130,
+   "id": 135,
    "name": "스픽(Speak)",
    "cat": "교육·학습",
    "feat": "AI 영어 회화 튜터",
@@ -2466,7 +2560,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 131,
+   "id": 136,
    "name": "Duolingo",
    "cat": "교육·학습",
    "feat": "게임형 외국어 학습+AI 대화",
@@ -2485,7 +2579,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 132,
+   "id": 137,
    "name": "노라(Nora)",
    "cat": "교육·학습",
    "feat": "8개 언어 실시간 음성 회화 튜터·말하는 대로 교정",
@@ -2504,7 +2598,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 133,
+   "id": 138,
    "name": "말해보카(Epop)",
    "cat": "교육·학습",
    "feat": "어휘·문법·리스닝·AI 실전 회화 종합 학습",
@@ -2523,7 +2617,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 134,
+   "id": 139,
    "name": "플랭(Plang)",
    "cat": "교육·학습",
    "feat": "20만 현지 영상·AI 영어식 사고·발음 교정",
@@ -2542,7 +2636,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 135,
+   "id": 140,
    "name": "링글 AI 스피킹(Ringle)",
    "cat": "교육·학습",
    "feat": "직무 맞춤 영어 회화·AI 롤플레잉·AI 전화영어",
@@ -2560,7 +2654,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 136,
+   "id": 141,
    "name": "Talkpal",
    "cat": "교육·학습",
    "feat": "130개 이상 언어 AI 롤플레이·토론·전화 회화",
@@ -2579,7 +2673,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 137,
+   "id": 142,
    "name": "ELSA Speak",
    "cat": "교육·학습",
    "feat": "음소 단위 영어 발음·억양 교정 AI 코치",
@@ -2598,7 +2692,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 138,
+   "id": 143,
    "name": "Praktika",
    "cat": "교육·학습",
    "feat": "14개 언어 실사 아바타 AI 튜터 실시간 회화",
@@ -2617,7 +2711,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 139,
+   "id": 144,
    "name": "콴다(QANDA)",
    "cat": "교육·학습",
    "feat": "사진으로 문제 풀이·AI 튜터",
@@ -2635,7 +2729,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 140,
+   "id": 145,
    "name": "AdCreative.ai",
    "cat": "마케팅·SNS",
    "feat": "광고 배너·카피 자동 생성",
@@ -2654,7 +2748,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 141,
+   "id": 146,
    "name": "Predis.ai",
    "cat": "마케팅·SNS",
    "feat": "SNS 게시물·캡션 자동 생성·예약",
@@ -2673,7 +2767,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 142,
+   "id": 147,
    "name": "Wellows(웰로우즈)",
    "cat": "마케팅·SNS",
    "feat": "ChatGPT·Gemini·구글 AI 검색에서 브랜드 인용·노출 순위 측정과 개선안",
@@ -2693,7 +2787,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 143,
+   "id": 148,
    "name": "Hugging Face",
    "cat": "모델·개발 플랫폼",
    "feat": "오픈소스 AI 모델·데이터 허브",
@@ -2712,7 +2806,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 144,
+   "id": 149,
    "name": "OpenRouter",
    "cat": "모델·개발 플랫폼",
    "feat": "여러 AI 모델 API 통합",
@@ -2730,7 +2824,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 145,
+   "id": 150,
    "name": "Ollama",
    "cat": "모델·개발 플랫폼",
    "feat": "내 PC에서 AI 모델 실행",
@@ -2748,7 +2842,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 146,
+   "id": 151,
    "name": "LM Studio",
    "cat": "모델·개발 플랫폼",
    "feat": "로컬 모델 실행 GUI 앱",
@@ -2767,7 +2861,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 147,
+   "id": 152,
    "name": "LMArena",
    "cat": "AI 정보 수집처",
    "feat": "사용자 투표 기반 AI 모델 순위",
@@ -2785,7 +2879,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 148,
+   "id": 153,
    "name": "Artificial Analysis",
    "cat": "AI 정보 수집처",
    "feat": "모델 성능·속도·가격 비교",
@@ -2804,7 +2898,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 149,
+   "id": 154,
    "name": "There's An AI For That",
    "cat": "AI 정보 수집처",
    "feat": "수만 개 AI 도구 디렉토리",
@@ -2822,7 +2916,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 150,
+   "id": 155,
    "name": "Futurepedia",
    "cat": "AI 정보 수집처",
    "feat": "AI 도구 디렉토리·튜토리얼",
@@ -2840,7 +2934,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 151,
+   "id": 156,
    "name": "Toolify",
    "cat": "AI 정보 수집처",
    "feat": "트래픽 기반 AI 도구 순위",
@@ -2858,7 +2952,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 152,
+   "id": 157,
    "name": "Product Hunt",
    "cat": "AI 정보 수집처",
    "feat": "신규 제품 출시 커뮤니티",
@@ -2876,7 +2970,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 153,
+   "id": 158,
    "name": "GeekNews",
    "cat": "AI 정보 수집처",
    "feat": "국내 개발자 기술 뉴스 큐레이션",
@@ -2894,7 +2988,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 154,
+   "id": 159,
    "name": "AI타임스",
    "cat": "AI 정보 수집처",
    "feat": "국내 AI 전문 언론",
@@ -3248,6 +3342,41 @@ window.AI_DATA = {
    "first": "Kilo Code(킬로)",
    "alt": "Cursor, Windsurf",
    "free": "Google AI Studio"
+  },
+  {
+   "group": "여행·여가",
+   "task": "여행 일정·코스 짜기",
+   "first": "마인드트립(Mindtrip)",
+   "alt": "레일라(Layla), 원더플랜(Wonderplan)",
+   "free": "AI콕콕 플래너"
+  },
+  {
+   "group": "여행·여가",
+   "task": "여행 중 현지 맛집·명소 바로 묻기",
+   "first": "가이드긱(GuideGeek)",
+   "alt": "마인드트립(Mindtrip), 레일라(Layla)",
+   "free": "AI콕콕 플래너"
+  },
+  {
+   "group": "여행·여가",
+   "task": "여러 명이 함께 일정·지도·예산 정리",
+   "first": "원더로그(Wanderlog)",
+   "alt": "마인드트립(Mindtrip), 레일라(Layla)",
+   "free": "원더플랜(Wonderplan)"
+  },
+  {
+   "group": "여행·여가",
+   "task": "짧은 도시 여행 일정 초안 빠르게",
+   "first": "로밍어라운드(Roam Around)",
+   "alt": "원더플랜(Wonderplan), 레일라(Layla)",
+   "free": "원더플랜(Wonderplan)"
+  },
+  {
+   "group": "여행·여가",
+   "task": "국내 여행·나들이 코스 추천",
+   "first": "AI콕콕 플래너",
+   "alt": "마인드트립(Mindtrip), 레일라(Layla)",
+   "free": "AI콕콕 플래너"
   }
  ],
  "sets": [
