@@ -217,6 +217,19 @@ if (!JSDOM) {
   ok(mTops.every((t) => t === 0), `[DOM] MBTI 단계 이동 위치: ${mTops}`);
   ok(/나에게 딱 맞는 AI 3종/.test(norm(main.textContent)), "[DOM] MBTI 결과 화면 없음");
 
+  /* 가이드 목차: 해시를 바꾸지 않고 섹션으로 이동 */
+  await go("#/guide");
+  const chip = main.querySelector("[data-jump]");
+  ok(!!chip, "[DOM] 가이드 목차 칩 없음");
+  if (chip) {
+    const hashBefore = w.location.hash;
+    reset();
+    chip.click();
+    await tick(20);
+    ok(w.location.hash === hashBefore, `[DOM] 목차 이동이 해시를 바꿈: ${w.location.hash}`);
+    ok(moves.some((m) => m.kind === "obj"), `[DOM] 목차 섹션으로 이동 요청 없음: ${JSON.stringify(moves)}`);
+  }
+
   /* 추천받기: 조건을 골라도 보던 위치 유지, 결과는 결과 위치로 */
   await go("#/finder");
   const taskBtn = main.querySelector("[data-task]");
