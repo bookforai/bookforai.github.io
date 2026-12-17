@@ -1,6 +1,6 @@
 # AI 대백과사전 웹사이트
 
-공개된 AI 서비스 162개를 17개 분류로 정리하고, 하고 싶은 일과 사용자 유형에 맞춰 AI를 추천하는 웹사이트입니다.
+공개된 AI 서비스 165개를 17개 분류로 정리하고, 하고 싶은 일과 사용자 유형에 맞춰 AI를 추천하는 웹사이트입니다.
 서버나 데이터베이스가 필요 없는 정적 사이트라서 무료 호스팅에 그대로 올릴 수 있습니다.
 
 ## 기능
@@ -14,7 +14,7 @@
 - **🧠 AI 성향 밸런스 게임**: `#/balance`에서 6문항 양자택일(새 AI 소식·글쓰기·이미지·검색·구독료·마감)에 답하면 ⚡ 효율형 AI 집사 / 🎨 감성형 창작러 / 🔍 팩트체커 탐정 / 💸 가성비 만렙러 / 🚀 얼리어답터 모험가 / 📚 공부 벌레 6가지 중 하나로 판정합니다. 성향 지도(상위 3개 점수 막대)와 어울리는 AI 3종 카드(상세·찜·비교 연결), `#/balance?t=ababab` 결과 주소와 공유 버튼, `#/compare?ids=...` 3종 비교까지 이어집니다 (`assets/fun.js`, `scripts/test-fun.mjs`로 검증 — 6문항 × 선택지 2개를 타입마다 정확히 2칸씩 나눠 어떤 성향도 '나올 수 없는 결과'가 되지 않습니다)
 - **🧬 MBTI별 나만의 AI**: `#/mbti`에서 일상·업무·AI 활용 상황의 15문항 양자택일(축별 EI·SN·TF 각 4문항+마지막 1문항 가중치 2 = 합 5, JP 3문항 = 합 3 → 축마다 가중치 합이 홀수라 **동점 불가**, 16유형 모두 도달)에 답하면 16가지 MBTI 유형 중 하나로 판정합니다. 각 유형마다 이모지·별명·한 줄 요약·AI 활용 스타일·팁과 **`data/tools.csv`에 실제로 있는 찰떡 AI 3종**(카드→상세·비교표 연결), 4개 축 성향 게이지 바, 찰떡 짝꿍 MBTI(클릭 시 해당 유형 결과 미리보기)를 보여 줍니다. 결과 주소는 `#/mbti?t=ENFP&s=60-35-30-45`(유형 코드 + 축 비율)로 복원되고 `#/mbti?t=ENFP`만으로도 열립니다. 결과 공유 버튼은 `assets/share.js`의 OS 공유 시트·공유 패널과 연결되고, `📋 결과 텍스트 복사`는 `나는 [ENFP · 아이디어 폭주 탐험가]! 찰떡 AI: 챗GPT, 감마, 수노 👉 https://bookforai.github.io/#/mbti?t=ENFP&s=...` 문구를 한 번에 복사합니다 (`assets/fun.js`, `scripts/test-mbti.mjs`로 32768가지 답 전수·공유 파라미터 복원·화면 흐름 검증)
 - **💸 내 AI 구독료 절약 계산기**: `#/saver`에서 유료 AI 13종(ChatGPT Plus·Claude Pro·Gemini Advanced·Perplexity Pro·Midjourney·Cursor·GitHub Copilot·Notion AI·Otter.ai·DeepL·Canva·ElevenLabs·Suno)을 체크하면 월/연 구독료와 무료·부분무료 대안으로 바꿨을 때의 예상 절약액(월·연·하루)을 바로 계산합니다. 체크한 구독마다 **실제 `data/tools.csv`의 무료 대안 1~2개**를 카드로 띄우고(상세·찜 연결), 대안 2~3개를 `#/compare?ids=...`로 한 표에서 비교할 수 있습니다. 체크 상태가 `#/saver?s=chatgpt-plus,suno-pro` 주소에 남아 공유 링크로 그대로 복원됩니다. 달러 요금은 환율 1,400원/달러 기준 대략 원화로 함께 표시하고, 화면에도 같은 기준과 주의 문구를 적었습니다 (`assets/fun.js`)
-- **칼럼 개별 정적 페이지**: 글마다 `news/{id}.html`을 자동 생성합니다(제목·설명·canonical·OG·Twitter 카드·GA4·애드센스·JSON-LD `Article`/`BreadcrumbList`·본문 전체·AI 카드·비교표·다른 글 링크). 검색엔진이 글 하나씩 색인하고, 공유 링크도 이 고정 주소로 나갑니다. `sitemap.xml`(홈·privacy·칼럼 6편)과 `rss.xml`의 `<link>`/`<guid>`도 같은 주소로 함께 갱신됩니다
+- **칼럼 개별 정적 페이지**: 글마다 `news/{id}.html`을 자동 생성합니다(제목·설명·canonical·OG·Twitter 카드·GA4·애드센스·JSON-LD `Article`/`BreadcrumbList`·본문 전체·AI 카드·비교표·다른 글 링크). 검색엔진이 글 하나씩 색인하고, 공유 링크도 이 고정 주소로 나갑니다. `sitemap.xml`(홈·privacy·칼럼 7편)과 `rss.xml`의 `<link>`/`<guid>`도 같은 주소로 함께 갱신됩니다
 - **상세 화면 강화**: 모든 AI 상세 창에 ① 분류·기능에 맞는 '바로 따라 해볼 첫 질문 3개'(문장마다 복사 버튼·토스트·`prompt_copy` 이벤트) ② 같은 일의 다음 단계로 이어 쓰는 '같이 쓰면 좋은 짝꿍 AI' 2~3개 ③ 같은 분류의 '비슷한 무료·대체 AI' 2~3개를 카드로 연결해 상세→상세 탐색이 이어집니다 (`assets/engage.js`)
 - **칼럼 끝 연쇄 추천**: 글 본문 맨 아래에 '이 글 속 AI 나란히 비교하기' 카드(`#/compare?ids=...`로 바로 이동)와 다음 읽을 칼럼 2편(제목·요약·읽는 시간) 카드
 - **⭐ 찜한 AI 저장함**: 카드·상세의 ☆ 토글을 `localStorage`(`aiwiki:saved`)에 저장하고, 전체 목록의 `⭐ 찜한 AI만 보기 (N)` 칩·상단 메뉴 배지·홈 링크에 개수가 표시됩니다. 0개일 때는 안내 문구와 전체 목록 링크를 보여 줍니다
@@ -110,7 +110,7 @@ Cloudflare Pages는 Build command에 `node scripts/build-data.mjs`, Output direc
 
 ## 검색엔진 최적화(SEO) 메모
 - `index.html`의 title·description·Open Graph 문구는 핵심 검색어(AI 대백과사전, AI 백과사전, AI 사이트 추천, 무료 AI)를 자연스럽게 담고 있습니다. description은 검색 결과에서 잘리지 않도록 90자 안쪽으로 유지하세요. 화면 이동 시 제목을 바꾸는 코드는 `assets/app.js`의 `route()`에 있습니다.
-- 구조화 데이터는 `WebSite`(사이트 정보 + `SearchAction`), `CollectionPage`+`ItemList`(162개 목록), `FAQPage`(하단 자주 묻는 질문) 세 가지이며, 화면에 보이는 문장과 같아야 합니다. `?q=검색어` 주소는 전체 목록 검색으로 이어집니다.
+- 구조화 데이터는 `WebSite`(사이트 정보 + `SearchAction`), `CollectionPage`+`ItemList`(165개 목록), `FAQPage`(하단 자주 묻는 질문) 세 가지이며, 화면에 보이는 문장과 같아야 합니다. `?q=검색어` 주소는 전체 목록 검색으로 이어집니다.
 - 칼럼 정적 페이지: `news/{id}.html`은 `data/news.json`에서 자동 생성되며, 칼럼 하나가 검색 결과에서 독립된 문서로 잡히도록 `Article`·`BreadcrumbList` 구조화 데이터와 고유 canonical을 넣습니다. 사이트 안의 `#/news?id=...` 화면은 그대로 두고, **공유 버튼은 정적 주소**를 씁니다.
 - RSS 피드: `rss.xml`은 `data/news.json`에서 자동 생성되며 `index.html` head의 `<link rel="alternate" type="application/rss+xml">`로 알립니다. 네이버 서치어드바이저·구글 서치콘솔의 RSS 제출에 이 주소를 쓰세요.
 - 공유용 대표 이미지는 `assets/og-cover.png`(1200×630)입니다. 문구를 바꿀 때 이미지도 함께 바꾸면 좋습니다.
