@@ -248,6 +248,11 @@
   var modal = document.getElementById("modal");
   var lastFocus = null;
   var currentTool = null;
+  /* 모달을 열기 전에 보던 자리 — 광고·포커스 때문에 뒤쪽 페이지가 튀어도 돌아옵니다. */
+  var modalScrollY = 0;
+  function keepPageY() {
+    if (modal.hidden) modalScrollY = window.pageYOffset || 0;
+  }
   var modalPrompts = [];
   var toolReturnHash = "#/";
   function pairCard(t, why, kind) {
@@ -273,6 +278,7 @@
       return x.id === +id;
     })[0];
     if (!t) return;
+    keepPageY();
     currentTool = t;
     lastFocus = document.activeElement;
     var on = SAVED.has(t.id);
@@ -310,6 +316,8 @@
     if (location.hash.indexOf("#/tool/") !== 0) toolReturnHash = location.hash || "#/";
     if (location.hash !== "#/tool/" + t.id) history.replaceState(null, "", "#/tool/" + t.id);
     document.title = t.name + " 정보 | AI 대백과사전";
+    /* 모달을 여는 사이 브라우저·광고 스크립트가 스크롤을 옮겼다면 보던 자리로 돌려 놓습니다. */
+    if (Math.abs((window.pageYOffset || 0) - modalScrollY) > 2) scrollInstant(modalScrollY);
   }
   function closeModal() {
     modal.hidden = true;
@@ -324,6 +332,8 @@
     if (lastFocus) {
       try { lastFocus.focus({ preventScroll: true }); } catch (e) { lastFocus.focus(); }
     }
+    /* 스크롤을 잠그는 사이 위치가 초기화된 경우(일부 브라우저·광고 삽입)까지 복구합니다. */
+    if (Math.abs((window.pageYOffset || 0) - modalScrollY) > 2) scrollInstant(modalScrollY);
   }
 
   function refreshSavedLabels() {
