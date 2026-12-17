@@ -320,6 +320,7 @@ function renderNewsPage(a) {
   out.push('<meta name="twitter:title" content="' + esc(a.title) + ' | AI 대백과사전">');
   out.push('<meta name="twitter:description" content="' + esc(desc) + '">');
   out.push('<meta name="twitter:image" content="' + OG_IMAGE + '">');
+  out.push('<link rel="icon" href="../favicon.ico" sizes="any">');
   out.push('<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">');
   out.push('<link rel="manifest" href="../manifest.webmanifest">');
   out.push('<link rel="stylesheet" href="../assets/styles.css?v=' + ASSET_V + '">');
