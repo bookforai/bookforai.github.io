@@ -339,6 +339,7 @@ check(`news/*.html ${news.length}편 데이터와 일치`, () => {
 
 check("칼럼 페이지 title·description·canonical·OG·Twitter", () => {
   const bad = [];
+  const descSeen = new Map();
   news.forEach((a) => {
     const h = pages.get(a.id) || "";
     if (!h) { bad.push(a.id + ": 파일 없음"); return; }
@@ -347,7 +348,11 @@ check("칼럼 페이지 title·description·canonical·OG·Twitter", () => {
     if (!decodeEnt(t).includes(a.title)) bad.push(a.id + ": title");
     if (!t.includes("AI 대백과사전")) bad.push(a.id + ": title 브랜드");
     const d = (h.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
-    if (decodeEnt(d).length < 50) bad.push(a.id + ": description 짧음");
+    const dl = decodeEnt(d).length;
+    if (!dl) bad.push(a.id + ": description 없음");
+    else if (dl < 40 || dl > 80) bad.push(a.id + ": description 길이 " + dl + "자(네이버 40~80자)");
+    if (descSeen.has(decodeEnt(d))) bad.push(a.id + ": description 중복(" + descSeen.get(decodeEnt(d)) + ")");
+    descSeen.set(decodeEnt(d), a.id);
     if (!h.includes('<link rel="canonical" href="' + canon + '">')) bad.push(a.id + ": canonical");
     const og = (k) => (h.match(new RegExp('<meta property="og:' + k + '" content="([^"]*)"')) || [])[1] || "";
     if (og("type") !== "article") bad.push(a.id + ": og:type");

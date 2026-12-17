@@ -124,6 +124,29 @@ const metaDesc = (a) => {
   const s = String(a.summary || "").replace(/\s+/g, " ").trim();
   return s.length <= 155 ? s : s.slice(0, 152).replace(/[\s,·—–-]+$/, "") + "…";
 };
+// 네이버 서치어드바이저 권장(설명 80자 이내): 문장 단위로 끊고, 넘칠 때는 어절 경계에서 자릅니다.
+const NAVER_DESC_MAX = 80;
+const trimEllipsis = (s, max) => {
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max - 1);
+  const sp = cut.lastIndexOf(" ");
+  const body = (sp >= Math.floor(max * 0.6) ? cut.slice(0, sp) : cut).replace(/[\s,·—–-]+$/, "");
+  return body + "…";
+};
+const naverDesc = (a) => {
+  const s = String(a.summary || "").replace(/\s+/g, " ").trim();
+  if (s.length <= NAVER_DESC_MAX) return s;
+  // "V4.1" 같은 소수점은 문장 끝으로 보지 않습니다(마침표 뒤에 숫자가 오면 이어짐).
+  const sentences = s.split(/(?<=[.!?。])\s+(?=[^0-9\s])/);
+  let out = "";
+  for (const sent of sentences) {
+    const next = out ? out + " " + sent : sent;
+    if (next.length > NAVER_DESC_MAX) break;
+    out = next;
+  }
+  if (out.length >= 40) return out;
+  return trimEllipsis(s, NAVER_DESC_MAX);
+};
 const toolByName = new Map(tools.map((t) => [t.name, t]));
 const KO_LABEL = { "O": "한국어 지원", "△": "한국어 일부", "X": "영어 위주" };
 const jsonLd = (obj) => JSON.stringify(obj).replace(/</g, "\\u003c");
@@ -214,6 +237,7 @@ const BODY_JS = [
 function renderNewsPage(a) {
   const url = newsUrl(a);
   const desc = metaDesc(a);
+  const ndesc = naverDesc(a);
   const related = (a.tools || []).map((n) => toolByName.get(n)).filter(Boolean);
   const cmpIds = related.slice(0, 3).map((t) => t.id);
   const published = isoStamp(a.date, "09");
@@ -262,7 +286,7 @@ function renderNewsPage(a) {
   out.push('<meta charset="utf-8">');
   out.push('<meta name="viewport" content="width=device-width, initial-scale=1">');
   out.push("<title>" + esc(a.title) + " | AI 대백과사전</title>");
-  out.push('<meta name="description" content="' + esc(desc) + '">');
+  out.push('<meta name="description" content="' + esc(ndesc) + '">');
   out.push('<meta name="keywords" content="' + esc(keywords) + '">');
   out.push('<meta name="theme-color" content="#2563eb">');
   out.push('<meta name="robots" content="index, follow, max-image-preview:large">');
