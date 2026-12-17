@@ -52,6 +52,68 @@
     });
     return n;
   }
+  /* ---------- 화면 이동 스크롤 ----------
+     CSS 에 html{scroll-behavior:smooth} 가 있어서 window.scrollTo(0,0) 도 부드럽게
+     움직입니다. 그런데 화면을 통째로 다시 그린 직후(특히 휴대폰)에는 문서 높이가
+     줄어들면서 브라우저가 위치를 문서 끝으로 당겨 버리고, 그 사이 부드러운 이동은
+     취소되어 결과 화면이 아니라 맨 아래(FAQ·footer)에 서게 됩니다.
+     그래서 화면을 바꾼 직후의 이동은 항상 '즉시' 옮기고, 한 프레임 뒤에 실제 위치를
+     한 번 더 확인해 잡아 줍니다. 사용자가 그새 직접 스크롤했다면 건드리지 않습니다. */
+  var scrollTick = 0;
+  function raf(fn) {
+    if (typeof window.requestAnimationFrame === "function") window.requestAnimationFrame(fn);
+    else setTimeout(fn, 16);
+  }
+  /* 사용자가 직접 스크롤·입력하면 진행 중이던 위치 보정을 그만둡니다. */
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) {
+    window.addEventListener(ev, function () { scrollTick++; }, { passive: true });
+  });
+  function scrollInstant(top) {
+    top = Math.max(0, Math.round(top || 0));
+    var root = document.documentElement;
+    var token = ++scrollTick;
+    function apply() {
+      var prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      try {
+        window.scrollTo(0, top);
+      } catch (e) {}
+      root.style.scrollBehavior = prev;
+    }
+    function keep() {
+      if (token !== scrollTick) return;
+      var y = window.pageYOffset == null ? window.scrollY || 0 : window.pageYOffset;
+      if (Math.abs(y - top) < 3) return;
+      apply();
+    }
+    apply();
+    raf(keep);
+    /* 브라우저가 해시 이동·높이 재계산을 늦게 반영하는 경우(휴대폰)까지 한 번 더 */
+    setTimeout(keep, 120);
+  }
+  /* 화면 위에 붙어 있는 머리말(.top) 높이만큼 띄워서, 제목이 가리지 않게 합니다. */
+  function topPad() {
+    var head = document.querySelector(".top");
+    var h = head && head.offsetHeight ? head.offsetHeight : 60;
+    return h + 10;
+  }
+  function elTop(el, extra) {
+    var y = (window.pageYOffset || 0) + el.getBoundingClientRect().top - (extra == null ? topPad() : extra);
+    return Math.max(0, Math.round(y));
+  }
+  function scrollToEl(el, extra) {
+    if (!el) return scrollInstant(0);
+    scrollInstant(elTop(el, extra));
+  }
+  function scrollSmoothToEl(el, extra) {
+    if (!el) return;
+    try {
+      window.scrollTo({ top: elTop(el, extra), left: 0, behavior: "smooth" });
+      scrollTick++;
+    } catch (e) {
+      scrollToEl(el, extra);
+    }
+  }
   var store = {
     get: function (k, d) {
       try {
@@ -241,7 +303,10 @@
     var box = modal.querySelector(".modal-box");
     if (box) box.scrollTop = 0;
     var c = modal.querySelector("[data-close].icon-btn");
-    if (c) c.focus();
+    /* 모달 안에서 포커스를 잡을 때 뒤쪽 페이지가 따라 스크롤되지 않게 합니다. */
+    if (c) {
+      try { c.focus({ preventScroll: true }); } catch (e) { c.focus(); }
+    }
     if (location.hash.indexOf("#/tool/") !== 0) toolReturnHash = location.hash || "#/";
     if (location.hash !== "#/tool/" + t.id) history.replaceState(null, "", "#/tool/" + t.id);
     document.title = t.name + " 정보 | AI 대백과사전";
@@ -255,7 +320,10 @@
       var back = toolReturnHash.replace(/^#\/?/, "").split("?")[0] || "home";
       document.title = TITLES[back] ? TITLES[back] + " | AI 대백과사전" : HOME_TITLE_;
     }
-    if (lastFocus) lastFocus.focus();
+    /* 닫을 때 페이지 위치는 그대로 두고(모달을 열 때도 움직이지 않았습니다) 포커스만 돌려줍니다. */
+    if (lastFocus) {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) { lastFocus.focus(); }
+    }
   }
 
   function refreshSavedLabels() {
@@ -630,8 +698,8 @@
       if (b.dataset.opt) st[b.dataset.opt] = !st[b.dataset.opt];
       var y = window.scrollY;
       render();
-      window.scrollTo(0, y);
-      if (b.dataset.task != null && st.task) document.getElementById("result").scrollIntoView({ behavior: "smooth" });
+      scrollInstant(y);
+      if (b.dataset.task != null && st.task) scrollSmoothToEl(document.getElementById("result"));
     };
   }
 
@@ -900,6 +968,9 @@
           drawStep();
         }
       };
+      /* 질문이 바뀔 때마다 화면 맨 위에서 시작합니다(휴대폰에서 짧아진 내용만큼
+         브라우저가 맨 아래로 당기는 것을 막습니다). */
+      scrollInstant(0);
     }
     function finish() {
       var r = [a.job, a.budget, a.lang, a.exp].join("-");
@@ -947,6 +1018,7 @@
         viewQuiz({});
       }
     };
+    scrollInstant(0);
   }
 
   /* 진단 결과 공유 내용 — 주소(#/quiz?r=...)의 답변으로 3종 세트를 다시 계산해 담습니다. */
@@ -1018,6 +1090,7 @@
           drawStep();
         }
       };
+      scrollInstant(0);
     }
     drawStep();
   }
@@ -1065,6 +1138,7 @@
         viewBalance({});
       }
     };
+    scrollInstant(0);
   }
 
   /* ---------- 💸 내 AI 구독료 절약 계산기 ---------- */
@@ -1260,6 +1334,8 @@
           drawStep();
         }
       };
+      /* 다음 질문도 항상 맨 위부터 보이게 합니다. */
+      scrollInstant(0);
     }
     drawStep();
   }
@@ -1369,6 +1445,7 @@
         track("mbti_to_compare", { t: r.code, ids: ids });
       }
     };
+    scrollInstant(0);
   }
 
   /* 즐길거리 공유 내용 — 화면의 마지막 상태(결과·체크한 구독)로 만듭니다. */
@@ -1521,9 +1598,16 @@
     document.querySelectorAll("[data-nav]").forEach(function (a) {
       a.classList.toggle("on", a.getAttribute("data-nav") === page);
     });
-    if (!/^(tools|saved|finder)/.test(page) || !parts[1]) window.scrollTo(0, 0);
     syncCmp();
     refreshSavedLabels();
+    /* 화면(탭·목록·칼럼·비교표·결과)이 바뀌면 언제나 새 화면의 본문 위쪽에서 시작합니다.
+       이전 위치를 그대로 두면 내용이 짧아진 만큼 브라우저가 맨 아래로 당겨 버립니다.
+       상세 모달(#/tool/…)은 화면을 덮기만 하므로 뒤쪽 페이지 위치를 건드리지 않습니다. */
+    if (page.indexOf("tool/") !== 0) {
+      var anchor = page === "finder" && params.task ? document.getElementById("result") : null;
+      if (anchor && anchor.getBoundingClientRect().top > topPad()) scrollToEl(anchor);
+      else scrollInstant(0);
+    }
     if (page !== "home") track("page_view", { page_title: document.title, page_location: location.href });
   }
 
@@ -1612,8 +1696,11 @@
     }
     var jump = e.target.closest("[data-jump]");
     if (jump) {
+      /* 해시(#g0)를 바꾸지 않고 직접 스크롤합니다. 해시가 바뀌면 새로고침했을 때
+         그 해시로 라우터가 화면을 그리지 못하기 때문입니다. */
       e.preventDefault();
-      document.getElementById(jump.getAttribute("data-jump")).scrollIntoView({ behavior: "smooth" });
+      var jumpTo = document.getElementById(jump.getAttribute("data-jump"));
+      if (jumpTo) scrollSmoothToEl(jumpTo);
       return;
     }
     if (e.target.closest("[data-close]")) {
