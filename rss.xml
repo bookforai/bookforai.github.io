@@ -5,8 +5,16 @@
     <link>https://bookforai.github.io/</link>
     <description>AI 대백과사전이 정리한 AI 서비스 소식과 실전 활용 팁. 새 글을 이 피드로 받아 보세요.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://bookforai.github.io/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>네이버 &apos;버드&apos; 열렸다 — 설치·입장부터 첫 장보기와 예약까지</title>
+      <link>https://bookforai.github.io/news/naver-bird-launch.html</link>
+      <guid isPermaLink="true">https://bookforai.github.io/news/naver-bird-launch.html</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+      <category>AI 소식</category>
+      <description>네이버가 12월 16일 개인형 AI 에이전트 &apos;버드&apos;를 무료로 출시했습니다. 실명 인증을 마친 만 19세 이상이면 쓸 수 있고, 초대 방식으로 순차 확대 중입니다. 쇼핑·예약·지도·캘린더·메일을 한 대화창에서 처리하고 결제와 본인 인증은 이용자가 직접 합니다. 설치 순서와 실제로 된 일, 안 되는 일을 정리했습니다.</description>
+    </item>
     <item>
       <title>제미나이 에이전트, 한국에 무료로 왔다 — 아침 브리핑부터 맥 화면 조작까지</title>
       <link>https://bookforai.github.io/news/gemini-agent-free-korea.html</link>
