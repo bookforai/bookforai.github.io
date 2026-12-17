@@ -29,6 +29,13 @@ h3{font-size:16px;margin:0 0 6px}
 .lead{color:var(--muted);margin:0 0 18px}
 .hero{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px}
 .hero h1{font-size:30px}
+/* 초기 정적 HTML(검색 로봇·자바스크립트 꺼짐 대비). app.js 가 #main 을 그리면 사라집니다. */
+.ssr-fallback{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px}
+.ssr-fallback h1{font-size:30px}
+.ssr-fallback ul{padding-left:20px;margin:8px 0 18px}
+.ssr-fallback li{margin:5px 0}
+.ssr-fallback .ssr-cats{list-style:none;padding-left:0;display:grid;gap:6px 20px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.ssr-fallback .ssr-cats b{font-weight:700}
 .search{display:flex;gap:8px;margin-top:14px}
 .search input,.field select,.field input{flex:1;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
 .search input:focus,select:focus,input:focus{outline:2px solid var(--pri);outline-offset:-1px}
@@ -384,6 +391,7 @@ a.news-card{color:var(--fg);gap:8px}
  .side.open{display:block}
  .filter-toggle{display:inline-block}
  .hero{padding:20px 16px}
+ .ssr-fallback{padding:20px 16px}
  .hero h1,h1{font-size:23px}
  .faq-grid{grid-template-columns:1fr}
  .top-in{gap:8px}

@@ -85,7 +85,8 @@ Cloudflare Pages는 Build command에 `node scripts/build-data.mjs`, Output direc
    - Netlify(GitHub 연결)·Vercel·Cloudflare: 저장소에 올리면 자동으로 `data/data.js`가 다시 만들어집니다.
    - Netlify Drop·GitHub Pages: 컴퓨터에 Node.js를 설치하고 폴더에서 `node scripts/build-data.mjs`를 실행한 뒤 올립니다.
 4. 오프라인 캐시를 새로 고치려면 `sw.js`의 `VERSION` 값을 `aiwiki-v14`처럼 올립니다.
-5. AI를 추가·삭제했다면 `index.html`의 세 곳도 함께 손봅니다.
+5. AI를 추가·삭제했다면 `index.html`의 네 곳도 함께 손봅니다.
+   - `<section class="ssr-fallback">`(첫 화면 정적 HTML)의 분류별 개수·무료 통계 문구와 대표 AI 링크
    - `<noscript>` 안의 분류별 목록(도구 개수만큼 `<li>`가 있어야 함)
    - 구조화 데이터(JSON-LD)의 `ItemList` — `numberOfItems`와 `itemListElement`(서비스명·URL)
    - 자주 묻는 질문(FAQ)의 개수·통계 문구와 그 아래 `FAQPage`의 같은 문장

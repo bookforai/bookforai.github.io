@@ -144,6 +144,60 @@ check("noscript 목록 분류 소제목 존재", () => {
   return missing.length ? { ok: false, why: "빠진 분류: " + missing.join(", ") } : true;
 });
 
+/* ---------- 2-1. 첫 화면 정적 HTML(ssr-fallback, 검색 로봇·JS 꺼짐 대비) ---------- */
+const ssrStart = html.indexOf('<section class="ssr-fallback"');
+const ssr = ssrStart >= 0 ? html.slice(ssrStart, html.indexOf("</section>", ssrStart)) : "";
+check("초기 정적 HTML 블록 존재", () =>
+  ssr ? true : { ok: false, why: '<section class="ssr-fallback"> 없음' });
+check("초기 정적 HTML h1 문구", () => {
+  const m = ssr.match(/<h1[^>]*>([^<]*)<\/h1>/);
+  const want = "AI 대백과사전 — 목적별 AI 사이트 추천 · 무료 AI 모음";
+  return m && m[1].trim() === want ? true : { ok: false, why: (m && m[1]) || "h1 없음" };
+});
+check(`초기 정적 HTML 분류 ${[...new Set(T.map((t) => t.cat))].length}개·개수 일치`, () => {
+  const cats = [...new Set(T.map((t) => t.cat))];
+  const ents = [...ssr.matchAll(/<li><b>([^<]+)<\/b> \((\d+)개\)/g)];
+  const bad = [];
+  if (ents.length !== cats.length) bad.push(`분류 항목 ${ents.length}개 (데이터 ${cats.length}개)`);
+  ents.forEach(([, name, n]) => {
+    const have = T.filter((t) => t.cat === name).length;
+    if (have !== +n) bad.push(`${name}: ${n}개 표기 ≠ 데이터 ${have}개`);
+  });
+  const missing = cats.filter((c) => !ssr.includes("<b>" + c + "</b>"));
+  if (missing.length) bad.push("빠진 분류: " + missing.join(", "));
+  return bad.length ? { ok: false, why: bad.slice(0, 3).join(" / ") } : true;
+});
+check("초기 정적 HTML 무료 통계 일치", () => {
+  const cnt = (p) => T.filter((t) => t.price === p).length;
+  const want = [
+    ["완전 무료", /완전 무료 (\d+)개/, cnt("무료")],
+    ["부분무료", /유료로 바뀌는 서비스 (\d+)개/, cnt("부분무료")],
+    ["유료", /유료 전용 (\d+)개/, cnt("유료")]
+  ];
+  const bad = [];
+  want.forEach(([label, re, n]) => {
+    const m = ssr.match(re);
+    if (!m) bad.push(label + " 문구 없음");
+    else if (+m[1] !== n) bad.push(`${label}: ${m[1]}개 표기 ≠ 데이터 ${n}개`);
+  });
+  if (!ssr.includes(T.length + "개를")) bad.push(`서비스 ${T.length}개 표기 없음`);
+  return bad.length ? { ok: false, why: bad.join(" / ") } : true;
+});
+check(`초기 정적 HTML 칼럼 링크 ${news.length}편`, () => {
+  const links = [...ssr.matchAll(/href="news\/([A-Za-z0-9_-]+)\.html"/g)].map((m) => m[1]);
+  const missing = news.map((a) => a.id).filter((id) => !links.includes(id));
+  const extra = [...new Set(links)].filter((id) => !news.some((a) => a.id === id));
+  if (missing.length) return { ok: false, why: "빠진 칼럼: " + missing.join(", ") };
+  if (extra.length) return { ok: false, why: "없는 칼럼 링크: " + extra.join(", ") };
+  return true;
+});
+check("초기 정적 HTML 대표 AI 내부 링크", () => {
+  const ids = [...ssr.matchAll(/href="#\/tool\/(\d+)"/g)].map((m) => +m[1]);
+  if (ids.length < 5) return { ok: false, why: `#/tool 링크 ${ids.length}개` };
+  const bad = ids.filter((id) => !T.some((t) => t.id === id));
+  return bad.length ? { ok: false, why: "없는 도구 id: " + bad.join(", ") } : true;
+});
+
 /* ---------- 3. 구조화 데이터(JSON-LD) ---------- */
 let blocks = [];
 check("JSON-LD 블록 파싱", () => {
