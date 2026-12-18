@@ -14,7 +14,8 @@
 - **🧠 AI 성향 밸런스 게임**: `#/balance`에서 6문항 양자택일(새 AI 소식·글쓰기·이미지·검색·구독료·마감)에 답하면 ⚡ 효율형 AI 집사 / 🎨 감성형 창작러 / 🔍 팩트체커 탐정 / 💸 가성비 만렙러 / 🚀 얼리어답터 모험가 / 📚 공부 벌레 6가지 중 하나로 판정합니다. 성향 지도(상위 3개 점수 막대)와 어울리는 AI 3종 카드(상세·찜·비교 연결), `#/balance?t=ababab` 결과 주소와 공유 버튼, `#/compare?ids=...` 3종 비교까지 이어집니다 (`assets/fun.js`, `scripts/test-fun.mjs`로 검증 — 6문항 × 선택지 2개를 타입마다 정확히 2칸씩 나눠 어떤 성향도 '나올 수 없는 결과'가 되지 않습니다)
 - **🧬 MBTI별 나만의 AI**: `#/mbti`에서 일상·업무·AI 활용 상황의 15문항 양자택일(축별 EI·SN·TF 각 4문항+마지막 1문항 가중치 2 = 합 5, JP 3문항 = 합 3 → 축마다 가중치 합이 홀수라 **동점 불가**, 16유형 모두 도달)에 답하면 16가지 MBTI 유형 중 하나로 판정합니다. 각 유형마다 이모지·별명·한 줄 요약·AI 활용 스타일·팁과 **`data/tools.csv`에 실제로 있는 찰떡 AI 3종**(카드→상세·비교표 연결), 4개 축 성향 게이지 바, 찰떡 짝꿍 MBTI(클릭 시 해당 유형 결과 미리보기)를 보여 줍니다. 결과 주소는 `#/mbti?t=ENFP&s=60-35-30-45`(유형 코드 + 축 비율)로 복원되고 `#/mbti?t=ENFP`만으로도 열립니다. 결과 공유 버튼은 `assets/share.js`의 OS 공유 시트·공유 패널과 연결되고, `📋 결과 텍스트 복사`는 `나는 [ENFP · 아이디어 폭주 탐험가]! 찰떡 AI: 챗GPT, 감마, 수노 👉 https://bookforai.github.io/#/mbti?t=ENFP&s=...` 문구를 한 번에 복사합니다 (`assets/fun.js`, `scripts/test-mbti.mjs`로 32768가지 답 전수·공유 파라미터 복원·화면 흐름 검증)
 - **💸 내 AI 구독료 절약 계산기**: `#/saver`에서 유료 AI 13종(ChatGPT Plus·Claude Pro·Gemini Advanced·Perplexity Pro·Midjourney·Cursor·GitHub Copilot·Notion AI·Otter.ai·DeepL·Canva·ElevenLabs·Suno)을 체크하면 월/연 구독료와 무료·부분무료 대안으로 바꿨을 때의 예상 절약액(월·연·하루)을 바로 계산합니다. 체크한 구독마다 **실제 `data/tools.csv`의 무료 대안 1~2개**를 카드로 띄우고(상세·찜 연결), 대안 2~3개를 `#/compare?ids=...`로 한 표에서 비교할 수 있습니다. 체크 상태가 `#/saver?s=chatgpt-plus,suno-pro` 주소에 남아 공유 링크로 그대로 복원됩니다. 달러 요금은 환율 1,400원/달러 기준 대략 원화로 함께 표시하고, 화면에도 같은 기준과 주의 문구를 적었습니다 (`assets/fun.js`)
-- **칼럼 개별 정적 페이지**: 글마다 `news/{id}.html`을 자동 생성합니다(제목·설명·canonical·OG·Twitter 카드·GA4·애드센스·JSON-LD `Article`/`BreadcrumbList`·본문 전체·AI 카드·비교표·다른 글 링크). 검색엔진이 글 하나씩 색인하고, 공유 링크도 이 고정 주소로 나갑니다. `sitemap.xml`(홈·privacy·칼럼 8편)과 `rss.xml`의 `<link>`/`<guid>`도 같은 주소로 함께 갱신됩니다
+- **칼럼 개별 정적 페이지**: 글마다 `news/{id}.html`을 자동 생성합니다(제목·설명·canonical·OG·Twitter 카드·GA4·애드센스·JSON-LD `Article`/`BreadcrumbList`·본문 전체·AI 카드·비교표·다른 글 링크). 검색엔진이 글 하나씩 색인하고, 공유 링크도 이 고정 주소로 나갑니다. `sitemap.xml`(홈·privacy·기능 안내 3편·칼럼 8편)과 `rss.xml`의 `<link>`/`<guid>`도 같은 주소로 함께 갱신됩니다
+- **기능 안내 정적 페이지**: `features/ai-compare.html`(AI 비교)·`features/ai-mbti.html`(AI MBTI 테스트)·`features/ai-saver.html`(AI 구독료 절약 계산기)를 자동 생성합니다. 해시 주소(`#/compare`·`#/mbti`·`#/saver`)는 검색엔진이 따로 색인하기 어려워, 핵심 기능마다 고정 주소의 안내 페이지에 비교표·설명·구조화 데이터(`WebPage`·`BreadcrumbList`·`FAQPage`)와 사이트 기능 링크를 넣고 `sitemap.xml`에 포함합니다
 - **상세 화면 강화**: 모든 AI 상세 창에 ① 분류·기능에 맞는 '바로 따라 해볼 첫 질문 3개'(문장마다 복사 버튼·토스트·`prompt_copy` 이벤트) ② 같은 일의 다음 단계로 이어 쓰는 '같이 쓰면 좋은 짝꿍 AI' 2~3개 ③ 같은 분류의 '비슷한 무료·대체 AI' 2~3개를 카드로 연결해 상세→상세 탐색이 이어집니다 (`assets/engage.js`)
 - **칼럼 끝 연쇄 추천**: 글 본문 맨 아래에 '이 글 속 AI 나란히 비교하기' 카드(`#/compare?ids=...`로 바로 이동)와 다음 읽을 칼럼 2편(제목·요약·읽는 시간) 카드
 - **⭐ 찜한 AI 저장함**: 카드·상세의 ☆ 토글을 `localStorage`(`aiwiki:saved`)에 저장하고, 전체 목록의 `⭐ 찜한 AI만 보기 (N)` 칩·상단 메뉴 배지·홈 링크에 개수가 표시됩니다. 0개일 때는 안내 문구와 전체 목록 링크를 보여 줍니다
@@ -38,7 +39,7 @@ data/needs.csv           니즈별 추천표
 data/sets.csv            유형별 기본 세트
 data/news.json           AI 소식·팁 칼럼 원본 (새 글은 여기에)
 data/data.js             사이트가 읽는 데이터 (CSV·news.json에서 자동 생성)
-scripts/build-data.mjs   CSV + news.json → data.js, rss.xml, sitemap.xml, news/{id}.html 생성
+scripts/build-data.mjs   CSV + news.json → data.js, rss.xml, sitemap.xml, news/{id}.html, features/*.html 생성
 scripts/test-search.mjs  검색 엔진 자동 테스트 (node scripts/test-search.mjs)
 scripts/test-engage.mjs  첫 질문·짝꿍 AI·찜 저장·칼럼 비교표 자동 테스트 (node scripts/test-engage.mjs)
 scripts/test-share.mjs   공유 기능 자동 테스트 — 공유 내용·SNS 링크·복사·패널 동작·GA4 이벤트 (node scripts/test-share.mjs)
@@ -46,8 +47,9 @@ scripts/test-seo.mjs     SEO 점검 자동 테스트 — 메타·JSON-LD·robots
 scripts/test-fun.mjs     즐길거리 자동 테스트 — 64가지 답 판정·타입 도달성·절약 계산·공유 내용·화면 클릭 흐름(jsdom) (node scripts/test-fun.mjs)
 scripts/test-mbti.mjs    MBTI 자동 테스트 — 15문항 32768가지 답 전수 판정·16유형 도달성·동점 불가·공유 파라미터 복원·화면 흐름(jsdom) (node scripts/test-mbti.mjs)
 rss.xml                  AI 소식·팁 RSS 피드 (news.json에서 자동 생성, 손으로 고치지 않음)
-sitemap.xml              검색엔진용 주소 목록 (홈·privacy.html·칼럼 정적 페이지, 자동 생성)
+sitemap.xml              검색엔진용 주소 목록 (홈·privacy.html·기능 안내·칼럼 정적 페이지, 자동 생성)
 news/{id}.html           칼럼 개별 정적 페이지 (자동 생성, 손으로 고치지 않음. 글을 지우면 다음 빌드에서 함께 정리됨)
+features/*.html          AI 비교·AI MBTI 테스트·AI 구독료 절약 계산기 정적 안내 페이지 (자동 생성, 손으로 고치지 않음)
 sw.js, manifest.webmanifest  오프라인·앱 설치용
 netlify.toml, vercel.json    호스팅 설정
 ```
@@ -109,12 +111,13 @@ Cloudflare Pages는 Build command에 `node scripts/build-data.mjs`, Output direc
 3. `node scripts/build-data.mjs`를 실행하고 `sw.js`의 `VERSION`을 올린 뒤 커밋·푸시합니다. 이때 `news/{id}.html` 정적 페이지·`rss.xml`·`sitemap.xml`도 함께 다시 만들어집니다(사라진 글의 옛 페이지는 자동 정리). `npm test`로 `scripts/test-seo.mjs`의 칼럼 페이지 검사까지 통과하는지 확인하세요.
 
 ## 검색엔진 최적화(SEO) 메모
-- `index.html`의 title·description·Open Graph 문구는 핵심 검색어(AI 대백과사전, AI 백과사전, AI 사이트 추천, 무료 AI)를 자연스럽게 담고 있습니다. description은 검색 결과에서 잘리지 않도록 90자 안쪽으로 유지하세요. 화면 이동 시 제목을 바꾸는 코드는 `assets/app.js`의 `route()`에 있습니다.
+- `index.html`의 title·description·Open Graph 문구는 핵심 검색어(AI 대백과사전, AI 백과사전, AI 사이트 추천, AI 추천, AI 비교, 무료 AI)를 자연스럽게 담고 있습니다. description은 네이버 권장 80자 이내를 지키세요. 화면 이동 시 제목을 바꾸는 코드는 `assets/app.js`의 `route()`에 있습니다.
 - 구조화 데이터는 `WebSite`(사이트 정보 + `SearchAction`), `CollectionPage`+`ItemList`(165개 목록), `FAQPage`(하단 자주 묻는 질문) 세 가지이며, 화면에 보이는 문장과 같아야 합니다. `?q=검색어` 주소는 전체 목록 검색으로 이어집니다.
 - 칼럼 정적 페이지: `news/{id}.html`은 `data/news.json`에서 자동 생성되며, 칼럼 하나가 검색 결과에서 독립된 문서로 잡히도록 `Article`·`BreadcrumbList` 구조화 데이터와 고유 canonical을 넣습니다. 사이트 안의 `#/news?id=...` 화면은 그대로 두고, **공유 버튼은 정적 주소**를 씁니다.
+- 기능 안내 정적 페이지: `features/ai-compare.html`·`features/ai-mbti.html`·`features/ai-saver.html`은 `scripts/build-data.mjs`가 `data/tools.csv`와 `assets/fun.js`(MBTI 16유형·구독료 13종)를 읽어 생성합니다. `WebPage`·`BreadcrumbList`(+MBTI `FAQPage`) 구조화 데이터, 표, 사이트 기능(`#/compare`·`#/mbti`·`#/saver`) 링크를 담고 `sitemap.xml`에 들어갑니다.
 - RSS 피드: `rss.xml`은 `data/news.json`에서 자동 생성되며 `index.html` head의 `<link rel="alternate" type="application/rss+xml">`로 알립니다. 네이버 서치어드바이저·구글 서치콘솔의 RSS 제출에 이 주소를 쓰세요.
 - 공유용 대표 이미지는 `assets/og-cover.png`(1200×630)입니다. 문구를 바꿀 때 이미지도 함께 바꾸면 좋습니다.
-- 검색엔진 등록: Google Search Console·네이버 서치어드바이저에 `https://bookforai.github.io/` 등록, `sitemap.xml`·`rss.xml` 제출, robots.txt 확인(`Yeti`·`*` 모두 허용).
+- 검색엔진 등록: Google Search Console·네이버 서치어드바이저에 `https://bookforai.github.io/` 등록, `sitemap.xml`·`rss.xml` 제출, robots.txt 확인(`Googlebot`·`Yeti`·`Daumoa`·`Bingbot`·`*` 모두 허용).
 - 커밋 전 `npm test`로 검색·찜 기능과 SEO 점검(`scripts/test-seo.mjs`)을 한 번에 확인하세요.
 
 ## 노션과 함께 쓰기

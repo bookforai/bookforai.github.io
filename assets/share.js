@@ -10,7 +10,7 @@
   "use strict";
 
   var CANON = "https://bookforai.github.io/";
-  var SITE_TITLE = "AI 대백과사전 | 목적별 AI 사이트 추천·무료 AI 모음";
+  var SITE_TITLE = "AI 대백과사전 | AI 추천·AI 비교·무료 AI 사이트 모음";
   var SITE_TEXT_HEAD = "무료 AI부터 업무·글쓰기·이미지·영상·코딩까지 ";
   var SITE_TEXT_TAIL = "개 분류로 정리한 AI 백과사전. 하고 싶은 일로 AI를 찾아보세요.";
 

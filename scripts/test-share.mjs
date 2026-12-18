@@ -45,7 +45,7 @@ for (const k of need) ok(typeof S[k] === "function", `[모듈] AI_SHARE.${k} 없
 /* ---------- 1. 사이트 공유 ---------- */
 const CATS = [...new Set(T.map((t) => t.cat))];
 const site = S.sitePayload();
-ok(site.title === "AI 대백과사전 | 목적별 AI 사이트 추천·무료 AI 모음", `[사이트] 제목: ${site.title}`);
+ok(site.title === "AI 대백과사전 | AI 추천·AI 비교·무료 AI 사이트 모음", `[사이트] 제목: ${site.title}`);
 ok(site.url === "https://bookforai.github.io/", `[사이트] 주소: ${site.url}`);
 ok(site.text.includes(T.length + "개 AI 서비스"), `[사이트] 서비스 개수 없음: ${site.text}`);
 ok(site.text.includes(CATS.length + "개 분류"), `[사이트] 분류 개수 없음: ${site.text}`);

@@ -8,12 +8,16 @@ Allow: /
 User-agent: Yeti
 Allow: /
 
-# 다음 검색 로봇
+# 다음 검색 로봇(Daumoa)
 User-agent: Daumoa
 Allow: /
 
 # 구글 검색 로봇 (명시)
 User-agent: Googlebot
+Allow: /
+
+# 빙 검색 로봇 (명시)
+User-agent: Bingbot
 Allow: /
 
 Sitemap: https://bookforai.github.io/sitemap.xml

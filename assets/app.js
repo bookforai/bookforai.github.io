@@ -1567,7 +1567,7 @@
 
   /* ---------- 라우터 ---------- */
   var TITLES = { home: "", tools: "전체 AI 목록", guide: "니즈별 AI 가이드", sets: "유형별 AI 세트", finder: "AI 추천받기", saved: "내가 찜한 AI", quiz: "1분 AI 조합 진단 테스트", balance: "AI 성향 밸런스 게임", saver: "내 AI 구독료 절약 계산기", mbti: "MBTI별 나만의 AI", compare: "AI 나란히 비교", news: "AI 소식·팁" };
-  var HOME_TITLE_ = "AI 대백과사전 | 목적별 AI 사이트 추천·무료 AI 모음";
+  var HOME_TITLE_ = "AI 대백과사전 | AI 추천·AI 비교·무료 AI 사이트 모음";
   function route() {
     var h = location.hash.replace(/^#\/?/, "");
     if (/^g\d+$/.test(h)) return;

@@ -453,12 +453,370 @@ for (const f of readdirSync(newsDir)) {
 }
 news.forEach((a) => writeFileSync(new URL(encodeURIComponent(String(a.id)) + ".html", newsDir), renderNewsPage(a)));
 
+// ---------- 기능 안내 정적 페이지(features/*.html) ----------
+// SPA 해시 주소(#/compare·#/mbti·#/saver)는 검색엔진이 따로 색인하기 어려워,
+// 검색 유입이 큰 핵심 기능마다 고정 주소의 정적 안내 페이지를 만들어 둡니다.
+// 사이트 화면은 해시 주소 그대로 두고, 정적 페이지는 안내·표·링크 역할만 합니다.
+let FUN = null;
+try {
+  const win = {};
+  new Function("window", readFileSync(new URL("../assets/fun.js", import.meta.url), "utf8"))(win);
+  FUN = win.AI_FUN || null;
+} catch (e) { console.warn("fun.js 읽기 실패(기능 페이지):", e.message); }
+const featureUrl = (slug) => SITE + "features/" + slug + ".html";
+const FEATURE_BODY_JS = [
+  "(function(){",
+  "  var root=document.documentElement, KEY=\"aiwiki:theme\";",
+  "  var themeBtn=document.getElementById(\"themeBtn\");",
+  "  function themeLabel(){themeBtn.textContent=root.getAttribute(\"data-theme\")===\"dark\"?\"밝게\":\"어둡게\";}",
+  "  themeBtn.addEventListener(\"click\",function(){var n=root.getAttribute(\"data-theme\")===\"dark\"?\"light\":\"dark\";root.setAttribute(\"data-theme\",n);try{localStorage.setItem(KEY,JSON.stringify(n))}catch(e){}themeLabel();});",
+  "  themeLabel();",
+  "})();"
+].join("\n");
+const FEATURE_STYLES = [
+  "  .crumb{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--muted);margin:0 0 14px}",
+  "  .crumb a{color:var(--muted)}.crumb a:hover{color:var(--pri)}",
+  "  .article .news-meta{font-size:13px}",
+  "  .article .lead{font-size:15px}",
+  "  .article-body h2{margin-top:28px}",
+  "  .table-wrap{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}",
+  "  .tbl{min-width:620px;border:none;border-radius:0}",
+  "  .tbl th{white-space:normal}.tbl tbody th{width:92px;white-space:nowrap;color:var(--muted);font-weight:600}",
+  "  .tbl a{font-weight:600}",
+  "  .src{margin:14px 0 0;font-size:13px;color:var(--muted)}",
+  "  .feat-faq{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:14px 16px;margin:10px 0}",
+  "  .feat-faq h3{margin:0 0 6px;font-size:16px}",
+  "  .feat-faq p{margin:0;font-size:14px}",
+  "  .features-nav{margin-top:32px}",
+  "  .features-nav .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}",
+  "  .feat-card{display:block;border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:16px;text-decoration:none;color:var(--fg)}",
+  "  .feat-card:hover{border-color:var(--pri)}",
+  "  .feat-card b{display:block;font-size:16px;margin-bottom:4px}",
+  "  .feat-card span{font-size:13px;color:var(--muted)}"
+];
+
+function renderFeaturePage(f) {
+  const url = featureUrl(f.slug);
+  const webPage = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": url + "#webpage",
+    "url": url,
+    "name": f.title,
+    "description": f.desc,
+    "inLanguage": "ko",
+    "isPartOf": { "@id": SITE + "#website" },
+    "about": { "@type": "Thing", "name": f.about }
+  };
+  if (f.mainEntity) webPage.mainEntity = f.mainEntity;
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "AI 대백과사전", "item": SITE },
+      { "@type": "ListItem", "position": 2, "name": f.crumb, "item": url }
+    ]
+  };
+  const out = [];
+  out.push("<!doctype html>");
+  out.push('<html lang="ko">');
+  out.push("<head>");
+  out.push('<meta charset="utf-8">');
+  out.push('<meta name="viewport" content="width=device-width, initial-scale=1">');
+  out.push("<title>" + esc(f.title) + " | AI 대백과사전</title>");
+  out.push('<meta name="description" content="' + esc(f.desc) + '">');
+  out.push('<meta name="keywords" content="' + esc(f.keywords.join(", ")) + '">');
+  out.push('<meta name="theme-color" content="#2563eb">');
+  out.push('<meta name="robots" content="index, follow, max-image-preview:large">');
+  GOOGLE_VERIFY.forEach((v) => out.push('<meta name="google-site-verification" content="' + esc(v) + '" />'));
+  if (NAVER_VERIFY) out.push('<meta name="naver-site-verification" content="' + esc(NAVER_VERIFY) + '" />');
+  out.push("<!-- Google tag (gtag.js) — GA4 -->");
+  out.push('<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA_ID + '"></script>');
+  out.push("<script>");
+  out.push("  window.dataLayer = window.dataLayer || [];");
+  out.push("  function gtag(){dataLayer.push(arguments);}");
+  out.push("  gtag('js', new Date());");
+  out.push("  gtag('config', '" + GA_ID + "');");
+  out.push("</script>");
+  out.push('<link rel="alternate" type="application/rss+xml" title="AI 대백과사전 소식·팁" href="' + SITE + 'rss.xml">');
+  out.push('<link rel="canonical" href="' + url + '">');
+  out.push('<meta property="og:type" content="website">');
+  out.push('<meta property="og:site_name" content="AI 대백과사전">');
+  out.push('<meta property="og:locale" content="ko_KR">');
+  out.push('<meta property="og:title" content="' + esc(f.title) + ' | AI 대백과사전">');
+  out.push('<meta property="og:description" content="' + esc(f.desc) + '">');
+  out.push('<meta property="og:url" content="' + url + '">');
+  out.push('<meta property="og:image" content="' + OG_IMAGE + '">');
+  out.push('<meta property="og:image:width" content="1200">');
+  out.push('<meta property="og:image:height" content="630">');
+  out.push('<meta property="og:image:alt" content="' + esc(f.title) + ' — AI 대백과사전">');
+  out.push('<meta name="twitter:card" content="summary_large_image">');
+  out.push('<meta name="twitter:title" content="' + esc(f.title) + ' | AI 대백과사전">');
+  out.push('<meta name="twitter:description" content="' + esc(f.desc) + '">');
+  out.push('<meta name="twitter:image" content="' + OG_IMAGE + '">');
+  out.push('<link rel="icon" href="../favicon.ico" sizes="any">');
+  out.push('<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">');
+  out.push('<link rel="manifest" href="../manifest.webmanifest">');
+  out.push('<link rel="stylesheet" href="../assets/styles.css?v=' + ASSET_V + '">');
+  out.push('<script>' + HEAD_JS + "</script>");
+  out.push('<script type="application/ld+json">' + jsonLd(webPage) + "</script>");
+  out.push('<script type="application/ld+json">' + jsonLd(breadcrumb) + "</script>");
+  if (f.faq && f.faq.length) {
+    const faqLd = {
+      "@context": "https://schema.org", "@type": "FAQPage", "@id": url + "#faq",
+      "isPartOf": { "@id": url + "#webpage" },
+      "mainEntity": f.faq.map((q) => ({
+        "@type": "Question", "name": q.q,
+        "acceptedAnswer": { "@type": "Answer", "text": q.a }
+      }))
+    };
+    out.push('<script type="application/ld+json">' + jsonLd(faqLd) + "</script>");
+  }
+  out.push('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADS_CLIENT + '"');
+  out.push('     crossorigin="anonymous"></script>');
+  out.push("<style>");
+  FEATURE_STYLES.forEach((line) => out.push(line));
+  out.push("</style>");
+  out.push("</head>");
+  out.push("<body>");
+  out.push('<a class="skip" href="#main">본문 바로가기</a>');
+  out.push('<header class="top">');
+  out.push('  <div class="wrap top-in">');
+  out.push('    <a class="logo" href="../"><span class="logo-mark">AI</span><span>대백과사전</span></a>');
+  out.push('    <nav class="nav" aria-label="주 메뉴">');
+  out.push('      <a href="../">홈</a>');
+  out.push('      <a href="../#/tools">전체 목록</a>');
+  out.push('      <a href="../#/guide">니즈별 가이드</a>');
+  out.push('      <a href="../#/compare">AI 비교</a>');
+  out.push('      <a href="../#/mbti">MBTI AI</a>');
+  out.push('      <a href="../#/saver">구독료 절약</a>');
+  out.push('      <a href="../#/news">AI 소식·팁</a>');
+  out.push('    </nav>');
+  out.push('    <button class="icon-btn" id="themeBtn" aria-label="화면 테마 바꾸기">테마</button>');
+  out.push('  </div>');
+  out.push('</header>');
+  out.push('<main id="main" class="wrap" tabindex="-1">');
+  out.push('  <nav class="crumb" aria-label="현재 위치"><a href="../">홈</a><span>›</span><span aria-current="page">' + esc(f.crumb) + "</span></nav>");
+  out.push('  <article class="article">');
+  out.push('    <div class="news-meta"><span class="tag kr">기능 안내</span><time datetime="' + updated + '">' + dotted(updated) + "</time><span>· AI 대백과사전</span></div>");
+  out.push("    <h1>" + esc(f.h1) + "</h1>");
+  out.push('    <p class="lead">' + esc(f.lead) + "</p>");
+  out.push('    <div class="article-body">');
+  out.push(f.body);
+  out.push("    </div>");
+  out.push('    <div class="row" style="margin-top:20px"><a class="btn pri" href="' + f.spaHref + '">' + esc(f.spaLabel) + '</a><a class="btn" href="../#/tools">전체 AI 목록 165개 보기</a></div>');
+  out.push('    <p class="src">고정 주소: <a href="' + url + '">' + url + '</a> · <a href="../">AI 대백과사전 홈</a> · <a href="../#/news">AI 소식·팁</a></p>');
+  out.push("  </article>");
+  out.push('  <section class="features-nav" aria-labelledby="fn-h">');
+  out.push('    <h2 id="fn-h">다른 기능 안내</h2>');
+  out.push('    <div class="grid">');
+  FEATURES.filter((x) => x.slug !== f.slug).forEach((x) => {
+    out.push('      <a class="feat-card" href="' + x.slug + '.html"><b>' + esc(x.crumb) + '</b><span>' + esc(x.cardText) + '</span></a>');
+  });
+  out.push('      <a class="feat-card" href="../#/news"><b>AI 소식·팁 칼럼</b><span>새 AI 기능과 활용법을 칼럼으로 정리합니다.</span></a>');
+  out.push('    </div>');
+  out.push("  </section>");
+  out.push("</main>");
+  out.push('<footer class="foot">');
+  out.push('  <div class="wrap">');
+  out.push("    <p>AI 대백과사전 · 데이터 기준일 " + updated + " · 요금과 기능은 자주 바뀌므로 사용 전에 각 서비스 공식 사이트에서 확인해 주세요.</p>");
+  out.push('    <p class="foot-since">Since Dec 14, 2026</p>');
+  out.push('    <p class="foot-copy">© 2026 AI 대백과사전. All rights reserved. · <a href="../privacy.html">개인정보처리방침</a></p>');
+  out.push("  </div>");
+  out.push("</footer>");
+  out.push("<script>");
+  out.push(FEATURE_BODY_JS);
+  out.push("</script>");
+  out.push("</body>");
+  out.push("</html>");
+  return out.join("\n") + "\n";
+}
+
+function toolLink(t) {
+  return '<a href="../#/tool/' + t.id + '">' + esc(t.name) + "</a>";
+}
+const featTools = (ids) => ids.map((id) => tools.find((t) => t.id === id)).filter(Boolean);
+
+function buildCompareFeature() {
+  const list = featTools([1, 2, 3, 4, 5, 18, 19, 12, 81, 37, 72, 102]);
+  const rows = list.map((t) => "          <tr><td>" + toolLink(t) + "</td><td>" + esc(t.cat) + "</td><td>" + esc(t.price) + "</td><td>" + esc(KO_LABEL[t.ko] || t.ko || "—") + "</td><td>" + esc(t.level) + "</td><td>" + esc(t.when) + "</td></tr>").join("\n");
+  const picks = [
+    [1, "처음 AI를 써 볼 때", "무엇이든 먼저 물어보는 만능 비서로 시작하기 좋습니다. 무료 범위에서도 충분히 써 볼 수 있습니다."],
+    [2, "긴 보고서·논문 정리", "긴 자료를 통째로 읽히고 논리·요약을 뽑을 때 강합니다. 글 품질이 중요할 때도 무난합니다."],
+    [18, "출처 있는 최신 정보", "검색 결과에 출처 링크가 붙어 사실 확인이 필요할 때 좋습니다."],
+    [19, "내 자료로만 공부·정리", "올린 자료 안에서만 답하게 해 요약·오디오 정리에 쓰기 좋습니다."],
+    [81, "카드뉴스·PPT·SNS 이미지", "디자인 감각이 없어도 템플릿으로 결과물을 빠르게 만들 수 있습니다."],
+    [72, "노래·배경음악 만들기", "가사와 목소리가 있는 노래를 텍스트만으로 만들 수 있습니다."]
+  ].map(([id, head, text]) => {
+    const t = tools.find((x) => x.id === id);
+    return "          <li><b>" + esc(head) + "</b> — " + (t ? toolLink(t) : "") + ". " + esc(text) + "</li>";
+  }).join("\n");
+  const body = [
+    "      <p>AI 서비스는 이름만으로는 차이가 잘 드러나지 않습니다. ChatGPT·Claude·Gemini처럼 대화형으로 쓰는 AI도 있고, 출처를 붙여 검색하는 AI, 이미지·영상·음악을 만드는 AI, 회의록·자료 정리를 돕는 AI가 따로 있습니다. 아래 표는 AI 대백과사전에 정리한 " + tools.length + "개 가운데 대표 서비스 " + list.length + "개의 요금·한국어 지원·난이도·추천 상황을 한 표로 비교한 것입니다.</p>",
+    "      <h2>인기 AI " + list.length + "개 한 표로 비교</h2>",
+    '      <div class="table-wrap">',
+    '        <table class="tbl">',
+    "          <thead><tr><th>AI</th><th>분류</th><th>요금</th><th>한국어</th><th>난이도</th><th>이럴 때 추천</th></tr></thead>",
+    "          <tbody>",
+    rows,
+    "          </tbody>",
+    "        </table>",
+    "      </div>",
+    '      <p class="note">표의 AI 이름을 누르면 사이트 안 상세 설명으로 이동합니다. 요금과 기능은 자주 바뀌므로 결제 전 각 서비스 공식 사이트에서 확인하세요.</p>',
+    "      <h2>내가 쓰는 AI 2~3개만 나란히 비교하려면</h2>",
+    "      <p>사이트의 <b>AI 나란히 비교</b> 화면에서는 카드의 <b>+ 비교</b> 버튼으로 2~3개 서비스를 담으면 분류·요금·한국어·난이도·추천 상황·핵심 특징·공식 링크를 한 표에서 볼 수 있습니다. 인기 조합 프리셋도 4개 준비되어 있습니다.</p>",
+    '      <p><a class="btn pri" href="../#/compare?ids=1,2,3">ChatGPT vs Claude vs Gemini 비교표 열기</a> <a class="btn" href="../#/compare">AI 나란히 비교 화면으로 가기</a></p>',
+    "      <h2>상황별로 먼저 골라 보기</h2>",
+    "      <ul>",
+    picks,
+    "      </ul>",
+    "      <h2>비교할 때 꼭 보는 네 가지</h2>",
+    "      <ol>",
+    "        <li><b>요금</b> — 완전 무료인지, 무료로 시작하다 한도에서 유료로 바뀌는지, 처음부터 유료인지 구분해 보세요. 전체 " + tools.length + "개 중 " + tools.filter((t) => t.price === "무료").length + "개가 완전 무료, " + tools.filter((t) => t.price === "부분무료").length + "개가 부분 무료입니다.</li>",
+    "        <li><b>한국어 지원</b> — 한국어로 질문하고 한국어 답을 받을 수 있는지 확인하세요. 한국어 중심으로 쓸 거라면 뤼튼·CLOVA X 같은 국내 서비스도 함께 비교해 보세요.</li>",
+    "        <li><b>난이도</b> — 입문용은 대화창에 말을 걸면 바로 쓸 수 있고, 중급 이상은 설정·프롬프트·연동이 필요할 수 있습니다.</li>",
+    "        <li><b>이럴 때 추천</b> — 기능이 많아도 내가 하려는 일에 맞는지가 가장 중요합니다. 상세 설명의 '이럴 때 추천'과 '첫 질문 3개'를 보고 고르세요.</li>",
+    "      </ol>"
+  ].join("\n");
+  return {
+    slug: "ai-compare", crumb: "AI 비교",
+    title: "AI 비교 — ChatGPT·Claude·Gemini 요금·기능 한 표",
+    h1: "AI 비교 — 인기 AI 요금·한국어·난이도 한 표로 고르기",
+    desc: "ChatGPT·Claude·Gemini 등 인기 AI의 요금·한국어·난이도·추천 상황을 한 표로 비교했습니다. 고르는 기준도 정리했습니다.",
+    keywords: ["AI 비교", "AI 추천", "ChatGPT 비교", "Claude 비교", "Gemini 비교", "AI 요금 비교", "AI 대백과사전"],
+    about: "인공지능(AI) 서비스 비교",
+    lead: "ChatGPT·Claude·Gemini 같은 대화형 AI부터 검색·리서치, 이미지·음악 도구까지 — 인기 AI의 요금·한국어 지원·난이도·추천 상황을 한 표로 비교했습니다.",
+    cardText: "인기 AI의 요금·한국어·난이도를 한 표로 비교합니다.",
+    spaHref: "../#/compare", spaLabel: "AI 나란히 비교 화면 열기",
+    body,
+    mainEntity: {
+      "@type": "ItemList", "name": "인기 AI " + list.length + "개 비교",
+      "numberOfItems": list.length,
+      "itemListElement": list.map((t, i) => ({ "@type": "ListItem", "position": i + 1, "name": t.name, "url": SITE + "#/tool/" + t.id }))
+    }
+  };
+}
+
+function buildMbtiFeature() {
+  const M = FUN && FUN.MBTI;
+  const types = (M && M.types) || [];
+  const rows = types.map((t) => {
+    const tl = (t.tools || []).map((n) => { const x = toolByName.get(n); return x ? toolLink(x) : esc(n); }).join(", ");
+    return "          <tr><td><a href=\"../#/mbti?t=" + esc(t.key) + "\"><b>" + esc(t.key) + "</b></a></td><td>" + esc(t.emoji) + " " + esc(t.name) + "</td><td>" + esc(t.tag) + "</td><td>" + tl + "</td></tr>";
+  }).join("\n");
+  const qn = (M && M.size) || 15;
+  const faq = [
+    { q: "AI MBTI 테스트는 무료인가요?", a: "네. 회원가입이나 결제 없이 무료로 할 수 있습니다." },
+    { q: "질문은 몇 개이고 얼마나 걸리나요?", a: "15개 양자택일 질문이며 1분 정도면 끝납니다." },
+    { q: "결과는 어떻게 공유하나요?", a: "결과 화면의 공유 버튼이나 결과 텍스트 복사로 링크를 보낼 수 있습니다. 링크를 받은 사람은 같은 결과를 볼 수 있습니다." }
+  ];
+  const body = [
+    "      <p>성격 유형(MBTI)에 따라 잘 맞는 AI가 다릅니다. 자료를 파고들며 논리부터 따지는 유형에게는 긴 문서를 읽는 AI가, 그림과 글을 같이 만들고 싶은 유형에게는 이미지·음악 생성 AI가 편합니다. AI MBTI 테스트는 " + qn + "개의 양자택일 질문으로 16가지 유형 중 하나를 판정하고, 유형별 AI 활용 스타일과 찰떡 AI 3종을 알려 드립니다.</p>",
+    '      <p><a class="btn pri" href="../#/mbti">AI MBTI 테스트 시작하기 (' + qn + '문항 · 1분)</a></p>',
+    "      <h2>16가지 유형별 찰떡 AI 한눈에 보기</h2>",
+    '      <div class="table-wrap">',
+    '        <table class="tbl">',
+    "          <thead><tr><th>유형</th><th>별명</th><th>한 줄 성격</th><th>찰떡 AI 3종</th></tr></thead>",
+    "          <tbody>",
+    rows,
+    "          </tbody>",
+    "        </table>",
+    "      </div>",
+    '      <p class="note">유형을 누르면 그 유형의 결과 미리보기로 이동합니다. 사이트에서 테스트를 마치면 나의 성향 비율과 함께 결과 링크가 만들어집니다.</p>',
+    "      <h2>테스트는 이렇게 진행됩니다</h2>",
+    "      <ol>",
+    "        <li><b>" + qn + "문항 양자택일</b> — 일상·업무·AI 활용 상황에서 더 끌리는 쪽을 고릅니다. E/I, S/N, T/F, J/P 네 축을 모두 반영합니다.</li>",
+    "        <li><b>16유형 판정</b> — 축마다 가중치 합이 홀수라 동점이 나오지 않고, 16가지 유형에 모두 도달합니다.</li>",
+    "        <li><b>결과 확인과 공유</b> — 나의 AI 활용 스타일, 성향 비율 막대, 찰떡 AI 3종, 짝꿍 MBTI를 보여 줍니다. 결과는 링크나 텍스트로 복사해 친구와 공유할 수 있습니다.</li>",
+    "      </ol>",
+    "      <h2>자주 묻는 질문</h2>",
+    faq.map((x) => '      <div class="feat-faq"><h3>' + esc(x.q) + '</h3><p>' + esc(x.a) + "</p></div>").join("\n"),
+    '      <p><a class="btn pri" href="../#/mbti">AI MBTI 테스트 하러 가기</a></p>'
+  ].join("\n");
+  return {
+    slug: "ai-mbti", crumb: "AI MBTI 테스트",
+    title: "AI MBTI 테스트 — 15문항으로 나에게 맞는 AI 찾기",
+    h1: "AI MBTI 테스트 — 15문항으로 나에게 맞는 AI 찾기",
+    desc: "15개 질문에 답하면 16가지 MBTI 유형별 AI 활용 스타일과 찰떡 AI 3종을 알려 드립니다. 결과를 링크나 텍스트로 공유할 수 있습니다.",
+    keywords: ["AI MBTI", "AI MBTI 테스트", "MBTI AI 추천", "성격 유형 AI", "나에게 맞는 AI", "AI 추천", "AI 대백과사전"],
+    about: "MBTI 성격 유형별 AI 추천",
+    lead: "15개의 양자택일 질문에 답하면 16가지 MBTI 유형 중 하나로 판정해, 유형별 AI 활용 스타일과 찰떡 AI 3종을 보여 드립니다.",
+    cardText: "15문항으로 나에게 맞는 AI 3종을 찾아 드립니다.",
+    spaHref: "../#/mbti", spaLabel: "AI MBTI 테스트 시작하기",
+    body, faq,
+    mainEntity: {
+      "@type": "Quiz", "name": "AI MBTI 테스트", "about": { "@type": "Thing", "name": "MBTI 성격 유형과 AI 활용" },
+      "educationalAlignment": { "@type": "AlignmentObject", "alignmentType": "educationalSubject", "targetName": "MBTI" }
+    }
+  };
+}
+
+function buildSaverFeature() {
+  const S = FUN && FUN.SAVER;
+  const subs = (S && S.subs) || [];
+  const rate = (S && S.rate) || 1400;
+  const rows = subs.map((s) => {
+    const alts = (s.alts || []).map((n) => { const x = toolByName.get(n); return x ? toolLink(x) : esc(n); }).join(", ");
+    return "          <tr><td><b>" + esc(s.name) + "</b></td><td>" + esc(s.cat) + "</td><td>$" + esc(String(s.usd)) + "</td><td>" + esc(s.krwText || (Math.round(s.usd * rate / 100) * 100).toLocaleString("ko-KR") + "원") + "</td><td>" + alts + "</td></tr>";
+  }).join("\n");
+  const ex1 = subs.find((s) => s.key === "chatgpt-plus");
+  const ex2 = subs.find((s) => s.key === "midjourney");
+  const exSum = ex1 && ex2 ? ex1.krw + ex2.krw : 42000;
+  const exYear = exSum * 12;
+  const body = [
+    "      <p>ChatGPT Plus, Claude Pro, Midjourney처럼 유료 AI를 몇 개씩 쓰면 매달 적지 않은 돈이 나갑니다. 유료로 쓰는 AI를 하나씩 체크하면 한 달·1년 구독료와, 무료·부분무료 대안으로 바꿨을 때 아끼는 돈을 바로 계산해 드립니다.</p>",
+    '      <p><a class="btn pri" href="../#/saver">내 구독료 절약 계산기 열기</a></p>',
+    "      <h2>유료 AI " + subs.length + "개 월 구독료 한눈에 보기</h2>",
+    '      <div class="table-wrap">',
+    '        <table class="tbl">',
+    "          <thead><tr><th>구독</th><th>분류</th><th>월 요금(USD)</th><th>원화 환산(월)</th><th>무료·부분무료 대안</th></tr></thead>",
+    "          <tbody>",
+    rows,
+    "          </tbody>",
+    "        </table>",
+    "      </div>",
+    '      <p class="note">환율 ' + rate.toLocaleString("ko-KR") + '원/달러 기준으로 단순 환산한 금액입니다. 부가세·환율 변동·연간 결제 할인은 반영하지 않았으니 실제 결제 금액은 각 서비스 공식 사이트에서 확인하세요.</p>',
+    "      <h2>아끼는 돈 계산 예시</h2>",
+    "      <p>ChatGPT Plus(월 " + (ex1 ? ex1.krwText : "28,000원") + ")와 Midjourney Basic(월 " + (ex2 ? ex2.krwText : "14,000원") + ")을 함께 쓰면 한 달 " + exSum.toLocaleString("ko-KR") + "원, 1년 " + exYear.toLocaleString("ko-KR") + "원입니다. 두 구독을 모두 무료·부분무료 대안으로 바꾸면 1년에 최대 " + exYear.toLocaleString("ko-KR") + "원을 아낄 수 있습니다.</p>",
+    "      <h2>구독 전에 확인할 세 가지</h2>",
+    "      <ul>",
+    "        <li><b>무료 한도부터 확인</b> — 대부분의 AI는 무료로 시작할 수 있습니다. 전체 " + tools.length + "개 중 " + tools.filter((t) => t.price !== "유료").length + "개가 무료이거나 부분 무료입니다.</li>",
+    "        <li><b>정말 자주 쓰는 기능만</b> — 한 달에 몇 번 안 쓰는 기능이라면 무료 대안으로 충분한 경우가 많습니다.</li>",
+    "        <li><b>연간 결제·환율</b> — 연간 결제 할인과 환율에 따라 실제 결제 금액이 달라집니다.</li>",
+    "      </ul>",
+    '      <p><a class="btn pri" href="../#/saver">내 구독 조합으로 절약액 계산하기</a></p>'
+  ].join("\n");
+  return {
+    slug: "ai-saver", crumb: "AI 구독료 절약 계산기",
+    title: "AI 구독료 절약 계산기 — 유료 AI " + subs.length + "개 구독료와 무료 대안",
+    h1: "AI 구독료 절약 계산기 — 유료 AI " + subs.length + "개 구독료와 무료 대안",
+    desc: "유료 AI " + subs.length + "개 구독료를 원화로 비교하고, 무료·부분무료 대안으로 바꿀 때 아끼는 돈을 계산해 드립니다.",
+    keywords: ["AI 구독료 계산기", "AI 구독료 절약", "ChatGPT Plus 요금", "Claude Pro 요금", "AI 무료 대안", "AI 추천", "AI 대백과사전"],
+    about: "유료 AI 구독료와 무료 대안",
+    lead: "유료 AI " + subs.length + "개의 월 구독료를 원화로 비교하고, 무료·부분무료 대안으로 바꿨을 때 아끼는 돈을 계산해 드립니다.",
+    cardText: "유료 AI 구독료와 무료 대안으로 아끼는 돈을 계산합니다.",
+    spaHref: "../#/saver", spaLabel: "내 구독료 절약 계산기 열기",
+    body,
+    mainEntity: {
+      "@type": "ItemList", "name": "유료 AI 구독 " + subs.length + "개",
+      "numberOfItems": subs.length,
+      "itemListElement": subs.map((s, i) => ({ "@type": "ListItem", "position": i + 1, "name": s.name }))
+    }
+  };
+}
+
+const FEATURES = [buildCompareFeature(), buildMbtiFeature(), buildSaverFeature()];
+const featuresDir = new URL("../features/", import.meta.url);
+mkdirSync(featuresDir, { recursive: true });
+FEATURES.forEach((f) => writeFileSync(new URL(f.slug + ".html", featuresDir), renderFeaturePage(f)));
+
 // ---------- sitemap.xml ----------
-// 홈·개인정보처리방침·칼럼 정적 페이지 전부. (칼럼이 늘면 자동으로 함께 늘어납니다)
+// 홈·개인정보처리방침·기능 안내·칼럼 정적 페이지 전부. (칼럼이 늘면 자동으로 함께 늘어납니다)
 const sitemapUrls = [
   { loc: SITE, lastmod: updated, changefreq: "weekly", priority: "1.0" },
   { loc: SITE + "privacy.html", lastmod: updated, changefreq: "yearly", priority: "0.3" }
-].concat(news.map((a) => ({ loc: newsUrl(a), lastmod: /^\d{4}-\d{2}-\d{2}$/.test(String(a.date)) ? a.date : updated, changefreq: "monthly", priority: "0.7" })));
+].concat(FEATURES.map((f) => ({ loc: featureUrl(f.slug), lastmod: updated, changefreq: "monthly", priority: "0.8" })))
+  .concat(news.map((a) => ({ loc: newsUrl(a), lastmod: /^\d{4}-\d{2}-\d{2}$/.test(String(a.date)) ? a.date : updated, changefreq: "monthly", priority: "0.7" })));
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -476,5 +834,5 @@ const sitemap = [
 writeFileSync(new URL("../sitemap.xml", import.meta.url), sitemap);
 
 console.log(`완료: AI ${tools.length}개, 니즈 ${needs.length}개, 세트 ${sets.length}개, 칼럼 ${news.length}편 (기준일 ${updated})`);
-console.log(`rss.xml 생성: ${news.length}건 · sitemap.xml URL ${sitemapUrls.length}개 · 칼럼 정적 페이지 ${news.length}개 (자산 v${ASSET_V})`);
+console.log(`rss.xml 생성: ${news.length}건 · sitemap.xml URL ${sitemapUrls.length}개 · 칼럼 정적 페이지 ${news.length}개 · 기능 안내 ${FEATURES.length}개 (자산 v${ASSET_V})`);
 if (removed.length) console.log(`정리한 옛 페이지: ${removed.join(", ")}`);
