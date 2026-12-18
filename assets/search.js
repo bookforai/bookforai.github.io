@@ -127,7 +127,10 @@
     "애니메이커": "Agent Max(애니메이커)", "에니메이커": "Agent Max(애니메이커)", "animaker": "Agent Max(애니메이커)", "에이전트맥스": "Agent Max(애니메이커)", "agentmax": "Agent Max(애니메이커)",
     "웰로우즈": "Wellows(웰로우즈)", "웰로즈": "Wellows(웰로우즈)", "wellows": "Wellows(웰로우즈)", "ai노출": "Wellows(웰로우즈)", "인용추적": "Wellows(웰로우즈)",
     "카테시아": "Cartesia(카테시아)", "카르테시아": "Cartesia(카테시아)", "cartesia": "Cartesia(카테시아)", "소닉": "Cartesia(카테시아)", "sonic": "Cartesia(카테시아)",
-    "에디트포토텍스트": "EditPhotoText(에디트포토텍스트)", "editphototext": "EditPhotoText(에디트포토텍스트)", "사진글자수정": "EditPhotoText(에디트포토텍스트)", "글자만바꾸기": "EditPhotoText(에디트포토텍스트)"
+    "에디트포토텍스트": "EditPhotoText(에디트포토텍스트)", "editphototext": "EditPhotoText(에디트포토텍스트)", "사진글자수정": "EditPhotoText(에디트포토텍스트)", "글자만바꾸기": "EditPhotoText(에디트포토텍스트)",
+    "울파소": "ulpaso", "ulpaso": "ulpaso", "울파소ai": "ulpaso",
+    "비스킷": "VISKIT AI(비스킷)", "비스킷ai": "VISKIT AI(비스킷)", "viskit": "VISKIT AI(비스킷)", "viskitai": "VISKIT AI(비스킷)", "비즈니": "VISKIT AI(비스킷)", "버즈니": "VISKIT AI(비스킷)",
+    "키링": "키링(Keyring)", "keyring": "키링(Keyring)", "키링ai": "키링(Keyring)", "레브잇": "키링(Keyring)"
   };
 
   /* ---------- 유의어 사전 (일상어 → 실제 데이터에 쓰인 말) ---------- */

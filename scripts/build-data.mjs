@@ -604,7 +604,7 @@ function renderFeaturePage(f) {
   out.push('    <div class="article-body">');
   out.push(f.body);
   out.push("    </div>");
-  out.push('    <div class="row" style="margin-top:20px"><a class="btn pri" href="' + f.spaHref + '">' + esc(f.spaLabel) + '</a><a class="btn" href="../#/tools">전체 AI 목록 165개 보기</a></div>');
+  out.push('    <div class="row" style="margin-top:20px"><a class="btn pri" href="' + f.spaHref + '">' + esc(f.spaLabel) + '</a><a class="btn" href="../#/tools">전체 AI 목록 168개 보기</a></div>');
   out.push('    <p class="src">고정 주소: <a href="' + url + '">' + url + '</a> · <a href="../">AI 대백과사전 홈</a> · <a href="../#/news">AI 소식·팁</a></p>');
   out.push("  </article>");
   out.push('  <section class="features-nav" aria-labelledby="fn-h">');
