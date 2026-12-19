@@ -5,8 +5,16 @@
     <link>https://bookforai.github.io/</link>
     <description>AI 대백과사전이 정리한 AI 서비스 소식과 실전 활용 팁. 새 글을 이 피드로 받아 보세요.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://bookforai.github.io/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>카메라를 비추면 챗GPT가 같이 본다 — GPT-Live-1.2 실시간 영상·화면 공유 쓰는 법</title>
+      <link>https://bookforai.github.io/news/chatgpt-live-video.html</link>
+      <guid isPermaLink="true">https://bookforai.github.io/news/chatgpt-live-video.html</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+      <category>활용 팁</category>
+      <description>12월 18일 오픈AI가 듣고 말하면서 카메라 영상까지 함께 보는 음성 모델 GPT-Live-1.2를 내놨습니다. 챗GPT 플러스·프로 등 유료 요금제는 아이폰·안드로이드 앱에서 실시간 영상과 화면 공유가 열렸고, 무료·Go는 음성 대화만 됩니다. 켜는 법과 생활 활용, 한도와 주의점을 정리했습니다.</description>
+    </item>
     <item>
       <title>말로 쓰고 말로 통역한다 — 클로드 받아쓰기·실시간 번역·퀵 라이트 쓰는 법</title>
       <link>https://bookforai.github.io/news/claude-voice-translate.html</link>
