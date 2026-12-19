@@ -34,8 +34,14 @@ h3{font-size:16px;margin:0 0 6px}
 .ssr-fallback h1{font-size:30px}
 .ssr-fallback ul{padding-left:20px;margin:8px 0 18px}
 .ssr-fallback li{margin:5px 0}
-.ssr-fallback .ssr-cats{list-style:none;padding-left:0;display:grid;gap:6px 20px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
-.ssr-fallback .ssr-cats b{font-weight:700}
+.ssr-fallback .ssr-cats{list-style:none;padding-left:0;display:grid;gap:10px 20px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.ssr-fallback .ssr-cats li{margin:0}
+.ssr-fallback .ssr-cats h3{font-size:15px;margin:0 0 2px}
+.ssr-fallback .ssr-cats h3 a{color:var(--fg)}
+.ssr-fallback .ssr-cats h3 a:hover{color:var(--pri)}
+.ssr-fallback .ssr-cats p{margin:0;font-size:13px;color:var(--muted);line-height:1.55}
+.ssr-fallback .ssr-cnt{font-weight:500;font-size:12px;color:var(--muted)}
+.ssr-fallback .ssr-cats a{overflow-wrap:anywhere}
 .search{display:flex;gap:8px;margin-top:14px}
 .search input,.field select,.field input{flex:1;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
 .search input:focus,select:focus,input:focus{outline:2px solid var(--pri);outline-offset:-1px}

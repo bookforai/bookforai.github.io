@@ -164,16 +164,45 @@ check("초기 정적 HTML h1 문구", () => {
 });
 check(`초기 정적 HTML 분류 ${[...new Set(T.map((t) => t.cat))].length}개·개수 일치`, () => {
   const cats = [...new Set(T.map((t) => t.cat))];
-  const ents = [...ssr.matchAll(/<li><b>([^<]+)<\/b> \((\d+)개\)/g)];
+  const items = [...ssr.matchAll(/<li><h3><a href="#\/tools\?cat=([^"]+)">([^<]+)<\/a> <span class="ssr-cnt">(\d+)개<\/span><\/h3><p>([\s\S]*?)<\/p><\/li>/g)];
   const bad = [];
-  if (ents.length !== cats.length) bad.push(`분류 항목 ${ents.length}개 (데이터 ${cats.length}개)`);
-  ents.forEach(([, name, n]) => {
+  if (items.length !== cats.length) bad.push(`분류 항목 ${items.length}개 (데이터 ${cats.length}개)`);
+  const seen = [];
+  items.forEach(([, catQ, name, n, rest]) => {
+    seen.push(name);
+    if (!cats.includes(name)) bad.push(`모르는 분류: ${name}`);
+    let dec = "";
+    try { dec = decodeURIComponent(catQ); } catch (e) { bad.push(`${name}: 잘못된 분류 링크`); }
+    if (dec !== name) bad.push(`${name}: 분류 링크 ${dec}`);
     const have = T.filter((t) => t.cat === name).length;
     if (have !== +n) bad.push(`${name}: ${n}개 표기 ≠ 데이터 ${have}개`);
+    const links = [...rest.matchAll(/href="#\/tool\/(\d+)"/g)].map((m) => +m[1]);
+    if (links.length < 2) bad.push(`${name}: 대표 AI 링크 ${links.length}개`);
+    links.forEach((id) => {
+      const t = T.find((x) => x.id === id);
+      if (!t) bad.push(`${name}: 없는 도구 id ${id}`);
+      else if (t.cat !== name) bad.push(`${name}: ${t.name} 은 다른 분류(${t.cat})`);
+    });
   });
-  const missing = cats.filter((c) => !ssr.includes("<b>" + c + "</b>"));
+  const missing = cats.filter((c) => !seen.includes(c));
   if (missing.length) bad.push("빠진 분류: " + missing.join(", "));
   return bad.length ? { ok: false, why: bad.slice(0, 3).join(" / ") } : true;
+});
+check("초기 정적 HTML 시멘틱 제목(h2 4개 이상·h3 17개)", () => {
+  const h2 = (ssr.match(/<h2[\s>]/g) || []).length;
+  const h3 = (ssr.match(/<h3[\s>]/g) || []).length;
+  const cats = [...new Set(T.map((t) => t.cat))].length;
+  if (h2 < 4) return { ok: false, why: `h2 ${h2}개` };
+  if (h3 !== cats) return { ok: false, why: `h3 ${h3}개 (분류 ${cats}개)` };
+  return true;
+});
+check("초기 정적 HTML 본문 분량·핵심 문구", () => {
+  const plain = ssr.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  const need = ["AI 대백과사전", "AI 사이트 추천", "AI 추천", "무료 AI", "AI 비교", "분류별 대표 AI"];
+  const missing = need.filter((k) => !plain.includes(k));
+  if (missing.length) return { ok: false, why: "빠진 문구: " + missing.join(", ") };
+  if (plain.length < 3000) return { ok: false, why: `본문 ${plain.length}자` };
+  return true;
 });
 check("초기 정적 HTML 무료 통계 일치", () => {
   const cnt = (p) => T.filter((t) => t.price === p).length;
@@ -273,6 +302,18 @@ check("robots.txt 전체 허용 + Sitemap 명시", () => {
   if (!/User-agent:\s*\*/.test(robots)) return { ok: false, why: "User-agent: * 없음" };
   if (!/^Sitemap:\s*https:\/\/bookforai\.github\.io\/sitemap\.xml$/m.test(robots)) return { ok: false, why: "Sitemap 줄 없음" };
   return true;
+});
+check("sitemap.xml 날짜 형식(W3C)·호스트 일치·중복 없음", () => {
+  const bad = [];
+  const lastmods = [...sitemap.matchAll(/<lastmod>([^<]*)<\/lastmod>/g)].map((m) => m[1]);
+  if (lastmods.length < 15) bad.push(`lastmod ${lastmods.length}개`);
+  lastmods.forEach((d) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || isNaN(Date.parse(d + "T00:00:00Z"))) bad.push(`날짜 형식 오류: ${d}`);
+  });
+  const locs = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
+  if (new Set(locs).size !== locs.length) bad.push("중복 loc");
+  if (locs.some((u) => !u.startsWith("https://bookforai.github.io/"))) bad.push("호스트 불일치 loc");
+  return bad.length ? { ok: false, why: bad.slice(0, 3).join(" / ") } : true;
 });
 check("robots.txt 빙 Bingbot 허용", () => {
   if (!/User-agent:\s*Bingbot/i.test(robots)) return { ok: false, why: "User-agent: Bingbot 없음" };
@@ -570,6 +611,23 @@ check("index.html·privacy.html 에 기능 페이지 내부 링크", () => {
   return bad.length ? { ok: false, why: bad.slice(0, 5).join(" / ") } : true;
 });
 
+check("rss.xml item 본문 전체 포함(네이버 RSS 권장)", () => {
+  const items = [...rss.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1]);
+  const bad = [];
+  news.forEach((a) => {
+    const it = items.find((x) => decodeEnt(field(x, "title")) === a.title);
+    if (!it) return bad.push(a.id + ": item 없음");
+    const desc = field(it, "description");
+    if (!/<!\[CDATA\[/.test(it.slice(it.indexOf("<description>")))) bad.push(a.id + ": CDATA 아님");
+    const plain = decodeEnt(desc).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
+    if (a.summary && !plain.includes(a.summary.replace(/\s+/g, " "))) bad.push(a.id + ": 요약 누락");
+    (a.body || []).forEach((b) => {
+      if (b.type === "ul") (b.items || []).forEach((x) => { if (!plain.includes(String(x).replace(/\s+/g, " "))) bad.push(a.id + ": 목록 항목 누락"); });
+      else if (b.text && !plain.includes(String(b.text).replace(/\s+/g, " "))) bad.push(a.id + ": 본문 누락(" + b.type + ")");
+    });
+  });
+  return bad.length ? { ok: false, why: bad.slice(0, 3).join(" / ") } : true;
+});
 check("rss.xml 칼럼 주소가 정적 URL", () => {
   const items = [...rss.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1]);
   const bad = [];
@@ -580,6 +638,76 @@ check("rss.xml 칼럼 주소가 정적 URL", () => {
     if (field(it, "guid") !== canonOf(a)) bad.push(a.id + ": guid");
   });
   return bad.length ? { ok: false, why: bad.slice(0, 5).join(" / ") } : true;
+});
+
+check("privacy.html 메타(네이버·구글 소유확인·RSS·OG alt)", () => {
+  const p = read("privacy.html");
+  const bad = [];
+  if (!p.includes('name="naver-site-verification" content="' + meta("naver-site-verification") + '"')) bad.push("naver-site-verification");
+  if (!p.includes('name="google-site-verification"')) bad.push("google-site-verification");
+  if (!p.includes('rel="alternate" type="application/rss+xml"')) bad.push("RSS alternate");
+  if (!p.includes('property="og:image"')) bad.push("og:image");
+  if (!p.includes('property="og:image:alt"')) bad.push("og:image:alt");
+  return bad.length ? { ok: false, why: "빠짐: " + bad.join(", ") } : true;
+});
+
+check("전체 페이지 title·description 고유(네이버 중복 문서 방지)", () => {
+  const list = [
+    ["index.html", html], ["privacy.html", read("privacy.html")],
+    ...FEATURE_SLUGS.map((s) => [s + ".html", featPages.get(s) || ""]),
+    ...news.map((a) => [a.id + ".html", pages.get(a.id) || ""])
+  ];
+  const titles = new Map(), descs = new Map();
+  const bad = [];
+  list.forEach(([name, h]) => {
+    const t = decodeEnt((h.match(/<title>([^<]*)<\/title>/) || [])[1] || "").trim();
+    const d = decodeEnt((h.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "").trim();
+    if (!t) bad.push(name + ": title 없음");
+    else if (titles.has(t)) bad.push(`${name}: title 중복(${titles.get(t)})`);
+    titles.set(t, name);
+    if (!d) bad.push(name + ": description 없음");
+    else if (descs.has(d)) bad.push(`${name}: description 중복(${descs.get(d)})`);
+    descs.set(d, name);
+  });
+  const priv = list.find(([n]) => n === "privacy.html");
+  if (priv) {
+    const d = decodeEnt((priv[1].match(/<meta name="description" content="([^"]*)"/) || [])[1] || "");
+    if (d.length > 80) bad.push(`privacy.html: description ${d.length}자(80자 초과)`);
+  }
+  return bad.length ? { ok: false, why: bad.slice(0, 3).join(" / ") } : true;
+});
+
+check("전체 페이지 JSON-LD 문법·필수 필드", () => {
+  const list = [
+    ["index.html", html], ["privacy.html", read("privacy.html")],
+    ...FEATURE_SLUGS.map((s) => [s + ".html", featPages.get(s) || ""]),
+    ...news.map((a) => [a.id + ".html", pages.get(a.id) || ""])
+  ];
+  const bad = [];
+  list.forEach(([name, h]) => {
+    let blocks = [];
+    try { blocks = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])); }
+    catch (e) { bad.push(name + ": JSON-LD 파싱 실패"); return; }
+    if (!blocks.length) bad.push(name + ": JSON-LD 없음");
+    blocks.forEach((b) => {
+      if (!/schema\.org/.test(String(b["@context"] || "")) || !b["@type"]) bad.push(name + ": @context/@type");
+      if (/undefined|\[object Object\]/.test(JSON.stringify(b))) bad.push(name + ": 빈 값");
+      if (b["@type"] === "FAQPage") {
+        const qs = b.mainEntity || [];
+        if (!qs.length) bad.push(name + ": FAQ Question 없음");
+        qs.forEach((q) => { if (q["@type"] !== "Question" || !q.name || !q.acceptedAnswer || !q.acceptedAnswer.text) bad.push(name + ": FAQ 항목 누락"); });
+      }
+      if (b["@type"] === "Article") {
+        if (!b.headline || !b.datePublished || !b.dateModified || !b.author || !b.publisher || !b.image) bad.push(name + ": Article 필수 필드");
+      }
+      if (b["@type"] === "BreadcrumbList") {
+        const items = b.itemListElement || [];
+        if (!items.length) bad.push(name + ": BreadcrumbList 항목 없음");
+        items.forEach((it, i) => { if (it.position !== i + 1 || !it.name || !it.item) bad.push(name + ": Breadcrumb 항목"); });
+      }
+    });
+  });
+  return bad.length ? { ok: false, why: bad.slice(0, 4).join(" / ") } : true;
 });
 
 /* ---------- 결과 ---------- */

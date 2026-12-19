@@ -72,6 +72,21 @@ const rfc822 = (date) => {
 };
 /* 칼럼 하나의 정적 주소: https://bookforai.github.io/news/{id}.html */
 const newsUrl = (a) => SITE + "news/" + encodeURIComponent(a.id) + ".html";
+/* 네이버 서치어드바이저 RSS 제출 안내: "각 item의 본문은 모든 내용(본문 전체)"을 담도록 권장합니다.
+   페이지에 보이는 요약(lead)과 본문 블록 전체를 HTML 로 만들어 CDATA 로 넣습니다. */
+const rssContentHtml = (a) => {
+  const parts = [];
+  if (a.summary) parts.push("<p><strong>" + xmlEsc(a.summary) + "</strong></p>");
+  (a.body || []).forEach((b) => {
+    if (!b) return;
+    if (b.type === "h") parts.push("<h2>" + xmlEsc(b.text) + "</h2>");
+    else if (b.type === "ul") parts.push("<ul>" + (b.items || []).map((x) => "<li>" + xmlEsc(x) + "</li>").join("") + "</ul>");
+    else if (b.type === "tip") parts.push("<blockquote>" + xmlEsc(b.text) + "</blockquote>");
+    else if (b.text) parts.push("<p>" + xmlEsc(b.text) + "</p>");
+  });
+  return parts.join("\n");
+};
+const cdata = (s) => "<![CDATA[" + String(s == null ? "" : s).replace(/]]>/g, "]]]]><![CDATA[>") + "]]>";
 const feedItems = news.map((a) => {
   const url = newsUrl(a);
   return [
@@ -81,7 +96,7 @@ const feedItems = news.map((a) => {
     '      <guid isPermaLink="true">' + xmlEsc(url) + "</guid>",
     "      <pubDate>" + rfc822(a.date) + "</pubDate>",
     "      <category>" + xmlEsc(a.cat) + "</category>",
-    "      <description>" + xmlEsc(a.summary) + "</description>",
+    "      <description>" + cdata(rssContentHtml(a)) + "</description>",
     "    </item>"
   ].join("\n");
 }).join("\n");
