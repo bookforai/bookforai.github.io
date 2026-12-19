@@ -604,7 +604,7 @@ function renderFeaturePage(f) {
   out.push('    <div class="article-body">');
   out.push(f.body);
   out.push("    </div>");
-  out.push('    <div class="row" style="margin-top:20px"><a class="btn pri" href="' + f.spaHref + '">' + esc(f.spaLabel) + '</a><a class="btn" href="../#/tools">전체 AI 목록 168개 보기</a></div>');
+  out.push('    <div class="row" style="margin-top:20px"><a class="btn pri" href="' + f.spaHref + '">' + esc(f.spaLabel) + '</a><a class="btn" href="../#/tools">전체 AI 목록 ' + tools.length + '개 보기</a></div>');
   out.push('    <p class="src">고정 주소: <a href="' + url + '">' + url + '</a> · <a href="../">AI 대백과사전 홈</a> · <a href="../#/news">AI 소식·팁</a></p>');
   out.push("  </article>");
   out.push('  <section class="features-nav" aria-labelledby="fn-h">');
@@ -638,17 +638,17 @@ function toolLink(t) {
 const featTools = (ids) => ids.map((id) => tools.find((t) => t.id === id)).filter(Boolean);
 
 function buildCompareFeature() {
-  const list = featTools([1, 2, 3, 4, 5, 18, 19, 12, 81, 37, 72, 102]);
+  const list = ["ChatGPT", "Claude", "Gemini", "Microsoft Copilot", "Grok", "Perplexity", "NotebookLM", "뤼튼(wrtn)", "Canva", "Midjourney", "Suno", "Julius AI"].map((n) => toolByName.get(n)).filter(Boolean);
   const rows = list.map((t) => "          <tr><td>" + toolLink(t) + "</td><td>" + esc(t.cat) + "</td><td>" + esc(t.price) + "</td><td>" + esc(KO_LABEL[t.ko] || t.ko || "—") + "</td><td>" + esc(t.level) + "</td><td>" + esc(t.when) + "</td></tr>").join("\n");
   const picks = [
-    [1, "처음 AI를 써 볼 때", "무엇이든 먼저 물어보는 만능 비서로 시작하기 좋습니다. 무료 범위에서도 충분히 써 볼 수 있습니다."],
-    [2, "긴 보고서·논문 정리", "긴 자료를 통째로 읽히고 논리·요약을 뽑을 때 강합니다. 글 품질이 중요할 때도 무난합니다."],
-    [18, "출처 있는 최신 정보", "검색 결과에 출처 링크가 붙어 사실 확인이 필요할 때 좋습니다."],
-    [19, "내 자료로만 공부·정리", "올린 자료 안에서만 답하게 해 요약·오디오 정리에 쓰기 좋습니다."],
-    [81, "카드뉴스·PPT·SNS 이미지", "디자인 감각이 없어도 템플릿으로 결과물을 빠르게 만들 수 있습니다."],
-    [72, "노래·배경음악 만들기", "가사와 목소리가 있는 노래를 텍스트만으로 만들 수 있습니다."]
-  ].map(([id, head, text]) => {
-    const t = tools.find((x) => x.id === id);
+    ["ChatGPT", "처음 AI를 써 볼 때", "무엇이든 먼저 물어보는 만능 비서로 시작하기 좋습니다. 무료 범위에서도 충분히 써 볼 수 있습니다."],
+    ["Claude", "긴 보고서·논문 정리", "긴 자료를 통째로 읽히고 논리·요약을 뽑을 때 강합니다. 글 품질이 중요할 때도 무난합니다."],
+    ["Perplexity", "출처 있는 최신 정보", "검색 결과에 출처 링크가 붙어 사실 확인이 필요할 때 좋습니다."],
+    ["NotebookLM", "내 자료로만 공부·정리", "올린 자료 안에서만 답하게 해 요약·오디오 정리에 쓰기 좋습니다."],
+    ["Canva", "카드뉴스·PPT·SNS 이미지", "디자인 감각이 없어도 템플릿으로 결과물을 빠르게 만들 수 있습니다."],
+    ["Suno", "노래·배경음악 만들기", "가사와 목소리가 있는 노래를 텍스트만으로 만들 수 있습니다."]
+  ].map(([name, head, text]) => {
+    const t = toolByName.get(name);
     return "          <li><b>" + esc(head) + "</b> — " + (t ? toolLink(t) : "") + ". " + esc(text) + "</li>";
   }).join("\n");
   const body = [

@@ -130,7 +130,9 @@
     "에디트포토텍스트": "EditPhotoText(에디트포토텍스트)", "editphototext": "EditPhotoText(에디트포토텍스트)", "사진글자수정": "EditPhotoText(에디트포토텍스트)", "글자만바꾸기": "EditPhotoText(에디트포토텍스트)",
     "울파소": "ulpaso", "ulpaso": "ulpaso", "울파소ai": "ulpaso",
     "비스킷": "VISKIT AI(비스킷)", "비스킷ai": "VISKIT AI(비스킷)", "viskit": "VISKIT AI(비스킷)", "viskitai": "VISKIT AI(비스킷)", "비즈니": "VISKIT AI(비스킷)", "버즈니": "VISKIT AI(비스킷)",
-    "키링": "키링(Keyring)", "keyring": "키링(Keyring)", "키링ai": "키링(Keyring)", "레브잇": "키링(Keyring)"
+    "키링": "키링(Keyring)", "keyring": "키링(Keyring)", "키링ai": "키링(Keyring)", "레브잇": "키링(Keyring)",
+    "퍼플렉시티엔지니어링": "Perplexity for Engineering(퍼플렉시티 엔지니어링)", "퍼플렉시티forengineering": "Perplexity for Engineering(퍼플렉시티 엔지니어링)", "perplexityforengineering": "Perplexity for Engineering(퍼플렉시티 엔지니어링)", "퍼플렉시티코딩": "Perplexity for Engineering(퍼플렉시티 엔지니어링)", "퍼플렉시티cli": "Perplexity for Engineering(퍼플렉시티 엔지니어링)",
+    "chatgptformarketing": "ChatGPT for Marketing", "챗지피티마케팅": "ChatGPT for Marketing", "마케팅플러그인": "ChatGPT for Marketing", "chatgpt마케팅": "ChatGPT for Marketing"
   };
 
   /* ---------- 유의어 사전 (일상어 → 실제 데이터에 쓰인 말) ---------- */
