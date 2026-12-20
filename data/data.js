@@ -1,12 +1,12 @@
 /* 자동 생성 파일: scripts/build-data.mjs 로 다시 만드세요. */
 window.AI_DATA = {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "tools": [
   {
    "id": 1,
    "name": "ChatGPT",
    "cat": "대화형 AI",
-   "feat": "대화·글쓰기·이미지 생성·오디오·영상 이해·에이전트(GPT-6.3 Astra)·화면 조작(Skydive)·닷츠 이메일(대신 발송·회신)·음성 GPT-Live-1.2(12-18, 실시간 영상·화면 공유, Plus 이상·무료는 Quip, 11개 언어 41개 목소리)",
+   "feat": "대화·글쓰기·이미지 생성·오디오·영상 이해·에이전트(GPT-6.3 Astra)·화면 조작(Skydive)·닷츠 이메일(대신 발송·회신)·음성 GPT-Live-1.2(12-18, 실시간 영상·화면 공유, Plus 이상·무료는 Quip, 11개 언어 41개 목소리)·Skydive 윈도우(12-18, Plus는 1월 2일까지 주 1시간)·애플워치 닷츠 음성 통화(12-18, 유료 플랜)",
    "when": "무엇이든 처음 AI를 써볼 때, 만능 비서가 필요할 때",
    "target": [
     "입문자",
@@ -20,7 +20,7 @@ window.AI_DATA = {
    "region": "해외",
    "maker": "OpenAI",
    "url": "https://chatgpt.com",
-   "added": "2026-12-20",
+   "added": "2026-12-21",
    "status": "운영중"
   },
   {
@@ -48,7 +48,7 @@ window.AI_DATA = {
    "id": 3,
    "name": "Gemini",
    "cat": "대화형 AI",
-   "feat": "구글 서비스(Gmail·캘린더·드라이브) 연동, 멀티모달, 제미나이 에이전트(한국 무료)·라이브 백그라운드 작업·제미나이 헬륨(12-18 기본 모델, 무료는 자동 선택)",
+   "feat": "구글 서비스(Gmail·캘린더·드라이브) 연동, 멀티모달, 제미나이 에이전트(한국 무료)·라이브 백그라운드 작업·제미나이 헬륨(12-18 기본 모델, 무료는 자동 선택)·제미나이 라이브 1·라이브 듀플렉스 1(12-16, 보고·듣고·말하기 동시에, 70+ 언어·2,000+ 목소리)",
    "when": "구글 계정 자료와 연결해 쓰고 싶을 때",
    "target": [
     "입문자",
@@ -61,7 +61,7 @@ window.AI_DATA = {
    "region": "해외",
    "maker": "Google",
    "url": "https://gemini.google.com",
-   "added": "2026-12-20",
+   "added": "2026-12-21",
    "status": "운영중"
   },
   {
@@ -1016,7 +1016,7 @@ window.AI_DATA = {
    "id": 54,
    "name": "Kling",
    "cat": "영상 생성·편집",
-   "feat": "사실적인 움직임의 영상 생성",
+   "feat": "사실적인 움직임의 영상 생성, Kling 4.5 프리뷰(12-14, 한 번에 3~45초·한국어 포함 26개 언어 대사·음악·효과음, 480p 드래프트→1080p)",
    "when": "사진을 자연스럽게 움직이게 할 때",
    "target": [
     "크리에이터",
@@ -1028,7 +1028,7 @@ window.AI_DATA = {
    "region": "해외",
    "maker": "Kuaishou",
    "url": "https://klingai.com",
-   "added": "2026-12-14",
+   "added": "2026-12-21",
    "status": "운영중"
   },
   {
@@ -1377,7 +1377,7 @@ window.AI_DATA = {
    "id": 73,
    "name": "Suno",
    "cat": "음성·음악",
-   "feat": "가사 포함 노래 생성",
+   "feat": "가사 포함 노래 생성, 스핀(12-17, 모바일 앱에서 장르·악기·보컬·속도를 실시간으로 조절해 다음 곡 생성, 무료 월 약 30분)",
    "when": "노래·CM송·배경음악 만들기",
    "target": [
     "크리에이터",
@@ -1389,7 +1389,7 @@ window.AI_DATA = {
    "region": "해외",
    "maker": "Suno",
    "url": "https://suno.com",
-   "added": "2026-12-14",
+   "added": "2026-12-21",
    "status": "운영중"
   },
   {
@@ -1545,6 +1545,25 @@ window.AI_DATA = {
   },
   {
    "id": 82,
+   "name": "Fish Audio(피시 오디오)",
+   "cat": "음성·음악",
+   "feat": "텍스트 음성합성·10~15초 음성 복제·감정 태그([angry]·[whisper] 등)·68개 언어(한국어 포함)·200만+ 보이스 라이브러리, Realtime1-Mini 실시간 음성 에이전트(12-20, 77ms·10개 언어·오픈 웨이트), 무료 월 8,000크레딧(약 7분)",
+   "when": "유튜브·숏폼 내레이션과 다국어 더빙 목소리를 무료로 시작해 만들 때",
+   "target": [
+    "크리에이터",
+    "교사"
+   ],
+   "price": "부분무료",
+   "ko": "O",
+   "level": "입문",
+   "region": "해외",
+   "maker": "Hanabi AI(Fish Audio)",
+   "url": "https://fish.audio",
+   "added": "2026-12-21",
+   "status": "운영중"
+  },
+  {
+   "id": 83,
    "name": "Gamma",
    "cat": "프레젠테이션·디자인",
    "feat": "프롬프트로 PPT·문서·웹페이지 생성",
@@ -1565,7 +1584,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 83,
+   "id": 84,
    "name": "Canva",
    "cat": "프레젠테이션·디자인",
    "feat": "디자인 템플릿+AI(매직 스튜디오)",
@@ -1585,7 +1604,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 84,
+   "id": 85,
    "name": "미리캔버스",
    "cat": "프레젠테이션·디자인",
    "feat": "국내 템플릿 디자인+AI 기능",
@@ -1605,7 +1624,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 85,
+   "id": 86,
    "name": "Beautiful.ai",
    "cat": "프레젠테이션·디자인",
    "feat": "자동 레이아웃 정리 PPT",
@@ -1623,7 +1642,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 86,
+   "id": 87,
    "name": "Napkin",
    "cat": "프레젠테이션·디자인",
    "feat": "글을 도식·다이어그램으로 변환",
@@ -1643,7 +1662,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 87,
+   "id": 88,
    "name": "Pitch",
    "cat": "프레젠테이션·디자인",
    "feat": "협업형 발표자료 제작",
@@ -1662,7 +1681,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 88,
+   "id": 89,
    "name": "Figma",
    "cat": "프레젠테이션·디자인",
    "feat": "UI 디자인+AI 시안·프로토타입",
@@ -1681,7 +1700,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 89,
+   "id": 90,
    "name": "Looka",
    "cat": "프레젠테이션·디자인",
    "feat": "AI 로고·브랜드 키트",
@@ -1699,7 +1718,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 90,
+   "id": 91,
    "name": "Microsoft 365 Copilot",
    "cat": "업무 생산성",
    "feat": "워드·엑셀·PPT·아웃룩 AI",
@@ -1717,7 +1736,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 91,
+   "id": 92,
    "name": "Notion AI",
    "cat": "업무 생산성",
    "feat": "노션 문서 작성·요약·워크스페이스 검색",
@@ -1737,7 +1756,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 92,
+   "id": 93,
    "name": "클로바노트",
    "cat": "업무 생산성",
    "feat": "한국어 음성 기록·요약",
@@ -1757,7 +1776,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 93,
+   "id": 94,
    "name": "다글로",
    "cat": "업무 생산성",
    "feat": "음성·영상 받아쓰기·요약",
@@ -1776,7 +1795,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 94,
+   "id": 95,
    "name": "Otter.ai",
    "cat": "업무 생산성",
    "feat": "영어 회의 실시간 기록",
@@ -1794,7 +1813,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 95,
+   "id": 96,
    "name": "Fireflies",
    "cat": "업무 생산성",
    "feat": "화상회의 자동 녹음·요약",
@@ -1812,7 +1831,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 96,
+   "id": 97,
    "name": "tl;dv",
    "cat": "업무 생산성",
    "feat": "구글밋·줌 회의 녹화·요약",
@@ -1830,7 +1849,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 97,
+   "id": 98,
    "name": "Granola",
    "cat": "업무 생산성",
    "feat": "봇 없이 회의 메모 보강",
@@ -1849,7 +1868,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 98,
+   "id": 99,
    "name": "릴리스(Lilys AI)",
    "cat": "업무 생산성",
    "feat": "유튜브·PDF·웹 요약 노트",
@@ -1868,7 +1887,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 99,
+   "id": 100,
    "name": "ChatPDF",
    "cat": "업무 생산성",
    "feat": "PDF와 대화하며 질의응답",
@@ -1887,7 +1906,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 100,
+   "id": 101,
    "name": "Motion",
    "cat": "업무 생산성",
    "feat": "할 일 기반 자동 일정 배치",
@@ -1906,7 +1925,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 101,
+   "id": 102,
    "name": "Reclaim",
    "cat": "업무 생산성",
    "feat": "구글 캘린더 일정 자동 최적화",
@@ -1924,7 +1943,26 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 102,
+   "id": 103,
+   "name": "Morgen(모르겐)",
+   "cat": "업무 생산성",
+   "feat": "구글·아웃룩·애플 캘린더와 노션·투두이스트·리니어 할 일을 한 화면에 모아 AI 일일 플래너가 빈 시간에 자동 배치, 일정이 바뀌면 다시 계획, 14일 체험 뒤 월 15달러(연 결제)·30달러(월 결제), Morgen MCP(12-20)로 Claude·ChatGPT·Cursor에서 일정·할 일 조회·변경",
+   "when": "여러 캘린더와 할 일을 한곳에 모아 AI로 하루·한 주 계획을 짜고 싶을 때",
+   "target": [
+    "직장인",
+    "1인사업자"
+   ],
+   "price": "유료",
+   "ko": "X",
+   "level": "중급",
+   "region": "해외",
+   "maker": "Morgen AG",
+   "url": "https://www.morgen.so",
+   "added": "2026-12-21",
+   "status": "운영중"
+  },
+  {
+   "id": 104,
    "name": "Julius AI",
    "cat": "데이터 분석",
    "feat": "엑셀·CSV 업로드 후 대화로 분석·차트",
@@ -1943,7 +1981,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 103,
+   "id": 105,
    "name": "Rows",
    "cat": "데이터 분석",
    "feat": "AI 내장 스프레드시트",
@@ -1962,7 +2000,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 104,
+   "id": 106,
    "name": "Google AI Studio",
    "cat": "코딩·개발",
    "feat": "구글 최신 모델 무료 테스트·앱 빌드",
@@ -1980,7 +2018,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 105,
+   "id": 107,
    "name": "GitHub Copilot",
    "cat": "코딩·개발",
    "feat": "코드 자동완성·코딩 에이전트",
@@ -1998,7 +2036,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 106,
+   "id": 108,
    "name": "Cursor",
    "cat": "코딩·개발",
    "feat": "AI 중심 코드 에디터",
@@ -2016,7 +2054,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 107,
+   "id": 109,
    "name": "Claude Code",
    "cat": "코딩·개발",
    "feat": "터미널 기반 코딩 에이전트",
@@ -2034,7 +2072,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 108,
+   "id": 110,
    "name": "OpenAI Codex",
    "cat": "코딩·개발",
    "feat": "클라우드 코딩 에이전트",
@@ -2052,7 +2090,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 109,
+   "id": 111,
    "name": "Windsurf",
    "cat": "코딩·개발",
    "feat": "에이전트형 코드 에디터",
@@ -2070,7 +2108,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 110,
+   "id": 112,
    "name": "Replit",
    "cat": "코딩·개발",
    "feat": "브라우저에서 앱 개발·배포 에이전트",
@@ -2090,7 +2128,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 111,
+   "id": 113,
    "name": "Lovable",
    "cat": "코딩·개발",
    "feat": "말로 웹앱 만들기(노코드)",
@@ -2109,7 +2147,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 112,
+   "id": 114,
    "name": "Bolt",
    "cat": "코딩·개발",
    "feat": "프롬프트로 풀스택 웹앱 생성",
@@ -2128,7 +2166,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 113,
+   "id": 115,
    "name": "v0",
    "cat": "코딩·개발",
    "feat": "프롬프트로 웹 UI·앱 생성",
@@ -2147,7 +2185,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 114,
+   "id": 116,
    "name": "Kilo Code(킬로)",
    "cat": "코딩·개발",
    "feat": "오픈소스(MIT) AI 코딩 에이전트, VS Code·JetBrains·CLI·Slack에서 500+ 모델 선택",
@@ -2165,7 +2203,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 115,
+   "id": 117,
    "name": "Perplexity for Engineering(퍼플렉시티 엔지니어링)",
    "cat": "코딩·개발",
    "feat": "작업 중간에 다른 모델로 바꿔 쓰는 코딩 에이전트(Mac 앱·CLI), 연결된 노트북·서버·GPU에서 실행, 노트북을 덮어도 계속 도는 Teammates, Claude Code·Codex 설정·MCP 가져오기",
@@ -2183,7 +2221,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 116,
+   "id": 118,
    "name": "Manus",
    "cat": "AI 에이전트·자동화",
    "feat": "조사·자료 작성 등 복합 업무를 스스로 수행",
@@ -2202,7 +2240,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 117,
+   "id": 119,
    "name": "ChatGPT 에이전트",
    "cat": "AI 에이전트·자동화",
    "feat": "웹 탐색·예약·자료 작성 자동 수행, 닷츠 이메일로 문의·회신 대행",
@@ -2220,7 +2258,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 118,
+   "id": 120,
    "name": "GPTs / Gems",
    "cat": "AI 에이전트·자동화",
    "feat": "나만의 맞춤 챗봇 만들기",
@@ -2240,7 +2278,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 119,
+   "id": 121,
    "name": "Zapier",
    "cat": "AI 에이전트·자동화",
    "feat": "앱 연결 업무 자동화+AI 에이전트",
@@ -2260,7 +2298,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 120,
+   "id": 122,
    "name": "Make",
    "cat": "AI 에이전트·자동화",
    "feat": "시각적 시나리오 자동화",
@@ -2279,7 +2317,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 121,
+   "id": 123,
    "name": "n8n",
    "cat": "AI 에이전트·자동화",
    "feat": "오픈소스 워크플로·AI 에이전트 구축",
@@ -2297,7 +2335,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 122,
+   "id": 124,
    "name": "Lindy",
    "cat": "AI 에이전트·자동화",
    "feat": "메일·일정 처리 AI 직원",
@@ -2316,7 +2354,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 123,
+   "id": 125,
    "name": "Dify",
    "cat": "AI 에이전트·자동화",
    "feat": "노코드 AI 챗봇·에이전트 빌더",
@@ -2335,7 +2373,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 124,
+   "id": 126,
    "name": "Claude Duet",
    "cat": "AI 에이전트·자동화",
    "feat": "메일·캘린더 연동 선제 업무 비서(Claude Opus 5.5 기반)",
@@ -2354,10 +2392,10 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 125,
+   "id": 127,
    "name": "Meta 뮤즈(Muse)",
    "cat": "AI 에이전트·자동화",
-   "feat": "11번가·무신사·요기요 등 국내 서비스 연동 개인 AI 에이전트",
+   "feat": "11번가·무신사·요기요 등 국내 서비스 연동 개인 AI 에이전트, 뮤즈 이미지 2·뮤즈 비디오 2(12-16, 4~30초 영상·대사·효과음·장면 일관성), 뮤즈 리얼타임 보이스(12-17, 200+ 목소리·API 공개)",
    "when": "쇼핑·여행·배달 등 일상 예약과 주문을 AI에 맡기고 싶을 때",
    "target": [
     "입문자",
@@ -2369,11 +2407,11 @@ window.AI_DATA = {
    "region": "해외",
    "maker": "Meta",
    "url": "https://muse.ai",
-   "added": "2026-12-14",
+   "added": "2026-12-21",
    "status": "운영중"
   },
   {
-   "id": 126,
+   "id": 128,
    "name": "Google Gemini 에이전트",
    "cat": "AI 에이전트·자동화",
    "feat": "Gmail·캘린더·드라이브 연결 아침 브리핑, 메일·일정·웹 작업 대신 처리, 한 대화에서 최대 15개 작업 동시 진행(한국 무료·전화·결제는 미지원)",
@@ -2392,7 +2430,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 127,
+   "id": 129,
    "name": "버드(bird)",
    "cat": "AI 에이전트·자동화",
    "feat": "네이버 검색·쇼핑·예약·지도·캘린더 연동 개인 AI 에이전트, 아침 브리핑·가격 지켜보기·알림장 정리, 버드끼리 약속 조율",
@@ -2411,7 +2449,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 128,
+   "id": 130,
    "name": "액트엔진 AI",
    "cat": "AI 에이전트·자동화",
    "feat": "노코드 CS·예약·세일즈 에이전트 구축(약 10분), 노션·구글 문서·쇼피파이 연동, 웹사이트·라인·카카오톡 배포, 스타터 월 49달러부터(공개 베타 50% 할인)",
@@ -2430,7 +2468,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 129,
+   "id": 131,
    "name": "클릭(Click)",
    "cat": "AI 에이전트·자동화",
    "feat": "내 폰에 설치된 카카오톡·카카오T·배민·쿠팡·당근 앱을 직접 조작해 메시지·택시·주문·중고거래를 대신 처리, 개인 070 번호로 전화·문자, Gmail 메일·일정 관리(안드로이드 전용·초대제)",
@@ -2449,7 +2487,27 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 130,
+   "id": 132,
+   "name": "AgentCall(에이전트콜)",
+   "cat": "AI 에이전트·자동화",
+   "feat": "AI 에이전트(Claude Code·Codex·Cursor 등)가 구글 미트·줌·팀스 회의에 참석해 실시간으로 듣고 여러 언어로 말하기·화면 공유·채팅, 발화자 구분 전사(현재 영어), 무료 6시간 뒤 시간당 0.35달러부터·Pro 월 29달러",
+   "when": "AI 에이전트가 회의에 참석해 발표·질의응답·회의록을 맡게 하고 싶을 때",
+   "target": [
+    "개발자",
+    "직장인",
+    "1인사업자"
+   ],
+   "price": "부분무료",
+   "ko": "△",
+   "level": "고급",
+   "region": "해외",
+   "maker": "Pattern AI Labs",
+   "url": "https://agentcall.dev",
+   "added": "2026-12-21",
+   "status": "운영중"
+  },
+  {
+   "id": 133,
    "name": "피클(Pickle)",
    "cat": "예약·예매",
    "feat": "웹 작업·전화·예약·주문·일정 관리를 대신 끝내 주는 나만의 AI 에이전트",
@@ -2469,7 +2527,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 131,
+   "id": 134,
    "name": "Buffy(버피)",
    "cat": "예약·예매",
    "feat": "맛집·여행 예약과 주문·메일 회신을 대신 처리(결제는 내가 승인), Gmail·캘린더·Slack 연결",
@@ -2489,7 +2547,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 132,
+   "id": 135,
    "name": "키링(Keyring)",
    "cat": "예약·예매",
    "feat": "KTX·숙소·식당·병원 예약, 전화 대신 걸기, 구독 해지·포인트 챙기기, 쇼핑 가격 감시, 친구 키링과 약속 잡기",
@@ -2508,7 +2566,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 133,
+   "id": 136,
    "name": "마인드트립(Mindtrip)",
    "cat": "여행·여가",
    "feat": "AI 여행 비서로 항공·숙소·맛집·액티비티 검색과 예약",
@@ -2527,7 +2585,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 134,
+   "id": 137,
    "name": "레일라(Layla)",
    "cat": "여행·여가",
    "feat": "대화로 여행 일정을 짜고 숙소·액티비티 예약까지 연결하는 AI 여행 플래너",
@@ -2546,7 +2604,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 135,
+   "id": 138,
    "name": "원더플랜(Wonderplan)",
    "cat": "여행·여가",
    "feat": "여행지·기간·예산·취향을 넣으면 AI가 하루 일정을 짜 주는 무료 여행 플래너",
@@ -2565,7 +2623,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 136,
+   "id": 139,
    "name": "가이드긱(GuideGeek)",
    "cat": "여행·여가",
    "feat": "WhatsApp·인스타그램·메신저·웹 대화로 여행지·일정·항공·숙소·맛집 정보를 알려 주는 무료 AI 여행 비서",
@@ -2584,7 +2642,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 137,
+   "id": 140,
    "name": "원더로그(Wanderlog)",
    "cat": "여행·여가",
    "feat": "AI 일정 생성·AI 어시스턴트·경로 최적화·예약 가져오기·공동 편집을 갖춘 여행 계획 앱",
@@ -2603,7 +2661,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 138,
+   "id": 141,
    "name": "로밍어라운드(Roam Around)",
    "cat": "여행·여가",
    "feat": "도시·기간·취향을 입력하면 AI가 하루 단위 일정을 짜 주는 여행 플래너(하루 2개 무료)",
@@ -2621,7 +2679,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 139,
+   "id": 142,
    "name": "AI콕콕 플래너",
    "cat": "여행·여가",
    "feat": "국내 여행지·기간·동행·취향에 맞춰 공식 관광 데이터로 코스를 짜 주는 AI 플래너",
@@ -2640,7 +2698,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 140,
+   "id": 143,
    "name": "Khanmigo",
    "cat": "교육·학습",
    "feat": "소크라테스식 AI 튜터·교사 도우미",
@@ -2659,7 +2717,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 141,
+   "id": 144,
    "name": "MagicSchool",
    "cat": "교육·학습",
    "feat": "교사용 수업안·평가지 생성",
@@ -2677,7 +2735,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 142,
+   "id": 145,
    "name": "Brisk Teaching",
    "cat": "교육·학습",
    "feat": "크롬 확장 교사 도우미(피드백·퀴즈)",
@@ -2695,7 +2753,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 143,
+   "id": 146,
    "name": "Quizlet",
    "cat": "교육·학습",
    "feat": "AI 학습카드·퀴즈",
@@ -2713,7 +2771,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 144,
+   "id": 147,
    "name": "스픽(Speak)",
    "cat": "교육·학습",
    "feat": "AI 영어 회화 튜터",
@@ -2732,7 +2790,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 145,
+   "id": 148,
    "name": "Duolingo",
    "cat": "교육·학습",
    "feat": "게임형 외국어 학습+AI 대화",
@@ -2751,7 +2809,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 146,
+   "id": 149,
    "name": "노라(Nora)",
    "cat": "교육·학습",
    "feat": "8개 언어 실시간 음성 회화 튜터·말하는 대로 교정",
@@ -2770,7 +2828,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 147,
+   "id": 150,
    "name": "말해보카(Epop)",
    "cat": "교육·학습",
    "feat": "어휘·문법·리스닝·AI 실전 회화 종합 학습",
@@ -2789,7 +2847,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 148,
+   "id": 151,
    "name": "플랭(Plang)",
    "cat": "교육·학습",
    "feat": "20만 현지 영상·AI 영어식 사고·발음 교정",
@@ -2808,7 +2866,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 149,
+   "id": 152,
    "name": "링글 AI 스피킹(Ringle)",
    "cat": "교육·학습",
    "feat": "직무 맞춤 영어 회화·AI 롤플레잉·AI 전화영어",
@@ -2826,7 +2884,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 150,
+   "id": 153,
    "name": "Talkpal",
    "cat": "교육·학습",
    "feat": "130개 이상 언어 AI 롤플레이·토론·전화 회화",
@@ -2845,7 +2903,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 151,
+   "id": 154,
    "name": "ELSA Speak",
    "cat": "교육·학습",
    "feat": "음소 단위 영어 발음·억양 교정 AI 코치",
@@ -2864,7 +2922,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 152,
+   "id": 155,
    "name": "Praktika",
    "cat": "교육·학습",
    "feat": "14개 언어 실사 아바타 AI 튜터 실시간 회화",
@@ -2883,7 +2941,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 153,
+   "id": 156,
    "name": "콴다(QANDA)",
    "cat": "교육·학습",
    "feat": "사진으로 문제 풀이·AI 튜터",
@@ -2901,7 +2959,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 154,
+   "id": 157,
    "name": "AdCreative.ai",
    "cat": "마케팅·SNS",
    "feat": "광고 배너·카피 자동 생성",
@@ -2920,7 +2978,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 155,
+   "id": 158,
    "name": "Predis.ai",
    "cat": "마케팅·SNS",
    "feat": "SNS 게시물·캡션 자동 생성·예약",
@@ -2939,7 +2997,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 156,
+   "id": 159,
    "name": "Wellows(웰로우즈)",
    "cat": "마케팅·SNS",
    "feat": "ChatGPT·Gemini·구글 AI 검색에서 브랜드 인용·노출 순위 측정과 개선안",
@@ -2959,7 +3017,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 157,
+   "id": 160,
    "name": "캠펭(Campeng)",
    "cat": "마케팅·SNS",
    "feat": "상품 URL·키워드만 넣으면 고객 리뷰·검색량 분석부터 광고 배너·카드뉴스 제작까지 자동, 6개 광고 매체 규격 지원, Lite 월 6만원·Pro 월 30만원",
@@ -2978,7 +3036,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 158,
+   "id": 161,
    "name": "ChatGPT for Marketing",
    "cat": "마케팅·SNS",
    "feat": "브랜드 가이드·고객 조사·과거 캠페인을 기억해 캠페인 기획·브리프·광고 소재·성과 측정까지, Canva·Figma·HubSpot·Adobe·Salesforce 등 50여 개 도구 연동(Plus 이상, Free·Go 제외)",
@@ -2997,7 +3055,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 159,
+   "id": 162,
    "name": "Hugging Face",
    "cat": "모델·개발 플랫폼",
    "feat": "오픈소스 AI 모델·데이터 허브",
@@ -3016,7 +3074,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 160,
+   "id": 163,
    "name": "OpenRouter",
    "cat": "모델·개발 플랫폼",
    "feat": "여러 AI 모델 API 통합",
@@ -3034,7 +3092,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 161,
+   "id": 164,
    "name": "Ollama",
    "cat": "모델·개발 플랫폼",
    "feat": "내 PC에서 AI 모델 실행",
@@ -3052,7 +3110,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 162,
+   "id": 165,
    "name": "LM Studio",
    "cat": "모델·개발 플랫폼",
    "feat": "로컬 모델 실행 GUI 앱",
@@ -3071,7 +3129,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 163,
+   "id": 166,
    "name": "LMArena",
    "cat": "AI 정보 수집처",
    "feat": "사용자 투표 기반 AI 모델 순위",
@@ -3089,7 +3147,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 164,
+   "id": 167,
    "name": "Artificial Analysis",
    "cat": "AI 정보 수집처",
    "feat": "모델 성능·속도·가격 비교",
@@ -3108,7 +3166,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 165,
+   "id": 168,
    "name": "There's An AI For That",
    "cat": "AI 정보 수집처",
    "feat": "수만 개 AI 도구 디렉토리",
@@ -3126,7 +3184,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 166,
+   "id": 169,
    "name": "Futurepedia",
    "cat": "AI 정보 수집처",
    "feat": "AI 도구 디렉토리·튜토리얼",
@@ -3144,7 +3202,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 167,
+   "id": 170,
    "name": "Toolify",
    "cat": "AI 정보 수집처",
    "feat": "트래픽 기반 AI 도구 순위",
@@ -3162,7 +3220,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 168,
+   "id": 171,
    "name": "Product Hunt",
    "cat": "AI 정보 수집처",
    "feat": "신규 제품 출시 커뮤니티",
@@ -3180,7 +3238,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 169,
+   "id": 172,
    "name": "GeekNews",
    "cat": "AI 정보 수집처",
    "feat": "국내 개발자 기술 뉴스 큐레이션",
@@ -3198,7 +3256,7 @@ window.AI_DATA = {
    "status": "운영중"
   },
   {
-   "id": 170,
+   "id": 173,
    "name": "AI타임스",
    "cat": "AI 정보 수집처",
    "feat": "국내 AI 전문 언론",

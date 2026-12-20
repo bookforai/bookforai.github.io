@@ -132,7 +132,10 @@
     "비스킷": "VISKIT AI(비스킷)", "비스킷ai": "VISKIT AI(비스킷)", "viskit": "VISKIT AI(비스킷)", "viskitai": "VISKIT AI(비스킷)", "비즈니": "VISKIT AI(비스킷)", "버즈니": "VISKIT AI(비스킷)",
     "키링": "키링(Keyring)", "keyring": "키링(Keyring)", "키링ai": "키링(Keyring)", "레브잇": "키링(Keyring)",
     "퍼플렉시티엔지니어링": "Perplexity for Engineering(퍼플렉시티 엔지니어링)", "퍼플렉시티forengineering": "Perplexity for Engineering(퍼플렉시티 엔지니어링)", "perplexityforengineering": "Perplexity for Engineering(퍼플렉시티 엔지니어링)", "퍼플렉시티코딩": "Perplexity for Engineering(퍼플렉시티 엔지니어링)", "퍼플렉시티cli": "Perplexity for Engineering(퍼플렉시티 엔지니어링)",
-    "chatgptformarketing": "ChatGPT for Marketing", "챗지피티마케팅": "ChatGPT for Marketing", "마케팅플러그인": "ChatGPT for Marketing", "chatgpt마케팅": "ChatGPT for Marketing"
+    "chatgptformarketing": "ChatGPT for Marketing", "챗지피티마케팅": "ChatGPT for Marketing", "마케팅플러그인": "ChatGPT for Marketing", "chatgpt마케팅": "ChatGPT for Marketing",
+    "피시아이오": "Fish Audio(피시 오디오)", "피시오디오": "Fish Audio(피시 오디오)", "fishaudio": "Fish Audio(피시 오디오)", "fish": "Fish Audio(피시 오디오)", "피시에이아이오": "Fish Audio(피시 오디오)", "목소리복제": "Fish Audio(피시 오디오)",
+    "모르겐": "Morgen(모르겐)", "morgen": "Morgen(모르겐)", "morgenmcp": "Morgen(모르겐)", "모르겐캘린더": "Morgen(모르겐)", "모르겐mcp": "Morgen(모르겐)",
+    "에이전트콜": "AgentCall(에이전트콜)", "agentcall": "AgentCall(에이전트콜)", "에이전트콜ai": "AgentCall(에이전트콜)", "회의에이전트": "AgentCall(에이전트콜)", "agentcallai": "AgentCall(에이전트콜)"
   };
 
   /* ---------- 유의어 사전 (일상어 → 실제 데이터에 쓰인 말) ---------- */
