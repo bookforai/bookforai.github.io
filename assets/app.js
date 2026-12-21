@@ -398,7 +398,7 @@
       '<a class="card promo" href="#/saver"><h3>💸 내 AI 구독료 절약 계산기</h3><div class="note">유료로 쓰는 AI를 체크하면 한 달·1년 구독료와 무료 대안으로 바꿨을 때 아끼는 돈을 계산해 드립니다.</div><span class="promo-more">계산해 보기 →</span></a>' +
       '<a class="card promo" href="#/compare"><h3>AI 나란히 비교하기</h3><div class="note">요금·한국어·난이도·추천 상황을 2~3개 나란히 놓고 한 표에서 비교합니다.</div><span class="promo-more">비교해 보기 →</span></a>' +
       "</div>" +
-      (N.length ? '<h2>AI 소식·팁</h2><p class="note" style="margin-top:-6px">새로 나온 AI 기능과 실전 활용법을 짧게 정리합니다. <a href="#/news">전체 글 보기 →</a></p><div class="news-grid">' + N.slice(0, 3).map(newsCard).join("") + "</div>" : "");
+      (N.length ? '<h2>AI 소식·팁</h2><p class="note" style="margin-top:-6px">새로 나온 AI 기능과 활용법에 대한 최신 소식을 발 빠르게 소개합니다. <a href="#/news">전체 글 보기 →</a></p><div class="news-grid">' + N.slice(0, 3).map(newsCard).join("") + "</div>" : "");
     document.getElementById("homeSearch").addEventListener("submit", function (e) {
       e.preventDefault();
       location.hash = "#/tools?q=" + encodeURIComponent(document.getElementById("homeQ").value.trim());
@@ -1521,7 +1521,7 @@
       }
     }
     track("news_list", { count: N.length });
-    main.innerHTML = '<h1>AI 소식·팁</h1><p class="lead">새로 나온 AI 기능과 실전 활용법을 짧게 정리합니다. 새 글은 매일 새벽 자동 업데이트 때 함께 추가됩니다.</p>' +
+    main.innerHTML = '<h1>AI 소식·팁</h1><p class="lead">새로 나온 AI 기능과 활용법에 대한 최신 소식을 발 빠르게 소개합니다.</p>' +
       (N.length ? '<div class="news-grid">' + N.map(newsCard).join("") + "</div>" : '<div class="empty">아직 등록된 글이 없습니다.</div>') +
       '<div class="row"><a class="btn pri" href="#/quiz">1분 조합 테스트 해보기</a><a class="btn" href="#/compare">AI 나란히 비교</a></div>';
   }

@@ -663,7 +663,7 @@ function renderFeaturePage(f) {
   FEATURES.filter((x) => x.slug !== f.slug).forEach((x) => {
     out.push('      <a class="feat-card" href="' + x.slug + '.html"><b>' + esc(x.crumb) + '</b><span>' + esc(x.cardText) + '</span></a>');
   });
-  out.push('      <a class="feat-card" href="../#/news"><b>AI 소식·팁 칼럼</b><span>새 AI 기능과 활용법을 칼럼으로 정리합니다.</span></a>');
+  out.push('      <a class="feat-card" href="../#/news"><b>AI 소식·팁 칼럼</b><span>새로 나온 AI 기능과 활용법에 대한 최신 소식을 발 빠르게 소개합니다.</span></a>');
   out.push('    </div>');
   out.push("  </section>");
   out.push("</main>");
