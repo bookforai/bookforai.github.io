@@ -3791,7 +3791,7 @@ window.AI_DATA = {
       "지능 지수 55 — 외부 평가 기관 아티피셜 애널리시스의 지능 지수 v5.1에서 xhigh 기준. 하이드로젠(50)보다 5점 높고, IBD는 클로드 오퍼스 5.5와 같은 점수라고 전했습니다.",
       "업무 자동화 52.0% — 자피어의 AutomationBench v1.5 점수. 하이드로젠은 44%였습니다.",
       "긴 문서 정확도 — 25만~100만 토큰 구간을 재는 GraphWalks에서 86.8%로 하이드로젠(58.5%)보다 30점 가까이 높았습니다.",
-      "100만 토큰 컨텍스트 — 입력·사고·출력을 합쳐 1,048,576토큰. 사고 수준은 minimal·low·medium·high(기본)·xhigh 다섯 단계이고, minimum은 API에서만 열립니다."
+      "100만 토큰 컨텍스트 — 입력·사고·출력을 합쳐 1,048,576토큰. 사고 수준은 minimal·low·medium·high(기본)·xhigh 다섯 단계이고, minimal은 API에서만 열립니다."
      ]
     },
     {
@@ -4029,7 +4029,7 @@ window.AI_DATA = {
     {
      "type": "ul",
      "items": [
-      "Ollama — 최신 버전(0.32.7 이상)에서 'ollama run muse-glimmer-1.5' 한 줄이면 됩니다. 애플 실리콘은 MLX 버전인 muse-glimmer-1.5:30b-mlx를 쓰면 됩니다. 'ollama launch claude --model muse-glimmer'처럼 코딩 에이전트에 붙여 쓰는 기능도 있습니다.",
+      "Ollama — 최신 버전(0.32.7 이상)에서 'ollama run muse-glimmer-1.5' 한 줄이면 됩니다. 애플 실리콘용 MLX 버전도 함께 올라와 있고, 설치한 모델을 코딩 에이전트에 붙여 주는 'ollama launch' 기능도 있습니다.",
       "LM Studio — lmstudio.ai에서 LM Studio Bionic을 설치하고, 설정 > Explore에서 Muse Glimmer를 골라 내 하드웨어에 맞는 파일을 내려받은 뒤 새 프로젝트에서 모델을 고릅니다. 코딩 에이전트로 쓰려면 'Allow Coding'을 켭니다.",
       "llama.cpp / muse-inference — 직접 돌리는 사람은 Hugging Face의 meta-models/Muse-Glimmer-1.5-30B-GGUF 저장소를 내려받아 llama.cpp로 서버를 띄웁니다. 메타의 오픈소스 실행기 muse-inference(GitHub)는 플랫폼에 맞는 파일을 알아서 받아 줍니다.",
       "Hugging Face — BF16 전체 정밀도, INT4, NVFP4 가중치와 DFlash-2 드래프트 모델이 같은 컬렉션에 있습니다. 웹에서 먼저 써 보고 싶다면 메타의 dev.meta.ai에서 같은 모델을 시험해 볼 수 있습니다."
