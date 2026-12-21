@@ -18,8 +18,9 @@
 - **기능 안내 정적 페이지**: `features/ai-compare.html`(AI 비교)·`features/ai-mbti.html`(AI MBTI 테스트)·`features/ai-saver.html`(AI 구독료 절약 계산기)를 자동 생성합니다. 해시 주소(`#/compare`·`#/mbti`·`#/saver`)는 검색엔진이 따로 색인하기 어려워, 핵심 기능마다 고정 주소의 안내 페이지에 비교표·설명·구조화 데이터(`WebPage`·`BreadcrumbList`·`FAQPage`)와 사이트 기능 링크를 넣고 `sitemap.xml`에 포함합니다
 - **상세 화면 강화**: 모든 AI 상세 창에 ① 분류·기능에 맞는 '바로 따라 해볼 첫 질문 3개'(문장마다 복사 버튼·토스트·`prompt_copy` 이벤트) ② 같은 일의 다음 단계로 이어 쓰는 '같이 쓰면 좋은 짝꿍 AI' 2~3개 ③ 같은 분류의 '비슷한 무료·대체 AI' 2~3개를 카드로 연결해 상세→상세 탐색이 이어집니다 (`assets/engage.js`)
 - **칼럼 끝 연쇄 추천**: 글 본문 맨 아래에 '이 글 속 AI 나란히 비교하기' 카드(`#/compare?ids=...`로 바로 이동)와 다음 읽을 칼럼 2편(제목·요약·읽는 시간) 카드
-- **⭐ 찜한 AI 저장함**: 카드·상세의 ☆ 토글을 `localStorage`(`aiwiki:saved`)에 저장하고, 전체 목록의 `⭐ 찜한 AI만 보기 (N)` 칩·상단 메뉴 배지·홈 링크에 개수가 표시됩니다. 0개일 때는 안내 문구와 전체 목록 링크를 보여 줍니다
+- **⭐ 찜한 AI 저장함**: 카드·상세의 ☆ 토글을 `localStorage`(`aiwiki:saved`)에 저장하고, 전체 목록의 `⭐ 찜한 AI만 보기 (N)` 칩·왼쪽 메뉴 배지·홈 링크에 개수가 표시됩니다. 0개일 때는 안내 문구와 전체 목록 링크를 보여 줍니다
 - **공유하기(URL 복사·카카오톡 등 타 앱 공유)**: 상단 헤더·홈·AI 상세·칼럼·비교표·1분 진단 결과에 같은 모양의 공유 버튼. 휴대폰은 버튼 한 번에 OS 공유 시트(카카오톡·문자·메모)가 열리고, PC는 공유 패널에서 `링크 복사`·`제목+링크 복사`·`X`·`네이버`·`페이스북`을 고릅니다. 옆의 `⋯`는 어느 기기에서든 패널을 엽니다 (`assets/share.js`, `scripts/test-share.mjs`로 검증)
+- **왼쪽 폴딩 메뉴**: 모든 페이지 공통 왼쪽 사이드바(`assets/nav.js`) — 헤더에는 메뉴 토글·로고·공유·테마만 두고 모든 메뉴를 왼쪽에 배치. 데스크톱은 접기/펼치기(상태 `localStorage` `aiwiki:side` 기억), 모바일(900px 이하)은 기본 닫힘 드로어(백드롭·항목 선택·Esc로 닫힘), 현재 화면 메뉴 하이라이트
 - 니즈별 가이드, 유형별 세트, 서비스 상세 창
 - 찜 목록(브라우저에 저장), 다크 모드, 모바일 화면, 오프라인 사용(PWA), 검색엔진용 메타 정보
 - GA4 이벤트: `compare_add`·`compare_view`·`quiz_start`·`quiz_answer`·`quiz_complete`·`balance_start`·`balance_answer`·`balance_complete`·`balance_view_shared`·`balance_to_compare`·`saver_view`·`saver_calculate`·`saver_to_compare`·`mbti_start`·`mbti_answer`·`mbti_back`·`mbti_complete`·`mbti_view_shared`·`mbti_restart`·`mbti_copy_text`·`mbti_match_click`·`mbti_to_compare`·`news_view`·`prompt_copy`·`next_ai_click`·`save_toggle`·`saved_filter`·`news_compare_click`·`news_next_click`·`share_click` 등
@@ -29,6 +30,7 @@
 ```
 index.html               화면 뼈대
 assets/styles.css        디자인
+assets/nav.js            왼쪽 폴딩 메뉴(접기·펼치기·모바일 드로어)
 assets/app.js            화면·필터·추천 기능
 assets/engage.js         첫 질문 3개·짝꿍 AI·대체 AI·찜 저장·칼럼 연쇄 추천 데이터
 assets/search.js         스마트 검색 엔진(부분어·음차·유의어·관련도 점수)
