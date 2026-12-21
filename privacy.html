@@ -32,30 +32,54 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3098318581184970"
      crossorigin="anonymous"></script>
+<link rel="stylesheet" href="assets/styles.css?v=52">
+<script>/* 화면 테마·왼쪽 메뉴 상태를 그리기 전에 먼저 적용(깜빡임 방지). */try{var t=null;try{t=JSON.parse(localStorage.getItem("aiwiki:theme"))}catch(e){}if(!t)t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}
+try{if(!(window.matchMedia&&matchMedia("(max-width:900px)").matches)&&localStorage.getItem("aiwiki:side")!=="0")document.documentElement.classList.add("side-open");}catch(e){}</script>
 <style>
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.75;color:#1f2937;background:#fff}
-  header.top{border-bottom:1px solid #e5e7eb;background:#fff}
-  .wrap{max-width:820px;margin:0 auto;padding:0 20px}
-  .top-in{display:flex;align-items:center;gap:10px;height:60px}
-  .logo{display:flex;align-items:center;gap:8px;font-weight:700;color:#111827;text-decoration:none}
-  .logo-mark{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:#2563eb;color:#fff;font-size:13px}
-  main{padding:36px 0 60px}
-  h1{font-size:26px;margin:0 0 8px}
-  h2{font-size:18px;margin:32px 0 8px}
-  p,li{font-size:15px;color:#374151}
-  ul{padding-left:20px}
-  .meta{color:#6b7280;font-size:14px;margin-bottom:28px}
-  a{color:#2563eb}
-  footer.foot{border-top:1px solid #e5e7eb;padding:20px 0;color:#6b7280;font-size:14px;text-align:center}
+  main.privacy{padding-top:28px}
+  main.privacy .wrap{max-width:820px}
+  main.privacy h1{font-size:26px;margin:0 0 8px}
+  main.privacy h2{font-size:18px;margin:32px 0 8px}
+  main.privacy p,main.privacy li{font-size:15px;color:var(--fg)}
+  main.privacy ul{padding-left:20px}
+  main.privacy .meta{color:var(--muted);font-size:14px;margin-bottom:28px}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="wrap top-in">
-    <a class="logo" href="/"><span class="logo-mark">AI</span><span>대백과사전</span></a>
+  <div class="top-in">
+    <div class="top-brand">
+      <button class="icon-btn side-toggle" type="button" id="sideToggle" data-side-toggle data-side-label-open="메뉴 열기" data-side-label-close="메뉴 접기" aria-controls="sideNav" aria-expanded="true" aria-label="메뉴 접기" title="메뉴 접기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <a class="logo" href="/"><span class="logo-mark">AI</span><span>대백과사전</span></a>
+    </div>
+    <div class="top-util">
+      <button class="icon-btn" id="themeBtn" aria-label="화면 테마 바꾸기">테마</button>
+    </div>
   </div>
 </header>
-<main>
+<aside class="side-panel" id="sideNav" aria-label="사이트 메뉴">
+  <div class="side-top"><span class="side-title">메뉴</span><button class="side-close" type="button" data-side-toggle data-side-label-open="메뉴 열기" data-side-label-close="메뉴 접기" aria-controls="sideNav" aria-expanded="true" aria-label="메뉴 접기" title="메뉴 접기">«</button></div>
+  <nav class="nav" aria-label="주 메뉴">
+    <p class="side-label">둘러보기</p>
+    <a href="/#/" data-nav="home">홈</a>
+    <a href="/#/finder" data-nav="finder">AI 추천받기</a>
+    <a href="/#/tools" data-nav="tools">전체 목록</a>
+    <a href="/#/guide" data-nav="guide">니즈별 가이드</a>
+    <a href="/#/sets" data-nav="sets">유형별 세트</a>
+    <p class="side-label">진단·도구</p>
+    <a href="/#/quiz" data-nav="quiz">조합 테스트</a>
+    <a href="/#/balance" data-nav="balance">🧠 성향 게임</a>
+    <a href="/#/mbti" data-nav="mbti">🧬 MBTI AI</a>
+    <a href="/#/saver" data-nav="saver">💸 구독료 절약</a>
+    <a href="/#/compare" data-nav="compare">AI 비교</a>
+    <p class="side-label">소식·보관</p>
+    <a href="/#/news" data-nav="news">AI 소식·팁</a>
+    <a href="/#/saved" data-nav="saved">⭐ 찜 목록<span class="nav-badge" data-saved-count="nav" hidden></span></a>
+  </nav>
+  <p class="side-foot"><a href="/privacy.html">개인정보처리방침</a> · <a href="/rss.xml">RSS</a></p>
+</aside>
+<div class="side-backdrop" id="sideBackdrop"></div>
+<main id="main" class="privacy" tabindex="-1">
   <div class="wrap">
     <h1>개인정보처리방침</h1>
     <p class="meta">시행일: 2026년 12월 14일 · 사이트: <a href="https://bookforai.github.io/">https://bookforai.github.io/</a></p>
@@ -106,5 +130,9 @@
     <p class="foot-since">Since Dec 14, 2026</p>
   </div>
 </footer>
+<script src="assets/nav.js?v=52"></script>
+<script>
+(function(){var root=document.documentElement,KEY="aiwiki:theme",b=document.getElementById("themeBtn");function l(){b.textContent=root.getAttribute("data-theme")==="dark"?"밝게":"어둡게"}b.addEventListener("click",function(){var n=root.getAttribute("data-theme")==="dark"?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem(KEY,JSON.stringify(n))}catch(e){}l()});l();})();
+</script>
 </body>
 </html>

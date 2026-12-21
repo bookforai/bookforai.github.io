@@ -9,15 +9,42 @@ a{color:var(--pri);text-decoration:none}
 a:hover{text-decoration:underline}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:8px;z-index:99}
-.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
-.top-in{display:flex;align-items:center;gap:16px;height:60px}
+:root{--top-h:60px;--side-w:240px}
+.top{position:sticky;top:0;z-index:40;background:var(--card);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:10px;height:var(--top-h);padding:0 16px}
+.top-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.top-util{display:flex;align-items:center;gap:8px;margin-left:auto;flex:0 0 auto}
+.side-toggle{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;flex:0 0 auto}
+.side-toggle svg{width:20px;height:20px;display:block}
 .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;color:var(--fg);white-space:nowrap}
 .logo:hover{text-decoration:none}
 .logo-mark{background:var(--pri);color:#fff;border-radius:6px;padding:2px 6px;font-size:13px}
-.nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
-.nav a{padding:6px 10px;border-radius:6px;color:var(--muted);white-space:nowrap;font-weight:600;font-size:14px}
-.nav a:hover{background:var(--pri-soft);text-decoration:none}
+/* 왼쪽 폴딩 사이드바 메뉴 */
+.side-panel{position:fixed;top:var(--top-h);left:0;bottom:0;width:var(--side-w);z-index:45;display:flex;flex-direction:column;background:var(--card);border-right:1px solid var(--line);transform:translateX(-100%);visibility:hidden;transition:transform .2s ease,visibility 0s linear .2s}
+html.side-open .side-panel{transform:none;visibility:visible;transition:transform .2s ease}
+.side-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 6px 16px;flex:0 0 auto}
+.side-title{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+.side-close{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:8px;width:28px;height:28px;padding:0;font:inherit;font-size:15px;line-height:1;cursor:pointer}
+.side-close:hover{border-color:var(--pri);color:var(--pri)}
+.nav{display:flex;flex-direction:column;gap:2px;padding:0 10px 12px;overflow-y:auto;overscroll-behavior:contain;flex:1;min-height:0;scrollbar-width:thin}
+.nav .side-label{margin:12px 8px 4px;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+.nav .side-label:first-child{margin-top:4px}
+.nav a{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:8px;color:var(--muted);white-space:nowrap;font-weight:600;font-size:14px}
+.nav a:hover{background:var(--pri-soft);color:var(--fg);text-decoration:none}
 .nav a.on{color:var(--pri);background:var(--pri-soft)}
+.nav a .nav-badge{margin-left:auto}
+.side-foot{margin:0;padding:12px 16px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);flex:0 0 auto}
+.side-foot a{color:var(--muted)}
+.side-foot a:hover{color:var(--pri)}
+.side-backdrop{display:none;position:fixed;inset:0;z-index:38;background:rgba(15,23,42,.45)}
+@media (min-width:901px){
+ html.side-open body{padding-left:var(--side-w)}
+ html.side-open .top{margin-left:calc(var(--side-w) * -1)}
+}
+@media (max-width:900px){
+ .side-panel{width:min(82vw,280px);box-shadow:0 12px 32px rgba(0,0,0,.25)}
+ html.side-open .side-backdrop{display:block}
+}
 .icon-btn,.btn{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
 .btn:hover,.icon-btn:hover{border-color:var(--pri)}
 .btn.pri{background:var(--pri);color:#fff;border-color:var(--pri)}
@@ -400,8 +427,7 @@ a.news-card{color:var(--fg);gap:8px}
  .ssr-fallback{padding:20px 16px}
  .hero h1,h1{font-size:23px}
  .faq-grid{grid-template-columns:1fr}
- .top-in{gap:8px}
- .logo span:last-child{display:none}
+ .top-in{gap:8px;padding:0 12px}
  table.resp thead{display:none}
  table.resp tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}
  table.resp td{display:block;border:none;padding:3px 12px}

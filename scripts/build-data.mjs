@@ -212,7 +212,65 @@ function otherArticles(a, n) {
   return same.concat(other).slice(0, n || 3);
 }
 
-const HEAD_JS = "(function(){try{var k=\"aiwiki:theme\",v=localStorage.getItem(k),t=v?JSON.parse(v):null;if(!t)t=(window.matchMedia&&matchMedia(\"(prefers-color-scheme: dark)\").matches)?\"dark\":\"light\";document.documentElement.setAttribute(\"data-theme\",t);}catch(e){}})();";
+const HEAD_JS = "(function(){try{var k=\"aiwiki:theme\",v=localStorage.getItem(k),t=v?JSON.parse(v):null;if(!t)t=(window.matchMedia&&matchMedia(\"(prefers-color-scheme: dark)\").matches)?\"dark\":\"light\";document.documentElement.setAttribute(\"data-theme\",t);}catch(e){}try{if(!(window.matchMedia&&matchMedia(\"(max-width:900px)\").matches)&&localStorage.getItem(\"aiwiki:side\")!==\"0\")document.documentElement.classList.add(\"side-open\");}catch(e){}})();";
+
+/* 왼쪽 폴딩 메뉴: 모든 페이지가 같은 항목·구조를 씁니다. prefix는 index 기준 상대 경로("../"), active는 현재 화면의 data-nav 값. */
+const SIDE_GROUPS = [
+  { label: "둘러보기", items: [
+    { nav: "home", href: "#/", text: "홈" },
+    { nav: "finder", href: "#/finder", text: "AI 추천받기" },
+    { nav: "tools", href: "#/tools", text: "전체 목록" },
+    { nav: "guide", href: "#/guide", text: "니즈별 가이드" },
+    { nav: "sets", href: "#/sets", text: "유형별 세트" }
+  ] },
+  { label: "진단·도구", items: [
+    { nav: "quiz", href: "#/quiz", text: "조합 테스트" },
+    { nav: "balance", href: "#/balance", text: "🧠 성향 게임" },
+    { nav: "mbti", href: "#/mbti", text: "🧬 MBTI AI" },
+    { nav: "saver", href: "#/saver", text: "💸 구독료 절약" },
+    { nav: "compare", href: "#/compare", text: "AI 비교" }
+  ] },
+  { label: "소식·보관", items: [
+    { nav: "news", href: "#/news", text: "AI 소식·팁" },
+    { nav: "saved", href: "#/saved", text: "⭐ 찜 목록", badge: true }
+  ] }
+];
+
+function sidePanelHtml(prefix, active) {
+  const out = [];
+  out.push('<aside class="side-panel" id="sideNav" aria-label="사이트 메뉴">');
+  out.push('  <div class="side-top"><span class="side-title">메뉴</span><button class="side-close" type="button" data-side-toggle data-side-label-open="메뉴 열기" data-side-label-close="메뉴 접기" aria-controls="sideNav" aria-expanded="true" aria-label="메뉴 접기" title="메뉴 접기">«</button></div>');
+  out.push('  <nav class="nav" aria-label="주 메뉴">');
+  SIDE_GROUPS.forEach((g) => {
+    out.push('    <p class="side-label">' + g.label + "</p>");
+    g.items.forEach((it) => {
+      const cur = it.nav === active ? ' class="on" aria-current="page"' : "";
+      const badge = it.badge ? '<span class="nav-badge" data-saved-count="nav" hidden></span>' : "";
+      out.push('    <a href="' + prefix + it.href + '" data-nav="' + it.nav + '"' + cur + ">" + it.text + badge + "</a>");
+    });
+  });
+  out.push("  </nav>");
+  out.push('  <p class="side-foot"><a href="' + prefix + 'privacy.html">개인정보처리방침</a> · <a href="' + prefix + 'rss.xml">RSS</a></p>');
+  out.push("</aside>");
+  out.push('<div class="side-backdrop" id="sideBackdrop"></div>');
+  return out;
+}
+
+function topHeaderHtml(prefix) {
+  return [
+    '<header class="top">',
+    '  <div class="top-in">',
+    '    <div class="top-brand">',
+    '      <button class="icon-btn side-toggle" type="button" id="sideToggle" data-side-toggle data-side-label-open="메뉴 열기" data-side-label-close="메뉴 접기" aria-controls="sideNav" aria-expanded="true" aria-label="메뉴 접기" title="메뉴 접기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>',
+    '      <a class="logo" href="' + prefix + '"><span class="logo-mark">AI</span><span>대백과사전</span></a>',
+    "    </div>",
+    '    <div class="top-util">',
+    '      <button class="icon-btn" id="themeBtn" aria-label="화면 테마 바꾸기">테마</button>',
+    "    </div>",
+    "  </div>",
+    "</header>"
+  ];
+}
 
 const BODY_JS = [
   "(function(){",
@@ -367,19 +425,8 @@ function renderNewsPage(a) {
   out.push("</head>");
   out.push("<body>");
   out.push('<a class="skip" href="#main">본문 바로가기</a>');
-  out.push('<header class="top">');
-  out.push('  <div class="wrap top-in">');
-  out.push('    <a class="logo" href="../"><span class="logo-mark">AI</span><span>대백과사전</span></a>');
-  out.push('    <nav class="nav" aria-label="주 메뉴">');
-  out.push('      <a href="../">홈</a>');
-  out.push('      <a href="../#/tools">전체 목록</a>');
-  out.push('      <a href="../#/guide">니즈별 가이드</a>');
-  out.push('      <a href="../#/compare">AI 비교</a>');
-  out.push('      <a href="../#/news" class="on" aria-current="page">AI 소식·팁</a>');
-  out.push("    </nav>");
-  out.push('    <button class="icon-btn" id="themeBtn" aria-label="화면 테마 바꾸기">테마</button>');
-  out.push("  </div>");
-  out.push("</header>");
+  topHeaderHtml("../").forEach((line) => out.push(line));
+  sidePanelHtml("../", "news").forEach((line) => out.push(line));
   out.push('<main id="main" class="wrap" tabindex="-1">');
   out.push('  <nav class="crumb" aria-label="현재 위치"><a href="../">홈</a><span>›</span><a href="../#/news">AI 소식·팁</a><span>›</span><span aria-current="page">' + esc(a.cat) + "</span></nav>");
   out.push('  <article class="article">');
@@ -445,6 +492,7 @@ function renderNewsPage(a) {
   out.push('    <p class="foot-copy">© 2026 AI 대백과사전. All rights reserved. · <a href="../privacy.html">개인정보처리방침</a></p>');
   out.push("  </div>");
   out.push("</footer>");
+  out.push('<script src="../assets/nav.js?v=' + ASSET_V + '"></script>');
   out.push("<script>");
   out.push(BODY_JS);
   out.push("</script>");
@@ -595,21 +643,8 @@ function renderFeaturePage(f) {
   out.push("</head>");
   out.push("<body>");
   out.push('<a class="skip" href="#main">본문 바로가기</a>');
-  out.push('<header class="top">');
-  out.push('  <div class="wrap top-in">');
-  out.push('    <a class="logo" href="../"><span class="logo-mark">AI</span><span>대백과사전</span></a>');
-  out.push('    <nav class="nav" aria-label="주 메뉴">');
-  out.push('      <a href="../">홈</a>');
-  out.push('      <a href="../#/tools">전체 목록</a>');
-  out.push('      <a href="../#/guide">니즈별 가이드</a>');
-  out.push('      <a href="../#/compare">AI 비교</a>');
-  out.push('      <a href="../#/mbti">MBTI AI</a>');
-  out.push('      <a href="../#/saver">구독료 절약</a>');
-  out.push('      <a href="../#/news">AI 소식·팁</a>');
-  out.push('    </nav>');
-  out.push('    <button class="icon-btn" id="themeBtn" aria-label="화면 테마 바꾸기">테마</button>');
-  out.push('  </div>');
-  out.push('</header>');
+  topHeaderHtml("../").forEach((line) => out.push(line));
+  sidePanelHtml("../", FEATURE_NAV[f.slug] || "").forEach((line) => out.push(line));
   out.push('<main id="main" class="wrap" tabindex="-1">');
   out.push('  <nav class="crumb" aria-label="현재 위치"><a href="../">홈</a><span>›</span><span aria-current="page">' + esc(f.crumb) + "</span></nav>");
   out.push('  <article class="article">');
@@ -639,6 +674,7 @@ function renderFeaturePage(f) {
   out.push('    <p class="foot-copy">© 2026 AI 대백과사전. All rights reserved. · <a href="../privacy.html">개인정보처리방침</a></p>');
   out.push("  </div>");
   out.push("</footer>");
+  out.push('<script src="../assets/nav.js?v=' + ASSET_V + '"></script>');
   out.push("<script>");
   out.push(FEATURE_BODY_JS);
   out.push("</script>");
@@ -820,6 +856,7 @@ function buildSaverFeature() {
   };
 }
 
+const FEATURE_NAV = { "ai-compare": "compare", "ai-mbti": "mbti", "ai-saver": "saver" };
 const FEATURES = [buildCompareFeature(), buildMbtiFeature(), buildSaverFeature()];
 const featuresDir = new URL("../features/", import.meta.url);
 mkdirSync(featuresDir, { recursive: true });

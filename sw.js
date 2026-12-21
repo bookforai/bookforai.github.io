@@ -1,6 +1,6 @@
 /* 오프라인용 캐시. 데이터를 바꾸면 VERSION 숫자를 올리세요. */
-var VERSION = "aiwiki-v51";
-var FILES = ["./", "index.html", "assets/styles.css", "assets/app.js", "assets/engage.js", "assets/search.js", "assets/share.js", "assets/fun.js", "data/data.js", "assets/favicon.svg", "manifest.webmanifest"];
+var VERSION = "aiwiki-v52";
+var FILES = ["./", "index.html", "assets/styles.css", "assets/nav.js", "assets/app.js", "assets/engage.js", "assets/search.js", "assets/share.js", "assets/fun.js", "data/data.js", "assets/favicon.svg", "manifest.webmanifest"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(FILES); }));
   self.skipWaiting();
