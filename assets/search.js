@@ -135,7 +135,11 @@
     "chatgptformarketing": "ChatGPT for Marketing", "챗지피티마케팅": "ChatGPT for Marketing", "마케팅플러그인": "ChatGPT for Marketing", "chatgpt마케팅": "ChatGPT for Marketing",
     "피시아이오": "Fish Audio(피시 오디오)", "피시오디오": "Fish Audio(피시 오디오)", "fishaudio": "Fish Audio(피시 오디오)", "fish": "Fish Audio(피시 오디오)", "피시에이아이오": "Fish Audio(피시 오디오)", "목소리복제": "Fish Audio(피시 오디오)",
     "모르겐": "Morgen(모르겐)", "morgen": "Morgen(모르겐)", "morgenmcp": "Morgen(모르겐)", "모르겐캘린더": "Morgen(모르겐)", "모르겐mcp": "Morgen(모르겐)",
-    "에이전트콜": "AgentCall(에이전트콜)", "agentcall": "AgentCall(에이전트콜)", "에이전트콜ai": "AgentCall(에이전트콜)", "회의에이전트": "AgentCall(에이전트콜)", "agentcallai": "AgentCall(에이전트콜)"
+    "에이전트콜": "AgentCall(에이전트콜)", "agentcall": "AgentCall(에이전트콜)", "에이전트콜ai": "AgentCall(에이전트콜)", "회의에이전트": "AgentCall(에이전트콜)", "agentcallai": "AgentCall(에이전트콜)",
+    "매들랭": "매들랭(Madlen)", "madlen": "매들랭(Madlen)", "매들랭ai": "매들랭(Madlen)", "보이스루": "매들랭(Madlen)",
+    "코지": "Koji", "koji": "Koji", "코지ai": "Koji", "koji.so": "Koji",
+    "태리": "태리(Tarry)", "tarry": "태리(Tarry)", "태리ai": "태리(Tarry)", "tarryhere": "태리(Tarry)",
+    "보스키": "Boski", "boski": "Boski", "보스키ai": "Boski", "boski.com": "Boski"
   };
 
   /* ---------- 유의어 사전 (일상어 → 실제 데이터에 쓰인 말) ---------- */
