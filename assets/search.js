@@ -139,7 +139,12 @@
     "매들랭": "매들랭(Madlen)", "madlen": "매들랭(Madlen)", "매들랭ai": "매들랭(Madlen)", "보이스루": "매들랭(Madlen)",
     "코지": "Koji", "koji": "Koji", "코지ai": "Koji", "koji.so": "Koji",
     "태리": "태리(Tarry)", "tarry": "태리(Tarry)", "태리ai": "태리(Tarry)", "tarryhere": "태리(Tarry)",
-    "보스키": "Boski", "boski": "Boski", "보스키ai": "Boski", "boski.com": "Boski"
+    "보스키": "Boski", "boski": "Boski", "보스키ai": "Boski", "boski.com": "Boski",
+    "어니슬리": "Shop Honestly(어니슬리)", "honestly": "Shop Honestly(어니슬리)", "shophonestly": "Shop Honestly(어니슬리)", "shop honestly": "Shop Honestly(어니슬리)", "쇼핑후기검색": "Shop Honestly(어니슬리)",
+    "callmd": "Call.md", "call.md": "Call.md", "콜md": "Call.md", "비디오db": "Call.md",
+    "antigravity": "Google Antigravity(안티그래비티)", "안티그래비티": "Google Antigravity(안티그래비티)", "구글안티그래비티": "Google Antigravity(안티그래비티)", "antigravitymobile": "Google Antigravity(안티그래비티)",
+    "recupra": "Recupra", "레쿠프라": "Recupra", "리쿠프라": "Recupra",
+    "tinct": "Tinct AI(팅트)", "tinctai": "Tinct AI(팅트)", "tinct.ai": "Tinct AI(팅트)", "팅트": "Tinct AI(팅트)"
   };
 
   /* ---------- 유의어 사전 (일상어 → 실제 데이터에 쓰인 말) ---------- */

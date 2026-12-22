@@ -1,6 +1,6 @@
 # AI 대백과사전 웹사이트
 
-공개된 AI 서비스 177개를 17개 분류로 정리하고, 하고 싶은 일과 사용자 유형에 맞춰 AI를 추천하는 웹사이트입니다.
+공개된 AI 서비스 182개를 17개 분류로 정리하고, 하고 싶은 일과 사용자 유형에 맞춰 AI를 추천하는 웹사이트입니다.
 서버나 데이터베이스가 필요 없는 정적 사이트라서 무료 호스팅에 그대로 올릴 수 있습니다.
 
 ## 기능
@@ -114,7 +114,7 @@ Cloudflare Pages는 Build command에 `node scripts/build-data.mjs`, Output direc
 
 ## 검색엔진 최적화(SEO) 메모
 - `index.html`의 title·description·Open Graph 문구는 핵심 검색어(AI 대백과사전, AI 백과사전, AI 사이트 추천, AI 추천, AI 비교, 무료 AI)를 자연스럽게 담고 있습니다. description은 네이버 권장 80자 이내를 지키세요. 화면 이동 시 제목을 바꾸는 코드는 `assets/app.js`의 `route()`에 있습니다.
-- 구조화 데이터는 `WebSite`(사이트 정보 + `SearchAction`), `CollectionPage`+`ItemList`(177개 목록), `FAQPage`(하단 자주 묻는 질문) 세 가지이며, 화면에 보이는 문장과 같아야 합니다. `?q=검색어` 주소는 전체 목록 검색으로 이어집니다.
+- 구조화 데이터는 `WebSite`(사이트 정보 + `SearchAction`), `CollectionPage`+`ItemList`(182개 목록), `FAQPage`(하단 자주 묻는 질문) 세 가지이며, 화면에 보이는 문장과 같아야 합니다. `?q=검색어` 주소는 전체 목록 검색으로 이어집니다.
 - 칼럼 정적 페이지: `news/{id}.html`은 `data/news.json`에서 자동 생성되며, 칼럼 하나가 검색 결과에서 독립된 문서로 잡히도록 `Article`·`BreadcrumbList` 구조화 데이터와 고유 canonical을 넣습니다. 사이트 안의 `#/news?id=...` 화면은 그대로 두고, **공유 버튼은 정적 주소**를 씁니다.
 - 기능 안내 정적 페이지: `features/ai-compare.html`·`features/ai-mbti.html`·`features/ai-saver.html`은 `scripts/build-data.mjs`가 `data/tools.csv`와 `assets/fun.js`(MBTI 16유형·구독료 13종)를 읽어 생성합니다. `WebPage`·`BreadcrumbList`(+MBTI `FAQPage`) 구조화 데이터, 표, 사이트 기능(`#/compare`·`#/mbti`·`#/saver`) 링크를 담고 `sitemap.xml`에 들어갑니다.
 - RSS 피드: `rss.xml`은 `data/news.json`에서 자동 생성되며 `index.html` head의 `<link rel="alternate" type="application/rss+xml">`로 알립니다. 각 item의 `<description>`에는 네이버 RSS 제출 안내에 맞춰 요약과 본문 전체를 CDATA(엔터티 인코딩 HTML)로 담습니다. 네이버 서치어드바이저·구글 서치콘솔의 RSS 제출에 이 주소를 쓰세요.
