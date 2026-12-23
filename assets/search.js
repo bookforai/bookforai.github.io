@@ -144,7 +144,9 @@
     "callmd": "Call.md", "call.md": "Call.md", "콜md": "Call.md", "비디오db": "Call.md",
     "antigravity": "Google Antigravity(안티그래비티)", "안티그래비티": "Google Antigravity(안티그래비티)", "구글안티그래비티": "Google Antigravity(안티그래비티)", "antigravitymobile": "Google Antigravity(안티그래비티)",
     "recupra": "Recupra", "레쿠프라": "Recupra", "리쿠프라": "Recupra",
-    "tinct": "Tinct AI(팅트)", "tinctai": "Tinct AI(팅트)", "tinct.ai": "Tinct AI(팅트)", "팅트": "Tinct AI(팅트)"
+    "tinct": "Tinct AI(팅트)", "tinctai": "Tinct AI(팅트)", "tinct.ai": "Tinct AI(팅트)", "팅트": "Tinct AI(팅트)",
+    "openvfx": "OpenVFX", "오픈vfx": "OpenVFX", "오픈브이에프엑스": "OpenVFX", "openvfx.ai": "OpenVFX", "open-era": "OpenVFX",
+    "vfx": "OpenVFX", "게임vfx": "OpenVFX", "게임이펙트": "OpenVFX", "게임효과": "OpenVFX", "시각효과": "OpenVFX"
   };
 
   /* ---------- 유의어 사전 (일상어 → 실제 데이터에 쓰인 말) ---------- */
