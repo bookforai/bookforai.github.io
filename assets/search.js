@@ -146,7 +146,12 @@
     "recupra": "Recupra", "레쿠프라": "Recupra", "리쿠프라": "Recupra",
     "tinct": "Tinct AI(팅트)", "tinctai": "Tinct AI(팅트)", "tinct.ai": "Tinct AI(팅트)", "팅트": "Tinct AI(팅트)",
     "openvfx": "OpenVFX", "오픈vfx": "OpenVFX", "오픈브이에프엑스": "OpenVFX", "openvfx.ai": "OpenVFX", "open-era": "OpenVFX",
-    "vfx": "OpenVFX", "게임vfx": "OpenVFX", "게임이펙트": "OpenVFX", "게임효과": "OpenVFX", "시각효과": "OpenVFX"
+    "vfx": "OpenVFX", "게임vfx": "OpenVFX", "게임이펙트": "OpenVFX", "게임효과": "OpenVFX", "시각효과": "OpenVFX",
+    "raomusic": "RaoMusic", "raomusic.com": "RaoMusic", "라오뮤직": "RaoMusic", "라오뮤직ai": "RaoMusic",
+    "growingupvideoai": "Growing Up Video AI", "growingup": "Growing Up Video AI", "growingupvideo": "Growing Up Video AI", "성장영상": "Growing Up Video AI", "성장동영상": "Growing Up Video AI", "아이성장영상": "Growing Up Video AI",
+    "playyy": "Playyy", "playyy.ai": "Playyy", "플레이yy": "Playyy", "플레이ai": "Playyy",
+    "devin": "Devin", "데빈": "Devin", "데빈ai": "Devin", "cognition": "Devin", "코그니션": "Devin",
+    "osaurus": "Osaurus", "osaurus.ai": "Osaurus", "오사우루스": "Osaurus", "오사우러스": "Osaurus"
   };
 
   /* ---------- 유의어 사전 (일상어 → 실제 데이터에 쓰인 말) ---------- */
