@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>viewport preview harness (temporary)</title>
+<style>
+  html, body { margin: 0; background: #e5e7eb; font-family: sans-serif; }
+  #slot { position: absolute; left: 16px; top: 16px; display: flex; gap: 24px; transform-origin: top left; }
+  #slot iframe { border: 0; display: block; background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.25); flex: 0 0 auto; }
+  #out { position: absolute; left: 1750px; top: 16px; width: 760px; white-space: pre-wrap; font-size: 15px; line-height: 1.45; background: #fff; padding: 12px; border-radius: 8px; }
+  body.clean #out { display: none; }
+  body.clean #slot { left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="slot"></div>
+<pre id="out">loading…</pre>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var W = +(q.get("w") || 390), H = +(q.get("h") || 844), S = +(q.get("s") || 1.4);
+  var Y = +(q.get("y") || 0), DARK = q.get("dark") === "1", LIST = q.get("list") === "1";
+  var URL0 = q.get("url") || "/?p=cmp#/compare?ids=86,76,73";
+  if (q.get("clean") === "1") document.body.classList.add("clean");
+  var slot = document.getElementById("slot"), out = document.getElementById("out");
+
+  function measure(f) {
+    try {
+      var d = f.contentDocument, w = f.contentWindow;
+      var de = d.documentElement;
+      var t = d.querySelector(".cmp-table"), sc = d.querySelector(".cmp-scroll");
+      var chips = d.querySelector(".cmp-services");
+      var thead = t ? t.querySelector("thead") : null;
+      var td = t ? t.querySelector("tbody td") : null;
+      var firstTh = t ? t.querySelector("thead th.cmp-s0") : null;
+      var res = {
+        url: w.location.pathname + w.location.search + w.location.hash,
+        innerW: w.innerWidth, scrollW: de.scrollWidth, clientW: de.clientWidth,
+        bodyScrollW: d.body ? d.body.scrollWidth : null,
+        docH: de.scrollHeight,
+        hOverflow: de.scrollWidth > w.innerWidth
+      };
+      if (t) {
+        res.tableW = Math.round(t.getBoundingClientRect().width);
+        res.tableDisplay = getComputedStyle(t).display;
+        res.theadDisplay = thead ? getComputedStyle(thead).display : null;
+        res.scrollOverflowX = sc ? getComputedStyle(sc).overflowX : null;
+        res.chipsDisplay = chips ? getComputedStyle(chips).display : null;
+        res.chipCount = chips ? chips.querySelectorAll(".cmp-svc").length : 0;
+        res.rowCount = t.querySelectorAll("tbody tr").length;
+        if (td) {
+          var cs = getComputedStyle(td);
+          res.tdDisplay = cs.display; res.tdBefore = getComputedStyle(td, "::before").content;
+          res.tdFont = cs.fontSize; res.tdLH = cs.lineHeight;
+        }
+        if (firstTh) {
+          var ts = getComputedStyle(firstTh);
+          res.thPos = ts.position; res.thTop = ts.top;
+          res.thRectTop = Math.round(firstTh.getBoundingClientRect().top);
+          res.tableTop = Math.round(t.getBoundingClientRect().top);
+        }
+      }
+      return res;
+    } catch (e) { return { error: String(e) }; }
+  }
+
+  function apply(f) {
+    try {
+      var d = f.contentDocument, w = f.contentWindow;
+      if (DARK) d.documentElement.setAttribute("data-theme", "dark");
+      d.documentElement.style.scrollBehavior = "auto";
+      if (Y) w.scrollTo(0, Y);
+    } catch (e) {}
+  }
+
+  if (LIST) {
+    var urls = [
+      "/?p=cmp3#/compare?ids=86,76,73",
+      "/?p=cmp2#/compare?ids=86,76",
+      "/?p=guide#/guide",
+      "/?p=tools#/tools",
+      "/?p=saver#/saver",
+      "/?p=mbti#/mbti",
+      "/?p=bal#/balance",
+      "/?p=news#/news",
+      "/?p=nart#/news?id=raomusic-v4-1",
+      "/?p=home#/",
+      "/features/ai-compare.html",
+      "/features/ai-mbti.html",
+      "/features/ai-saver.html",
+      "/news/raomusic-v4-1.html"
+    ];
+    var f = document.createElement("iframe");
+    f.style.width = W + "px"; f.style.height = H + "px";
+    slot.appendChild(f);
+    var lines = [], i = 0;
+    function next() {
+      if (i >= urls.length) { out.textContent = lines.join("\n") + "\nDONE " + urls.length; return; }
+      var u = urls[i];
+      var done = false;
+      f.onload = function () {
+        if (done) return; done = true;
+        setTimeout(function () {
+          var m = measure(f);
+          lines.push(u + " => " + JSON.stringify(m));
+          out.textContent = lines.join("\n");
+          i++; setTimeout(next, 250);
+        }, 1100);
+      };
+      f.src = u;
+      setTimeout(function () { if (!done) { done = true; lines.push(u + " => TIMEOUT"); out.textContent = lines.join("\n"); i++; next(); } }, 8000);
+    }
+    next();
+    return;
+  }
+
+  var frames = [];
+  var ys = (q.get("ys") || "").split(",").filter(Boolean);
+  if (!ys.length) ys = [String(Y)];
+  ys.forEach(function (y) {
+    var wrap = document.createElement("div");
+    wrap.style.transformOrigin = "top left";
+    wrap.style.transform = "scale(" + S + ")";
+    wrap.style.width = (W * S) + "px";
+    wrap.style.height = (H * S) + "px";
+    var f = document.createElement("iframe");
+    f.style.width = W + "px"; f.style.height = H + "px";
+    wrap.appendChild(f);
+    slot.appendChild(wrap);
+    frames.push({ f: f, y: +y, wrap: wrap });
+  });
+  var loaded = 0;
+  frames.forEach(function (o, idx) {
+    o.f.onload = function () {
+      setTimeout(function () {
+        try {
+          o.f.contentDocument.documentElement.style.scrollBehavior = "auto";
+          if (DARK) o.f.contentDocument.documentElement.setAttribute("data-theme", "dark");
+          if (o.y) o.f.contentWindow.scrollTo(0, o.y);
+        } catch (e) {}
+        loaded++;
+        if (loaded === frames.length) setTimeout(function () {
+          out.textContent = JSON.stringify(frames.map(function (o) { return { y: o.y, m: measure(o.f) }; }), null, 1);
+        }, 500);
+      }, 1300);
+    };
+    o.f.src = URL0;
+  });
+})();
+</script>
+</body>
+</html>
