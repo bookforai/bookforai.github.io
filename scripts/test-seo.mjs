@@ -382,7 +382,14 @@ const decodeEnt = (s) => String(s).split("&lt;").join("<").split("&gt;").join(">
 const canonOf = (a) => "https://bookforai.github.io/news/" + a.id + ".html";
 const FEATURE_SLUGS = ["ai-compare", "ai-mbti", "ai-saver"];
 const featCanon = (s) => "https://bookforai.github.io/features/" + s + ".html";
+const TRUST_FILES = ["about.html", "editorial-policy.html", "contact.html", "privacy.html"];
+const TRUST_CANON = TRUST_FILES.map((f) => "https://bookforai.github.io/" + f);
+const TOOLS_HUB_CANON = "https://bookforai.github.io/tools/index.html";
+const toolCanon = (t) => "https://bookforai.github.io/tools/" + t.slug + ".html";
+const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const pages = new Map();
+const toolPages = new Map();
+const trustPages = new Map();
 
 check(`news/*.html ${news.length}편 데이터와 일치`, () => {
   const dir = new URL("news/", root);
@@ -498,15 +505,24 @@ check("칼럼 페이지 본문·AI 카드·비교표·다른 글 링크", () => 
   return bad.length ? { ok: false, why: bad.slice(0, 5).join(" / ") } : true;
 });
 
-check(`sitemap.xml URL ${news.length + 2 + FEATURE_SLUGS.length}개(홈·privacy·기능 안내·칼럼)`, () => {
+check(`sitemap.xml URL ${1 + TRUST_FILES.length + 1 + T.length + FEATURE_SLUGS.length + news.length}개(홈·신뢰 페이지·전체 목록·서비스 상세·기능 안내·칼럼)`, () => {
   const locs = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
-  const want = ["https://bookforai.github.io/", "https://bookforai.github.io/privacy.html"]
+  const want = ["https://bookforai.github.io/"]
+    .concat(TRUST_CANON)
+    .concat([TOOLS_HUB_CANON])
+    .concat(T.map(toolCanon))
     .concat(FEATURE_SLUGS.map(featCanon))
     .concat(news.map(canonOf));
   if (locs.length !== want.length) return { ok: false, why: `${locs.length}개 (기대 ${want.length}개)` };
   const missing = want.filter((u) => !locs.includes(u));
   if (missing.length) return { ok: false, why: "빠짐: " + missing.join(", ") };
   const bad = [];
+  TRUST_CANON.concat([TOOLS_HUB_CANON], T.map(toolCanon)).forEach((u) => {
+    const re = new RegExp("<loc>" + escRe(u) + "</loc>\\s*<lastmod>(\\d{4}-\\d{2}-\\d{2})</lastmod>");
+    const m = sitemap.match(re);
+    if (!m) bad.push(u + ": lastmod 없음");
+    else if (m[1] !== DATA.updated) bad.push(u + ": lastmod " + m[1] + " (기준일 " + DATA.updated + ")");
+  });
   FEATURE_SLUGS.forEach((s) => {
     const re = new RegExp("<loc>" + featCanon(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "</loc>\\s*<lastmod>(\\d{4}-\\d{2}-\\d{2})</lastmod>");
     const m = sitemap.match(re);
@@ -597,6 +613,178 @@ check("기능 페이지 JSON-LD WebPage·BreadcrumbList + 표·본문", () => {
   });
   return bad.length ? { ok: false, why: bad.slice(0, 5).join(" / ") } : true;
 });
+/* ---------- 7-2. 신뢰 페이지(about·editorial-policy·privacy·contact) ---------- */
+check(`신뢰 페이지 ${TRUST_FILES.length}개 파일 존재·h1 1개·본문 분량`, () => {
+  const bad = [];
+  TRUST_FILES.forEach((f) => {
+    if (!existsSync(new URL(f, root))) { bad.push(f + ": 파일 없음"); return; }
+    const h = read(f);
+    trustPages.set(f, h);
+    const n = (h.match(/<h1[\s>]/g) || []).length;
+    if (n !== 1) bad.push(`${f}: h1 ${n}개`);
+    if (!h.includes("<header") || !h.includes("<main") || !h.includes("<footer")) bad.push(f + ": 시맨틱 태그");
+    if (!/index,\s*follow/.test((h.match(/<meta name="robots" content="([^"]*)"/) || [])[1] || "")) bad.push(f + ": robots meta");
+    if (!h.includes('<link rel="canonical" href="https://bookforai.github.io/' + f + '">')) bad.push(f + ": canonical");
+    if (!/googletagmanager\.com\/gtag\/js\?id=G-SNBJVCD7XH/.test(h)) bad.push(f + ": GA4");
+    if (!h.includes("pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3098318581184970")) bad.push(f + ": 애드센스");
+    if (!h.includes('name="naver-site-verification" content="' + meta("naver-site-verification") + '"')) bad.push(f + ": 네이버 소유확인");
+    TRUST_FILES.forEach((x) => { if (!h.includes('href="/' + x + '"')) bad.push(`${f}: ${x} 링크 없음`); });
+    if (!h.includes('href="/tools/index.html"')) bad.push(f + ": 전체 목록 링크 없음");
+    const plain = decodeEnt(h).replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
+    if (plain.length < 1200) bad.push(`${f}: 본문 ${plain.length}자`);
+    if (/undefined|\[object Object\]/.test(h)) bad.push(f + ": 빈 값");
+  });
+  return bad.length ? { ok: false, why: bad.slice(0, 5).join(" / ") } : true;
+});
+check("신뢰 페이지 필수 내용(GA4·애드센스 ID, localStorage, 외부 링크, 문의처)", () => {
+  const bad = [];
+  const priv = trustPages.get("privacy.html") || "";
+  if (!priv.includes("G-SNBJVCD7XH")) bad.push("privacy: GA4 ID");
+  if (!priv.includes("pub-3098318581184970")) bad.push("privacy: AdSense ID");
+  if (!/localStorage|로컬 저장소/.test(priv) || !priv.includes("aiwiki:saved")) bad.push("privacy: 로컬 저장소(찜)");
+  if (!/맞춤형 광고|맞춤 광고/.test(priv) || !/쿠키/.test(priv)) bad.push("privacy: 쿠키·맞춤형 광고");
+  if (!/외부 (링크|사이트)/.test(priv)) bad.push("privacy: 외부 링크 고지");
+  const contact = trustPages.get("contact.html") || "";
+  if (!contact.includes("minnie9045@gmail.com")) bad.push("contact: 이메일");
+  if (!contact.includes("github.com/bookforai/bookforai.github.io/issues")) bad.push("contact: GitHub 이슈");
+  const edit = trustPages.get("editorial-policy.html") || "";
+  if (!/등재|검증/.test(edit) || !/정정/.test(edit)) bad.push("editorial-policy: 등재·검증·정정 기준");
+  const about = trustPages.get("about.html") || "";
+  if (!about.includes(String(T.length)) || !/갱신/.test(about)) bad.push("about: 서비스 수·갱신 주기");
+  return bad.length ? { ok: false, why: bad.join(" / ") } : true;
+});
+
+/* ---------- 7-3. AI 서비스 상세 정적 페이지(tools/*.html) ---------- */
+check(`tools/*.html ${T.length}개 파일 + tools/index.html 존재`, () => {
+  const dir = new URL("tools/", root);
+  if (!existsSync(dir)) return { ok: false, why: "tools 폴더 없음" };
+  const files = readdirSync(dir).filter((f) => /\.html$/i.test(f)).sort();
+  const want = T.map((t) => t.slug + ".html").concat(["index.html"]).sort();
+  if (JSON.stringify(files) !== JSON.stringify(want)) return { ok: false, why: `파일 ${files.length}개 / 기대 ${want.length}개` };
+  T.forEach((t) => toolPages.set(t.slug, read("tools/" + t.slug + ".html")));
+  toolPages.set("index", read("tools/index.html"));
+  return true;
+});
+check("서비스 상세 페이지 h1 1개·고유 title·description 40자 이상·canonical", () => {
+  const bad = [];
+  const titles = new Set(), descs = new Set();
+  T.forEach((t) => {
+    const h = toolPages.get(t.slug) || "";
+    const canon = toolCanon(t);
+    const n = (h.match(/<h1[\s>]/g) || []).length;
+    if (n !== 1) bad.push(`${t.slug}: h1 ${n}개`);
+    const ti = decodeEnt((h.match(/<title>([^<]*)<\/title>/) || [])[1] || "").trim();
+    if (!ti.includes(t.name) || !ti.includes("AI 대백과사전")) bad.push(`${t.slug}: title`);
+    if (titles.has(ti)) bad.push(`${t.slug}: title 중복`);
+    titles.add(ti);
+    const d = decodeEnt((h.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "").trim();
+    if (d.length < 40) bad.push(`${t.slug}: description ${d.length}자`);
+    if (descs.has(d)) bad.push(`${t.slug}: description 중복`);
+    descs.add(d);
+    if (!h.includes('<link rel="canonical" href="' + canon + '">')) bad.push(`${t.slug}: canonical`);
+    if (!h.includes('href="../assets/styles.css?v=' + (html.match(/\?v=(\d+)/) || [])[1] + '"')) bad.push(`${t.slug}: 정적 자산 버전`);
+    if (!/index,\s*follow/.test((h.match(/<meta name="robots" content="([^"]*)"/) || [])[1] || "")) bad.push(`${t.slug}: robots meta`);
+    if (!h.includes('name="naver-site-verification" content="' + meta("naver-site-verification") + '"')) bad.push(`${t.slug}: 네이버 소유확인`);
+  });
+  return bad.length ? { ok: false, why: bad.slice(0, 5).join(" / ") } : true;
+});
+check("서비스 상세 페이지 내용(주요 기능·요금·한국어·시나리오·공식 링크·관련 링크·푸터)", () => {
+  const bad = [];
+  T.forEach((t) => {
+    const h = toolPages.get(t.slug) || "";
+    const plain = decodeEnt(h).replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
+    if (plain.length < 1500) bad.push(`${t.slug}: 본문 ${plain.length}자`);
+    if (!plain.includes(t.name) || !plain.includes(t.maker) || !plain.includes(t.when)) bad.push(`${t.slug}: 기본 정보 누락`);
+    if (!plain.includes(t.price)) bad.push(`${t.slug}: 요금 누락`);
+    if (!/한국어 지원|한국어를 (일부 )?지원/.test(plain)) bad.push(`${t.slug}: 한국어 지원 누락`);
+    if (!/주요 기능/.test(h) || !/활용 시나리오/.test(h) || !/요금과 무료 여부/.test(h)) bad.push(`${t.slug}: 섹션 누락`);
+    if (!h.includes('href="' + String(t.url).replace(/&/g, "&amp;").replace(/"/g, "&quot;") + '"')) bad.push(`${t.slug}: 공식 사이트 링크`);
+    if (!h.includes('href="index.html#')) bad.push(`${t.slug}: 분류 목록 복귀 링크`);
+    if (!h.includes('href="../"')) bad.push(`${t.slug}: 홈 링크`);
+    if (!h.includes('href="index.html"')) bad.push(`${t.slug}: 전체 목록 링크`);
+    TRUST_FILES.forEach((x) => { if (!h.includes('href="../' + x + '"')) bad.push(`${t.slug}: 푸터 ${x}`); });
+    const others = T.filter((x) => x.cat === t.cat && x.id !== t.id);
+    if (others.length && !others.some((x) => h.includes('href="' + x.slug + '.html"'))) bad.push(`${t.slug}: 관련 서비스 링크`);
+    if (!/href="\.\.\/news\/[^"]+\.html"/.test(h)) bad.push(`${t.slug}: 관련 칼럼 링크`);
+    if (!/href="\.\.\/#\/compare\?ids=/.test(h)) bad.push(`${t.slug}: 비교 링크`);
+    if (/undefined|\[object Object\]|\{t\./.test(h)) bad.push(`${t.slug}: 빈 값`);
+  });
+  return bad.length ? { ok: false, why: bad.slice(0, 5).join(" / ") } : true;
+});
+check("서비스 상세 페이지 JSON-LD SoftwareApplication·WebPage·BreadcrumbList", () => {
+  const bad = [];
+  T.forEach((t) => {
+    const h = toolPages.get(t.slug) || "";
+    let blocks = [];
+    try { blocks = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])); }
+    catch (e) { return bad.push(t.slug + ": JSON-LD 파싱 실패"); }
+    const app = blocks.find((b) => b["@type"] === "SoftwareApplication" || b["@type"] === "WebApplication");
+    const wp = blocks.find((b) => b["@type"] === "WebPage");
+    const bc = blocks.find((b) => b["@type"] === "BreadcrumbList");
+    if (!app) bad.push(t.slug + ": SoftwareApplication 없음");
+    else {
+      if (app.name !== t.name) bad.push(t.slug + ": app name");
+      if (app.url !== t.url) bad.push(t.slug + ": app url");
+      if (!app.applicationCategory) bad.push(t.slug + ": applicationCategory");
+    }
+    if (!wp || wp.url !== toolCanon(t)) bad.push(t.slug + ": WebPage url");
+    if (!bc) bad.push(t.slug + ": BreadcrumbList 없음");
+    else {
+      const items = bc.itemListElement || [];
+      if (items.length < 3) bad.push(t.slug + ": breadcrumb 항목");
+      if ((items[0] || {}).item !== "https://bookforai.github.io/") bad.push(t.slug + ": breadcrumb 홈");
+      if ((items[items.length - 1] || {}).item !== toolCanon(t)) bad.push(t.slug + ": breadcrumb 마지막 URL");
+    }
+  });
+  return bad.length ? { ok: false, why: bad.slice(0, 5).join(" / ") } : true;
+});
+check("tools/index.html 허브: 18개 분류·193개 서비스 링크·ItemList", () => {
+  const h = toolPages.get("index") || "";
+  const bad = [];
+  if ((h.match(/<h1[\s>]/g) || []).length !== 1) bad.push("h1 개수");
+  const cats = [...new Set(T.map((t) => t.cat))];
+  cats.forEach((c) => { if (!/class="hub-cat"/.test(h)) bad.push(c + ": 섹션"); });
+  if ((h.match(/class="hub-cat"/g) || []).length !== cats.length) bad.push("분류 섹션 수");
+  const links = T.filter((t) => !h.includes('href="' + t.slug + '.html"'));
+  if (links.length) bad.push("서비스 링크 누락 " + links.length + "개");
+  let blocks = [];
+  try { blocks = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])); }
+  catch (e) { return { ok: false, why: "JSON-LD 파싱 실패" }; }
+  const col = blocks.find((b) => b["@type"] === "CollectionPage");
+  if (!col) bad.push("CollectionPage 없음");
+  else if (!col.mainEntity || (col.mainEntity.itemListElement || []).length !== T.length) bad.push("ItemList 개수");
+  TRUST_FILES.forEach((x) => { if (!h.includes('href="../' + x + '"')) bad.push("푸터 " + x); });
+  if (!h.includes('href="../assets/styles.css?v=' + (html.match(/\?v=(\d+)/) || [])[1] + '"')) bad.push("정적 자산 버전");
+  return bad.length ? { ok: false, why: bad.slice(0, 5).join(" / ") } : true;
+});
+check("index.html 푸터에 신뢰 페이지 4종·전체 목록 링크", () => {
+  const bad = [];
+  TRUST_FILES.forEach((f) => { if (!html.includes('href="' + f + '"')) bad.push(f); });
+  if (!html.includes('href="tools/index.html"')) bad.push("tools/index.html");
+  return bad.length ? { ok: false, why: bad.join(", ") } : true;
+});
+check("뉴스·기능 정적 페이지에 신뢰 페이지 푸터 링크", () => {
+  const bad = [];
+  [...news.map((a) => a.id + ".html"), ...FEATURE_SLUGS.map((s) => s + ".html")].forEach((name) => {
+    const h = name.startsWith("ai-") && FEATURE_SLUGS.includes(name.replace(/\.html$/, "")) ? (featPages.get(name.replace(/\.html$/, "")) || "") : (pages.get(name.replace(/\.html$/, "")) || "");
+    TRUST_FILES.forEach((f) => { if (!h.includes('href="../' + f + '"')) bad.push(name + ": " + f); });
+    if (!h.includes('href="../tools/index.html"')) bad.push(name + ": tools/index.html");
+  });
+  return bad.length ? { ok: false, why: bad.slice(0, 5).join(" / ") } : true;
+});
+check("칼럼 페이지가 언급한 서비스의 정적 상세 페이지로 연결", () => {
+  const bad = [];
+  const byName = new Map(T.map((t) => [t.name, t]));
+  news.forEach((a) => {
+    const h = pages.get(a.id) || "";
+    (a.tools || []).forEach((n) => {
+      const t = byName.get(n);
+      if (t && !h.includes('href="../tools/' + t.slug + '.html"')) bad.push(a.id + ": " + t.name);
+    });
+  });
+  return bad.length ? { ok: false, why: bad.slice(0, 5).join(" / ") } : true;
+});
+
 check("index.html·privacy.html 에 기능 페이지 내부 링크", () => {
   const bad = [];
   const priv = read("privacy.html");
@@ -653,9 +841,10 @@ check("privacy.html 메타(네이버·구글 소유확인·RSS·OG alt)", () => 
 
 check("전체 페이지 title·description 고유(네이버 중복 문서 방지)", () => {
   const list = [
-    ["index.html", html], ["privacy.html", read("privacy.html")],
+    ["index.html", html], ...TRUST_FILES.map((f) => [f, trustPages.get(f) || read(f)]),
     ...FEATURE_SLUGS.map((s) => [s + ".html", featPages.get(s) || ""]),
-    ...news.map((a) => [a.id + ".html", pages.get(a.id) || ""])
+    ...news.map((a) => [a.id + ".html", pages.get(a.id) || ""]),
+    ...T.map((t) => ["tools/" + t.slug + ".html", toolPages.get(t.slug) || ""])
   ];
   const titles = new Map(), descs = new Map();
   const bad = [];
@@ -679,9 +868,10 @@ check("전체 페이지 title·description 고유(네이버 중복 문서 방지
 
 check("전체 페이지 JSON-LD 문법·필수 필드", () => {
   const list = [
-    ["index.html", html], ["privacy.html", read("privacy.html")],
+    ["index.html", html], ...TRUST_FILES.map((f) => [f, trustPages.get(f) || read(f)]),
     ...FEATURE_SLUGS.map((s) => [s + ".html", featPages.get(s) || ""]),
-    ...news.map((a) => [a.id + ".html", pages.get(a.id) || ""])
+    ...news.map((a) => [a.id + ".html", pages.get(a.id) || ""]),
+    ...T.map((t) => ["tools/" + t.slug + ".html", toolPages.get(t.slug) || ""])
   ];
   const bad = [];
   list.forEach(([name, h]) => {

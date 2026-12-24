@@ -21,7 +21,8 @@ window.AI_DATA = {
    "maker": "OpenAI",
    "url": "https://chatgpt.com",
    "added": "2026-12-21",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "chatgpt"
   },
   {
    "id": 2,
@@ -42,7 +43,8 @@ window.AI_DATA = {
    "maker": "Anthropic",
    "url": "https://claude.ai",
    "added": "2026-12-23",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "claude"
   },
   {
    "id": 3,
@@ -62,7 +64,8 @@ window.AI_DATA = {
    "maker": "Google",
    "url": "https://gemini.google.com",
    "added": "2026-12-21",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "gemini"
   },
   {
    "id": 4,
@@ -81,7 +84,8 @@ window.AI_DATA = {
    "maker": "Microsoft",
    "url": "https://copilot.microsoft.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "microsoft-copilot"
   },
   {
    "id": 5,
@@ -100,7 +104,8 @@ window.AI_DATA = {
    "maker": "xAI",
    "url": "https://grok.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "grok"
   },
   {
    "id": 6,
@@ -119,7 +124,8 @@ window.AI_DATA = {
    "maker": "DeepSeek",
    "url": "https://chat.deepseek.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "deepseek"
   },
   {
    "id": 7,
@@ -137,7 +143,8 @@ window.AI_DATA = {
    "maker": "Meta",
    "url": "https://www.meta.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "meta-ai"
   },
   {
    "id": 8,
@@ -156,7 +163,8 @@ window.AI_DATA = {
    "maker": "Mistral AI",
    "url": "https://chat.mistral.ai",
    "added": "2026-12-24",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "le-chat"
   },
   {
    "id": 9,
@@ -174,7 +182,8 @@ window.AI_DATA = {
    "maker": "Alibaba",
    "url": "https://chat.qwen.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "qwen-chat"
   },
   {
    "id": 10,
@@ -193,7 +202,8 @@ window.AI_DATA = {
    "maker": "Moonshot AI",
    "url": "https://www.kimi.com",
    "added": "2026-12-23",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "kimi"
   },
   {
    "id": 11,
@@ -212,7 +222,8 @@ window.AI_DATA = {
    "maker": "Quora",
    "url": "https://poe.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "poe"
   },
   {
    "id": 12,
@@ -231,7 +242,8 @@ window.AI_DATA = {
    "maker": "뤼튼테크놀로지스",
    "url": "https://wrtn.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "wrtn"
   },
   {
    "id": 13,
@@ -250,7 +262,8 @@ window.AI_DATA = {
    "maker": "NAVER",
    "url": "https://clova-x.naver.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "clova-x"
   },
   {
    "id": 14,
@@ -270,7 +283,8 @@ window.AI_DATA = {
    "maker": "SK텔레콤",
    "url": "https://all.adot.ai/",
    "added": "2026-12-15",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "a-ll"
   },
   {
    "id": 15,
@@ -290,7 +304,8 @@ window.AI_DATA = {
    "maker": "카카오",
    "url": "https://ai4all.kakao.com",
    "added": "2026-12-15",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "ai-15"
   },
   {
    "id": 16,
@@ -309,7 +324,8 @@ window.AI_DATA = {
    "maker": "KT",
    "url": "https://eeumcube.ai/",
    "added": "2026-12-15",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "ai-16"
   },
   {
    "id": 17,
@@ -328,7 +344,8 @@ window.AI_DATA = {
    "maker": "Character.AI",
    "url": "https://character.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "character-ai"
   },
   {
    "id": 18,
@@ -347,7 +364,8 @@ window.AI_DATA = {
    "maker": "보이스루",
    "url": "https://madlen.org",
    "added": "2026-12-22",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "madlen"
   },
   {
    "id": 19,
@@ -367,7 +385,8 @@ window.AI_DATA = {
    "maker": "Perplexity AI",
    "url": "https://www.perplexity.ai",
    "added": "2026-12-24",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "perplexity"
   },
   {
    "id": 20,
@@ -388,7 +407,8 @@ window.AI_DATA = {
    "maker": "Google",
    "url": "https://notebooklm.google.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "notebooklm"
   },
   {
    "id": 21,
@@ -407,7 +427,8 @@ window.AI_DATA = {
    "maker": "Genspark",
    "url": "https://www.genspark.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "genspark"
   },
   {
    "id": 22,
@@ -426,7 +447,8 @@ window.AI_DATA = {
    "maker": "라이너",
    "url": "https://liner.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "liner"
   },
   {
    "id": 23,
@@ -445,7 +467,8 @@ window.AI_DATA = {
    "maker": "Felo",
    "url": "https://felo.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "felo"
   },
   {
    "id": 24,
@@ -465,7 +488,8 @@ window.AI_DATA = {
    "maker": "Consensus",
    "url": "https://consensus.app",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "consensus"
   },
   {
    "id": 25,
@@ -483,7 +507,8 @@ window.AI_DATA = {
    "maker": "Elicit",
    "url": "https://elicit.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "elicit"
   },
   {
    "id": 26,
@@ -502,7 +527,8 @@ window.AI_DATA = {
    "maker": "SciSpace",
    "url": "https://scispace.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "scispace"
   },
   {
    "id": 27,
@@ -520,7 +546,8 @@ window.AI_DATA = {
    "maker": "Scite",
    "url": "https://scite.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "scite"
   },
   {
    "id": 28,
@@ -539,7 +566,8 @@ window.AI_DATA = {
    "maker": "Allen AI",
    "url": "https://www.semanticscholar.org",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "semantic-scholar"
   },
   {
    "id": 29,
@@ -557,7 +585,8 @@ window.AI_DATA = {
    "maker": "Connected Papers",
    "url": "https://www.connectedpapers.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "connected-papers"
   },
   {
    "id": 30,
@@ -576,7 +605,8 @@ window.AI_DATA = {
    "maker": "Honestly",
    "url": "https://shop.usehonestly.com",
    "added": "2026-12-23",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "shop-honestly"
   },
   {
    "id": 31,
@@ -596,7 +626,8 @@ window.AI_DATA = {
    "maker": "DeepL",
    "url": "https://www.deepl.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "deepl"
   },
   {
    "id": 32,
@@ -615,7 +646,8 @@ window.AI_DATA = {
    "maker": "NAVER",
    "url": "https://papago.naver.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "ai-32"
   },
   {
    "id": 33,
@@ -634,7 +666,8 @@ window.AI_DATA = {
    "maker": "Grammarly",
    "url": "https://www.grammarly.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "grammarly"
   },
   {
    "id": 34,
@@ -653,7 +686,8 @@ window.AI_DATA = {
    "maker": "QuillBot",
    "url": "https://quillbot.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "quillbot"
   },
   {
    "id": 35,
@@ -671,7 +705,8 @@ window.AI_DATA = {
    "maker": "AI21 Labs",
    "url": "https://www.wordtune.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "wordtune"
   },
   {
    "id": 36,
@@ -690,7 +725,8 @@ window.AI_DATA = {
    "maker": "Jasper",
    "url": "https://www.jasper.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "jasper"
   },
   {
    "id": 37,
@@ -708,7 +744,8 @@ window.AI_DATA = {
    "maker": "Copy.ai",
    "url": "https://www.copy.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "copy-ai"
   },
   {
    "id": 38,
@@ -726,7 +763,8 @@ window.AI_DATA = {
    "maker": "Sudowrite",
    "url": "https://www.sudowrite.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "sudowrite"
   },
   {
    "id": 39,
@@ -745,7 +783,8 @@ window.AI_DATA = {
    "maker": "Midjourney",
    "url": "https://www.midjourney.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "midjourney"
   },
   {
    "id": 40,
@@ -764,7 +803,8 @@ window.AI_DATA = {
    "maker": "Google",
    "url": "https://gemini.google.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "gemini-nano-banana"
   },
   {
    "id": 41,
@@ -784,7 +824,8 @@ window.AI_DATA = {
    "maker": "OpenAI",
    "url": "https://chatgpt.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "chatgpt-41"
   },
   {
    "id": 42,
@@ -803,7 +844,8 @@ window.AI_DATA = {
    "maker": "Adobe",
    "url": "https://firefly.adobe.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "adobe-firefly"
   },
   {
    "id": 43,
@@ -822,7 +864,8 @@ window.AI_DATA = {
    "maker": "Ideogram",
    "url": "https://ideogram.ai",
    "added": "2026-12-24",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "ideogram"
   },
   {
    "id": 44,
@@ -840,7 +883,8 @@ window.AI_DATA = {
    "maker": "Canva",
    "url": "https://leonardo.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "leonardo-ai"
   },
   {
    "id": 45,
@@ -859,7 +903,8 @@ window.AI_DATA = {
    "maker": "Black Forest Labs",
    "url": "https://bfl.ai",
    "added": "2026-12-23",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "flux"
   },
   {
    "id": 46,
@@ -878,7 +923,8 @@ window.AI_DATA = {
    "maker": "Krea",
    "url": "https://www.krea.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "krea"
   },
   {
    "id": 47,
@@ -897,7 +943,8 @@ window.AI_DATA = {
    "maker": "Recraft",
    "url": "https://www.recraft.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "recraft"
   },
   {
    "id": 48,
@@ -916,7 +963,8 @@ window.AI_DATA = {
    "maker": "Freepik",
    "url": "https://www.freepik.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "freepik-ai"
   },
   {
    "id": 49,
@@ -935,7 +983,8 @@ window.AI_DATA = {
    "maker": "Photoroom",
    "url": "https://www.photoroom.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "photoroom"
   },
   {
    "id": 50,
@@ -953,7 +1002,8 @@ window.AI_DATA = {
    "maker": "Canva",
    "url": "https://www.remove.bg",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "remove-bg"
   },
   {
    "id": 51,
@@ -972,7 +1022,8 @@ window.AI_DATA = {
    "maker": "Freepik",
    "url": "https://magnific.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "magnific"
   },
   {
    "id": 52,
@@ -992,7 +1043,8 @@ window.AI_DATA = {
    "maker": "EditPhotoText",
    "url": "https://editphototext.app",
    "added": "2026-12-16",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "editphototext"
   },
   {
    "id": 53,
@@ -1011,7 +1063,8 @@ window.AI_DATA = {
    "maker": "Google",
    "url": "https://labs.google/flow",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "google-veo-flow"
   },
   {
    "id": 54,
@@ -1029,7 +1082,8 @@ window.AI_DATA = {
    "maker": "OpenAI",
    "url": "https://sora.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "sora"
   },
   {
    "id": 55,
@@ -1048,7 +1102,8 @@ window.AI_DATA = {
    "maker": "Runway",
    "url": "https://runwayml.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "runway"
   },
   {
    "id": 56,
@@ -1067,7 +1122,8 @@ window.AI_DATA = {
    "maker": "Kuaishou",
    "url": "https://klingai.com",
    "added": "2026-12-21",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "kling"
   },
   {
    "id": 57,
@@ -1085,7 +1141,8 @@ window.AI_DATA = {
    "maker": "Pika Labs",
    "url": "https://pika.art",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "pika"
   },
   {
    "id": 58,
@@ -1103,7 +1160,8 @@ window.AI_DATA = {
    "maker": "Luma AI",
    "url": "https://lumalabs.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "luma-dream-machine"
   },
   {
    "id": 59,
@@ -1121,7 +1179,8 @@ window.AI_DATA = {
    "maker": "MiniMax",
    "url": "https://hailuoai.video",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "hailuo"
   },
   {
    "id": 60,
@@ -1140,7 +1199,8 @@ window.AI_DATA = {
    "maker": "PixVerse",
    "url": "https://pixverse.ai",
    "added": "2026-12-16",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "pixverse"
   },
   {
    "id": 61,
@@ -1159,7 +1219,8 @@ window.AI_DATA = {
    "maker": "Higgsfield",
    "url": "https://higgsfield.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "higgsfield"
   },
   {
    "id": 62,
@@ -1179,7 +1240,8 @@ window.AI_DATA = {
    "maker": "HeyGen",
    "url": "https://www.heygen.com",
    "added": "2026-12-20",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "heygen"
   },
   {
    "id": 63,
@@ -1198,7 +1260,8 @@ window.AI_DATA = {
    "maker": "Synthesia",
    "url": "https://www.synthesia.io",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "synthesia"
   },
   {
    "id": 64,
@@ -1217,7 +1280,8 @@ window.AI_DATA = {
    "maker": "ByteDance",
    "url": "https://www.capcut.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "capcut"
   },
   {
    "id": 65,
@@ -1236,7 +1300,8 @@ window.AI_DATA = {
    "maker": "보이저엑스",
    "url": "https://vrew.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "vrew"
   },
   {
    "id": 66,
@@ -1254,7 +1319,8 @@ window.AI_DATA = {
    "maker": "Descript",
    "url": "https://www.descript.com",
    "added": "2026-12-22",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "descript"
   },
   {
    "id": 67,
@@ -1273,7 +1339,8 @@ window.AI_DATA = {
    "maker": "OpusClip",
    "url": "https://www.opus.pro",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "opusclip"
   },
   {
    "id": 68,
@@ -1292,7 +1359,8 @@ window.AI_DATA = {
    "maker": "Invideo",
    "url": "https://invideo.io",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "invideo"
   },
   {
    "id": 69,
@@ -1312,7 +1380,8 @@ window.AI_DATA = {
    "maker": "Animaker",
    "url": "https://www.animaker.com/agent-max",
    "added": "2026-12-16",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "agent-max"
   },
   {
    "id": 70,
@@ -1332,7 +1401,8 @@ window.AI_DATA = {
    "maker": "곰랩(GOM Lab)",
    "url": "https://www.gomlab.com/gomplayerplus-media-player",
    "added": "2026-12-18",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "ai-70"
   },
   {
    "id": 71,
@@ -1352,7 +1422,8 @@ window.AI_DATA = {
    "maker": "버즈니",
    "url": "https://viskits.ai",
    "added": "2026-12-19",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "viskit-ai"
   },
   {
    "id": 72,
@@ -1371,7 +1442,8 @@ window.AI_DATA = {
    "maker": "Growing Up Video AI",
    "url": "https://growingupvideoai.com",
    "added": "2026-12-24",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "growing-up-video-ai"
   },
   {
    "id": 73,
@@ -1391,7 +1463,8 @@ window.AI_DATA = {
    "maker": "WonderReel",
    "url": "https://wonderreel.io",
    "added": "2026-12-25",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "wonderreel"
   },
   {
    "id": 74,
@@ -1410,7 +1483,8 @@ window.AI_DATA = {
    "maker": "ElevenLabs",
    "url": "https://elevenlabs.io",
    "added": "2026-12-23",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "elevenlabs"
   },
   {
    "id": 75,
@@ -1429,7 +1503,8 @@ window.AI_DATA = {
    "maker": "네오사피엔스",
    "url": "https://typecast.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "typecast"
   },
   {
    "id": 76,
@@ -1448,7 +1523,8 @@ window.AI_DATA = {
    "maker": "NAVER",
    "url": "https://clovadubbing.naver.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "clova-dubbing"
   },
   {
    "id": 77,
@@ -1467,7 +1543,8 @@ window.AI_DATA = {
    "maker": "Suno",
    "url": "https://suno.com",
    "added": "2026-12-21",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "suno"
   },
   {
    "id": 78,
@@ -1485,7 +1562,8 @@ window.AI_DATA = {
    "maker": "Udio",
    "url": "https://www.udio.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "udio"
   },
   {
    "id": 79,
@@ -1503,7 +1581,8 @@ window.AI_DATA = {
    "maker": "Stability AI",
    "url": "https://stableaudio.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "stable-audio"
   },
   {
    "id": 80,
@@ -1522,7 +1601,8 @@ window.AI_DATA = {
    "maker": "Adobe",
    "url": "https://podcast.adobe.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "adobe-podcast"
   },
   {
    "id": 81,
@@ -1541,7 +1621,8 @@ window.AI_DATA = {
    "maker": "Krisp",
    "url": "https://krisp.ai",
    "added": "2026-12-16",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "krisp"
   },
   {
    "id": 82,
@@ -1560,7 +1641,8 @@ window.AI_DATA = {
    "maker": "Speechify",
    "url": "https://speechify.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "speechify"
   },
   {
    "id": 83,
@@ -1580,7 +1662,8 @@ window.AI_DATA = {
    "maker": "Cartesia",
    "url": "https://cartesia.ai",
    "added": "2026-12-16",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "cartesia"
   },
   {
    "id": 84,
@@ -1599,7 +1682,8 @@ window.AI_DATA = {
    "maker": "Google",
    "url": "https://www.flowmusic.app",
    "added": "2026-12-17",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "google-flow-music-lyria-4"
   },
   {
    "id": 85,
@@ -1618,7 +1702,8 @@ window.AI_DATA = {
    "maker": "ASKITMORE Inc.",
    "url": "https://ulpaso.app",
    "added": "2026-12-19",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "ulpaso"
   },
   {
    "id": 86,
@@ -1637,7 +1722,8 @@ window.AI_DATA = {
    "maker": "Hanabi AI(Fish Audio)",
    "url": "https://fish.audio",
    "added": "2026-12-21",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "fish-audio"
   },
   {
    "id": 87,
@@ -1656,7 +1742,8 @@ window.AI_DATA = {
    "maker": "RaoMusic",
    "url": "https://www.raomusic.com",
    "added": "2026-12-24",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "raomusic"
   },
   {
    "id": 88,
@@ -1677,7 +1764,8 @@ window.AI_DATA = {
    "maker": "Gamma",
    "url": "https://gamma.app",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "gamma"
   },
   {
    "id": 89,
@@ -1697,7 +1785,8 @@ window.AI_DATA = {
    "maker": "Canva",
    "url": "https://www.canva.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "canva"
   },
   {
    "id": 90,
@@ -1717,7 +1806,8 @@ window.AI_DATA = {
    "maker": "미리디",
    "url": "https://www.miricanvas.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "ai-90"
   },
   {
    "id": 91,
@@ -1735,7 +1825,8 @@ window.AI_DATA = {
    "maker": "Beautiful.ai",
    "url": "https://www.beautiful.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "beautiful-ai"
   },
   {
    "id": 92,
@@ -1755,7 +1846,8 @@ window.AI_DATA = {
    "maker": "Napkin AI",
    "url": "https://www.napkin.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "napkin"
   },
   {
    "id": 93,
@@ -1774,7 +1866,8 @@ window.AI_DATA = {
    "maker": "Pitch",
    "url": "https://pitch.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "pitch"
   },
   {
    "id": 94,
@@ -1793,7 +1886,8 @@ window.AI_DATA = {
    "maker": "Figma",
    "url": "https://www.figma.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "figma"
   },
   {
    "id": 95,
@@ -1811,7 +1905,8 @@ window.AI_DATA = {
    "maker": "Looka",
    "url": "https://looka.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "looka"
   },
   {
    "id": 96,
@@ -1831,7 +1926,8 @@ window.AI_DATA = {
    "maker": "Playyy",
    "url": "https://playyy.ai",
    "added": "2026-12-24",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "playyy"
   },
   {
    "id": 97,
@@ -1849,7 +1945,8 @@ window.AI_DATA = {
    "maker": "Microsoft",
    "url": "https://www.microsoft.com/microsoft-365/copilot",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "microsoft-365-copilot"
   },
   {
    "id": 98,
@@ -1869,7 +1966,8 @@ window.AI_DATA = {
    "maker": "Notion",
    "url": "https://www.notion.com/product/ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "notion-ai"
   },
   {
    "id": 99,
@@ -1889,7 +1987,8 @@ window.AI_DATA = {
    "maker": "NAVER",
    "url": "https://clovanote.naver.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "ai-99"
   },
   {
    "id": 100,
@@ -1908,7 +2007,8 @@ window.AI_DATA = {
    "maker": "액션파워",
    "url": "https://daglo.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "ai-100"
   },
   {
    "id": 101,
@@ -1926,7 +2026,8 @@ window.AI_DATA = {
    "maker": "Otter.ai",
    "url": "https://otter.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "otter-ai"
   },
   {
    "id": 102,
@@ -1944,7 +2045,8 @@ window.AI_DATA = {
    "maker": "Fireflies.ai",
    "url": "https://fireflies.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "fireflies"
   },
   {
    "id": 103,
@@ -1962,7 +2064,8 @@ window.AI_DATA = {
    "maker": "tl;dv",
    "url": "https://tldv.io",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "tl-dv"
   },
   {
    "id": 104,
@@ -1981,7 +2084,8 @@ window.AI_DATA = {
    "maker": "Granola",
    "url": "https://www.granola.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "granola"
   },
   {
    "id": 105,
@@ -2000,7 +2104,8 @@ window.AI_DATA = {
    "maker": "릴리스AI",
    "url": "https://lilys.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "lilys-ai"
   },
   {
    "id": 106,
@@ -2019,7 +2124,8 @@ window.AI_DATA = {
    "maker": "ChatPDF",
    "url": "https://www.chatpdf.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "chatpdf"
   },
   {
    "id": 107,
@@ -2038,7 +2144,8 @@ window.AI_DATA = {
    "maker": "Motion",
    "url": "https://www.usemotion.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "motion"
   },
   {
    "id": 108,
@@ -2056,7 +2163,8 @@ window.AI_DATA = {
    "maker": "Reclaim.ai",
    "url": "https://reclaim.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "reclaim"
   },
   {
    "id": 109,
@@ -2075,7 +2183,8 @@ window.AI_DATA = {
    "maker": "Morgen AG",
    "url": "https://www.morgen.so",
    "added": "2026-12-23",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "morgen"
   },
   {
    "id": 110,
@@ -2096,7 +2205,8 @@ window.AI_DATA = {
    "maker": "Koji Labs B.V.",
    "url": "https://www.koji.so",
    "added": "2026-12-22",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "koji"
   },
   {
    "id": 111,
@@ -2116,7 +2226,8 @@ window.AI_DATA = {
    "maker": "VideoDB",
    "url": "https://videodb.io/apps/call-md",
    "added": "2026-12-23",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "call-md"
   },
   {
    "id": 112,
@@ -2135,7 +2246,8 @@ window.AI_DATA = {
    "maker": "Julius AI",
    "url": "https://julius.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "julius-ai"
   },
   {
    "id": 113,
@@ -2154,7 +2266,8 @@ window.AI_DATA = {
    "maker": "Rows",
    "url": "https://rows.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "rows"
   },
   {
    "id": 114,
@@ -2172,7 +2285,8 @@ window.AI_DATA = {
    "maker": "Google",
    "url": "https://aistudio.google.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "google-ai-studio"
   },
   {
    "id": 115,
@@ -2190,7 +2304,8 @@ window.AI_DATA = {
    "maker": "GitHub/Microsoft",
    "url": "https://github.com/features/copilot",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "github-copilot"
   },
   {
    "id": 116,
@@ -2208,7 +2323,8 @@ window.AI_DATA = {
    "maker": "Anysphere",
    "url": "https://cursor.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "cursor"
   },
   {
    "id": 117,
@@ -2226,7 +2342,8 @@ window.AI_DATA = {
    "maker": "Anthropic",
    "url": "https://www.anthropic.com/claude-code",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "claude-code"
   },
   {
    "id": 118,
@@ -2244,7 +2361,8 @@ window.AI_DATA = {
    "maker": "OpenAI",
    "url": "https://openai.com/codex",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "openai-codex"
   },
   {
    "id": 119,
@@ -2262,7 +2380,8 @@ window.AI_DATA = {
    "maker": "Windsurf",
    "url": "https://windsurf.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "windsurf"
   },
   {
    "id": 120,
@@ -2282,7 +2401,8 @@ window.AI_DATA = {
    "maker": "Replit",
    "url": "https://replit.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "replit"
   },
   {
    "id": 121,
@@ -2301,7 +2421,8 @@ window.AI_DATA = {
    "maker": "Lovable",
    "url": "https://lovable.dev",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "lovable"
   },
   {
    "id": 122,
@@ -2320,7 +2441,8 @@ window.AI_DATA = {
    "maker": "StackBlitz",
    "url": "https://bolt.new",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "bolt"
   },
   {
    "id": 123,
@@ -2339,7 +2461,8 @@ window.AI_DATA = {
    "maker": "Vercel",
    "url": "https://v0.app",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "v0"
   },
   {
    "id": 124,
@@ -2357,7 +2480,8 @@ window.AI_DATA = {
    "maker": "Kilo",
    "url": "https://kilo.ai",
    "added": "2026-12-16",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "kilo-code"
   },
   {
    "id": 125,
@@ -2375,7 +2499,8 @@ window.AI_DATA = {
    "maker": "Perplexity AI",
    "url": "https://www.perplexity.ai/hub/solutions/engineering",
    "added": "2026-12-20",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "perplexity-for-engineering"
   },
   {
    "id": 126,
@@ -2394,7 +2519,8 @@ window.AI_DATA = {
    "maker": "Google",
    "url": "https://antigravity.google/",
    "added": "2026-12-23",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "google-antigravity"
   },
   {
    "id": 127,
@@ -2412,7 +2538,8 @@ window.AI_DATA = {
    "maker": "open-era",
    "url": "https://openvfx.ai/",
    "added": "2026-12-23",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "openvfx"
   },
   {
    "id": 128,
@@ -2431,7 +2558,8 @@ window.AI_DATA = {
    "maker": "Cognition",
    "url": "https://devin.ai",
    "added": "2026-12-24",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "devin"
   },
   {
    "id": 129,
@@ -2450,7 +2578,8 @@ window.AI_DATA = {
    "maker": "Manus",
    "url": "https://manus.im",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "manus"
   },
   {
    "id": 130,
@@ -2468,7 +2597,8 @@ window.AI_DATA = {
    "maker": "OpenAI",
    "url": "https://chatgpt.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "chatgpt-130"
   },
   {
    "id": 131,
@@ -2488,7 +2618,8 @@ window.AI_DATA = {
    "maker": "OpenAI / Google",
    "url": "https://chatgpt.com/gpts",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "gpts-gems"
   },
   {
    "id": 132,
@@ -2508,7 +2639,8 @@ window.AI_DATA = {
    "maker": "Zapier",
    "url": "https://zapier.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "zapier"
   },
   {
    "id": 133,
@@ -2527,7 +2659,8 @@ window.AI_DATA = {
    "maker": "Make",
    "url": "https://www.make.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "make"
   },
   {
    "id": 134,
@@ -2545,7 +2678,8 @@ window.AI_DATA = {
    "maker": "n8n",
    "url": "https://n8n.io",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "n8n"
   },
   {
    "id": 135,
@@ -2564,7 +2698,8 @@ window.AI_DATA = {
    "maker": "Lindy",
    "url": "https://www.lindy.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "lindy"
   },
   {
    "id": 136,
@@ -2583,7 +2718,8 @@ window.AI_DATA = {
    "maker": "LangGenius",
    "url": "https://dify.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "dify"
   },
   {
    "id": 137,
@@ -2602,7 +2738,8 @@ window.AI_DATA = {
    "maker": "Anthropic",
    "url": "https://claude.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "claude-duet"
   },
   {
    "id": 138,
@@ -2621,7 +2758,8 @@ window.AI_DATA = {
    "maker": "Meta",
    "url": "https://muse.ai",
    "added": "2026-12-24",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "meta-muse"
   },
   {
    "id": 139,
@@ -2640,7 +2778,8 @@ window.AI_DATA = {
    "maker": "Google",
    "url": "https://gemini.google.com",
    "added": "2026-12-19",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "google-gemini"
   },
   {
    "id": 140,
@@ -2659,7 +2798,8 @@ window.AI_DATA = {
    "maker": "NAVER",
    "url": "https://ebird.ai",
    "added": "2026-12-17",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "bird"
   },
   {
    "id": 141,
@@ -2678,7 +2818,8 @@ window.AI_DATA = {
    "maker": "라인플러스",
    "url": "https://actengine.ai/kr/index.html",
    "added": "2026-12-17",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "ai"
   },
   {
    "id": 142,
@@ -2697,7 +2838,8 @@ window.AI_DATA = {
    "maker": "KrosAI",
    "url": "https://krosai.com/mcp",
    "added": "2026-12-25",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "krosai-mcp"
   },
   {
    "id": 143,
@@ -2716,7 +2858,8 @@ window.AI_DATA = {
    "maker": "메모리랩스(메멘토AI)",
    "url": "https://clickapp.io",
    "added": "2026-12-18",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "click"
   },
   {
    "id": 144,
@@ -2736,7 +2879,8 @@ window.AI_DATA = {
    "maker": "Peter's Place",
    "url": "https://tarry.here",
    "added": "2026-12-22",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "tarry"
   },
   {
    "id": 145,
@@ -2756,7 +2900,8 @@ window.AI_DATA = {
    "maker": "Pattern AI Labs",
    "url": "https://agentcall.dev",
    "added": "2026-12-21",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "agentcall"
   },
   {
    "id": 146,
@@ -2775,7 +2920,8 @@ window.AI_DATA = {
    "maker": "Osaurus",
    "url": "https://osaurus.ai",
    "added": "2026-12-24",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "osaurus"
   },
   {
    "id": 147,
@@ -2794,7 +2940,8 @@ window.AI_DATA = {
    "maker": "Instinct",
    "url": "https://instinct.com",
    "added": "2026-12-25",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "instinct"
   },
   {
    "id": 148,
@@ -2814,7 +2961,8 @@ window.AI_DATA = {
    "maker": "Palo Alto Collaboration Company",
    "url": "https://www.heypana.ai",
    "added": "2026-12-25",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "pana"
   },
   {
    "id": 149,
@@ -2834,7 +2982,8 @@ window.AI_DATA = {
    "maker": "Pickle, Inc.",
    "url": "https://pickle.com/ko",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "pickle"
   },
   {
    "id": 150,
@@ -2854,7 +3003,8 @@ window.AI_DATA = {
    "maker": "Freebuff",
    "url": "https://freebuff.com/buffy",
    "added": "2026-12-16",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "buffy"
   },
   {
    "id": 151,
@@ -2873,7 +3023,8 @@ window.AI_DATA = {
    "maker": "(주)레브잇",
    "url": "https://keyringapp.ai/keyring/landing",
    "added": "2026-12-19",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "keyring"
   },
   {
    "id": 152,
@@ -2892,7 +3043,8 @@ window.AI_DATA = {
    "maker": "Boski, Inc.",
    "url": "https://www.boski.com",
    "added": "2026-12-22",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "boski"
   },
   {
    "id": 153,
@@ -2911,7 +3063,8 @@ window.AI_DATA = {
    "maker": "Puppeteer AI",
    "url": "https://recupra.com",
    "added": "2026-12-23",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "recupra"
   },
   {
    "id": 154,
@@ -2930,7 +3083,8 @@ window.AI_DATA = {
    "maker": "Mindtrip, Inc.",
    "url": "https://mindtrip.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "mindtrip"
   },
   {
    "id": 155,
@@ -2949,7 +3103,8 @@ window.AI_DATA = {
    "maker": "Layla AI GmbH",
    "url": "https://layla.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "layla"
   },
   {
    "id": 156,
@@ -2968,7 +3123,8 @@ window.AI_DATA = {
    "maker": "Wonderplan",
    "url": "https://wonderplan.ai",
    "added": "2026-12-16",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "wonderplan"
   },
   {
    "id": 157,
@@ -2987,7 +3143,8 @@ window.AI_DATA = {
    "maker": "Matador Network",
    "url": "https://guidegeek.com",
    "added": "2026-12-16",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "guidegeek"
   },
   {
    "id": 158,
@@ -3006,7 +3163,8 @@ window.AI_DATA = {
    "maker": "Travelchime Inc.",
    "url": "https://wanderlog.com/trip-planner-ai",
    "added": "2026-12-16",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "wanderlog"
   },
   {
    "id": 159,
@@ -3024,7 +3182,8 @@ window.AI_DATA = {
    "maker": "Omnivision Solutions Ltd",
    "url": "https://roamaround.app",
    "added": "2026-12-16",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "roam-around"
   },
   {
    "id": 160,
@@ -3043,7 +3202,8 @@ window.AI_DATA = {
    "maker": "한국관광공사",
    "url": "https://korean.visitkorea.or.kr/list/travelcourse.do?service=abc&detailType=area",
    "added": "2026-12-16",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "ai-160"
   },
   {
    "id": 161,
@@ -3062,7 +3222,8 @@ window.AI_DATA = {
    "maker": "Khan Academy",
    "url": "https://www.khanmigo.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "khanmigo"
   },
   {
    "id": 162,
@@ -3080,7 +3241,8 @@ window.AI_DATA = {
    "maker": "MagicSchool",
    "url": "https://www.magicschool.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "magicschool"
   },
   {
    "id": 163,
@@ -3098,7 +3260,8 @@ window.AI_DATA = {
    "maker": "Brisk",
    "url": "https://www.briskteaching.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "brisk-teaching"
   },
   {
    "id": 164,
@@ -3116,7 +3279,8 @@ window.AI_DATA = {
    "maker": "Quizlet",
    "url": "https://quizlet.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "quizlet"
   },
   {
    "id": 165,
@@ -3135,7 +3299,8 @@ window.AI_DATA = {
    "maker": "Speak",
    "url": "https://www.speak.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "speak"
   },
   {
    "id": 166,
@@ -3154,7 +3319,8 @@ window.AI_DATA = {
    "maker": "Duolingo",
    "url": "https://www.duolingo.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "duolingo"
   },
   {
    "id": 167,
@@ -3173,7 +3339,8 @@ window.AI_DATA = {
    "maker": "Nora Languages AB",
    "url": "https://www.hellonora.ai",
    "added": "2026-12-15",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "nora"
   },
   {
    "id": 168,
@@ -3192,7 +3359,8 @@ window.AI_DATA = {
    "maker": "이팝소프트",
    "url": "https://epop.ai/ko",
    "added": "2026-12-15",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "epop"
   },
   {
    "id": 169,
@@ -3211,7 +3379,8 @@ window.AI_DATA = {
    "maker": "플랭",
    "url": "https://www.plang.ai",
    "added": "2026-12-15",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "plang"
   },
   {
    "id": 170,
@@ -3229,7 +3398,8 @@ window.AI_DATA = {
    "maker": "링글",
    "url": "https://www.ringleplus.com/ko/aitutor",
    "added": "2026-12-15",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "ai-ringle"
   },
   {
    "id": 171,
@@ -3248,7 +3418,8 @@ window.AI_DATA = {
    "maker": "Talkpal",
    "url": "https://talkpal.ai",
    "added": "2026-12-15",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "talkpal"
   },
   {
    "id": 172,
@@ -3267,7 +3438,8 @@ window.AI_DATA = {
    "maker": "ELSA",
    "url": "https://elsaspeak.com/en",
    "added": "2026-12-15",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "elsa-speak"
   },
   {
    "id": 173,
@@ -3286,7 +3458,8 @@ window.AI_DATA = {
    "maker": "Praktika.ai",
    "url": "https://praktika.ai",
    "added": "2026-12-15",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "praktika"
   },
   {
    "id": 174,
@@ -3304,7 +3477,8 @@ window.AI_DATA = {
    "maker": "매스프레소",
    "url": "https://qanda.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "qanda"
   },
   {
    "id": 175,
@@ -3323,7 +3497,8 @@ window.AI_DATA = {
    "maker": "AdCreative.ai",
    "url": "https://www.adcreative.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "adcreative-ai"
   },
   {
    "id": 176,
@@ -3342,7 +3517,8 @@ window.AI_DATA = {
    "maker": "Predis.ai",
    "url": "https://predis.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "predis-ai"
   },
   {
    "id": 177,
@@ -3362,7 +3538,8 @@ window.AI_DATA = {
    "maker": "Wellows",
    "url": "https://wellows.com",
    "added": "2026-12-16",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "wellows"
   },
   {
    "id": 178,
@@ -3381,7 +3558,8 @@ window.AI_DATA = {
    "maker": "플러스제로",
    "url": "https://www.campengai.com",
    "added": "2026-12-18",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "campeng"
   },
   {
    "id": 179,
@@ -3400,7 +3578,8 @@ window.AI_DATA = {
    "maker": "OpenAI",
    "url": "https://chatgpt.com",
    "added": "2026-12-20",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "chatgpt-for-marketing"
   },
   {
    "id": 180,
@@ -3419,7 +3598,8 @@ window.AI_DATA = {
    "maker": "Tinct",
    "url": "https://www.tinct.ai",
    "added": "2026-12-23",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "tinct-ai"
   },
   {
    "id": 181,
@@ -3438,7 +3618,8 @@ window.AI_DATA = {
    "maker": "Hugging Face",
    "url": "https://huggingface.co",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "hugging-face"
   },
   {
    "id": 182,
@@ -3456,7 +3637,8 @@ window.AI_DATA = {
    "maker": "OpenRouter",
    "url": "https://openrouter.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "openrouter"
   },
   {
    "id": 183,
@@ -3474,7 +3656,8 @@ window.AI_DATA = {
    "maker": "Ollama",
    "url": "https://ollama.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "ollama"
   },
   {
    "id": 184,
@@ -3493,7 +3676,8 @@ window.AI_DATA = {
    "maker": "LM Studio",
    "url": "https://lmstudio.ai",
    "added": "2026-12-25",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "lm-studio"
   },
   {
    "id": 185,
@@ -3512,7 +3696,8 @@ window.AI_DATA = {
    "maker": "Subquadratic",
    "url": "https://subq.ai",
    "added": "2026-12-25",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "subq-savant"
   },
   {
    "id": 186,
@@ -3530,7 +3715,8 @@ window.AI_DATA = {
    "maker": "LMArena",
    "url": "https://lmarena.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "lmarena"
   },
   {
    "id": 187,
@@ -3549,7 +3735,8 @@ window.AI_DATA = {
    "maker": "Artificial Analysis",
    "url": "https://artificialanalysis.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "artificial-analysis"
   },
   {
    "id": 188,
@@ -3567,7 +3754,8 @@ window.AI_DATA = {
    "maker": "TAAFT",
    "url": "https://theresanaiforthat.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "there-s-an-ai-for-that"
   },
   {
    "id": 189,
@@ -3585,7 +3773,8 @@ window.AI_DATA = {
    "maker": "Futurepedia",
    "url": "https://www.futurepedia.io",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "futurepedia"
   },
   {
    "id": 190,
@@ -3603,7 +3792,8 @@ window.AI_DATA = {
    "maker": "Toolify",
    "url": "https://www.toolify.ai",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "toolify"
   },
   {
    "id": 191,
@@ -3621,7 +3811,8 @@ window.AI_DATA = {
    "maker": "Product Hunt",
    "url": "https://www.producthunt.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "product-hunt"
   },
   {
    "id": 192,
@@ -3639,7 +3830,8 @@ window.AI_DATA = {
    "maker": "GeekNews",
    "url": "https://news.hada.io",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "geeknews"
   },
   {
    "id": 193,
@@ -3657,7 +3849,8 @@ window.AI_DATA = {
    "maker": "AI타임스",
    "url": "https://www.aitimes.com",
    "added": "2026-12-14",
-   "status": "운영중"
+   "status": "운영중",
+   "slug": "ai-193"
   }
  ],
  "needs": [

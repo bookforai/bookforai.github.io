@@ -31,6 +31,18 @@ const tools = read("tools.csv")
     price: r["요금"], ko: r["한국어 지원"], level: r["난이도"], region: r["국내/해외"],
     maker: r["운영사"], url: r["URL"], added: r["등록일"], status: r["상태"]
   }));
+// 각 서비스의 정적 상세 페이지 주소(tools/{slug}.html)용 슬러그. 영문·숫자만 남기고, 겹치면 id를 붙입니다.
+{
+  const seenSlugs = new Set();
+  tools.forEach((t) => {
+    let base = String(t.name).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    if (base.length < 2 || !/[a-z]/.test(base)) base = "ai-" + t.id;
+    let slug = base;
+    if (seenSlugs.has(slug)) slug = base + "-" + t.id;
+    seenSlugs.add(slug);
+    t.slug = slug;
+  });
+}
 const needs = read("needs.csv").map(r => ({ group: r["분류"], task: r["하고 싶은 일"], first: r["1순위"], alt: r["대안"], free: r["무료·국내 대안"] }));
 const sets = read("sets.csv").map(r => ({ type: r["유형"], set: r["기본 세트"] }));
 
@@ -183,7 +195,7 @@ function toolCard(t) {
     '            <div class="tool-cat">' + esc(t.cat) + " · " + esc(t.region) + " · 난이도 " + esc(t.level) + "</div>",
     '            <p class="tool-when">' + esc(t.when) + "</p>",
     '            <div class="tags"><span class="tag ' + price + '">' + esc(t.price) + '</span><span class="tag">' + esc(KO_LABEL[t.ko] || t.ko || "—") + "</span></div>",
-    '            <a class="promo-more" href="' + esc(t.url) + '" target="_blank" rel="noopener nofollow" data-tool-out="' + t.id + '">공식 사이트 →</a>',
+    '            <div class="tool-links"><a class="promo-more" href="../tools/' + esc(t.slug || "") + '.html">상세 페이지 →</a> <a class="promo-more" href="' + esc(t.url) + '" target="_blank" rel="noopener nofollow" data-tool-out="' + t.id + '">공식 사이트 →</a></div>',
     "          </div>"
   ].join("\n");
 }
@@ -268,10 +280,24 @@ function sidePanelHtml(prefix, active) {
     });
   });
   out.push("  </nav>");
-  out.push('  <p class="side-foot"><a href="' + prefix + 'privacy.html">개인정보처리방침</a> · <a href="' + prefix + 'rss.xml">RSS</a></p>');
+  out.push('  <p class="side-foot"><a href="' + prefix + 'about.html">소개</a> · <a href="' + prefix + 'editorial-policy.html">편집 기준</a> · <a href="' + prefix + 'contact.html">문의</a> · <a href="' + prefix + 'privacy.html">개인정보</a> · <a href="' + prefix + 'tools/index.html">전체 목록</a> · <a href="' + prefix + 'rss.xml">RSS</a></p>');
   out.push("</aside>");
   out.push('<div class="side-backdrop" id="sideBackdrop"></div>');
   return out;
+}
+
+/* 하단 공통 푸터: 신뢰 페이지(소개·편집 기준·문의·개인정보)와 전체 목록으로 어디서든 이어집니다. */
+function footHtml(prefix) {
+  return [
+    '<footer class="foot">',
+    '  <div class="wrap">',
+    "    <p>AI 대백과사전 · 데이터 기준일 " + updated + " · 요금과 기능은 자주 바뀌므로 사용 전에 각 서비스 공식 사이트에서 확인해 주세요.</p>",
+    '    <p class="foot-links"><a href="' + prefix + 'about.html">사이트 소개</a> · <a href="' + prefix + 'editorial-policy.html">편집 기준</a> · <a href="' + prefix + 'tools/index.html">AI 서비스 전체 목록</a> · <a href="' + prefix + 'contact.html">문의·제보</a> · <a href="' + prefix + 'privacy.html">개인정보처리방침</a> · <a href="' + prefix + 'rss.xml">RSS</a></p>',
+    '    <p class="foot-since">Since Dec 14, 2026</p>',
+    '    <p class="foot-copy">© 2026 AI 대백과사전. All rights reserved.</p>',
+    "  </div>",
+    "</footer>"
+  ];
 }
 
 function topHeaderHtml(prefix) {
@@ -504,13 +530,7 @@ function renderNewsPage(a) {
     out.push("  </section>");
   }
   out.push("</main>");
-  out.push('<footer class="foot">');
-  out.push('  <div class="wrap">');
-  out.push("    <p>AI 대백과사전 · 데이터 기준일 " + updated + " · 요금과 기능은 자주 바뀌므로 사용 전에 각 서비스 공식 사이트에서 확인해 주세요.</p>");
-  out.push('    <p class="foot-since">Since Dec 14, 2026</p>');
-  out.push('    <p class="foot-copy">© 2026 AI 대백과사전. All rights reserved. · <a href="../privacy.html">개인정보처리방침</a></p>');
-  out.push("  </div>");
-  out.push("</footer>");
+  footHtml("../").forEach((line) => out.push(line));
   out.push('<script src="../assets/nav.js?v=' + ASSET_V + '"></script>');
   out.push("<script>");
   out.push(BODY_JS);
@@ -687,13 +707,7 @@ function renderFeaturePage(f) {
   out.push('    </div>');
   out.push("  </section>");
   out.push("</main>");
-  out.push('<footer class="foot">');
-  out.push('  <div class="wrap">');
-  out.push("    <p>AI 대백과사전 · 데이터 기준일 " + updated + " · 요금과 기능은 자주 바뀌므로 사용 전에 각 서비스 공식 사이트에서 확인해 주세요.</p>");
-  out.push('    <p class="foot-since">Since Dec 14, 2026</p>');
-  out.push('    <p class="foot-copy">© 2026 AI 대백과사전. All rights reserved. · <a href="../privacy.html">개인정보처리방침</a></p>');
-  out.push("  </div>");
-  out.push("</footer>");
+  footHtml("../").forEach((line) => out.push(line));
   out.push('<script src="../assets/nav.js?v=' + ASSET_V + '"></script>');
   out.push("<script>");
   out.push(FEATURE_BODY_JS);
@@ -882,12 +896,420 @@ const featuresDir = new URL("../features/", import.meta.url);
 mkdirSync(featuresDir, { recursive: true });
 FEATURES.forEach((f) => writeFileSync(new URL(f.slug + ".html", featuresDir), renderFeaturePage(f)));
 
+// ---------- AI 서비스 상세 정적 페이지(tools/{slug}.html) + 전체 목록 허브(tools/index.html) ----------
+// 애드센스 '가치가 별로 없는 콘텐츠' 보완: 193개 서비스 각각에 고유한 정적 설명 페이지를 만듭니다.
+// data/tools.csv 를 고치고 이 스크립트를 실행하면 새 서비스도 자동으로 페이지가 생깁니다.
+const CATEGORY_META = {
+  "대화형 AI": { slug: "chat", desc: "질문과 답변, 글쓰기, 요약, 번역까지 한 창에서 처리하는 범용 대화형 AI 서비스입니다.", tip: "한국어 지원과 무료 여부를 먼저 보고, 긴 자료를 다룰 때는 입력 길이에 여유가 있는 서비스를 고르세요." },
+  "AI 검색·리서치": { slug: "search", desc: "출처를 함께 보여 주거나 최신 정보를 찾아 정리해 주는 검색·리서치 특화 AI입니다.", tip: "중요한 사실은 답변에 붙은 출처 원문을 직접 열어 확인하는 습관이 좋습니다." },
+  "글쓰기·번역": { slug: "writing", desc: "문장 다듬기, 번역, 교정, 카피라이팅처럼 글 자체를 다루는 AI 서비스입니다.", tip: "원문의 뜻을 유지하려면 용어집이나 말투 예시를 함께 주는 것이 좋습니다." },
+  "이미지 생성·편집": { slug: "image", desc: "텍스트 설명으로 이미지를 만들거나 사진을 보정·편집하는 AI입니다.", tip: "원하는 구도·스타일·비율을 구체적으로 적을수록 결과가 안정적입니다." },
+  "영상 생성·편집": { slug: "video", desc: "장면을 만들고 자막·더빙·편집을 돕는 영상 AI 서비스입니다.", tip: "무료 플랜의 워터마크·길이 제한·상업적 이용 조건을 먼저 확인하세요." },
+  "음성·음악": { slug: "audio", desc: "음성 합성, 녹음 정리, 음악·효과음 생성 등 소리를 다루는 AI입니다.", tip: "목소리 복제와 음원 사용 권리는 서비스마다 조건이 다르므로 이용 약관을 확인하세요." },
+  "프레젠테이션·디자인": { slug: "design", desc: "슬라이드, 포스터, 그래픽을 자동으로 만들어 주는 디자인·발표 AI입니다.", tip: "발표용은 템플릿보다 내용 구조를 먼저 잡고 도구를 쓰면 수정이 쉬워집니다." },
+  "업무 생산성": { slug: "work", desc: "문서·회의·일정·이메일 등 반복 업무를 줄여 주는 업무용 AI입니다.", tip: "회의록처럼 민감한 자료는 녹음 동의와 보관 정책을 먼저 확인하세요." },
+  "데이터 분석": { slug: "data", desc: "표와 데이터를 읽어 차트·인사이트·예측을 만들어 주는 분석 AI입니다.", tip: "분석 결과의 수치는 원본 데이터와 한 번 대조해 보는 것이 안전합니다." },
+  "코딩·개발": { slug: "coding", desc: "코드 작성, 리뷰, 디버깅, 개발 보조에 쓰는 AI 서비스입니다.", tip: "생성된 코드는 실행 전에 검토하고, 비밀키·고객 데이터를 입력하지 마세요." },
+  "AI 에이전트": { slug: "agent", desc: "목표를 주면 스스로 계획을 세워 검색·화면 조작·작업 실행까지 맡아 주는 AI 에이전트입니다.", tip: "결제·삭제·전송처럼 되돌리기 어려운 동작은 승인 절차를 걸어 두는 것이 좋습니다." },
+  "자동화·워크플로": { slug: "automation", desc: "여러 서비스의 작업을 연결해 조건에 따라 자동으로 실행하는 워크플로 도구입니다.", tip: "처음에는 알림만 보내는 간단한 흐름부터 만들어 동작을 확인하세요." },
+  "예약·예매": { slug: "booking", desc: "식당·병원·숙소·공연 예약과 예매를 AI가 대신 찾고 처리해 주는 서비스입니다.", tip: "결제 전 최종 예약 내역과 취소 규정을 꼭 확인하세요." },
+  "여행·여가": { slug: "travel", desc: "일정 짜기, 맛집·명소 찾기, 여가 활동을 돕는 여행·레저 AI입니다.", tip: "영업시간·운영 여부처럼 바뀌는 정보는 공식 지도나 예약처에서 한 번 더 확인하세요." },
+  "교육·학습": { slug: "edu", desc: "문제 풀이, 학습 계획, 외국어 공부를 도와주는 교육용 AI입니다.", tip: "정답만 받기보다 풀이 과정을 설명해 달라고 요청하면 학습에 더 도움이 됩니다." },
+  "마케팅·SNS": { slug: "marketing", desc: "광고 문구, SNS 콘텐츠, 트렌드 분석 등 마케팅을 돕는 AI입니다.", tip: "과장·허위 표현과 타사 상표 사용은 피하고, 게시 전에 사실을 확인하세요." },
+  "모델·개발 플랫폼": { slug: "platform", desc: "AI 모델을 직접 돌리거나 API로 불러 쓰는 개발자용 플랫폼입니다.", tip: "무료 사용량과 API 요금, 데이터 학습 정책을 비교해 고르세요." },
+  "AI 정보 수집처": { slug: "directory", desc: "새로운 AI 서비스와 소식을 발견하고 정리해 주는 정보 사이트·커뮤니티입니다.", tip: "소개 글의 날짜와 공식 발표를 함께 확인하면 오래된 정보를 걸러 낼 수 있습니다." }
+};
+const catList = [...new Set(tools.map((t) => t.cat))];
+const catSlugOf = (c) => (CATEGORY_META[c] && CATEGORY_META[c].slug) || ("cat-" + (catList.indexOf(c) + 1));
+const toolsHubUrl = SITE + "tools/index.html";
+const toolUrl = (t) => SITE + "tools/" + t.slug + ".html";
+
+const FREE_LINE = {
+  "무료": "무료로 이용할 수 있는 서비스로 정리되어 있습니다. 유료 플랜이나 사용 한도가 따로 있는지는 공식 사이트에서 확인하세요.",
+  "부분무료": "무료로 시작할 수 있고, 일부 기능과 사용량은 유료 플랜에서 제공되는 부분무료 서비스입니다. 무료 범위와 가격은 공식 사이트에서 확인하세요.",
+  "유료": "처음부터 유료 결제가 필요한 서비스로 정리되어 있습니다. 무료 체험과 환불 조건은 공식 사이트에서 확인하세요."
+};
+const KO_SUPPORT_LINE = {
+  "O": "한국어를 지원하는 서비스로 정리되어 있어, 한국어로 요청하고 답변을 받을 수 있습니다.",
+  "△": "한국어를 일부 지원하는 서비스입니다. 일부 기능이나 메뉴는 영어 위주일 수 있습니다.",
+  "X": "영어 위주로 제공되는 서비스입니다. 한국어가 필요한 작업은 번역 기능을 함께 쓰면 편리합니다."
+};
+const LEVEL_STEP = {
+  "입문": "처음이라면 예시 문장이나 기본 템플릿부터 시작해, 원하는 결과의 형식을 말로 알려 주는 것이 좋습니다.",
+  "중급": "자주 쓰는 기능을 조합해 반복 작업을 묶어 두면 같은 결과를 더 빠르게 만들 수 있습니다.",
+  "고급": "설정·연동·API를 활용하면 기존 업무 흐름에 맞게 동작을 세밀하게 조정할 수 있습니다."
+};
+const LEVEL_LINE = {
+  "입문": "처음 쓰는 분도 기본 기능부터 차근차근 시작할 수 있는 입문 난이도입니다.",
+  "중급": "기본 기능에 익숙한 분이 여러 기능을 조합해 쓰기 좋은 중급 난이도입니다.",
+  "고급": "설정과 연동을 세밀하게 다루는 분에게 맞는 고급 난이도입니다."
+};
+const KO_VALUE = { "O": "지원", "△": "일부 지원", "X": "영어 위주" }; // 표·값 자리용 짧은 표기
+
+function splitFeatures(feat) {
+  const parts = [];
+  let cur = "", depth = 0;
+  for (const ch of String(feat || "")) {
+    if (ch === "(" || ch === "[") depth++;
+    else if (ch === ")" || ch === "]") depth = Math.max(0, depth - 1);
+    if (depth === 0 && (ch === "·" || ch === "," || ch === "，")) {
+      if (cur.trim()) parts.push(cur.trim());
+      cur = "";
+    } else cur += ch;
+  }
+  if (cur.trim()) parts.push(cur.trim());
+  return parts.filter((x) => x.length > 1);
+}
+function toolDesc(t) {
+  let s = `${t.name}(${t.cat}) 소개. ${t.when}. 요금 ${t.price} · ${KO_LABEL[t.ko] || t.ko} · 난이도 ${t.level}. 주요 기능과 활용법, 같은 분류 대안을 정리했습니다.`;
+  if (s.length > 155) s = s.slice(0, 154).replace(/\s\S*$/, "") + "…";
+  return s;
+}
+function relatedTools(t, n) {
+  const same = tools.filter((x) => x.cat === t.cat && x.id !== t.id);
+  const score = (x) => (x.price === t.price ? 1 : 0) + (x.ko === t.ko ? 1 : 0) + (x.level === t.level ? 1 : 0);
+  return same.slice().sort((a, b) => score(b) - score(a) || a.id - b.id).slice(0, n || 6);
+}
+
+const TOOL_STYLES = [
+  "  .crumb{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--muted);margin:0 0 14px}",
+  "  .crumb a{color:var(--muted)}.crumb a:hover{color:var(--pri)}",
+  "  .article .news-meta{font-size:13px}",
+  "  .article .lead{font-size:15px}",
+  "  .article-body h2{margin-top:28px}",
+  "  .spec-grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin:14px 0 4px}",
+  "  .spec-grid>div{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:10px 12px;font-size:14px}",
+  "  .spec-grid b{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}",
+  "  .cat-chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 22px}",
+  "  .cat-chips a{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--fg);text-decoration:none;background:var(--card)}",
+  "  .cat-chips a:hover{border-color:var(--pri);color:var(--pri)}",
+  "  .tool-card{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:14px;text-decoration:none;color:var(--fg)}",
+  "  .tool-card:hover{border-color:var(--pri)}",
+  "  .tool-card .tool-name{font-weight:700;font-size:15px}",
+  "  .hub-cat{margin-top:30px}",
+  "  .hub-cat h2{font-size:20px;margin:0 0 4px}",
+  "  .hub-cat .count{font-size:13px;color:var(--muted);font-weight:600;margin-left:6px}",
+  "  .hub-cat .grid{margin-top:12px}",
+  "  .news-list{padding-left:18px}",
+  "  .news-list .date{color:var(--muted);font-size:13px}",
+  "  .tool-links{display:flex;flex-wrap:wrap;gap:10px}",
+  "  .src{margin:14px 0 0;font-size:13px;color:var(--muted)}"
+];
+
+function toolCardLink(t) {
+  const price = /무료/.test(t.price || "") ? "free" : "paid";
+  return [
+    '          <a class="tool-card" href="' + esc(t.slug) + '.html">',
+    '            <span class="tool-name">' + esc(t.name) + "</span>",
+    '            <span class="tool-cat">' + esc(t.cat) + " · " + esc(t.region) + " · 난이도 " + esc(t.level) + "</span>",
+    '            <span class="tool-when">' + esc(t.when) + "</span>",
+    '            <span class="tags"><span class="tag ' + price + '">' + esc(t.price) + '</span><span class="tag">' + esc(KO_LABEL[t.ko] || t.ko || "—") + "</span></span>",
+    '            <span class="promo-more">상세 페이지 →</span>',
+    "          </a>"
+  ].join("\n");
+}
+
+function renderToolPage(t) {
+  const url = toolUrl(t);
+  const desc = toolDesc(t);
+  const title = t.name + " — " + t.cat + " 서비스 소개·요금·활용법 | AI 대백과사전";
+  const feats = splitFeatures(t.feat);
+  const firstFeat = feats[0] || t.feat;
+  const meta = CATEGORY_META[t.cat] || { slug: catSlugOf(t.cat), desc: t.cat + " 분류의 AI 서비스입니다.", tip: "" };
+  const catAnchor = "index.html#" + catSlugOf(t.cat);
+  const sameCat = tools.filter((x) => x.cat === t.cat);
+  const rel = relatedTools(t, 6);
+  const cmpIds = [t.id].concat(rel.slice(0, 2).map((x) => x.id)).join(",");
+  const hitNews = news.filter((a) => (a.tools || []).includes(t.name));
+  const shownNews = (hitNews.length ? hitNews : news).slice(0, hitNews.length ? 5 : 3);
+  const targets = (t.target || []).length ? t.target : ["AI를 처음 찾는 분"];
+
+  const webPage = {
+    "@context": "https://schema.org", "@type": "WebPage", "@id": url + "#webpage", "url": url,
+    "name": title, "description": desc, "inLanguage": "ko", "dateModified": updated,
+    "isPartOf": { "@id": SITE + "#website" }, "about": { "@id": url + "#app" }, "breadcrumb": { "@id": url + "#breadcrumb" }
+  };
+  const appLd = {
+    "@context": "https://schema.org", "@type": "SoftwareApplication", "@id": url + "#app",
+    "name": t.name, "url": t.url, "applicationCategory": t.cat, "operatingSystem": "Web",
+    "inLanguage": "ko", "description": desc, "isAccessibleForFree": t.price !== "유료",
+    "publisher": { "@type": "Organization", "name": "AI 대백과사전", "url": SITE },
+    "isPartOf": { "@id": url + "#webpage" }, "dateModified": updated
+  };
+  if (t.price !== "유료") appLd.offers = { "@type": "Offer", "price": "0", "priceCurrency": "KRW", "description": t.price === "무료" ? "무료" : "무료 플랜 있음(부분무료)" };
+  const breadcrumb = {
+    "@context": "https://schema.org", "@type": "BreadcrumbList", "@id": url + "#breadcrumb",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "AI 대백과사전", "item": SITE },
+      { "@type": "ListItem", "position": 2, "name": "AI 서비스 전체 목록", "item": toolsHubUrl },
+      { "@type": "ListItem", "position": 3, "name": t.cat, "item": toolsHubUrl + "#" + catSlugOf(t.cat) },
+      { "@type": "ListItem", "position": 4, "name": t.name, "item": url }
+    ]
+  };
+
+  const out = [];
+  out.push("<!doctype html>");
+  out.push('<html lang="ko">');
+  out.push("<head>");
+  out.push('<meta charset="utf-8">');
+  out.push('<meta name="viewport" content="width=device-width, initial-scale=1">');
+  out.push("<title>" + esc(title) + "</title>");
+  out.push('<meta name="description" content="' + esc(desc) + '">');
+  out.push('<meta name="keywords" content="' + esc([t.name, t.cat, "AI 서비스", "AI 추천", t.region, "무료 AI"].join(", ")) + '">');
+  out.push('<meta name="theme-color" content="#2563eb">');
+  out.push('<meta name="robots" content="index, follow, max-image-preview:large">');
+  GOOGLE_VERIFY.forEach((v) => out.push('<meta name="google-site-verification" content="' + esc(v) + '" />'));
+  if (NAVER_VERIFY) out.push('<meta name="naver-site-verification" content="' + esc(NAVER_VERIFY) + '" />');
+  out.push("<!-- Google tag (gtag.js) — GA4 -->");
+  out.push('<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA_ID + '"></script>');
+  out.push("<script>");
+  out.push("  window.dataLayer = window.dataLayer || [];");
+  out.push("  function gtag(){dataLayer.push(arguments);}");
+  out.push("  gtag('js', new Date());");
+  out.push("  gtag('config', '" + GA_ID + "');");
+  out.push("</script>");
+  out.push('<link rel="alternate" type="application/rss+xml" title="AI 대백과사전 소식·팁" href="' + SITE + 'rss.xml">');
+  out.push('<link rel="canonical" href="' + url + '">');
+  out.push('<meta property="og:type" content="website">');
+  out.push('<meta property="og:site_name" content="AI 대백과사전">');
+  out.push('<meta property="og:locale" content="ko_KR">');
+  out.push('<meta property="og:title" content="' + esc(title) + '">');
+  out.push('<meta property="og:description" content="' + esc(desc) + '">');
+  out.push('<meta property="og:url" content="' + url + '">');
+  out.push('<meta property="og:image" content="' + OG_IMAGE + '">');
+  out.push('<meta property="og:image:width" content="1200">');
+  out.push('<meta property="og:image:height" content="630">');
+  out.push('<meta property="og:image:alt" content="' + esc(t.name + " — AI 대백과사전") + '">');
+  out.push('<meta name="twitter:card" content="summary_large_image">');
+  out.push('<meta name="twitter:title" content="' + esc(title) + '">');
+  out.push('<meta name="twitter:description" content="' + esc(desc) + '">');
+  out.push('<meta name="twitter:image" content="' + OG_IMAGE + '">');
+  out.push('<link rel="icon" href="../favicon.ico" sizes="any">');
+  out.push('<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">');
+  out.push('<link rel="manifest" href="../manifest.webmanifest">');
+  out.push('<link rel="stylesheet" href="../assets/styles.css?v=' + ASSET_V + '">');
+  out.push('<script>' + HEAD_JS + "</script>");
+  out.push('<script type="application/ld+json">' + jsonLd(webPage) + "</script>");
+  out.push('<script type="application/ld+json">' + jsonLd(appLd) + "</script>");
+  out.push('<script type="application/ld+json">' + jsonLd(breadcrumb) + "</script>");
+  out.push('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADS_CLIENT + '"');
+  out.push('     crossorigin="anonymous"></script>');
+  out.push("<style>");
+  TOOL_STYLES.forEach((line) => out.push(line));
+  out.push("</style>");
+  out.push("</head>");
+  out.push("<body>");
+  out.push('<a class="skip" href="#main">본문 바로가기</a>');
+  topHeaderHtml("../").forEach((line) => out.push(line));
+  sidePanelHtml("../", "tools").forEach((line) => out.push(line));
+  out.push('<main id="main" class="wrap" tabindex="-1">');
+  out.push('  <nav class="crumb" aria-label="현재 위치"><a href="../">홈</a><span>›</span><a href="index.html">AI 서비스 전체 목록</a><span>›</span><a href="' + esc(catAnchor) + '">' + esc(t.cat) + '</a><span>›</span><span aria-current="page">' + esc(t.name) + "</span></nav>");
+  out.push('  <article class="article">');
+  out.push('    <div class="news-meta"><span class="tag kr">' + esc(t.cat) + '</span><span>AI 서비스 상세</span><time datetime="' + updated + '">' + dotted(updated) + "</time></div>");
+  out.push("    <h1>" + esc(t.name + " — " + t.cat + " 서비스 소개·요금·활용법") + "</h1>");
+  out.push('    <p class="lead">' + esc(t.name + " 서비스는 " + t.maker + "가 운영하는 " + t.region + " " + t.cat + " 서비스입니다. " + t.when + " — 이런 상황에 추천합니다.") + "</p>");
+  out.push('    <div class="row"><a class="btn pri" href="' + esc(t.url) + '" target="_blank" rel="noopener nofollow" data-tool-out="' + t.id + '">공식 사이트 방문 →</a><a class="btn" href="../#/tool/' + t.id + '">사이트에서 보기</a><a class="btn" href="' + esc(catAnchor) + '">' + esc(t.cat) + " 전체 " + sameCat.length + '개 보기</a></div>');
+  out.push('    <div class="article-body">');
+  out.push("      <h2>" + esc(t.name) + "는 어떤 서비스인가요?</h2>");
+  out.push("      <p>" + esc(t.name + " 서비스는 " + t.maker + "가 운영하는 " + t.region + " " + t.cat + " 분류의 AI 서비스입니다. " + t.when + " — 이런 상황에 쓰기 좋으며, " + targets.join(", ") + "에게 특히 추천합니다. 요금제는 " + t.price + "이며 난이도는 " + t.level + "입니다. " + (KO_SUPPORT_LINE[t.ko] || "")) + "</p>");
+  out.push('      <div class="spec-grid">');
+  [
+    ["분류", '<a href="' + esc(catAnchor) + '">' + esc(t.cat) + "</a>"],
+    ["운영사", esc(t.maker)],
+    ["국내/해외", esc(t.region)],
+    ["요금", esc(t.price)],
+    ["한국어 지원", esc(KO_VALUE[t.ko] || t.ko || "—")],
+    ["난이도", esc(t.level)],
+    ["추천 대상", esc(targets.join(", "))],
+    ["공식 사이트", '<a href="' + esc(t.url) + '" target="_blank" rel="noopener nofollow">' + esc(t.url.replace(/^https?:\/\//, "").replace(/\/$/, "")) + " ↗</a>"],
+    ["데이터 기준일", esc(updated)]
+  ].forEach(([k, v]) => out.push("        <div><b>" + k + "</b><span>" + v + "</span></div>"));
+  out.push("      </div>");
+
+  out.push("      <h2>주요 기능</h2>");
+  out.push("      <ul>");
+  feats.forEach((f) => out.push("        <li>" + esc(f) + "</li>"));
+  out.push("      </ul>");
+
+  out.push("      <h2>요금과 무료 여부</h2>");
+  out.push("      <p>" + esc("이 서비스의 요금제는 " + t.price + "입니다. " + (FREE_LINE[t.price] || "")) + "</p>");
+
+  out.push("      <h2>한국어 지원과 난이도</h2>");
+  out.push("      <p>" + esc("한국어 지원 수준은 '" + (KO_VALUE[t.ko] || t.ko) + "'입니다. " + (KO_SUPPORT_LINE[t.ko] || "") + " " + (LEVEL_LINE[t.level] || "")) + "</p>");
+
+  out.push("      <h2>이럴 때 추천합니다</h2>");
+  out.push("      <p>" + esc(t.when + " — 이런 상황에 쓰기 좋은 서비스입니다. 추천 대상은 " + targets.join(", ") + "입니다.") + "</p>");
+  out.push('      <div class="tags">' + '<span class="tag">' + esc(t.cat) + '</span><span class="tag ' + (/무료/.test(t.price) ? "free" : "paid") + '">' + esc(t.price) + '</span><span class="tag">' + esc(KO_LABEL[t.ko] || t.ko || "—") + '</span><span class="tag">난이도 ' + esc(t.level) + "</span></div>");
+
+  out.push("      <h2>활용 시나리오</h2>");
+  out.push("      <ol>");
+  [
+    t.when + " — 이런 상황에서 " + t.name + " 공식 사이트에 접속하거나 앱을 실행합니다.",
+    LEVEL_STEP[t.level] || LEVEL_STEP["입문"],
+    "주요 기능 중 '" + firstFeat + "'부터 써 보고, 결과가 마음에 들지 않으면 조건을 더 구체적으로 적어 다시 요청합니다.",
+    "결과물을 실제로 쓰기 전에는 사실관계·저작권·개인정보를 한 번 더 확인합니다."
+  ].forEach((s) => out.push("        <li>" + esc(s) + "</li>"));
+  out.push("      </ol>");
+  out.push('      <div class="tip">' + esc("요금과 기능은 자주 바뀝니다. 이 페이지는 " + updated + " 기준 정리이므로, 결제 전에 " + t.name + " 공식 사이트에서 최신 요금제와 사용 한도를 확인하세요.") + "</div>");
+
+  out.push("      <h2>같은 분류의 관련 AI 서비스</h2>");
+  out.push('      <p class="note">' + esc(t.cat + " 분류에는 모두 " + sameCat.length + "개의 서비스가 있고, 그중 " + t.name + "의 주요 대안을 아래에 모았습니다. 요금·한국어 지원·난이도를 비교해 보고 고르세요.") + "</p>");
+  out.push('      <div class="grid">');
+  rel.forEach((x) => out.push(toolCardLink(x)));
+  out.push("      </div>");
+  out.push('      <div class="row"><a class="btn" href="../#/compare?ids=' + cmpIds + '">' + esc(t.name + " 포함 비교표 보기") + '</a><a class="btn" href="' + esc(catAnchor) + '">' + esc(t.cat) + " 전체 목록</a></div>");
+
+  out.push("      <h2>관련 AI 소식·팁</h2>");
+  if (!hitNews.length) out.push('      <p class="note">이 서비스를 직접 다룬 칼럼이 아직 없어, 함께 읽으면 좋은 최근 AI 소식·팁을 모았습니다.</p>');
+  out.push('      <ul class="news-list">');
+  shownNews.forEach((a) => out.push('        <li><a href="../news/' + encodeURIComponent(a.id) + '.html">' + esc(a.title) + '</a> <span class="date">(' + esc(a.date) + ')</span></li>'));
+  out.push("      </ul>");
+  out.push('      <div class="row"><a class="btn" href="../#/news">AI 소식·팁 전체 보기</a><a class="btn" href="index.html">AI 서비스 전체 목록</a></div>');
+  out.push('      <p class="src">고정 주소: <a href="' + url + '">' + url + '</a> · <a href="../">AI 대백과사전 홈</a> · <a href="index.html">전체 목록</a> · <a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a></p>');
+  out.push("    </div>");
+  out.push("  </article>");
+  out.push("</main>");
+  footHtml("../").forEach((line) => out.push(line));
+  out.push('<script src="../assets/nav.js?v=' + ASSET_V + '"></script>');
+  out.push("<script>");
+  out.push(FEATURE_BODY_JS);
+  out.push("</script>");
+  out.push("</body>");
+  out.push("</html>");
+  return out.join("\n") + "\n";
+}
+
+function renderToolsHub() {
+  const url = toolsHubUrl;
+  const title = "AI 서비스 전체 목록 — " + catList.length + "개 분류 · " + tools.length + "개";
+  const desc = "AI 대백과사전에 정리한 " + tools.length + "개 AI 서비스를 " + catList.length + "개 분류별로 모은 전체 목록입니다. 서비스별 상세 페이지에서 요금·한국어 지원·주요 기능을 확인하세요.";
+  const collection = {
+    "@context": "https://schema.org", "@type": "CollectionPage", "@id": url + "#webpage", "url": url,
+    "name": title, "description": desc, "inLanguage": "ko", "isPartOf": { "@id": SITE + "#website" },
+    "mainEntity": {
+      "@type": "ItemList", "numberOfItems": tools.length,
+      "itemListElement": tools.map((t, i) => ({ "@type": "ListItem", "position": i + 1, "name": t.name, "url": toolUrl(t) }))
+    }
+  };
+  const breadcrumb = {
+    "@context": "https://schema.org", "@type": "BreadcrumbList", "@id": url + "#breadcrumb",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "AI 대백과사전", "item": SITE },
+      { "@type": "ListItem", "position": 2, "name": "AI 서비스 전체 목록", "item": url }
+    ]
+  };
+  const out = [];
+  out.push("<!doctype html>");
+  out.push('<html lang="ko">');
+  out.push("<head>");
+  out.push('<meta charset="utf-8">');
+  out.push('<meta name="viewport" content="width=device-width, initial-scale=1">');
+  out.push("<title>" + esc(title) + " | AI 대백과사전</title>");
+  out.push('<meta name="description" content="' + esc(desc) + '">');
+  out.push('<meta name="keywords" content="AI 서비스 전체 목록, AI 사이트 추천, AI 추천, 무료 AI, AI 대백과사전, ' + esc(catList.join(", ")) + '">');
+  out.push('<meta name="theme-color" content="#2563eb">');
+  out.push('<meta name="robots" content="index, follow, max-image-preview:large">');
+  GOOGLE_VERIFY.forEach((v) => out.push('<meta name="google-site-verification" content="' + esc(v) + '" />'));
+  if (NAVER_VERIFY) out.push('<meta name="naver-site-verification" content="' + esc(NAVER_VERIFY) + '" />');
+  out.push("<!-- Google tag (gtag.js) — GA4 -->");
+  out.push('<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA_ID + '"></script>');
+  out.push("<script>");
+  out.push("  window.dataLayer = window.dataLayer || [];");
+  out.push("  function gtag(){dataLayer.push(arguments);}");
+  out.push("  gtag('js', new Date());");
+  out.push("  gtag('config', '" + GA_ID + "');");
+  out.push("</script>");
+  out.push('<link rel="alternate" type="application/rss+xml" title="AI 대백과사전 소식·팁" href="' + SITE + 'rss.xml">');
+  out.push('<link rel="canonical" href="' + url + '">');
+  out.push('<meta property="og:type" content="website">');
+  out.push('<meta property="og:site_name" content="AI 대백과사전">');
+  out.push('<meta property="og:locale" content="ko_KR">');
+  out.push('<meta property="og:title" content="' + esc(title + " | AI 대백과사전") + '">');
+  out.push('<meta property="og:description" content="' + esc(desc) + '">');
+  out.push('<meta property="og:url" content="' + url + '">');
+  out.push('<meta property="og:image" content="' + OG_IMAGE + '">');
+  out.push('<meta property="og:image:width" content="1200">');
+  out.push('<meta property="og:image:height" content="630">');
+  out.push('<meta property="og:image:alt" content="AI 서비스 전체 목록 — AI 대백과사전">');
+  out.push('<meta name="twitter:card" content="summary_large_image">');
+  out.push('<meta name="twitter:title" content="' + esc(title + " | AI 대백과사전") + '">');
+  out.push('<meta name="twitter:description" content="' + esc(desc) + '">');
+  out.push('<meta name="twitter:image" content="' + OG_IMAGE + '">');
+  out.push('<link rel="icon" href="../favicon.ico" sizes="any">');
+  out.push('<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">');
+  out.push('<link rel="manifest" href="../manifest.webmanifest">');
+  out.push('<link rel="stylesheet" href="../assets/styles.css?v=' + ASSET_V + '">');
+  out.push('<script>' + HEAD_JS + "</script>");
+  out.push('<script type="application/ld+json">' + jsonLd(collection) + "</script>");
+  out.push('<script type="application/ld+json">' + jsonLd(breadcrumb) + "</script>");
+  out.push('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADS_CLIENT + '"');
+  out.push('     crossorigin="anonymous"></script>');
+  out.push("<style>");
+  TOOL_STYLES.forEach((line) => out.push(line));
+  out.push("</style>");
+  out.push("</head>");
+  out.push("<body>");
+  out.push('<a class="skip" href="#main">본문 바로가기</a>');
+  topHeaderHtml("../").forEach((line) => out.push(line));
+  sidePanelHtml("../", "tools").forEach((line) => out.push(line));
+  out.push('<main id="main" class="wrap" tabindex="-1">');
+  out.push('  <nav class="crumb" aria-label="현재 위치"><a href="../">홈</a><span>›</span><span aria-current="page">AI 서비스 전체 목록</span></nav>');
+  out.push("  <h1>AI 서비스 전체 목록</h1>");
+  out.push('  <p class="lead">AI 대백과사전에 정리한 ' + tools.length + '개 AI 서비스를 ' + catList.length + '개 분류로 나눠 모았습니다. 서비스 이름을 누르면 주요 기능·요금·한국어 지원·활용법을 정리한 상세 페이지로 이동합니다.</p>');
+  out.push('  <nav class="cat-chips" aria-label="분류 바로가기">');
+  catList.forEach((c) => out.push('    <a href="#' + esc(catSlugOf(c)) + '">' + esc(c) + " (" + tools.filter((t) => t.cat === c).length + ")</a>"));
+  out.push("  </nav>");
+  catList.forEach((c) => {
+    const list = tools.filter((t) => t.cat === c);
+    const meta = CATEGORY_META[c] || { desc: "" };
+    out.push('  <section class="hub-cat" id="' + esc(catSlugOf(c)) + '" aria-labelledby="h-' + esc(catSlugOf(c)) + '">');
+    out.push('    <h2 id="h-' + esc(catSlugOf(c)) + '">' + esc(c) + '<span class="count">' + list.length + '개</span></h2>');
+    if (meta.desc) out.push('    <p class="note">' + esc(meta.desc) + (meta.tip ? " " + esc(meta.tip) : "") + "</p>");
+    out.push('    <div class="grid">');
+    list.forEach((t) => out.push(toolCardLink(t)));
+    out.push("    </div>");
+    out.push("  </section>");
+  });
+  out.push('  <div class="row" style="margin-top:26px"><a class="btn pri" href="../#/tools">사이트에서 검색·필터로 찾기</a><a class="btn" href="../#/compare">AI 비교표</a><a class="btn" href="../#/news">AI 소식·팁</a><a class="btn" href="../">홈</a></div>');
+  out.push("</main>");
+  footHtml("../").forEach((line) => out.push(line));
+  out.push('<script src="../assets/nav.js?v=' + ASSET_V + '"></script>');
+  out.push("<script>");
+  out.push(FEATURE_BODY_JS);
+  out.push("</script>");
+  out.push("</body>");
+  out.push("</html>");
+  return out.join("\n") + "\n";
+}
+
+const toolsDir = new URL("../tools/", import.meta.url);
+mkdirSync(toolsDir, { recursive: true });
+tools.forEach((t) => writeFileSync(new URL(t.slug + ".html", toolsDir), renderToolPage(t)));
+writeFileSync(new URL("index.html", toolsDir), renderToolsHub());
+// 옛 서비스 페이지 정리(이름이 바뀌어 슬러그가 사라진 경우)
+{
+  const keepSlugs = new Set(tools.map((t) => t.slug + ".html"));
+  keepSlugs.add("index.html");
+  for (const f of readdirSync(toolsDir)) {
+    if (!/\.html$/i.test(f) || keepSlugs.has(f)) continue;
+    try { unlinkSync(new URL(f, toolsDir)); removed.push("tools/" + f); } catch (e) { console.warn("옛 서비스 페이지 정리 실패:", f, e.message); }
+  }
+}
+
 // ---------- sitemap.xml ----------
-// 홈·개인정보처리방침·기능 안내·칼럼 정적 페이지 전부. (칼럼이 늘면 자동으로 함께 늘어납니다)
+// 홈·신뢰 페이지·전체 목록 허브·서비스 상세·기능 안내·칼럼 정적 페이지 전부. (목록이 늘면 자동으로 함께 늘어납니다)
+const TRUST_PAGES = [
+  { loc: SITE + "about.html", changefreq: "monthly", priority: "0.5" },
+  { loc: SITE + "editorial-policy.html", changefreq: "monthly", priority: "0.5" },
+  { loc: SITE + "contact.html", changefreq: "monthly", priority: "0.5" },
+  { loc: SITE + "privacy.html", changefreq: "yearly", priority: "0.3" }
+];
 const sitemapUrls = [
-  { loc: SITE, lastmod: updated, changefreq: "weekly", priority: "1.0" },
-  { loc: SITE + "privacy.html", lastmod: updated, changefreq: "yearly", priority: "0.3" }
-].concat(FEATURES.map((f) => ({ loc: featureUrl(f.slug), lastmod: updated, changefreq: "monthly", priority: "0.8" })))
+  { loc: SITE, lastmod: updated, changefreq: "weekly", priority: "1.0" }
+].concat(TRUST_PAGES.map((p) => ({ loc: p.loc, lastmod: updated, changefreq: p.changefreq, priority: p.priority })))
+  .concat([{ loc: toolsHubUrl, lastmod: updated, changefreq: "weekly", priority: "0.8" }])
+  .concat(tools.map((t) => ({ loc: toolUrl(t), lastmod: updated, changefreq: "monthly", priority: "0.6" })))
+  .concat(FEATURES.map((f) => ({ loc: featureUrl(f.slug), lastmod: updated, changefreq: "monthly", priority: "0.8" })))
   .concat(news.map((a) => ({ loc: newsUrl(a), lastmod: /^\d{4}-\d{2}-\d{2}$/.test(String(a.date)) ? a.date : updated, changefreq: "monthly", priority: "0.7" })));
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
@@ -906,5 +1328,5 @@ const sitemap = [
 writeFileSync(new URL("../sitemap.xml", import.meta.url), sitemap);
 
 console.log(`완료: AI ${tools.length}개, 니즈 ${needs.length}개, 세트 ${sets.length}개, 칼럼 ${news.length}편 (기준일 ${updated})`);
-console.log(`rss.xml 생성: ${news.length}건 · sitemap.xml URL ${sitemapUrls.length}개 · 칼럼 정적 페이지 ${news.length}개 · 기능 안내 ${FEATURES.length}개 (자산 v${ASSET_V})`);
+console.log(`rss.xml 생성: ${news.length}건 · sitemap.xml URL ${sitemapUrls.length}개 · 칼럼 정적 페이지 ${news.length}개 · 기능 안내 ${FEATURES.length}개 · AI 서비스 상세 ${tools.length}개 (자산 v${ASSET_V})`);
 if (removed.length) console.log(`정리한 옛 페이지: ${removed.join(", ")}`);
