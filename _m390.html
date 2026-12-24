@@ -26,6 +26,7 @@
   if (q.get("clean") === "1") document.body.classList.add("clean");
   var slot = document.getElementById("slot"), out = document.getElementById("out");
 
+  function noscrollbar(d) { try { d.documentElement.style.scrollbarWidth = "none"; } catch (e) {} }
   function measure(f) {
     try {
       var d = f.contentDocument, w = f.contentWindow;
@@ -61,6 +62,11 @@
           res.thRectTop = Math.round(firstTh.getBoundingClientRect().top);
           res.tableTop = Math.round(t.getBoundingClientRect().top);
         }
+        res.rows = Array.prototype.map.call(t.querySelectorAll("tbody tr"), function (tr) {
+          var b = tr.getBoundingClientRect();
+          var h = tr.querySelector("th");
+          return (h ? h.textContent : "") + "@" + Math.round(b.top + w.scrollY) + "+" + Math.round(b.height);
+        });
       }
       return res;
     } catch (e) { return { error: String(e) }; }
@@ -137,6 +143,7 @@
       setTimeout(function () {
         try {
           o.f.contentDocument.documentElement.style.scrollBehavior = "auto";
+          if (q.get("sb") !== "1") noscrollbar(o.f.contentDocument);
           if (DARK) o.f.contentDocument.documentElement.setAttribute("data-theme", "dark");
           if (o.y) o.f.contentWindow.scrollTo(0, o.y);
         } catch (e) {}
