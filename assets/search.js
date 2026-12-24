@@ -151,7 +151,12 @@
     "growingupvideoai": "Growing Up Video AI", "growingup": "Growing Up Video AI", "growingupvideo": "Growing Up Video AI", "성장영상": "Growing Up Video AI", "성장동영상": "Growing Up Video AI", "아이성장영상": "Growing Up Video AI",
     "playyy": "Playyy", "playyy.ai": "Playyy", "플레이yy": "Playyy", "플레이ai": "Playyy",
     "devin": "Devin", "데빈": "Devin", "데빈ai": "Devin", "cognition": "Devin", "코그니션": "Devin",
-    "osaurus": "Osaurus", "osaurus.ai": "Osaurus", "오사우루스": "Osaurus", "오사우러스": "Osaurus"
+    "osaurus": "Osaurus", "osaurus.ai": "Osaurus", "오사우루스": "Osaurus", "오사우러스": "Osaurus",
+    "instinct": "Instinct", "instinct.com": "Instinct", "인스팅트": "Instinct", "인스팅트ai": "Instinct",
+    "krosai": "KrosAI MCP", "krosai mcp": "KrosAI MCP", "krosai-mcp": "KrosAI MCP", "크로스ai": "KrosAI MCP", "크로스에이아이": "KrosAI MCP", "전화번호mcp": "KrosAI MCP",
+    "subq": "SubQ Savant(서브쿼드라틱)", "subquadratic": "SubQ Savant(서브쿼드라틱)", "subq.ai": "SubQ Savant(서브쿼드라틱)", "서브쿼드라틱": "SubQ Savant(서브쿼드라틱)", "사반트": "SubQ Savant(서브쿼드라틱)", "savant": "SubQ Savant(서브쿼드라틱)",
+    "pana": "Pana", "heypana": "Pana", "pana.ai": "Pana", "파나": "Pana", "헤이파나": "Pana",
+    "wonderreel": "WonderReel", "wonderreel.io": "WonderReel", "원더리얼": "WonderReel", "원더릴": "WonderReel"
   };
 
   /* ---------- 유의어 사전 (일상어 → 실제 데이터에 쓰인 말) ---------- */
