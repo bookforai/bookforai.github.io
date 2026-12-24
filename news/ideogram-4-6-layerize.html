@@ -44,7 +44,7 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="stylesheet" href="../assets/styles.css?v=61">
+<link rel="stylesheet" href="../assets/styles.css?v=62">
 <script>(function(){try{var k="aiwiki:theme",v=localStorage.getItem(k),t=v?JSON.parse(v):null;if(!t)t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}try{if(!(window.matchMedia&&matchMedia("(max-width:900px)").matches)&&localStorage.getItem("aiwiki:side")!=="0")document.documentElement.classList.add("side-open");}catch(e){}})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://bookforai.github.io/news/ideogram-4-6-layerize.html#article","headline":"포스터를 레이어로 쪼개 준다 — 이디오그램 '4.6 레이어라이즈', 글자도 다시 타자 가능","description":"이디오그램이 12월 22일 평면 이미지를 배경·사물·글자 레이어로 나눠 주는 '아이디오그램 4.6 레이어라이즈(Ideogram 4.6 Layerize)'를 공개했습니다. 원본 디자인 파일 없이 포스터나 광고의 글자만 바꾸거나 사물을 옮길 수 있고, API 요금은 이미지당 0.04달러에 레이어당 0.03달러(최대 0.94달러)입니다. 가려졌던 부분은 모델이 추측해 채우니 결과를 꼭 눈으로 확인해야 합니다.","url":"https://bookforai.github.io/news/ideogram-4-6-layerize.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://bookforai.github.io/news/ideogram-4-6-layerize.html"},"inLanguage":"ko","articleSection":"활용 팁","datePublished":"2026-12-24T09:00:00+09:00","dateModified":"2026-12-24T09:00:00+09:00","image":{"@type":"ImageObject","url":"https://bookforai.github.io/assets/og-cover.png","width":1200,"height":630},"author":{"@type":"Organization","name":"AI 대백과사전","url":"https://bookforai.github.io/"},"publisher":{"@type":"Organization","name":"AI 대백과사전","url":"https://bookforai.github.io/","logo":{"@type":"ImageObject","url":"https://bookforai.github.io/assets/og-cover.png","width":1200,"height":630}},"isPartOf":{"@id":"https://bookforai.github.io/#website"},"keywords":"활용 팁, Ideogram, Krea, Canva"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI 대백과사전","item":"https://bookforai.github.io/"},{"@type":"ListItem","position":2,"name":"AI 소식·팁","item":"https://bookforai.github.io/#/news"},{"@type":"ListItem","position":3,"name":"포스터를 레이어로 쪼개 준다 — 이디오그램 '4.6 레이어라이즈', 글자도 다시 타자 가능","item":"https://bookforai.github.io/news/ideogram-4-6-layerize.html"}]}</script>
@@ -60,6 +60,21 @@
   .table-wrap{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
   .tbl{min-width:560px;border:none;border-radius:0}
   .tbl th{white-space:normal}.tbl tbody th{width:92px;white-space:nowrap;color:var(--muted);font-weight:600}
+  @media (max-width:760px){
+  .table-wrap{overflow:visible;border:none;border-radius:0;background:transparent}
+  .tbl{display:block;width:100%;min-width:0;border:none;background:transparent;font-size:14px}
+  .tbl thead{display:none}
+  .tbl tbody{display:flex;flex-direction:column;gap:10px}
+  .tbl tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+  .tbl td{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;padding:7px 0;border:none;border-top:1px dashed var(--line);font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+  .tbl td::before{content:attr(data-label);color:var(--muted);font-size:12px;font-weight:700;line-height:1.75}
+  .tbl td:first-child{display:block;padding:0 0 6px;border-top:none;font-size:15px;font-weight:700}
+  .tbl td:first-child::before{display:none}
+  .tbl.tbl-cmp tr{padding:8px 12px 10px}
+  .tbl.tbl-cmp tbody th{display:block;width:auto;padding:0 0 2px;border:none;background:transparent;color:var(--muted);font-size:12px;font-weight:700;white-space:normal}
+  .tbl.tbl-cmp td{display:block;padding:8px 0 8px 10px;border:none;border-left:3px solid var(--pri);border-top:1px dashed var(--line);line-height:1.6}
+  .tbl.tbl-cmp td::before{display:block;color:var(--pri);font-size:12px;font-weight:800;line-height:1.4;margin-bottom:2px}
+  }
   .share-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
   .share-row>b{font-size:13px;color:var(--muted);margin-right:2px}
   .btn.sns{font-weight:700;color:#fff}
@@ -177,14 +192,14 @@
       </div>
       <h2>한 표로 비교하기</h2>
         <div class="table-wrap">
-          <table class="tbl">
+          <table class="tbl tbl-cmp">
             <thead><tr><th>항목</th><th scope="col"><a href="../#/tool/43">Ideogram</a></th><th scope="col"><a href="../#/tool/46">Krea</a></th><th scope="col"><a href="../#/tool/88">Canva</a></th></tr></thead>
             <tbody>
-            <tr><th scope="row">분류</th><td>이미지 생성·편집</td><td>이미지 생성·편집</td><td>프레젠테이션·디자인</td></tr>
-            <tr><th scope="row">요금</th><td>부분무료</td><td>부분무료</td><td>부분무료</td></tr>
-            <tr><th scope="row">한국어</th><td>한국어 일부</td><td>영어 위주</td><td>한국어 지원</td></tr>
-            <tr><th scope="row">난이도</th><td>입문</td><td>중급</td><td>입문</td></tr>
-            <tr><th scope="row">이럴 때 추천</th><td>로고·포스터 등 문구가 들어간 이미지</td><td>실시간으로 그리며 이미지 만들기</td><td>카드뉴스·포스터·PPT를 쉽게</td></tr>
+            <tr><th scope="row">분류</th><td data-label="Ideogram">이미지 생성·편집</td><td data-label="Krea">이미지 생성·편집</td><td data-label="Canva">프레젠테이션·디자인</td></tr>
+            <tr><th scope="row">요금</th><td data-label="Ideogram">부분무료</td><td data-label="Krea">부분무료</td><td data-label="Canva">부분무료</td></tr>
+            <tr><th scope="row">한국어</th><td data-label="Ideogram">한국어 일부</td><td data-label="Krea">영어 위주</td><td data-label="Canva">한국어 지원</td></tr>
+            <tr><th scope="row">난이도</th><td data-label="Ideogram">입문</td><td data-label="Krea">중급</td><td data-label="Canva">입문</td></tr>
+            <tr><th scope="row">이럴 때 추천</th><td data-label="Ideogram">로고·포스터 등 문구가 들어간 이미지</td><td data-label="Krea">실시간으로 그리며 이미지 만들기</td><td data-label="Canva">카드뉴스·포스터·PPT를 쉽게</td></tr>
             </tbody>
           </table>
         </div>
@@ -239,7 +254,7 @@
     <p class="foot-copy">© 2026 AI 대백과사전. All rights reserved. · <a href="../privacy.html">개인정보처리방침</a></p>
   </div>
 </footer>
-<script src="../assets/nav.js?v=61"></script>
+<script src="../assets/nav.js?v=62"></script>
 <script>
 (function(){
   var root=document.documentElement, KEY="aiwiki:theme";

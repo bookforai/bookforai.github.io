@@ -213,13 +213,29 @@ a.next-card:hover{border-color:var(--pri);text-decoration:none}
 .cmp-bar-act{display:flex;gap:6px;margin-left:auto}
 .cmp-flash{margin:6px 0 0;font-size:12px;color:var(--warn);width:100%}
 body.has-cmp{padding-bottom:78px}
-.cmp-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
-.cmp-table{min-width:620px;border:none;border-radius:0}
-.cmp-table thead th{background:var(--card);vertical-align:top}
-.cmp-table .cmp-key{width:92px;font-size:12px;color:var(--muted);background:var(--bg);font-weight:600;white-space:nowrap}
-.cmp-name{display:flex;align-items:center;gap:4px;justify-content:space-between}
-.cmp-name .tlink{font-weight:700;font-size:15px;color:var(--fg)}
-.cmp-x{border:none;background:none;color:var(--muted);font-size:17px;cursor:pointer;line-height:1}
+.cmp-s0{--cmp-c:#2563eb}
+.cmp-s1{--cmp-c:#059669}
+.cmp-s2{--cmp-c:#d97706}
+[data-theme=dark] .cmp-s0{--cmp-c:#60a5fa}
+[data-theme=dark] .cmp-s1{--cmp-c:#34d399}
+[data-theme=dark] .cmp-s2{--cmp-c:#fbbf24}
+/* 모바일 전용: 비교 중인 서비스 칩(PC 에서는 표 머리글이 같은 역할이라 숨김) */
+.cmp-services{display:none}
+.cmp-scroll{overflow:clip;border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.cmp-table{width:100%;table-layout:fixed;min-width:0;border:none;border-radius:0;font-size:14px}
+.cmp-table th,.cmp-table td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.cmp-table thead th{position:sticky;top:var(--top-h);z-index:2;background:var(--bg);vertical-align:top;box-shadow:inset 0 -1px 0 var(--line),inset 0 3px 0 var(--cmp-c,var(--line))}
+.cmp-table thead th.cmp-key{font-size:12px;color:var(--muted);vertical-align:middle;box-shadow:inset 0 -1px 0 var(--line)}
+.cmp-table .cmp-key{width:124px;font-size:13px;line-height:1.45;color:var(--muted);background:var(--bg);font-weight:700;white-space:normal;border-right:1px solid var(--line)}
+.cmp-table tbody td{line-height:1.65}
+.cmp-table tbody tr:nth-child(even) td{background:rgba(15,23,42,.02)}
+[data-theme=dark] .cmp-table tbody tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+.cmp-table tbody tr:hover td{background:var(--pri-soft)}
+.cmp-table tbody tr:last-child th,.cmp-table tbody tr:last-child td{border-bottom:none}
+.cmp-name{display:flex;align-items:flex-start;gap:4px;justify-content:space-between}
+.cmp-name .tlink{font-weight:800;font-size:15px;line-height:1.35;color:var(--fg)}
+.cmp-x{border:none;background:none;color:var(--muted);font-size:18px;cursor:pointer;line-height:1;padding:0 2px;flex:0 0 auto}
+.cmp-x:hover{color:var(--bad)}
 .presets{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .preset{display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;color:var(--fg)}
 .preset:hover{border-color:var(--pri);text-decoration:none}
@@ -450,7 +466,25 @@ a.news-card{color:var(--fg);gap:8px}
  .sub-price b{font-size:13px}
  .bal-bar{grid-template-columns:1fr 70px 38px;font-size:13px}
  .article h1{font-size:22px}
- .cmp-table .cmp-key{width:76px}
+ /* 비교표: 모바일은 가로 스크롤 없이 항목별 카드 + 서비스별 줄로 */
+ .cmp-services{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px}
+ .cmp-services-label{font-size:12px;font-weight:700;color:var(--muted);margin-right:2px}
+ .cmp-svc{display:inline-flex;align-items:center;gap:2px;max-width:100%;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--cmp-c,var(--pri));border-radius:8px;padding:4px 4px 4px 10px}
+ .cmp-svc-name{font-size:14px;font-weight:700;line-height:1.35;color:var(--fg);text-align:left}
+ .cmp-scroll{overflow:visible;border:none;border-radius:0;background:transparent;box-shadow:none}
+ .cmp-table{display:block;width:100%;min-width:0;border:none;background:transparent;font-size:14px;overflow:visible}
+ .cmp-table thead{display:none}
+ .cmp-table tbody{display:flex;flex-direction:column;gap:10px}
+ .cmp-table tbody tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+ .cmp-table tbody th.cmp-key{display:block;width:auto;border:none;border-right:none;border-bottom:1px solid var(--line);background:var(--bg);padding:8px 14px;font-size:13px;font-weight:700;color:var(--muted);white-space:normal}
+ .cmp-table tbody td{display:block;padding:11px 14px 12px 12px;border:none;border-left:4px solid var(--cmp-c,var(--pri));line-height:1.7;font-size:15px;overflow-wrap:anywhere}
+ .cmp-table tbody td+td{border-top:1px solid var(--line)}
+ .cmp-table tbody td::before{content:attr(data-label);display:block;font-size:12px;font-weight:800;letter-spacing:.01em;color:var(--cmp-c,var(--pri));margin-bottom:2px}
+ .cmp-table tbody tr:nth-child(even) td,[data-theme=dark] .cmp-table tbody tr:nth-child(even) td{background:transparent}
+ .cmp-table tbody tr:hover td{background:transparent}
+ .cmp-table tbody tr:last-child td{border-bottom:none}
+ .cmp-table td .btn.sm{min-height:38px;padding:8px 14px}
+ .cmp-table td .note{display:block;margin-top:3px;font-size:13px}
  .share-modal{align-items:flex-end;padding:0}
  .sh-box{max-width:100%;border-radius:14px 14px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom,0px));max-height:88vh}
  .share-top-txt{display:none}

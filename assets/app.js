@@ -829,12 +829,16 @@
         { k: "추천 대상", f: function (t) { return esc(t.target.join(", ")); } },
         { k: "공식 링크", f: function (t) { return '<a class="btn pri sm" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">' + esc(t.name) + " 열기</a>"; } }
       ];
-      html += '<div class="cmp-scroll"><table class="cmp-table"><thead><tr><th class="cmp-key">항목</th>' +
-        items.map(function (t) {
-          return '<th><div class="cmp-name"><button class="tlink" data-tool="' + t.id + '">' + esc(t.name) + '</button><button class="cmp-x" data-cmp-del="' + t.id + '" aria-label="' + esc(t.name) + ' 비교에서 빼기">×</button></div><div class="tool-cat">' + esc(t.maker) + "</div></th>";
+      html += '<div class="cmp-services" aria-label="비교 중인 서비스"><span class="cmp-services-label">비교 중</span>' +
+        items.map(function (t, i) {
+          return '<span class="cmp-svc cmp-s' + i + '"><button class="cmp-svc-name tlink" data-tool="' + t.id + '">' + esc(t.name) + '</button><button class="cmp-x" data-cmp-del="' + t.id + '" aria-label="' + esc(t.name) + ' 비교에서 빼기">×</button></span>';
+        }).join("") + "</div>" +
+        '<div class="cmp-scroll"><table class="cmp-table"><thead><tr><th class="cmp-key">항목</th>' +
+        items.map(function (t, i) {
+          return '<th class="cmp-s' + i + '" scope="col"><div class="cmp-name"><button class="tlink" data-tool="' + t.id + '">' + esc(t.name) + '</button><button class="cmp-x" data-cmp-del="' + t.id + '" aria-label="' + esc(t.name) + ' 비교에서 빼기">×</button></div><div class="tool-cat">' + esc(t.maker) + "</div></th>";
         }).join("") + "</tr></thead><tbody>" +
         rows.map(function (r) {
-          return '<tr><th class="cmp-key">' + r.k + "</th>" + items.map(function (t) { return "<td>" + r.f(t) + "</td>"; }).join("") + "</tr>";
+          return '<tr><th class="cmp-key" scope="row">' + r.k + "</th>" + items.map(function (t, i) { return '<td class="cmp-s' + i + '" data-label="' + esc(t.name) + '">' + r.f(t) + "</td>"; }).join("") + "</tr>";
         }).join("") + "</tbody></table></div>" +
         '<div class="row">' + (SHARE ? SHARE.control("compare", null, { ids: items.map(function (t) { return t.id; }), label: "이 비교표 공유" }) : '<button class="btn" data-copy-link>이 비교표 링크 복사</button>') +
         '<a class="btn" href="#/tools">다른 AI 더 보기</a><button class="btn" data-cmp-clear>비교 비우기</button></div>';

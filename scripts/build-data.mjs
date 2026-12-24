@@ -188,10 +188,10 @@ function toolCard(t) {
   ].join("\n");
 }
 function compareTable(list) {
-  const row = (label, fn) => '            <tr><th scope="row">' + label + "</th>" + list.map((t) => "<td>" + fn(t) + "</td>").join("") + "</tr>";
+  const row = (label, fn) => '            <tr><th scope="row">' + label + "</th>" + list.map((t) => '<td data-label="' + esc(t.name) + '">' + fn(t) + "</td>").join("") + "</tr>";
   return [
     '        <div class="table-wrap">',
-    '          <table class="tbl">',
+    '          <table class="tbl tbl-cmp">',
     "            <thead><tr><th>항목</th>" + list.map((t) => '<th scope="col"><a href="../#/tool/' + t.id + '">' + esc(t.name) + "</a></th>").join("") + "</tr></thead>",
     "            <tbody>",
     row("분류", (t) => esc(t.cat)),
@@ -204,6 +204,24 @@ function compareTable(list) {
     "        </div>"
   ].join("\n");
 }
+/* 모바일에서 표(.tbl)를 가로 스크롤 없이 카드로 펼치는 규칙 — 칼럼·기능 안내 페이지 공용 */
+const TBL_MOBILE_CSS = [
+  "  @media (max-width:760px){",
+  "  .table-wrap{overflow:visible;border:none;border-radius:0;background:transparent}",
+  "  .tbl{display:block;width:100%;min-width:0;border:none;background:transparent;font-size:14px}",
+  "  .tbl thead{display:none}",
+  "  .tbl tbody{display:flex;flex-direction:column;gap:10px}",
+  "  .tbl tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}",
+  "  .tbl td{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;padding:7px 0;border:none;border-top:1px dashed var(--line);font-size:14px;line-height:1.55;overflow-wrap:anywhere}",
+  "  .tbl td::before{content:attr(data-label);color:var(--muted);font-size:12px;font-weight:700;line-height:1.75}",
+  "  .tbl td:first-child{display:block;padding:0 0 6px;border-top:none;font-size:15px;font-weight:700}",
+  "  .tbl td:first-child::before{display:none}",
+  "  .tbl.tbl-cmp tr{padding:8px 12px 10px}",
+  "  .tbl.tbl-cmp tbody th{display:block;width:auto;padding:0 0 2px;border:none;background:transparent;color:var(--muted);font-size:12px;font-weight:700;white-space:normal}",
+  "  .tbl.tbl-cmp td{display:block;padding:8px 0 8px 10px;border:none;border-left:3px solid var(--pri);border-top:1px dashed var(--line);line-height:1.6}",
+  "  .tbl.tbl-cmp td::before{display:block;color:var(--pri);font-size:12px;font-weight:800;line-height:1.4;margin-bottom:2px}",
+  "  }",
+];
 /* 다음에 읽을 글: 같은 분류를 먼저, 그다음 최신순 (사이트 안 '다음 읽을 글'과 같은 규칙) */
 function otherArticles(a, n) {
   const rest = news.filter((x) => x.id !== a.id);
@@ -412,6 +430,7 @@ function renderNewsPage(a) {
   out.push("  .table-wrap{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}");
   out.push("  .tbl{min-width:560px;border:none;border-radius:0}");
   out.push("  .tbl th{white-space:normal}.tbl tbody th{width:92px;white-space:nowrap;color:var(--muted);font-weight:600}");
+  TBL_MOBILE_CSS.forEach((l) => out.push(l));
   out.push("  .share-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}");
   out.push("  .share-row>b{font-size:13px;color:var(--muted);margin-right:2px}");
   out.push("  .btn.sns{font-weight:700;color:#fff}");
@@ -546,6 +565,7 @@ const FEATURE_STYLES = [
   "  .tbl{min-width:620px;border:none;border-radius:0}",
   "  .tbl th{white-space:normal}.tbl tbody th{width:92px;white-space:nowrap;color:var(--muted);font-weight:600}",
   "  .tbl a{font-weight:600}",
+  ...TBL_MOBILE_CSS,
   "  .src{margin:14px 0 0;font-size:13px;color:var(--muted)}",
   "  .feat-faq{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:14px 16px;margin:10px 0}",
   "  .feat-faq h3{margin:0 0 6px;font-size:16px}",
@@ -690,7 +710,7 @@ const featTools = (ids) => ids.map((id) => tools.find((t) => t.id === id)).filte
 
 function buildCompareFeature() {
   const list = ["ChatGPT", "Claude", "Gemini", "Microsoft Copilot", "Grok", "Perplexity", "NotebookLM", "뤼튼(wrtn)", "Canva", "Midjourney", "Suno", "Julius AI"].map((n) => toolByName.get(n)).filter(Boolean);
-  const rows = list.map((t) => "          <tr><td>" + toolLink(t) + "</td><td>" + esc(t.cat) + "</td><td>" + esc(t.price) + "</td><td>" + esc(KO_LABEL[t.ko] || t.ko || "—") + "</td><td>" + esc(t.level) + "</td><td>" + esc(t.when) + "</td></tr>").join("\n");
+  const rows = list.map((t) => "          <tr><td>" + toolLink(t) + "</td><td data-label=\"분류\">" + esc(t.cat) + "</td><td data-label=\"요금\">" + esc(t.price) + "</td><td data-label=\"한국어\">" + esc(KO_LABEL[t.ko] || t.ko || "—") + "</td><td data-label=\"난이도\">" + esc(t.level) + "</td><td data-label=\"이럴 때 추천\">" + esc(t.when) + "</td></tr>").join("\n");
   const picks = [
     ["ChatGPT", "처음 AI를 써 볼 때", "무엇이든 먼저 물어보는 만능 비서로 시작하기 좋습니다. 무료 범위에서도 충분히 써 볼 수 있습니다."],
     ["Claude", "긴 보고서·논문 정리", "긴 자료를 통째로 읽히고 논리·요약을 뽑을 때 강합니다. 글 품질이 중요할 때도 무난합니다."],
@@ -753,7 +773,7 @@ function buildMbtiFeature() {
   const types = (M && M.types) || [];
   const rows = types.map((t) => {
     const tl = (t.tools || []).map((n) => { const x = toolByName.get(n); return x ? toolLink(x) : esc(n); }).join(", ");
-    return "          <tr><td><a href=\"../#/mbti?t=" + esc(t.key) + "\"><b>" + esc(t.key) + "</b></a></td><td>" + esc(t.emoji) + " " + esc(t.name) + "</td><td>" + esc(t.tag) + "</td><td>" + tl + "</td></tr>";
+    return "          <tr><td><a href=\"../#/mbti?t=" + esc(t.key) + "\"><b>" + esc(t.key) + "</b></a></td><td data-label=\"별명\">" + esc(t.emoji) + " " + esc(t.name) + "</td><td data-label=\"한 줄 성격\">" + esc(t.tag) + "</td><td data-label=\"찰떡 AI 3종\">" + tl + "</td></tr>";
   }).join("\n");
   const qn = (M && M.size) || 15;
   const faq = [
@@ -808,7 +828,7 @@ function buildSaverFeature() {
   const rate = (S && S.rate) || 1400;
   const rows = subs.map((s) => {
     const alts = (s.alts || []).map((n) => { const x = toolByName.get(n); return x ? toolLink(x) : esc(n); }).join(", ");
-    return "          <tr><td><b>" + esc(s.name) + "</b></td><td>" + esc(s.cat) + "</td><td>$" + esc(String(s.usd)) + "</td><td>" + esc(s.krwText || (Math.round(s.usd * rate / 100) * 100).toLocaleString("ko-KR") + "원") + "</td><td>" + alts + "</td></tr>";
+    return "          <tr><td><b>" + esc(s.name) + "</b></td><td data-label=\"분류\">" + esc(s.cat) + "</td><td data-label=\"월 요금(USD)\">$" + esc(String(s.usd)) + "</td><td data-label=\"원화 환산(월)\">" + esc(s.krwText || (Math.round(s.usd * rate / 100) * 100).toLocaleString("ko-KR") + "원") + "</td><td data-label=\"무료·부분무료 대안\">" + alts + "</td></tr>";
   }).join("\n");
   const ex1 = subs.find((s) => s.key === "chatgpt-plus");
   const ex2 = subs.find((s) => s.key === "midjourney");

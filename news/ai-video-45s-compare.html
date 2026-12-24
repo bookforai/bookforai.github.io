@@ -43,7 +43,7 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="stylesheet" href="../assets/styles.css?v=61">
+<link rel="stylesheet" href="../assets/styles.css?v=62">
 <script>(function(){try{var k="aiwiki:theme",v=localStorage.getItem(k),t=v?JSON.parse(v):null;if(!t)t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}try{if(!(window.matchMedia&&matchMedia("(max-width:900px)").matches)&&localStorage.getItem("aiwiki:side")!=="0")document.documentElement.classList.add("side-open");}catch(e){}})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://bookforai.github.io/news/ai-video-45s-compare.html#article","headline":"45초 영상 한 번에 vs 이어 붙이기 — Kling 4.5·해피완·구글 플로우 비교","description":"Kling 4.5 프리뷰(12월 14일)와 알리바바 해피완(12월 8일)은 한 번 생성으로 최대 45초 영상과 한국어 대사를 만들고, 구글 플로우 에이전트(12월 15일)는 짧은 컷을 이어 붙여 60초짜리 여러 장면 영상을 한 대화에서 만듭니다. 셋의 방식·요금·한국어 지원·무료로 맛보는 법을 한눈에 비교했습니다.","url":"https://bookforai.github.io/news/ai-video-45s-compare.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://bookforai.github.io/news/ai-video-45s-compare.html"},"inLanguage":"ko","articleSection":"비교·가이드","datePublished":"2026-12-21T09:00:00+09:00","dateModified":"2026-12-24T09:00:00+09:00","image":{"@type":"ImageObject","url":"https://bookforai.github.io/assets/og-cover.png","width":1200,"height":630},"author":{"@type":"Organization","name":"AI 대백과사전","url":"https://bookforai.github.io/"},"publisher":{"@type":"Organization","name":"AI 대백과사전","url":"https://bookforai.github.io/","logo":{"@type":"ImageObject","url":"https://bookforai.github.io/assets/og-cover.png","width":1200,"height":630}},"isPartOf":{"@id":"https://bookforai.github.io/#website"},"keywords":"비교·가이드, Kling, Google Veo(Flow)"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI 대백과사전","item":"https://bookforai.github.io/"},{"@type":"ListItem","position":2,"name":"AI 소식·팁","item":"https://bookforai.github.io/#/news"},{"@type":"ListItem","position":3,"name":"45초 영상 한 번에 vs 이어 붙이기 — Kling 4.5·해피완·구글 플로우 비교","item":"https://bookforai.github.io/news/ai-video-45s-compare.html"}]}</script>
@@ -59,6 +59,21 @@
   .table-wrap{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
   .tbl{min-width:560px;border:none;border-radius:0}
   .tbl th{white-space:normal}.tbl tbody th{width:92px;white-space:nowrap;color:var(--muted);font-weight:600}
+  @media (max-width:760px){
+  .table-wrap{overflow:visible;border:none;border-radius:0;background:transparent}
+  .tbl{display:block;width:100%;min-width:0;border:none;background:transparent;font-size:14px}
+  .tbl thead{display:none}
+  .tbl tbody{display:flex;flex-direction:column;gap:10px}
+  .tbl tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+  .tbl td{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;padding:7px 0;border:none;border-top:1px dashed var(--line);font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+  .tbl td::before{content:attr(data-label);color:var(--muted);font-size:12px;font-weight:700;line-height:1.75}
+  .tbl td:first-child{display:block;padding:0 0 6px;border-top:none;font-size:15px;font-weight:700}
+  .tbl td:first-child::before{display:none}
+  .tbl.tbl-cmp tr{padding:8px 12px 10px}
+  .tbl.tbl-cmp tbody th{display:block;width:auto;padding:0 0 2px;border:none;background:transparent;color:var(--muted);font-size:12px;font-weight:700;white-space:normal}
+  .tbl.tbl-cmp td{display:block;padding:8px 0 8px 10px;border:none;border-left:3px solid var(--pri);border-top:1px dashed var(--line);line-height:1.6}
+  .tbl.tbl-cmp td::before{display:block;color:var(--pri);font-size:12px;font-weight:800;line-height:1.4;margin-bottom:2px}
+  }
   .share-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
   .share-row>b{font-size:13px;color:var(--muted);margin-right:2px}
   .btn.sns{font-weight:700;color:#fff}
@@ -174,14 +189,14 @@
       </div>
       <h2>한 표로 비교하기</h2>
         <div class="table-wrap">
-          <table class="tbl">
+          <table class="tbl tbl-cmp">
             <thead><tr><th>항목</th><th scope="col"><a href="../#/tool/56">Kling</a></th><th scope="col"><a href="../#/tool/53">Google Veo(Flow)</a></th></tr></thead>
             <tbody>
-            <tr><th scope="row">분류</th><td>영상 생성·편집</td><td>영상 생성·편집</td></tr>
-            <tr><th scope="row">요금</th><td>부분무료</td><td>유료</td></tr>
-            <tr><th scope="row">한국어</th><td>한국어 일부</td><td>한국어 지원</td></tr>
-            <tr><th scope="row">난이도</th><td>중급</td><td>중급</td></tr>
-            <tr><th scope="row">이럴 때 추천</th><td>사진을 자연스럽게 움직이게 할 때</td><td>광고·영화 같은 장면 생성</td></tr>
+            <tr><th scope="row">분류</th><td data-label="Kling">영상 생성·편집</td><td data-label="Google Veo(Flow)">영상 생성·편집</td></tr>
+            <tr><th scope="row">요금</th><td data-label="Kling">부분무료</td><td data-label="Google Veo(Flow)">유료</td></tr>
+            <tr><th scope="row">한국어</th><td data-label="Kling">한국어 일부</td><td data-label="Google Veo(Flow)">한국어 지원</td></tr>
+            <tr><th scope="row">난이도</th><td data-label="Kling">중급</td><td data-label="Google Veo(Flow)">중급</td></tr>
+            <tr><th scope="row">이럴 때 추천</th><td data-label="Kling">사진을 자연스럽게 움직이게 할 때</td><td data-label="Google Veo(Flow)">광고·영화 같은 장면 생성</td></tr>
             </tbody>
           </table>
         </div>
@@ -236,7 +251,7 @@
     <p class="foot-copy">© 2026 AI 대백과사전. All rights reserved. · <a href="../privacy.html">개인정보처리방침</a></p>
   </div>
 </footer>
-<script src="../assets/nav.js?v=61"></script>
+<script src="../assets/nav.js?v=62"></script>
 <script>
 (function(){
   var root=document.documentElement, KEY="aiwiki:theme";

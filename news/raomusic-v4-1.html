@@ -45,7 +45,7 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="stylesheet" href="../assets/styles.css?v=61">
+<link rel="stylesheet" href="../assets/styles.css?v=62">
 <script>(function(){try{var k="aiwiki:theme",v=localStorage.getItem(k),t=v?JSON.parse(v):null;if(!t)t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}try{if(!(window.matchMedia&&matchMedia("(max-width:900px)").matches)&&localStorage.getItem("aiwiki:side")!=="0")document.documentElement.classList.add("side-open");}catch(e){}})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://bookforai.github.io/news/raomusic-v4-1.html#article","headline":"하루 2곡 무료, 완성곡 MP3로 상업적 이용까지 — 라오뮤직 v4.1","description":"AI 음악 생성 서비스 라오뮤직(RaoMusic)이 12월 23일 v4.1 업데이트로 무료 모델 '라오 프리(Rao Free)'를 더했습니다. 로그인만 하면 하루 2곡까지 크레딧 없이 보컬이 있는 완성곡을 만들고 MP3로 횟수 제한 없이 내려받을 수 있으며, 약관상 무료곡에도 상업적 이용 라이선스가 붙습니다. 수노·구글 리리아·일레븐랩스 등 여러 엔진을 한 화면에서 골라 쓸 수 있습니다.","url":"https://bookforai.github.io/news/raomusic-v4-1.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://bookforai.github.io/news/raomusic-v4-1.html"},"inLanguage":"ko","articleSection":"활용 팁","datePublished":"2026-12-24T09:00:00+09:00","dateModified":"2026-12-24T09:00:00+09:00","image":{"@type":"ImageObject","url":"https://bookforai.github.io/assets/og-cover.png","width":1200,"height":630},"author":{"@type":"Organization","name":"AI 대백과사전","url":"https://bookforai.github.io/"},"publisher":{"@type":"Organization","name":"AI 대백과사전","url":"https://bookforai.github.io/","logo":{"@type":"ImageObject","url":"https://bookforai.github.io/assets/og-cover.png","width":1200,"height":630}},"isPartOf":{"@id":"https://bookforai.github.io/#website"},"keywords":"활용 팁, RaoMusic, Suno, ElevenLabs, Stable Audio"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI 대백과사전","item":"https://bookforai.github.io/"},{"@type":"ListItem","position":2,"name":"AI 소식·팁","item":"https://bookforai.github.io/#/news"},{"@type":"ListItem","position":3,"name":"하루 2곡 무료, 완성곡 MP3로 상업적 이용까지 — 라오뮤직 v4.1","item":"https://bookforai.github.io/news/raomusic-v4-1.html"}]}</script>
@@ -61,6 +61,21 @@
   .table-wrap{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
   .tbl{min-width:560px;border:none;border-radius:0}
   .tbl th{white-space:normal}.tbl tbody th{width:92px;white-space:nowrap;color:var(--muted);font-weight:600}
+  @media (max-width:760px){
+  .table-wrap{overflow:visible;border:none;border-radius:0;background:transparent}
+  .tbl{display:block;width:100%;min-width:0;border:none;background:transparent;font-size:14px}
+  .tbl thead{display:none}
+  .tbl tbody{display:flex;flex-direction:column;gap:10px}
+  .tbl tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+  .tbl td{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;padding:7px 0;border:none;border-top:1px dashed var(--line);font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+  .tbl td::before{content:attr(data-label);color:var(--muted);font-size:12px;font-weight:700;line-height:1.75}
+  .tbl td:first-child{display:block;padding:0 0 6px;border-top:none;font-size:15px;font-weight:700}
+  .tbl td:first-child::before{display:none}
+  .tbl.tbl-cmp tr{padding:8px 12px 10px}
+  .tbl.tbl-cmp tbody th{display:block;width:auto;padding:0 0 2px;border:none;background:transparent;color:var(--muted);font-size:12px;font-weight:700;white-space:normal}
+  .tbl.tbl-cmp td{display:block;padding:8px 0 8px 10px;border:none;border-left:3px solid var(--pri);border-top:1px dashed var(--line);line-height:1.6}
+  .tbl.tbl-cmp td::before{display:block;color:var(--pri);font-size:12px;font-weight:800;line-height:1.4;margin-bottom:2px}
+  }
   .share-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
   .share-row>b{font-size:13px;color:var(--muted);margin-right:2px}
   .btn.sns{font-weight:700;color:#fff}
@@ -188,14 +203,14 @@
       </div>
       <h2>한 표로 비교하기</h2>
         <div class="table-wrap">
-          <table class="tbl">
+          <table class="tbl tbl-cmp">
             <thead><tr><th>항목</th><th scope="col"><a href="../#/tool/86">RaoMusic</a></th><th scope="col"><a href="../#/tool/76">Suno</a></th><th scope="col"><a href="../#/tool/73">ElevenLabs</a></th></tr></thead>
             <tbody>
-            <tr><th scope="row">분류</th><td>음성·음악</td><td>음성·음악</td><td>음성·음악</td></tr>
-            <tr><th scope="row">요금</th><td>부분무료</td><td>부분무료</td><td>부분무료</td></tr>
-            <tr><th scope="row">한국어</th><td>한국어 지원</td><td>한국어 지원</td><td>한국어 지원</td></tr>
-            <tr><th scope="row">난이도</th><td>입문</td><td>입문</td><td>입문</td></tr>
-            <tr><th scope="row">이럴 때 추천</th><td>노래·CM송·배경음악·케이팝풍 곡을 무료로 만들고 상업적으로도 써 보고 싶을 때</td><td>노래·CM송·배경음악 만들기</td><td>내레이션·오디오북·다국어 더빙</td></tr>
+            <tr><th scope="row">분류</th><td data-label="RaoMusic">음성·음악</td><td data-label="Suno">음성·음악</td><td data-label="ElevenLabs">음성·음악</td></tr>
+            <tr><th scope="row">요금</th><td data-label="RaoMusic">부분무료</td><td data-label="Suno">부분무료</td><td data-label="ElevenLabs">부분무료</td></tr>
+            <tr><th scope="row">한국어</th><td data-label="RaoMusic">한국어 지원</td><td data-label="Suno">한국어 지원</td><td data-label="ElevenLabs">한국어 지원</td></tr>
+            <tr><th scope="row">난이도</th><td data-label="RaoMusic">입문</td><td data-label="Suno">입문</td><td data-label="ElevenLabs">입문</td></tr>
+            <tr><th scope="row">이럴 때 추천</th><td data-label="RaoMusic">노래·CM송·배경음악·케이팝풍 곡을 무료로 만들고 상업적으로도 써 보고 싶을 때</td><td data-label="Suno">노래·CM송·배경음악 만들기</td><td data-label="ElevenLabs">내레이션·오디오북·다국어 더빙</td></tr>
             </tbody>
           </table>
         </div>
@@ -250,7 +265,7 @@
     <p class="foot-copy">© 2026 AI 대백과사전. All rights reserved. · <a href="../privacy.html">개인정보처리방침</a></p>
   </div>
 </footer>
-<script src="../assets/nav.js?v=61"></script>
+<script src="../assets/nav.js?v=62"></script>
 <script>
 (function(){
   var root=document.documentElement, KEY="aiwiki:theme";
