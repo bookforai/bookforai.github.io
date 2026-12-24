@@ -127,7 +127,7 @@ check("더빙", "유의어-더빙", (l) => l[0] && l[0].tool.name === "CLOVA Dub
 check("tts", "유의어-tts", (l) => l.length > 0 && top(l, 3, (t) => t.cat === "음성·음악").ok);
 check("코딩", "유의어-코딩", (l) => l.length > 0 && top(l, 3, (t) => t.cat === "코딩·개발").ok);
 check("웹사이트 만들기", "유의어-웹사이트 만들기", (l) => has(l, 2, "Lovable") || has(l, 2, "Bolt"));
-check("자동화", "유의어-자동화", (l) => l.length > 0 && has(l, 6, "Zapier")); // AI 에이전트·자동화 분류에 AgentCall이 더해져 상위 6위 안으로 확인
+check("자동화", "유의어-자동화", (l) => l.length > 0 && has(l, 6, "Zapier")); // 자동화·워크플로 분류와 AI 에이전트 분리 뒤에도 상위 6위 안으로 확인
 check("로고", "유의어-로고", (l) => has(l, 4, "Looka") || has(l, 4, "Recraft") || has(l, 4, "Canva"));
 
 /* ---------- 4. 조건 성격의 말 ---------- */

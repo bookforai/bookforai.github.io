@@ -188,7 +188,7 @@ check(`초기 정적 HTML 분류 ${[...new Set(T.map((t) => t.cat))].length}개�
   if (missing.length) bad.push("빠진 분류: " + missing.join(", "));
   return bad.length ? { ok: false, why: bad.slice(0, 3).join(" / ") } : true;
 });
-check("초기 정적 HTML 시멘틱 제목(h2 4개 이상·h3 17개)", () => {
+check("초기 정적 HTML 시멘틱 제목(h2 4개 이상·h3 18개)", () => {
   const h2 = (ssr.match(/<h2[\s>]/g) || []).length;
   const h3 = (ssr.match(/<h3[\s>]/g) || []).length;
   const cats = [...new Set(T.map((t) => t.cat))].length;

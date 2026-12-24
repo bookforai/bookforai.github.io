@@ -1,10 +1,10 @@
 # AI 대백과사전 웹사이트
 
-공개된 AI 서비스 188개를 17개 분류로 정리하고, 하고 싶은 일과 사용자 유형에 맞춰 AI를 추천하는 웹사이트입니다.
+공개된 AI 서비스 188개를 18개 분류로 정리하고, 하고 싶은 일과 사용자 유형에 맞춰 AI를 추천하는 웹사이트입니다.
 서버나 데이터베이스가 필요 없는 정적 사이트라서 무료 호스팅에 그대로 올릴 수 있습니다.
 
 ## 기능
-- 홈: 검색, 자주 찾는 일, 17개 분류 카드, 유형별 기본 세트, 최신 AI 소식·팁 미리보기
+- 홈: 검색, 자주 찾는 일, 18개 분류 카드, 유형별 기본 세트, 최신 AI 소식·팁 미리보기
 - AI 추천받기: "어떤 분인가요 → 무엇을 하고 싶나요 → 조건(무료·한국어·입문)" 3단계 질문으로 1순위·대안·무료 대안 추천
 - 전체 목록: 분류·요금·한국어·난이도·국내/해외·추천 대상 필터, 정렬, 검색(필터 상태가 주소에 남아 공유 가능)
 - **똑똑한 검색**: 띄어쓰기·대소문자를 무시한 부분 단어 검색, `지피티`↔ChatGPT 같은 한글 음차·별칭, `누끼`·`피피티`·`쇼츠`·`공짜 그림` 같은 유의어 확장, 서비스명→분류→기능→유의어 순의 관련도 정렬, 결과 위 유의어 안내와 결과가 없을 때 인기 키워드 칩 (`assets/search.js`, `scripts/test-search.mjs`로 검증)
@@ -82,7 +82,7 @@ Cloudflare Pages는 Build command에 `node scripts/build-data.mjs`, Output direc
 
 ## 새 AI 추가·수정하는 법 (주 1회 업데이트)
 1. `data/tools.csv`를 엑셀이나 구글 시트로 열어 한 줄을 추가합니다. 서비스를 내릴 때는 `상태`를 `종료`로 바꿉니다.
-   - 대분류는 기존 17개 중 하나, 요금은 무료/부분무료/유료, 한국어 지원은 O/△/X, 난이도는 입문/중급/고급, 국내/해외 중 하나로 씁니다.
+   - 대분류는 기존 18개 중 하나, 요금은 무료/부분무료/유료, 한국어 지원은 O/△/X, 난이도는 입문/중급/고급, 국내/해외 중 하나로 씁니다.
    - 추천 대상은 쉼표로 구분합니다. 예: `직장인,학생`
 2. CSV(UTF-8)로 저장합니다.
 3. 데이터 다시 만들기
@@ -118,7 +118,7 @@ Cloudflare Pages는 Build command에 `node scripts/build-data.mjs`, Output direc
 - 칼럼 정적 페이지: `news/{id}.html`은 `data/news.json`에서 자동 생성되며, 칼럼 하나가 검색 결과에서 독립된 문서로 잡히도록 `Article`·`BreadcrumbList` 구조화 데이터와 고유 canonical을 넣습니다. 사이트 안의 `#/news?id=...` 화면은 그대로 두고, **공유 버튼은 정적 주소**를 씁니다.
 - 기능 안내 정적 페이지: `features/ai-compare.html`·`features/ai-mbti.html`·`features/ai-saver.html`은 `scripts/build-data.mjs`가 `data/tools.csv`와 `assets/fun.js`(MBTI 16유형·구독료 13종)를 읽어 생성합니다. `WebPage`·`BreadcrumbList`(+MBTI `FAQPage`) 구조화 데이터, 표, 사이트 기능(`#/compare`·`#/mbti`·`#/saver`) 링크를 담고 `sitemap.xml`에 들어갑니다.
 - RSS 피드: `rss.xml`은 `data/news.json`에서 자동 생성되며 `index.html` head의 `<link rel="alternate" type="application/rss+xml">`로 알립니다. 각 item의 `<description>`에는 네이버 RSS 제출 안내에 맞춰 요약과 본문 전체를 CDATA(엔터티 인코딩 HTML)로 담습니다. 네이버 서치어드바이저·구글 서치콘솔의 RSS 제출에 이 주소를 쓰세요.
-- 네이버 검색(Yeti) 대비: `index.html`의 `<section class="ssr-fallback">`은 자바스크립트를 실행하지 않는 로봇을 위해 h1·h2·17개 분류별 h3(분류 필터 링크·대표 AI 내부 링크)·무료 통계·고르는 기준·칼럼/기능 안내 정적 페이지 링크를 첫 HTML에 담습니다. `privacy.html`을 포함한 모든 HTML에 `naver-site-verification`·RSS 링크·OG 태그를 유지하세요. `scripts/test-seo.mjs`의 네이버 점검 항목(분류 17개 링크·대표 AI·설명 80자·중복 문서·RSS 본문 전체·JSON-LD)을 통과해야 합니다.
+- 네이버 검색(Yeti) 대비: `index.html`의 `<section class="ssr-fallback">`은 자바스크립트를 실행하지 않는 로봇을 위해 h1·h2·18개 분류별 h3(분류 필터 링크·대표 AI 내부 링크)·무료 통계·고르는 기준·칼럼/기능 안내 정적 페이지 링크를 첫 HTML에 담습니다. `privacy.html`을 포함한 모든 HTML에 `naver-site-verification`·RSS 링크·OG 태그를 유지하세요. `scripts/test-seo.mjs`의 네이버 점검 항목(분류 18개 링크·대표 AI·설명 80자·중복 문서·RSS 본문 전체·JSON-LD)을 통과해야 합니다.
 - 공유용 대표 이미지는 `assets/og-cover.png`(1200×630)입니다. 문구를 바꿀 때 이미지도 함께 바꾸면 좋습니다.
 - 검색엔진 등록: Google Search Console·네이버 서치어드바이저에 `https://bookforai.github.io/` 등록, `sitemap.xml`·`rss.xml` 제출, robots.txt 확인(`Googlebot`·`Yeti`·`Daumoa`·`Bingbot`·`*` 모두 허용).
 - 커밋 전 `npm test`로 검색·찜 기능과 SEO 점검(`scripts/test-seo.mjs`)을 한 번에 확인하세요.
