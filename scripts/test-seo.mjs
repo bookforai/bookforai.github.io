@@ -645,7 +645,7 @@ check("신뢰 페이지 필수 내용(GA4·애드센스 ID, localStorage, 외부
   if (!/맞춤형 광고|맞춤 광고/.test(priv) || !/쿠키/.test(priv)) bad.push("privacy: 쿠키·맞춤형 광고");
   if (!/외부 (링크|사이트)/.test(priv)) bad.push("privacy: 외부 링크 고지");
   const contact = trustPages.get("contact.html") || "";
-  if (!contact.includes("minnie9045@gmail.com")) bad.push("contact: 이메일");
+  if (!contact.includes("careershiny@naver.com")) bad.push("contact: 이메일");
   if (!contact.includes("github.com/bookforai/bookforai.github.io/issues")) bad.push("contact: GitHub 이슈");
   const edit = trustPages.get("editorial-policy.html") || "";
   if (!/등재|검증/.test(edit) || !/정정/.test(edit)) bad.push("editorial-policy: 등재·검증·정정 기준");
