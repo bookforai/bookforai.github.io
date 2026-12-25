@@ -221,7 +221,7 @@ check("초기 정적 HTML 무료 통계 일치", () => {
   return bad.length ? { ok: false, why: bad.join(" / ") } : true;
 });
 check(`초기 정적 HTML 칼럼 링크 ${news.length}편`, () => {
-  const links = [...ssr.matchAll(/href="news\/([A-Za-z0-9_-]+)\.html"/g)].map((m) => m[1]);
+  const links = [...ssr.matchAll(/href="news\/([A-Za-z0-9_-]+)\.html"/g)].map((m) => m[1]).filter((id) => id !== "index");
   const missing = news.map((a) => a.id).filter((id) => !links.includes(id));
   const extra = [...new Set(links)].filter((id) => !news.some((a) => a.id === id));
   if (missing.length) return { ok: false, why: "빠진 칼럼: " + missing.join(", ") };
@@ -382,7 +382,8 @@ const decodeEnt = (s) => String(s).split("&lt;").join("<").split("&gt;").join(">
 const canonOf = (a) => "https://bookforai.github.io/news/" + a.id + ".html";
 const FEATURE_SLUGS = ["ai-compare", "ai-mbti", "ai-saver"];
 const featCanon = (s) => "https://bookforai.github.io/features/" + s + ".html";
-const TRUST_FILES = ["about.html", "editorial-policy.html", "contact.html", "privacy.html"];
+const TRUST_FILES = ["about.html", "editorial-policy.html", "contact.html", "terms.html", "privacy.html"];
+const NEWS_HUB_CANON = "https://bookforai.github.io/news/index.html";
 const TRUST_CANON = TRUST_FILES.map((f) => "https://bookforai.github.io/" + f);
 const TOOLS_HUB_CANON = "https://bookforai.github.io/tools/index.html";
 const toolCanon = (t) => "https://bookforai.github.io/tools/" + t.slug + ".html";
@@ -394,9 +395,10 @@ const trustPages = new Map();
 check(`news/*.html ${news.length}편 데이터와 일치`, () => {
   const dir = new URL("news/", root);
   if (!existsSync(dir)) return { ok: false, why: "news 폴더 없음" };
-  const files = readdirSync(dir).filter((f) => /\.html$/i.test(f)).sort();
+  const files = readdirSync(dir).filter((f) => /\.html$/i.test(f) && f !== "index.html").sort();
   const want = news.map((a) => a.id + ".html").sort();
   if (JSON.stringify(files) !== JSON.stringify(want)) return { ok: false, why: `파일 [${files.join(", ")}] / 기대 [${want.join(", ")}]` };
+  if (!existsSync(new URL("news/index.html", root))) return { ok: false, why: "news/index.html 허브 없음" };
   news.forEach((a) => pages.set(a.id, read("news/" + a.id + ".html")));
   return true;
 });
@@ -505,19 +507,20 @@ check("칼럼 페이지 본문·AI 카드·비교표·다른 글 링크", () => 
   return bad.length ? { ok: false, why: bad.slice(0, 5).join(" / ") } : true;
 });
 
-check(`sitemap.xml URL ${1 + TRUST_FILES.length + 1 + T.length + FEATURE_SLUGS.length + news.length}개(홈·신뢰 페이지·전체 목록·서비스 상세·기능 안내·칼럼)`, () => {
+check(`sitemap.xml URL ${1 + TRUST_FILES.length + 1 + T.length + FEATURE_SLUGS.length + 1 + news.length}개(홈·신뢰 페이지·전체 목록·서비스 상세·기능 안내·소식 허브·칼럼)`, () => {
   const locs = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
   const want = ["https://bookforai.github.io/"]
     .concat(TRUST_CANON)
     .concat([TOOLS_HUB_CANON])
     .concat(T.map(toolCanon))
     .concat(FEATURE_SLUGS.map(featCanon))
+    .concat([NEWS_HUB_CANON])
     .concat(news.map(canonOf));
   if (locs.length !== want.length) return { ok: false, why: `${locs.length}개 (기대 ${want.length}개)` };
   const missing = want.filter((u) => !locs.includes(u));
   if (missing.length) return { ok: false, why: "빠짐: " + missing.join(", ") };
   const bad = [];
-  TRUST_CANON.concat([TOOLS_HUB_CANON], T.map(toolCanon)).forEach((u) => {
+  TRUST_CANON.concat([TOOLS_HUB_CANON], T.map(toolCanon)).concat([NEWS_HUB_CANON]).forEach((u) => {
     const re = new RegExp("<loc>" + escRe(u) + "</loc>\\s*<lastmod>(\\d{4}-\\d{2}-\\d{2})</lastmod>");
     const m = sitemap.match(re);
     if (!m) bad.push(u + ": lastmod 없음");
@@ -898,6 +901,112 @@ check("전체 페이지 JSON-LD 문법·필수 필드", () => {
     });
   });
   return bad.length ? { ok: false, why: bad.slice(0, 4).join(" / ") } : true;
+});
+
+/* ---------- 7-4. v69 보완: 소식 허브·이용약관·상세 페이지 고유 콘텐츠·문장 중복 감사 ---------- */
+check("news/index.html 허브: h1 1개·canonical·JSON-LD·칼럼 링크·주제 섹션·필터·푸터", () => {
+  const h = read("news/index.html");
+  const bad = [];
+  if ((h.match(/<h1[\s>]/g) || []).length !== 1) bad.push("h1 개수");
+  if (!h.includes('<link rel="canonical" href="' + NEWS_HUB_CANON + '">')) bad.push("canonical");
+  if (!/index,\s*follow/.test((h.match(/<meta name="robots" content="([^"]*)"/) || [])[1] || "")) bad.push("robots meta");
+  const d = decodeEnt((h.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "");
+  if (d.length < 40 || d.length > 80) bad.push("description 길이 " + d.length + "자");
+  let blocks = [];
+  try { blocks = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])); }
+  catch (e) { bad.push("JSON-LD 파싱 실패"); }
+  const col = blocks.find((b) => b["@type"] === "CollectionPage");
+  if (!col) bad.push("CollectionPage 없음");
+  else if (!col.mainEntity || (col.mainEntity.itemListElement || []).length !== news.length) bad.push("ItemList 개수");
+  if (!blocks.find((b) => b["@type"] === "BreadcrumbList")) bad.push("BreadcrumbList 없음");
+  news.forEach((a) => {
+    if (!h.includes('href="' + a.id + '.html"')) bad.push("칼럼 링크 없음: " + a.id);
+    if (!h.includes(a.summary.slice(0, 24).split("<")[0].replace(/"/g, "&quot;"))) bad.push("요약 없음: " + a.id);
+  });
+  ["핵심 가이드·비교", "최신 AI 소식·업데이트", "실전 활용 팁", "AI 소식을 읽을 때 체크할 3가지"].forEach((k) => { if (!h.includes(k)) bad.push("없음: " + k); });
+  if (!/data-hub-topic=/.test(h) || !/data-hub-days=/.test(h)) bad.push("주제·기간 필터 없음");
+  if (!/href="\.\.\/tools\/[a-z0-9-]+\.html"/.test(h)) bad.push("관련 도구 링크 없음");
+  if (!h.includes('href="../assets/styles.css?v=' + (html.match(/\?v=(\d+)/) || [])[1] + '"')) bad.push("정적 자산 버전");
+  if (/undefined|\[object Object\]/.test(h)) bad.push("빈 값");
+  TRUST_FILES.forEach((f) => { if (!h.includes('href="../' + f + '"')) bad.push("푸터 " + f); });
+  if (!h.includes('href="../rss.xml"')) bad.push("RSS 링크");
+  return bad.length ? { ok: false, why: bad.slice(0, 5).join(" / ") } : true;
+});
+check("terms.html 필수 내용·개정 이력·문의처, 자기 깎아내리는 표현 없음", () => {
+  const t = read("terms.html");
+  const bad = [];
+  ["이용약관", "이용 조건", "공식 사이트", "요금", "지식재산권", "정정", "careershiny@naver.com", "2026년 12월 26일", "개정", "문의처", "개인정보처리방침", "editorial-policy.html", "contact.html", "privacy.html", "about.html", "tools/index.html", "github.com/bookforai/bookforai.github.io/issues"].forEach((k) => { if (!t.includes(k)) bad.push("빠짐: " + k); });
+  const plain = decodeEnt(t).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
+  if (plain.length < 1800) bad.push("본문 " + plain.length + "자");
+  return bad.length ? { ok: false, why: bad.slice(0, 5).join(" / ") } : true;
+});
+check("신뢰 페이지에 자기 깎아내리는 표현(참고용 등) 없음", () => {
+  const bad = [];
+  TRUST_FILES.concat(["index.html"]).forEach((f) => {
+    const h = f === "index.html" ? html : (trustPages.get(f) || read(f));
+    ["참고용", "신뢰하지 마세요", "실험적 기능", "AI 자동 생성"].forEach((k) => { if (h.includes(k)) bad.push(f + ": " + k); });
+  });
+  return bad.length ? { ok: false, why: bad.join(" / ") } : true;
+});
+check("서비스 상세 페이지 FAQ 3개 + FAQPage JSON-LD + 대안 비교표 + 첫 요청 예시·체크포인트", () => {
+  const bad = [];
+  T.forEach((t) => {
+    const h = toolPages.get(t.slug) || "";
+    let blocks = [];
+    try { blocks = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])); }
+    catch (e) { return bad.push(t.slug + ": JSON-LD 파싱 실패"); }
+    const faq = blocks.find((b) => b["@type"] === "FAQPage");
+    if (!faq) { bad.push(t.slug + ": FAQPage 없음"); return; }
+    const qs = (faq.mainEntity || []).filter((q) => q["@type"] === "Question");
+    if (qs.length !== 3) bad.push(t.slug + ": FAQ " + qs.length + "개");
+    const plain = decodeEnt(h).replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
+    qs.forEach((q) => {
+      if (!q.name.includes(t.name)) bad.push(t.slug + ": FAQ 질문에 서비스명 없음");
+      if (!q.acceptedAnswer || !q.acceptedAnswer.text || !q.acceptedAnswer.text.includes(t.name)) bad.push(t.slug + ": FAQ 답변");
+      if (!plain.includes(q.name)) bad.push(t.slug + ": 본문에 FAQ 질문 없음");
+    });
+    if (!h.includes('class="tbl tbl-cmp"')) bad.push(t.slug + ": 대안 비교표 없음");
+    if (!/대안 \d+곳/.test(plain)) bad.push(t.slug + ": 대안 비교 안내 없음");
+    if (!h.includes("예시 요청")) bad.push(t.slug + ": 첫 요청 예시 없음");
+    if (!h.includes("쓰기 전 체크포인트")) bad.push(t.slug + ": 체크포인트 없음");
+    if (plain.includes("결과물을 실제로 쓰기 전에는 사실관계·저작권·개인정보를 한 번 더 확인합니다")) bad.push(t.slug + ": 옛 상투 문구");
+  });
+  return bad.length ? { ok: false, why: bad.slice(0, 5).join(" / ") } : true;
+});
+check("서비스 상세 페이지 문장 중복 감사 — 35자 이상 같은 문장이 20개 페이지 이상 반복 0건", () => {
+  const MIN = 35;
+  const LIMIT = Math.ceil(T.length * 0.1); // 197 → 20개 페이지
+  const counts = new Map();
+  T.forEach((t) => {
+    const h = toolPages.get(t.slug) || "";
+    const m = h.match(/<main[\s\S]*?<\/main>/);
+    let body = m ? m[0] : h;
+    body = body.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, "\n");
+    body = decodeEnt(body);
+    const seen = new Set();
+    body.split("\n").forEach((line) => {
+      const ln = line.replace(/\s+/g, " ").trim();
+      if (ln.length < MIN) return;
+      ln.split(/(?<=[.!?])\s+(?=[^0-9])/).forEach((x) => { const y = x.trim(); if (y.length >= MIN) seen.add(y); });
+    });
+    seen.forEach((y) => counts.set(y, (counts.get(y) || 0) + 1));
+  });
+  const over = [...counts.entries()].filter(([, n]) => n >= LIMIT).sort((a, b) => b[1] - a[1]);
+  if (over.length) return { ok: false, why: over.length + "건: " + over.slice(0, 3).map(([k, n]) => `[${n}] ${k.slice(0, 45)}`).join(" / ") };
+  const max = Math.max(0, ...[...counts.values()]);
+  console.log(`문장 중복 감사: 35자 이상 고유 문장 ${counts.size}개 · 최다 반복 ${max}개 페이지 (기준 ${LIMIT}개 미만)`);
+  return true;
+});
+check("index.html 푸터·사이드바·초기 HTML 에 이용약관·소식 허브·에디토리얼 안내", () => {
+  const bad = [];
+  if (!html.includes('href="terms.html"')) bad.push("푸터 terms.html");
+  if (!html.includes('href="news/index.html"')) bad.push("푸터 news/index.html");
+  ["AI 대백과사전은 무엇인가요?", "누구에게 추천하나요?", "어떻게 선별·검증하나요?"].forEach((k) => { if (!ssr.includes(k)) bad.push("초기 HTML: " + k); });
+  if (!ssr.includes('href="tools/index.html"')) bad.push("초기 HTML tools/index.html");
+  if (!ssr.includes('href="terms.html"')) bad.push("초기 HTML terms.html");
+  if (!ssr.includes('href="editorial-policy.html"')) bad.push("초기 HTML editorial-policy.html");
+  if (!/최신 칼럼 핵심 요약/.test(ssr)) bad.push("초기 HTML 최신 칼럼 요약");
+  return bad.length ? { ok: false, why: bad.join(" / ") } : true;
 });
 
 /* ---------- 결과 ---------- */

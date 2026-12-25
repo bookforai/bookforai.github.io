@@ -38,11 +38,12 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="stylesheet" href="../assets/styles.css?v=68">
+<link rel="stylesheet" href="../assets/styles.css?v=69">
 <script>(function(){try{var k="aiwiki:theme",v=localStorage.getItem(k),t=v?JSON.parse(v):null;if(!t)t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}try{if(!(window.matchMedia&&matchMedia("(max-width:900px)").matches)&&localStorage.getItem("aiwiki:side")!=="0")document.documentElement.classList.add("side-open");}catch(e){}})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://bookforai.github.io/tools/openai-codex.html#webpage","url":"https://bookforai.github.io/tools/openai-codex.html","name":"OpenAI Codex — 코딩·개발 서비스 소개·요금·활용법 | AI 대백과사전","description":"OpenAI Codex(코딩·개발) 소개. 여러 개발 작업을 병렬로 위임. 요금 유료 · 한국어 지원 · 난이도 고급. 주요 기능과 활용법, 같은 분류 대안을 정리했습니다.","inLanguage":"ko","dateModified":"2026-12-26","isPartOf":{"@id":"https://bookforai.github.io/#website"},"about":{"@id":"https://bookforai.github.io/tools/openai-codex.html#app"},"breadcrumb":{"@id":"https://bookforai.github.io/tools/openai-codex.html#breadcrumb"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://bookforai.github.io/tools/openai-codex.html#app","name":"OpenAI Codex","url":"https://openai.com/codex","applicationCategory":"코딩·개발","operatingSystem":"Web","inLanguage":"ko","description":"OpenAI Codex(코딩·개발) 소개. 여러 개발 작업을 병렬로 위임. 요금 유료 · 한국어 지원 · 난이도 고급. 주요 기능과 활용법, 같은 분류 대안을 정리했습니다.","isAccessibleForFree":false,"publisher":{"@type":"Organization","name":"AI 대백과사전","url":"https://bookforai.github.io/"},"isPartOf":{"@id":"https://bookforai.github.io/tools/openai-codex.html#webpage"},"dateModified":"2026-12-26"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://bookforai.github.io/tools/openai-codex.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"AI 대백과사전","item":"https://bookforai.github.io/"},{"@type":"ListItem","position":2,"name":"AI 서비스 전체 목록","item":"https://bookforai.github.io/tools/index.html"},{"@type":"ListItem","position":3,"name":"코딩·개발","item":"https://bookforai.github.io/tools/index.html#coding"},{"@type":"ListItem","position":4,"name":"OpenAI Codex","item":"https://bookforai.github.io/tools/openai-codex.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://bookforai.github.io/tools/openai-codex.html#faq","isPartOf":{"@id":"https://bookforai.github.io/tools/openai-codex.html#webpage"},"mainEntity":[{"@type":"Question","name":"OpenAI Codex 서비스는 무료 플랜이 있나요?","acceptedAnswer":{"@type":"Answer","text":"OpenAI Codex 서비스는 처음부터 유료 결제가 필요한 유료 서비스로 정리되어 있습니다. 요금제와 체험·환불 조건은 OpenAI Codex 서비스 공식 사이트에서 확인하세요."}},{"@type":"Question","name":"OpenAI Codex 서비스는 한국어를 지원하나요?","acceptedAnswer":{"@type":"Answer","text":"OpenAI Codex 서비스는 한국어를 지원하는 서비스로 정리되어 있습니다. 한국어로 요청하고 한국어 답변을 받는 흐름은 OpenAI Codex 서비스에서 그대로 쓸 수 있습니다."}},{"@type":"Question","name":"OpenAI Codex 서비스는 어떤 분에게 좋나요?","acceptedAnswer":{"@type":"Answer","text":"OpenAI Codex 서비스는 개발자에게 추천합니다. 여러 개발 작업을 병렬로 위임 — 이런 상황에 쓰기 좋고 난이도는 고급입니다. 공식 사이트는 https://openai.com/codex입니다."}}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3098318581184970"
      crossorigin="anonymous"></script>
 <style>
@@ -67,6 +68,36 @@
   .news-list{padding-left:18px}
   .news-list .date{color:var(--muted);font-size:13px}
   .tool-links{display:flex;flex-wrap:wrap;gap:10px}
+  .table-wrap{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+  .tbl{min-width:620px;border:none;border-radius:0}
+  .tbl th{white-space:normal}.tbl tbody th{width:92px;white-space:nowrap;color:var(--muted);font-weight:600}
+  .tbl a{font-weight:600}
+  @media (max-width:760px){
+  .table-wrap{overflow:visible;border:none;border-radius:0;background:transparent}
+  .tbl{display:block;width:100%;min-width:0;border:none;background:transparent;font-size:14px}
+  .tbl thead{display:none}
+  .tbl tbody{display:flex;flex-direction:column;gap:10px}
+  .tbl tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+  .tbl td{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;padding:7px 0;border:none;border-top:1px dashed var(--line);font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+  .tbl td::before{content:attr(data-label);color:var(--muted);font-size:12px;font-weight:700;line-height:1.75}
+  .tbl td:first-child{display:block;padding:0 0 6px;border-top:none;font-size:15px;font-weight:700}
+  .tbl td:first-child::before{display:none}
+  .tbl.tbl-cmp tr{padding:8px 12px 10px}
+  .tbl.tbl-cmp tbody th{display:block;width:auto;padding:0 0 2px;border:none;background:transparent;color:var(--muted);font-size:12px;font-weight:700;white-space:normal}
+  .tbl.tbl-cmp td{display:block;padding:8px 0 8px 10px;border:none;border-left:3px solid var(--pri);border-top:1px dashed var(--line);line-height:1.6}
+  .tbl.tbl-cmp td::before{display:block;color:var(--pri);font-size:12px;font-weight:800;line-height:1.4;margin-bottom:2px}
+  }
+  .tbl.tbl-cmp tbody th{width:96px}
+  .feat-faq{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:14px 16px;margin:10px 0}
+  .feat-faq h3{margin:0 0 6px;font-size:16px}
+  .feat-faq p{margin:0;font-size:14px}
+  .article-body h3{font-size:16px;margin:22px 0 8px}
+  .hub-guide{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:18px 20px;margin:16px 0 8px}
+  .hub-guide h2{margin:0 0 6px}
+  .hub-guide h3{font-size:17px;margin:22px 0 6px}
+  .hub-cat .editor{font-size:14px;color:var(--fg);margin:4px 0 6px}
+  .hub-cat .cat-news{font-size:13px;margin:6px 0 0}
+  .hub-cat .top3{font-size:14px;margin:4px 0 0}
   .src{margin:14px 0 0;font-size:13px;color:var(--muted)}
 </style>
 </head>
@@ -90,6 +121,7 @@
     <a href="../#/" data-nav="home">홈</a>
     <a href="../#/finder" data-nav="finder">AI 추천받기</a>
     <a href="../#/tools" data-nav="tools" class="on" aria-current="page">전체 목록</a>
+    <a href="../tools/index.html">서비스별 상세 목록</a>
     <a href="../#/guide" data-nav="guide">니즈별 가이드</a>
     <a href="../#/sets" data-nav="sets">유형별 세트</a>
     <p class="side-label">진단·도구</p>
@@ -100,9 +132,10 @@
     <a href="../#/compare" data-nav="compare">AI 비교</a>
     <p class="side-label">소식·보관</p>
     <a href="../#/news" data-nav="news">AI 소식·팁</a>
+    <a href="../news/index.html">AI 소식·팁 허브</a>
     <a href="../#/saved" data-nav="saved">⭐ 찜 목록<span class="nav-badge" data-saved-count="nav" hidden></span></a>
   </nav>
-  <p class="side-foot"><a href="../about.html">소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../contact.html">문의</a> · <a href="../privacy.html">개인정보</a> · <a href="../tools/index.html">전체 목록</a> · <a href="../rss.xml">RSS</a></p>
+  <p class="side-foot"><a href="../about.html">소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../contact.html">문의</a> · <a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보</a> · <a href="../tools/index.html">전체 목록</a> · <a href="../news/index.html">AI 소식 허브</a> · <a href="../rss.xml">RSS</a></p>
 </aside>
 <div class="side-backdrop" id="sideBackdrop"></div>
 <main id="main" class="wrap" tabindex="-1">
@@ -113,8 +146,8 @@
     <p class="lead">OpenAI Codex 서비스는 OpenAI가 운영하는 해외 코딩·개발 서비스입니다. 여러 개발 작업을 병렬로 위임 — 이런 상황에 추천합니다.</p>
     <div class="row"><a class="btn pri" href="https://openai.com/codex" target="_blank" rel="noopener nofollow" data-tool-out="120">공식 사이트 방문 →</a><a class="btn" href="../#/tool/120">사이트에서 보기</a><a class="btn" href="index.html#coding">코딩·개발 전체 15개 보기</a></div>
     <div class="article-body">
-      <h2>OpenAI Codex는 어떤 서비스인가요?</h2>
-      <p>OpenAI Codex 서비스는 OpenAI가 운영하는 해외 코딩·개발 분류의 AI 서비스입니다. 여러 개발 작업을 병렬로 위임 — 이런 상황에 쓰기 좋으며, 개발자에게 특히 추천합니다. 요금제는 유료이며 난이도는 고급입니다. 한국어를 지원하는 서비스로 정리되어 있어, 한국어로 요청하고 답변을 받을 수 있습니다.</p>
+      <h2>OpenAI Codex 서비스는 어떤 서비스인가요?</h2>
+      <p>OpenAI Codex 서비스가 속한 코딩·개발 분류는 코드 작성, 리뷰, 디버깅, 개발 보조에 쓰는 AI 서비스입니다. 이 가운데 OpenAI Codex 서비스는 OpenAI가 운영하는 해외 서비스로, 개발자에게 특히 추천합니다. OpenAI Codex 서비스의 요금 유형은 유료, 난이도는 고급, 한국어 지원은 '지원'입니다.</p>
       <div class="spec-grid">
         <div><b>분류</b><span><a href="index.html#coding">코딩·개발</a></span></div>
         <div><b>운영사</b><span>OpenAI</span></div>
@@ -131,30 +164,58 @@
         <li>클라우드 코딩 에이전트</li>
       </ul>
       <h2>요금과 무료 여부</h2>
-      <p>이 서비스의 요금제는 유료입니다. 처음부터 유료 결제가 필요한 서비스로 정리되어 있습니다. 무료 체험과 환불 조건은 공식 사이트에서 확인하세요.</p>
+      <p>OpenAI Codex 서비스는 유료 요금제만 두고 있습니다. 같은 코딩·개발 분류의 무료·부분무료 대안도 함께 비교해 보고, OpenAI Codex 서비스가 분명히 나은 부분이 있을 때 결제하세요.</p>
+      <p>OpenAI Codex 서비스와 같은 코딩·개발 분류의 AI 15개 가운데 요금 유형이 '유료'인 서비스는 3개입니다. OpenAI Codex 서비스와 요금 유형이 같은 다른 서비스도 아래 비교표에서 함께 볼 수 있습니다.</p>
       <h2>한국어 지원과 난이도</h2>
-      <p>한국어 지원 수준은 '지원'입니다. 한국어를 지원하는 서비스로 정리되어 있어, 한국어로 요청하고 답변을 받을 수 있습니다. 설정과 연동을 세밀하게 다루는 분에게 맞는 고급 난이도입니다.</p>
+      <p>한국어를 지원하는 서비스입니다. OpenAI Codex 서비스에서 답이 어색하면 한국어 문장을 짧게 나눠 다시 요청해 보세요.</p>
+      <p>설정·연동·API까지 다루는 고급 난이도입니다. OpenAI Codex 서비스는 기존 업무 흐름에 맞춰 동작을 세밀하게 조정할 때 힘을 냅니다.</p>
       <h2>이럴 때 추천합니다</h2>
-      <p>여러 개발 작업을 병렬로 위임 — 이런 상황에 쓰기 좋은 서비스입니다. 추천 대상은 개발자입니다.</p>
+      <p>OpenAI Codex 서비스는 코딩·개발 분류 가운데 &quot;여러 개발 작업을 병렬로 위임&quot;라는 상황에 초점을 맞춘 도구입니다. OpenAI Codex 서비스는 개발자에게 특히 권할 만합니다.</p>
       <div class="tags"><span class="tag">코딩·개발</span><span class="tag paid">유료</span><span class="tag">한국어 지원</span><span class="tag">난이도 고급</span></div>
       <h2>활용 시나리오</h2>
       <ol>
-        <li>여러 개발 작업을 병렬로 위임 — 이런 상황에서 OpenAI Codex 공식 사이트에 접속하거나 앱을 실행합니다.</li>
-        <li>설정·연동·API를 활용하면 기존 업무 흐름에 맞게 동작을 세밀하게 조정할 수 있습니다.</li>
-        <li>주요 기능 중 '클라우드 코딩 에이전트'부터 써 보고, 결과가 마음에 들지 않으면 조건을 더 구체적으로 적어 다시 요청합니다.</li>
-        <li>결과물을 실제로 쓰기 전에는 사실관계·저작권·개인정보를 한 번 더 확인합니다.</li>
+        <li>여러 개발 작업을 병렬로 위임 — 이 상황에서 OpenAI Codex 서비스의 공식 사이트에 접속하거나 앱을 실행합니다.</li>
+        <li>OpenAI Codex 서비스의 '클라우드 코딩 에이전트' 기능을 팀 작업에 붙이기 전에, 테스트 계정과 소량 데이터로 결과를 검증합니다.</li>
+        <li>OpenAI Codex 서비스의 결과를 확인한 뒤 빠진 내용과 틀린 부분을 지적해 다시 요청합니다. OpenAI Codex 서비스에 내 상황을 예시로 하나 주면 결과가 한결 정확해집니다.</li>
+        <li>작은 함수 하나로 먼저 시험해 결과를 확인한 뒤, 같은 규칙으로 나머지 코드를 고칩니다.</li>
+        <li>생성된 코드는 실행 전에 검토하고, 비밀키·고객 데이터·내부 코드를 입력하지 마세요.</li>
       </ol>
-      <div class="tip">요금과 기능은 자주 바뀝니다. 이 페이지는 2026-12-26 기준 정리이므로, 결제 전에 OpenAI Codex 공식 사이트에서 최신 요금제와 사용 한도를 확인하세요.</div>
+      <div class="tip">이 정리는 2026-12-26 기준입니다. OpenAI Codex 서비스의 요금·기능이 바뀌었을 수 있으니 OpenAI Codex 서비스 공식 사이트에서 최신 조건을 확인하세요.</div>
+      <h2>실전 활용 팁과 첫 요청 예시</h2>
+      <p>OpenAI Codex 서비스를 처음 열었다면 아래 예시처럼 한 문장으로 요청해 보세요. OpenAI Codex 서비스에 원하는 결과의 형식을 함께 적으면 첫 결과가 훨씬 쓸 만해집니다.</p>
+      <div class="tip"><b>예시 요청:</b> “이 오류 메시지의 원인과 해결 순서를 단계별로 알려 줘.”</div>
+      <h3>OpenAI Codex 서비스, 쓰기 전 체크포인트</h3>
+      <ul>
+        <li>OpenAI Codex 서비스는 유료 결제 전에 요금제 차이와 환불 조건을 공식 요금 페이지에서 확인하세요.</li>
+        <li>OpenAI Codex 서비스는 한국어를 지원하므로, 첫 요청도 한국어로 그대로 적어 보세요.</li>
+        <li>비밀키·고객 데이터·내부 코드 유출 주의</li>
+        <li>생성된 코드는 실행 전에 직접 검토</li>
+        <li>추천 대상(개발자)과 내 상황이 맞는지 확인하고, OpenAI Codex 서비스에서 자주 쓸 결과 형식(목록·표·요약)을 정해 두세요.</li>
+      </ul>
+      <h2>코딩·개발 분류 — OpenAI Codex 서비스와 비슷한 대안 비교</h2>
+      <p>OpenAI Codex 서비스와 같은 코딩·개발 분류의 대안 3곳을 요금·한국어·난이도·추천 대상·대표 기능 기준으로 나란히 놓았습니다. OpenAI Codex 서비스는 굵은 글씨로 표시했습니다.</p>
+        <div class="table-wrap">
+          <table class="tbl tbl-cmp">
+            <thead><tr><th>항목</th><th scope="col"><b>OpenAI Codex</b></th><th scope="col"><a href="perplexity-for-engineering.html">Perplexity for Engineering(퍼플렉시티 엔지니어링)</a></th><th scope="col"><a href="claude-code.html">Claude Code</a></th><th scope="col"><a href="openvfx.html">OpenVFX</a></th></tr></thead>
+            <tbody>
+            <tr><th scope="row">요금</th><td data-label="OpenAI Codex">유료</td><td data-label="Perplexity for Engineering(퍼플렉시티 엔지니어링)">유료</td><td data-label="Claude Code">유료</td><td data-label="OpenVFX">무료</td></tr>
+            <tr><th scope="row">한국어</th><td data-label="OpenAI Codex">지원</td><td data-label="Perplexity for Engineering(퍼플렉시티 엔지니어링)">지원</td><td data-label="Claude Code">지원</td><td data-label="OpenVFX">지원</td></tr>
+            <tr><th scope="row">난이도</th><td data-label="OpenAI Codex">고급</td><td data-label="Perplexity for Engineering(퍼플렉시티 엔지니어링)">고급</td><td data-label="Claude Code">고급</td><td data-label="OpenVFX">중급</td></tr>
+            <tr><th scope="row">국내/해외</th><td data-label="OpenAI Codex">해외</td><td data-label="Perplexity for Engineering(퍼플렉시티 엔지니어링)">해외</td><td data-label="Claude Code">해외</td><td data-label="OpenVFX">해외</td></tr>
+            <tr><th scope="row">추천 대상</th><td data-label="OpenAI Codex">개발자</td><td data-label="Perplexity for Engineering(퍼플렉시티 엔지니어링)">개발자</td><td data-label="Claude Code">개발자</td><td data-label="OpenVFX">개발자</td></tr>
+            <tr><th scope="row">대표 기능</th><td data-label="OpenAI Codex">클라우드 코딩 에이전트</td><td data-label="Perplexity for Engineering(퍼플렉시티 엔지니어링)">작업 중간에 다른 모델로 바꿔 쓰는 코딩 에이전트(Mac 앱·CLI)</td><td data-label="Claude Code">터미널 기반 코딩 에이전트</td><td data-label="OpenVFX">개발자와 AI 코딩 에이전트를 위한 무료 오픈소스 2D</td></tr>
+            <tr><th scope="row">이럴 때 추천</th><td data-label="OpenAI Codex">여러 개발 작업을 병렬로 위임</td><td data-label="Perplexity for Engineering(퍼플렉시티 엔지니어링)">한 작업에서 모델을 바꿔 쓰며 코딩하고, 맥북을 덮어도 에이전트를 계속 돌리고 싶을 때</td><td data-label="Claude Code">큰 코드베이스 수정·자동화</td><td data-label="OpenVFX">게임·웹앱에 폭발·번개·스킬 같은 시각효과를 직접 만들지 않고 AI 코딩 에이전트로 넣고 싶을 때</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <div class="row"><a class="btn" href="../#/compare?ids=120,127,119">OpenAI Codex 서비스 포함 비교표 보기</a><a class="btn" href="index.html#coding">코딩·개발 전체 목록</a></div>
+      <h2>자주 묻는 질문</h2>
+      <div class="feat-faq"><h3>OpenAI Codex 서비스는 무료 플랜이 있나요?</h3><p>OpenAI Codex 서비스는 처음부터 유료 결제가 필요한 유료 서비스로 정리되어 있습니다. 요금제와 체험·환불 조건은 OpenAI Codex 서비스 공식 사이트에서 확인하세요.</p></div>
+      <div class="feat-faq"><h3>OpenAI Codex 서비스는 한국어를 지원하나요?</h3><p>OpenAI Codex 서비스는 한국어를 지원하는 서비스로 정리되어 있습니다. 한국어로 요청하고 한국어 답변을 받는 흐름은 OpenAI Codex 서비스에서 그대로 쓸 수 있습니다.</p></div>
+      <div class="feat-faq"><h3>OpenAI Codex 서비스는 어떤 분에게 좋나요?</h3><p>OpenAI Codex 서비스는 개발자에게 추천합니다. 여러 개발 작업을 병렬로 위임 — 이런 상황에 쓰기 좋고 난이도는 고급입니다. 공식 사이트는 https://openai.com/codex입니다.</p></div>
       <h2>같은 분류의 관련 AI 서비스</h2>
-      <p class="note">코딩·개발 분류에는 모두 15개의 서비스가 있고, 그중 OpenAI Codex의 주요 대안을 아래에 모았습니다. 요금·한국어 지원·난이도를 비교해 보고 고르세요.</p>
+      <p class="note">코딩·개발 분류에는 모두 15개의 서비스가 있고, 그중 OpenAI Codex 서비스의 주요 대안을 아래에 모았습니다. 요금·한국어 지원·난이도를 비교해 보고 고르세요.</p>
       <div class="grid">
-          <a class="tool-card" href="claude-code.html">
-            <span class="tool-name">Claude Code</span>
-            <span class="tool-cat">코딩·개발 · 해외 · 난이도 고급</span>
-            <span class="tool-when">큰 코드베이스 수정·자동화</span>
-            <span class="tags"><span class="tag paid">유료</span><span class="tag">한국어 지원</span></span>
-            <span class="promo-more">상세 페이지 →</span>
-          </a>
           <a class="tool-card" href="perplexity-for-engineering.html">
             <span class="tool-name">Perplexity for Engineering(퍼플렉시티 엔지니어링)</span>
             <span class="tool-cat">코딩·개발 · 해외 · 난이도 고급</span>
@@ -162,11 +223,18 @@
             <span class="tags"><span class="tag paid">유료</span><span class="tag">한국어 지원</span></span>
             <span class="promo-more">상세 페이지 →</span>
           </a>
-          <a class="tool-card" href="google-antigravity.html">
-            <span class="tool-name">Google Antigravity(안티그래비티)</span>
+          <a class="tool-card" href="claude-code.html">
+            <span class="tool-name">Claude Code</span>
             <span class="tool-cat">코딩·개발 · 해외 · 난이도 고급</span>
-            <span class="tool-when">AI 에이전트에게 코딩을 맡기고 폰에서도 진행 상황과 승인을 챙기고 싶을 때</span>
-            <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 지원</span></span>
+            <span class="tool-when">큰 코드베이스 수정·자동화</span>
+            <span class="tags"><span class="tag paid">유료</span><span class="tag">한국어 지원</span></span>
+            <span class="promo-more">상세 페이지 →</span>
+          </a>
+          <a class="tool-card" href="openvfx.html">
+            <span class="tool-name">OpenVFX</span>
+            <span class="tool-cat">코딩·개발 · 해외 · 난이도 중급</span>
+            <span class="tool-when">게임·웹앱에 폭발·번개·스킬 같은 시각효과를 직접 만들지 않고 AI 코딩 에이전트로 넣고 싶을 때</span>
+            <span class="tags"><span class="tag free">무료</span><span class="tag">한국어 지원</span></span>
             <span class="promo-more">상세 페이지 →</span>
           </a>
           <a class="tool-card" href="google-ai-studio.html">
@@ -176,41 +244,42 @@
             <span class="tags"><span class="tag free">무료</span><span class="tag">한국어 지원</span></span>
             <span class="promo-more">상세 페이지 →</span>
           </a>
-          <a class="tool-card" href="github-copilot.html">
-            <span class="tool-name">GitHub Copilot</span>
-            <span class="tool-cat">코딩·개발 · 해외 · 난이도 중급</span>
-            <span class="tool-when">개발 중 코드 작성 보조</span>
-            <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 지원</span></span>
+          <a class="tool-card" href="devin.html">
+            <span class="tool-name">Devin</span>
+            <span class="tool-cat">코딩·개발 · 해외 · 난이도 고급</span>
+            <span class="tool-when">AI 코딩 에이전트에게 버그 수정·기능 개발을 맡기고 폰에서도 진행과 머지를 챙기고 싶을 때</span>
+            <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 일부</span></span>
             <span class="promo-more">상세 페이지 →</span>
           </a>
-          <a class="tool-card" href="cursor.html">
-            <span class="tool-name">Cursor</span>
-            <span class="tool-cat">코딩·개발 · 해외 · 난이도 중급</span>
-            <span class="tool-when">프로젝트 전체를 AI와 함께 개발</span>
+          <a class="tool-card" href="google-antigravity.html">
+            <span class="tool-name">Google Antigravity(안티그래비티)</span>
+            <span class="tool-cat">코딩·개발 · 해외 · 난이도 고급</span>
+            <span class="tool-when">AI 에이전트에게 코딩을 맡기고 폰에서도 진행 상황과 승인을 챙기고 싶을 때</span>
             <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 지원</span></span>
             <span class="promo-more">상세 페이지 →</span>
           </a>
       </div>
-      <div class="row"><a class="btn" href="../#/compare?ids=120,119,127">OpenAI Codex 포함 비교표 보기</a><a class="btn" href="index.html#coding">코딩·개발 전체 목록</a></div>
+      <div class="row"><a class="btn" href="../#/compare?ids=120,127,119">OpenAI Codex 서비스 포함 비교표 보기</a><a class="btn" href="index.html#coding">코딩·개발 전체 목록</a></div>
       <h2>관련 AI 소식·팁</h2>
+      <p class="note">OpenAI Codex 서비스를 직접 다룬 AI 소식·팁 2편 가운데 최근 글을 모았습니다.</p>
       <ul class="news-list">
         <li><a href="../news/antigravity-mobile.html">구글 안티그래비티, 안드로이드·아이폰 앱 열렸다 — 폰에서 원격 에이전트 승인·중계</a> <span class="date">(2026-12-23)</span></li>
         <li><a href="../news/openai-voyager-gpt-ada.html">오픈AI '보이저'와 GPT-아다 — 모두에게 안 주고 회사·연구기관에만 먼저</a> <span class="date">(2026-12-22)</span></li>
       </ul>
-      <div class="row"><a class="btn" href="../#/news">AI 소식·팁 전체 보기</a><a class="btn" href="index.html">AI 서비스 전체 목록</a></div>
-      <p class="src">고정 주소: <a href="https://bookforai.github.io/tools/openai-codex.html">https://bookforai.github.io/tools/openai-codex.html</a> · <a href="../">AI 대백과사전 홈</a> · <a href="index.html">전체 목록</a> · <a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a></p>
+      <div class="row"><a class="btn" href="../news/index.html">AI 소식·팁 허브</a><a class="btn" href="../#/news">AI 소식·팁 전체 보기</a><a class="btn" href="index.html">AI 서비스 전체 목록</a></div>
+      <p class="src">고정 주소: <a href="https://bookforai.github.io/tools/openai-codex.html">https://bookforai.github.io/tools/openai-codex.html</a> · <a href="../">AI 대백과사전 홈</a> · <a href="index.html">전체 목록</a> · <a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../terms.html">이용약관</a></p>
     </div>
   </article>
 </main>
 <footer class="foot">
   <div class="wrap">
     <p>AI 대백과사전 · 데이터 기준일 2026-12-26 · 요금과 기능은 자주 바뀌므로 사용 전에 각 서비스 공식 사이트에서 확인해 주세요.</p>
-    <p class="foot-links"><a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../tools/index.html">AI 서비스 전체 목록</a> · <a href="../contact.html">문의·제보</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../rss.xml">RSS</a></p>
+    <p class="foot-links"><a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../tools/index.html">AI 서비스 전체 목록</a> · <a href="../news/index.html">AI 소식·팁 허브</a> · <a href="../contact.html">문의·제보</a> · <a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../rss.xml">RSS</a></p>
     <p class="foot-since">Since Dec 14, 2026</p>
     <p class="foot-copy">© 2026 AI 대백과사전. All rights reserved.</p>
   </div>
 </footer>
-<script src="../assets/nav.js?v=68"></script>
+<script src="../assets/nav.js?v=69"></script>
 <script>
 (function(){
   var root=document.documentElement, KEY="aiwiki:theme";

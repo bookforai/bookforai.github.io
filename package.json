@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build-data.mjs",
-    "test": "node scripts/test-search.mjs && node scripts/test-engage.mjs && node scripts/test-share.mjs && node scripts/test-seo.mjs && node scripts/test-fun.mjs && node scripts/test-mbti.mjs && node scripts/test-scroll.mjs"
+    "test": "node scripts/test-search.mjs && node scripts/test-engage.mjs && node scripts/test-share.mjs && node scripts/test-seo.mjs && node scripts/test-fun.mjs && node scripts/test-mbti.mjs && node scripts/test-scroll.mjs",
+    "audit": "python3 scripts/audit-duplicates.py"
   }
 }

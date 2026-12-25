@@ -38,11 +38,12 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="stylesheet" href="../assets/styles.css?v=68">
+<link rel="stylesheet" href="../assets/styles.css?v=69">
 <script>(function(){try{var k="aiwiki:theme",v=localStorage.getItem(k),t=v?JSON.parse(v):null;if(!t)t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}try{if(!(window.matchMedia&&matchMedia("(max-width:900px)").matches)&&localStorage.getItem("aiwiki:side")!=="0")document.documentElement.classList.add("side-open");}catch(e){}})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://bookforai.github.io/tools/perplexity.html#webpage","url":"https://bookforai.github.io/tools/perplexity.html","name":"Perplexity — AI 검색·리서치 서비스 소개·요금·활용법 | AI 대백과사전","description":"Perplexity(AI 검색·리서치) 소개. 정확한 출처와 최신 정보가 필요한 검색. 요금 부분무료 · 한국어 지원 · 난이도 입문. 주요 기능과 활용법, 같은 분류 대안을 정리했습니다.","inLanguage":"ko","dateModified":"2026-12-26","isPartOf":{"@id":"https://bookforai.github.io/#website"},"about":{"@id":"https://bookforai.github.io/tools/perplexity.html#app"},"breadcrumb":{"@id":"https://bookforai.github.io/tools/perplexity.html#breadcrumb"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://bookforai.github.io/tools/perplexity.html#app","name":"Perplexity","url":"https://www.perplexity.ai","applicationCategory":"AI 검색·리서치","operatingSystem":"Web","inLanguage":"ko","description":"Perplexity(AI 검색·리서치) 소개. 정확한 출처와 최신 정보가 필요한 검색. 요금 부분무료 · 한국어 지원 · 난이도 입문. 주요 기능과 활용법, 같은 분류 대안을 정리했습니다.","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"AI 대백과사전","url":"https://bookforai.github.io/"},"isPartOf":{"@id":"https://bookforai.github.io/tools/perplexity.html#webpage"},"dateModified":"2026-12-26","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW","description":"무료 플랜 있음(부분무료)"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://bookforai.github.io/tools/perplexity.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"AI 대백과사전","item":"https://bookforai.github.io/"},{"@type":"ListItem","position":2,"name":"AI 서비스 전체 목록","item":"https://bookforai.github.io/tools/index.html"},{"@type":"ListItem","position":3,"name":"AI 검색·리서치","item":"https://bookforai.github.io/tools/index.html#search"},{"@type":"ListItem","position":4,"name":"Perplexity","item":"https://bookforai.github.io/tools/perplexity.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://bookforai.github.io/tools/perplexity.html#faq","isPartOf":{"@id":"https://bookforai.github.io/tools/perplexity.html#webpage"},"mainEntity":[{"@type":"Question","name":"Perplexity 서비스는 무료로 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"Perplexity 서비스는 무료로 시작하고 일부 기능·사용량은 유료 플랜에서 제공되는 부분무료 서비스입니다. 정확한 가격은 Perplexity 서비스 공식 사이트의 요금 페이지에서 확인하세요."}},{"@type":"Question","name":"Perplexity 서비스는 한국어를 지원하나요?","acceptedAnswer":{"@type":"Answer","text":"Perplexity 서비스는 한국어를 지원하는 서비스로 정리되어 있습니다. 한국어로 요청하고 한국어 답변을 받는 흐름은 Perplexity 서비스에서 그대로 쓸 수 있습니다."}},{"@type":"Question","name":"Perplexity 서비스는 어떤 분에게 좋나요?","acceptedAnswer":{"@type":"Answer","text":"Perplexity 서비스는 직장인, 학생, 연구자에게 추천합니다. 정확한 출처와 최신 정보가 필요한 검색 — 이런 상황에 쓰기 좋고 난이도는 입문입니다. 공식 사이트는 https://www.perplexity.ai입니다."}}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3098318581184970"
      crossorigin="anonymous"></script>
 <style>
@@ -67,6 +68,36 @@
   .news-list{padding-left:18px}
   .news-list .date{color:var(--muted);font-size:13px}
   .tool-links{display:flex;flex-wrap:wrap;gap:10px}
+  .table-wrap{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+  .tbl{min-width:620px;border:none;border-radius:0}
+  .tbl th{white-space:normal}.tbl tbody th{width:92px;white-space:nowrap;color:var(--muted);font-weight:600}
+  .tbl a{font-weight:600}
+  @media (max-width:760px){
+  .table-wrap{overflow:visible;border:none;border-radius:0;background:transparent}
+  .tbl{display:block;width:100%;min-width:0;border:none;background:transparent;font-size:14px}
+  .tbl thead{display:none}
+  .tbl tbody{display:flex;flex-direction:column;gap:10px}
+  .tbl tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+  .tbl td{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;padding:7px 0;border:none;border-top:1px dashed var(--line);font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+  .tbl td::before{content:attr(data-label);color:var(--muted);font-size:12px;font-weight:700;line-height:1.75}
+  .tbl td:first-child{display:block;padding:0 0 6px;border-top:none;font-size:15px;font-weight:700}
+  .tbl td:first-child::before{display:none}
+  .tbl.tbl-cmp tr{padding:8px 12px 10px}
+  .tbl.tbl-cmp tbody th{display:block;width:auto;padding:0 0 2px;border:none;background:transparent;color:var(--muted);font-size:12px;font-weight:700;white-space:normal}
+  .tbl.tbl-cmp td{display:block;padding:8px 0 8px 10px;border:none;border-left:3px solid var(--pri);border-top:1px dashed var(--line);line-height:1.6}
+  .tbl.tbl-cmp td::before{display:block;color:var(--pri);font-size:12px;font-weight:800;line-height:1.4;margin-bottom:2px}
+  }
+  .tbl.tbl-cmp tbody th{width:96px}
+  .feat-faq{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:14px 16px;margin:10px 0}
+  .feat-faq h3{margin:0 0 6px;font-size:16px}
+  .feat-faq p{margin:0;font-size:14px}
+  .article-body h3{font-size:16px;margin:22px 0 8px}
+  .hub-guide{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:18px 20px;margin:16px 0 8px}
+  .hub-guide h2{margin:0 0 6px}
+  .hub-guide h3{font-size:17px;margin:22px 0 6px}
+  .hub-cat .editor{font-size:14px;color:var(--fg);margin:4px 0 6px}
+  .hub-cat .cat-news{font-size:13px;margin:6px 0 0}
+  .hub-cat .top3{font-size:14px;margin:4px 0 0}
   .src{margin:14px 0 0;font-size:13px;color:var(--muted)}
 </style>
 </head>
@@ -90,6 +121,7 @@
     <a href="../#/" data-nav="home">홈</a>
     <a href="../#/finder" data-nav="finder">AI 추천받기</a>
     <a href="../#/tools" data-nav="tools" class="on" aria-current="page">전체 목록</a>
+    <a href="../tools/index.html">서비스별 상세 목록</a>
     <a href="../#/guide" data-nav="guide">니즈별 가이드</a>
     <a href="../#/sets" data-nav="sets">유형별 세트</a>
     <p class="side-label">진단·도구</p>
@@ -100,9 +132,10 @@
     <a href="../#/compare" data-nav="compare">AI 비교</a>
     <p class="side-label">소식·보관</p>
     <a href="../#/news" data-nav="news">AI 소식·팁</a>
+    <a href="../news/index.html">AI 소식·팁 허브</a>
     <a href="../#/saved" data-nav="saved">⭐ 찜 목록<span class="nav-badge" data-saved-count="nav" hidden></span></a>
   </nav>
-  <p class="side-foot"><a href="../about.html">소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../contact.html">문의</a> · <a href="../privacy.html">개인정보</a> · <a href="../tools/index.html">전체 목록</a> · <a href="../rss.xml">RSS</a></p>
+  <p class="side-foot"><a href="../about.html">소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../contact.html">문의</a> · <a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보</a> · <a href="../tools/index.html">전체 목록</a> · <a href="../news/index.html">AI 소식 허브</a> · <a href="../rss.xml">RSS</a></p>
 </aside>
 <div class="side-backdrop" id="sideBackdrop"></div>
 <main id="main" class="wrap" tabindex="-1">
@@ -113,8 +146,8 @@
     <p class="lead">Perplexity 서비스는 Perplexity AI가 운영하는 해외 AI 검색·리서치 서비스입니다. 정확한 출처와 최신 정보가 필요한 검색 — 이런 상황에 추천합니다.</p>
     <div class="row"><a class="btn pri" href="https://www.perplexity.ai" target="_blank" rel="noopener nofollow" data-tool-out="19">공식 사이트 방문 →</a><a class="btn" href="../#/tool/19">사이트에서 보기</a><a class="btn" href="index.html#search">AI 검색·리서치 전체 12개 보기</a></div>
     <div class="article-body">
-      <h2>Perplexity는 어떤 서비스인가요?</h2>
-      <p>Perplexity 서비스는 Perplexity AI가 운영하는 해외 AI 검색·리서치 분류의 AI 서비스입니다. 정확한 출처와 최신 정보가 필요한 검색 — 이런 상황에 쓰기 좋으며, 직장인, 학생, 연구자에게 특히 추천합니다. 요금제는 부분무료이며 난이도는 입문입니다. 한국어를 지원하는 서비스로 정리되어 있어, 한국어로 요청하고 답변을 받을 수 있습니다.</p>
+      <h2>Perplexity 서비스는 어떤 서비스인가요?</h2>
+      <p>Perplexity 서비스가 속한 AI 검색·리서치 분류는 출처를 함께 보여 주거나 최신 정보를 찾아 정리해 주는 검색·리서치 특화 AI입니다. 이 가운데 Perplexity 서비스는 Perplexity AI가 운영하는 해외 서비스로, 직장인, 학생, 연구자에게 특히 추천합니다. Perplexity 서비스의 요금 유형은 부분무료, 난이도는 입문, 한국어 지원은 '지원'입니다.</p>
       <div class="spec-grid">
         <div><b>분류</b><span><a href="index.html#search">AI 검색·리서치</a></span></div>
         <div><b>운영사</b><span>Perplexity AI</span></div>
@@ -132,27 +165,62 @@
         <li>Perplexity Search API 재구축(12-21 — 1,000억 문서 라이브 인덱스, 중앙값 130ms, fast 등급 1,000건당 $1, 생성 답변 없이 제목·URL·본문 발췌를 JSON으로 돌려줘 에이전트가 바로 사용, 12-23 Product Hunt 28위)</li>
       </ul>
       <h2>요금과 무료 여부</h2>
-      <p>이 서비스의 요금제는 부분무료입니다. 무료로 시작할 수 있고, 일부 기능과 사용량은 유료 플랜에서 제공되는 부분무료 서비스입니다. 무료 범위와 가격은 공식 사이트에서 확인하세요.</p>
+      <p>AI 검색·리서치 분류에서 흔한 부분무료 구조로, Perplexity 서비스도 기본은 무료이고 사용량·고급 기능에서 요금이 갈립니다. 결제 전에 공식 사이트의 요금표에서 두 플랜의 차이를 확인하세요.</p>
+      <p>Perplexity 서비스와 같은 AI 검색·리서치 분류의 AI 12개 가운데 요금 유형이 '부분무료'인 서비스는 9개입니다. Perplexity 서비스와 요금 유형이 같은 다른 서비스도 아래 비교표에서 함께 볼 수 있습니다.</p>
       <h2>한국어 지원과 난이도</h2>
-      <p>한국어 지원 수준은 '지원'입니다. 한국어를 지원하는 서비스로 정리되어 있어, 한국어로 요청하고 답변을 받을 수 있습니다. 처음 쓰는 분도 기본 기능부터 차근차근 시작할 수 있는 입문 난이도입니다.</p>
+      <p>Perplexity 서비스는 한국어 지원 서비스로 분류했습니다. 국내 자료·한국어 문서를 다루는 일이라면 이 점이 큰 장점입니다.</p>
+      <p>난이도는 입문입니다. Perplexity 서비스는 예시 문장이나 기본 템플릿부터 시작하면 결과의 형식을 익히기 좋습니다.</p>
       <h2>이럴 때 추천합니다</h2>
-      <p>정확한 출처와 최신 정보가 필요한 검색 — 이런 상황에 쓰기 좋은 서비스입니다. 추천 대상은 직장인, 학생, 연구자입니다.</p>
+      <p>Perplexity 서비스를 처음 켜면 '출처가 달린 AI 웹검색' 기능부터 찾아보세요. &quot;정확한 출처와 최신 정보가 필요한 검색&quot; 같은 상황에서 손이 가는 기능이고, Perplexity 서비스의 추천 대상은 직장인, 학생, 연구자입니다.</p>
       <div class="tags"><span class="tag">AI 검색·리서치</span><span class="tag free">부분무료</span><span class="tag">한국어 지원</span><span class="tag">난이도 입문</span></div>
       <h2>활용 시나리오</h2>
       <ol>
-        <li>정확한 출처와 최신 정보가 필요한 검색 — 이런 상황에서 Perplexity 공식 사이트에 접속하거나 앱을 실행합니다.</li>
-        <li>처음이라면 예시 문장이나 기본 템플릿부터 시작해, 원하는 결과의 형식을 말로 알려 주는 것이 좋습니다.</li>
-        <li>주요 기능 중 '출처가 달린 AI 웹검색'부터 써 보고, 결과가 마음에 들지 않으면 조건을 더 구체적으로 적어 다시 요청합니다.</li>
-        <li>결과물을 실제로 쓰기 전에는 사실관계·저작권·개인정보를 한 번 더 확인합니다.</li>
+        <li>정확한 출처와 최신 정보가 필요한 검색 — 이 상황에서 Perplexity 서비스의 공식 사이트에 접속하거나 앱을 실행합니다.</li>
+        <li>Perplexity 서비스의 기본 템플릿으로 '출처가 달린 AI 웹검색' 결과물을 하나 만든 뒤, 원하는 형식을 말로 덧붙여 다시 요청합니다.</li>
+        <li>결과가 마음에 들지 않으면 Perplexity 서비스에 조건·예시·분량을 더 구체적으로 적어 다시 요청합니다. Perplexity 서비스에서 원하는 형식을 말로 알려 주는 것이 가장 빠른 개선 방법입니다.</li>
+        <li>질문을 좁혀 기간·지역·자료 종류를 지정하고, 답변에서 출처가 붙은 문장만 골라 메모합니다.</li>
+        <li>검색 결과의 요약은 원문과 다를 수 있으니, 인용할 문장은 출처 페이지에서 직접 확인하세요.</li>
       </ol>
-      <div class="tip">요금과 기능은 자주 바뀝니다. 이 페이지는 2026-12-26 기준 정리이므로, 결제 전에 Perplexity 공식 사이트에서 최신 요금제와 사용 한도를 확인하세요.</div>
+      <div class="tip">Perplexity 서비스를 실제로 쓰기 전에 공식 사이트의 요금 안내와 이용 약관을 한 번 읽어 두세요. 이 페이지의 Perplexity 서비스 데이터 기준일은 2026-12-26입니다.</div>
+      <h2>실전 활용 팁과 첫 요청 예시</h2>
+      <p>Perplexity 서비스를 처음 열었다면 아래 예시처럼 한 문장으로 요청해 보세요. Perplexity 서비스에 원하는 결과의 형식을 함께 적으면 첫 결과가 훨씬 쓸 만해집니다.</p>
+      <div class="tip"><b>예시 요청:</b> “이 주제의 최근 3개월 동향을 신뢰할 수 있는 출처 링크와 함께 표로 정리해 줘.”</div>
+      <h3>Perplexity 서비스, 쓰기 전 체크포인트</h3>
+      <ul>
+        <li>Perplexity 서비스는 무료 플랜의 한도와 유료 플랜 가격을 공식 요금표에서 나란히 비교해 보세요.</li>
+        <li>Perplexity 서비스는 한국어를 지원하므로, 첫 요청도 한국어로 그대로 적어 보세요.</li>
+        <li>답변에 붙은 출처 링크를 직접 열어 확인</li>
+        <li>최신 날짜 기준으로 검색되도록 기간 지정</li>
+        <li>추천 대상(직장인, 학생, 연구자)과 내 상황이 맞는지 확인하고, Perplexity 서비스에서 자주 쓸 결과 형식(목록·표·요약)을 정해 두세요.</li>
+      </ul>
+      <h2>AI 검색·리서치 분류 — Perplexity 서비스와 비슷한 대안 비교</h2>
+      <p>Perplexity 서비스와 같은 AI 검색·리서치 분류의 대안 3곳을 요금·한국어·난이도·추천 대상·대표 기능 기준으로 나란히 놓았습니다. Perplexity 서비스는 굵은 글씨로 표시했습니다.</p>
+        <div class="table-wrap">
+          <table class="tbl tbl-cmp">
+            <thead><tr><th>항목</th><th scope="col"><b>Perplexity</b></th><th scope="col"><a href="felo.html">Felo</a></th><th scope="col"><a href="genspark.html">Genspark</a></th><th scope="col"><a href="liner.html">Liner</a></th></tr></thead>
+            <tbody>
+            <tr><th scope="row">요금</th><td data-label="Perplexity">부분무료</td><td data-label="Felo">부분무료</td><td data-label="Genspark">부분무료</td><td data-label="Liner">부분무료</td></tr>
+            <tr><th scope="row">한국어</th><td data-label="Perplexity">지원</td><td data-label="Felo">지원</td><td data-label="Genspark">지원</td><td data-label="Liner">지원</td></tr>
+            <tr><th scope="row">난이도</th><td data-label="Perplexity">입문</td><td data-label="Felo">입문</td><td data-label="Genspark">입문</td><td data-label="Liner">입문</td></tr>
+            <tr><th scope="row">국내/해외</th><td data-label="Perplexity">해외</td><td data-label="Felo">해외</td><td data-label="Genspark">해외</td><td data-label="Liner">국내</td></tr>
+            <tr><th scope="row">추천 대상</th><td data-label="Perplexity">직장인, 학생, 연구자</td><td data-label="Felo">직장인, 학생</td><td data-label="Genspark">직장인, 1인사업자</td><td data-label="Liner">학생, 연구자</td></tr>
+            <tr><th scope="row">대표 기능</th><td data-label="Perplexity">출처가 달린 AI 웹검색</td><td data-label="Felo">다국어 AI 검색</td><td data-label="Genspark">검색 결과를 한 페이지 리포트로 정리하는 에이전트 검색</td><td data-label="Liner">신뢰 출처 기반 AI 검색</td></tr>
+            <tr><th scope="row">이럴 때 추천</th><td data-label="Perplexity">정확한 출처와 최신 정보가 필요한 검색</td><td data-label="Felo">해외 자료를 한국어로 찾아볼 때</td><td data-label="Genspark">조사 결과를 보고서 형태로 받고 싶을 때</td><td data-label="Liner">학술적 신뢰도가 필요한 검색</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <div class="row"><a class="btn" href="../#/compare?ids=19,23,21">Perplexity 서비스 포함 비교표 보기</a><a class="btn" href="index.html#search">AI 검색·리서치 전체 목록</a></div>
+      <h2>자주 묻는 질문</h2>
+      <div class="feat-faq"><h3>Perplexity 서비스는 무료로 쓸 수 있나요?</h3><p>Perplexity 서비스는 무료로 시작하고 일부 기능·사용량은 유료 플랜에서 제공되는 부분무료 서비스입니다. 정확한 가격은 Perplexity 서비스 공식 사이트의 요금 페이지에서 확인하세요.</p></div>
+      <div class="feat-faq"><h3>Perplexity 서비스는 한국어를 지원하나요?</h3><p>Perplexity 서비스는 한국어를 지원하는 서비스로 정리되어 있습니다. 한국어로 요청하고 한국어 답변을 받는 흐름은 Perplexity 서비스에서 그대로 쓸 수 있습니다.</p></div>
+      <div class="feat-faq"><h3>Perplexity 서비스는 어떤 분에게 좋나요?</h3><p>Perplexity 서비스는 직장인, 학생, 연구자에게 추천합니다. 정확한 출처와 최신 정보가 필요한 검색 — 이런 상황에 쓰기 좋고 난이도는 입문입니다. 공식 사이트는 https://www.perplexity.ai입니다.</p></div>
       <h2>같은 분류의 관련 AI 서비스</h2>
-      <p class="note">AI 검색·리서치 분류에는 모두 12개의 서비스가 있고, 그중 Perplexity의 주요 대안을 아래에 모았습니다. 요금·한국어 지원·난이도를 비교해 보고 고르세요.</p>
+      <p class="note">AI 검색·리서치 분류에는 모두 12개의 서비스가 있고, 그중 Perplexity 서비스의 주요 대안을 아래에 모았습니다. 요금·한국어 지원·난이도를 비교해 보고 고르세요.</p>
       <div class="grid">
-          <a class="tool-card" href="notebooklm.html">
-            <span class="tool-name">NotebookLM</span>
+          <a class="tool-card" href="felo.html">
+            <span class="tool-name">Felo</span>
             <span class="tool-cat">AI 검색·리서치 · 해외 · 난이도 입문</span>
-            <span class="tool-when">내가 올린 자료만으로 공부·정리할 때</span>
+            <span class="tool-when">해외 자료를 한국어로 찾아볼 때</span>
             <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 지원</span></span>
             <span class="promo-more">상세 페이지 →</span>
           </a>
@@ -170,50 +238,50 @@
             <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 지원</span></span>
             <span class="promo-more">상세 페이지 →</span>
           </a>
-          <a class="tool-card" href="felo.html">
-            <span class="tool-name">Felo</span>
+          <a class="tool-card" href="connected-papers.html">
+            <span class="tool-name">Connected Papers</span>
+            <span class="tool-cat">AI 검색·리서치 · 해외 · 난이도 중급</span>
+            <span class="tool-when">연구 분야 전체 흐름을 파악할 때</span>
+            <span class="tags"><span class="tag free">부분무료</span><span class="tag">영어 위주</span></span>
+            <span class="promo-more">상세 페이지 →</span>
+          </a>
+          <a class="tool-card" href="scite.html">
+            <span class="tool-name">Scite</span>
+            <span class="tool-cat">AI 검색·리서치 · 해외 · 난이도 고급</span>
+            <span class="tool-when">논문의 신뢰도를 확인할 때</span>
+            <span class="tags"><span class="tag paid">유료</span><span class="tag">영어 위주</span></span>
+            <span class="promo-more">상세 페이지 →</span>
+          </a>
+          <a class="tool-card" href="shop-honestly.html">
+            <span class="tool-name">Shop Honestly(어니슬리)</span>
             <span class="tool-cat">AI 검색·리서치 · 해외 · 난이도 입문</span>
-            <span class="tool-when">해외 자료를 한국어로 찾아볼 때</span>
-            <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 지원</span></span>
-            <span class="promo-more">상세 페이지 →</span>
-          </a>
-          <a class="tool-card" href="consensus.html">
-            <span class="tool-name">Consensus</span>
-            <span class="tool-cat">AI 검색·리서치 · 해외 · 난이도 중급</span>
-            <span class="tool-when">&quot;이게 과학적으로 맞나?&quot; 근거를 찾을 때</span>
-            <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 일부</span></span>
-            <span class="promo-more">상세 페이지 →</span>
-          </a>
-          <a class="tool-card" href="elicit.html">
-            <span class="tool-name">Elicit</span>
-            <span class="tool-cat">AI 검색·리서치 · 해외 · 난이도 중급</span>
-            <span class="tool-when">체계적 문헌고찰, 논문 비교표 작성</span>
-            <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 일부</span></span>
+            <span class="tool-when">사기 전에 레딧·유튜브·틱톡의 진짜 후기를 한 번에 훑고 싶을 때</span>
+            <span class="tags"><span class="tag free">무료</span><span class="tag">영어 위주</span></span>
             <span class="promo-more">상세 페이지 →</span>
           </a>
       </div>
-      <div class="row"><a class="btn" href="../#/compare?ids=19,20,21">Perplexity 포함 비교표 보기</a><a class="btn" href="index.html#search">AI 검색·리서치 전체 목록</a></div>
+      <div class="row"><a class="btn" href="../#/compare?ids=19,23,21">Perplexity 서비스 포함 비교표 보기</a><a class="btn" href="index.html#search">AI 검색·리서치 전체 목록</a></div>
       <h2>관련 AI 소식·팁</h2>
-      <p class="note">이 서비스를 직접 다룬 칼럼이 아직 없어, 함께 읽으면 좋은 최근 AI 소식·팁을 모았습니다.</p>
+      <p class="note">이 서비스를 직접 다룬 칼럼은 아직 없어, Perplexity 서비스와 함께 읽으면 좋은 최근 글을 골랐습니다.</p>
       <ul class="news-list">
-        <li><a href="../news/chatgpt-iphone-plugins.html">아이폰 미리알림·연락처·홈·알람을 챗GPT로 — 플러스·프로 전용 플러그인, 켜는 법과 주의점</a> <span class="date">(2026-12-26)</span></li>
-        <li><a href="../news/google-vids-25-free.html">구글 비즈 AI 영상 최대 25편 무료 — 1월 31일까지, 숏폼 만드는 순서와 '25편' 계산법</a> <span class="date">(2026-12-26)</span></li>
-        <li><a href="../news/tencent-hy4-1-flash.html">텐센트 Hy4.1 플래시 오픈웨이트 공개 — 220B 중 12B만 켜는 사무·컴퓨터 조종 모델, 100만 토큰</a> <span class="date">(2026-12-26)</span></li>
+        <li><a href="../news/naver-bird-christmas-points.html">네이버 버드, 친구 초대하면 최대 2만 N페이 — 24일까지</a> <span class="date">(2026-12-22)</span></li>
+        <li><a href="../news/muse-glimmer-1-5-local.html">인터넷 없이 내 컴퓨터에서 돌아가는 AI — 메타 '뮤즈 글리머 1.5', 24GB 그래픽카드면 된다</a> <span class="date">(2026-12-22)</span></li>
+        <li><a href="../news/gemini-live-duplex-1.html">말 끊어도 듣고, 말하면서도 본다 — 제미나이 '라이브 듀플렉스 1' 무료로 써보기</a> <span class="date">(2026-12-21)</span></li>
       </ul>
-      <div class="row"><a class="btn" href="../#/news">AI 소식·팁 전체 보기</a><a class="btn" href="index.html">AI 서비스 전체 목록</a></div>
-      <p class="src">고정 주소: <a href="https://bookforai.github.io/tools/perplexity.html">https://bookforai.github.io/tools/perplexity.html</a> · <a href="../">AI 대백과사전 홈</a> · <a href="index.html">전체 목록</a> · <a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a></p>
+      <div class="row"><a class="btn" href="../news/index.html">AI 소식·팁 허브</a><a class="btn" href="../#/news">AI 소식·팁 전체 보기</a><a class="btn" href="index.html">AI 서비스 전체 목록</a></div>
+      <p class="src">고정 주소: <a href="https://bookforai.github.io/tools/perplexity.html">https://bookforai.github.io/tools/perplexity.html</a> · <a href="../">AI 대백과사전 홈</a> · <a href="index.html">전체 목록</a> · <a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../terms.html">이용약관</a></p>
     </div>
   </article>
 </main>
 <footer class="foot">
   <div class="wrap">
     <p>AI 대백과사전 · 데이터 기준일 2026-12-26 · 요금과 기능은 자주 바뀌므로 사용 전에 각 서비스 공식 사이트에서 확인해 주세요.</p>
-    <p class="foot-links"><a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../tools/index.html">AI 서비스 전체 목록</a> · <a href="../contact.html">문의·제보</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../rss.xml">RSS</a></p>
+    <p class="foot-links"><a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../tools/index.html">AI 서비스 전체 목록</a> · <a href="../news/index.html">AI 소식·팁 허브</a> · <a href="../contact.html">문의·제보</a> · <a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../rss.xml">RSS</a></p>
     <p class="foot-since">Since Dec 14, 2026</p>
     <p class="foot-copy">© 2026 AI 대백과사전. All rights reserved.</p>
   </div>
 </footer>
-<script src="../assets/nav.js?v=68"></script>
+<script src="../assets/nav.js?v=69"></script>
 <script>
 (function(){
   var root=document.documentElement, KEY="aiwiki:theme";

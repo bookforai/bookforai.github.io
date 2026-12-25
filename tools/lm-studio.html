@@ -38,11 +38,12 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="stylesheet" href="../assets/styles.css?v=68">
+<link rel="stylesheet" href="../assets/styles.css?v=69">
 <script>(function(){try{var k="aiwiki:theme",v=localStorage.getItem(k),t=v?JSON.parse(v):null;if(!t)t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}try{if(!(window.matchMedia&&matchMedia("(max-width:900px)").matches)&&localStorage.getItem("aiwiki:side")!=="0")document.documentElement.classList.add("side-open");}catch(e){}})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://bookforai.github.io/tools/lm-studio.html#webpage","url":"https://bookforai.github.io/tools/lm-studio.html","name":"LM Studio — 모델·개발 플랫폼 서비스 소개·요금·활용법 | AI 대백과사전","description":"LM Studio(모델·개발 플랫폼) 소개. 코딩 없이 PC에서 오픈모델 실행, 외출 중에도 집 PC의 로컬 AI 에이전트에게 일 시키기. 요금 무료 · 영어 위주 · 난이도 중급. 주요 기능과 활용법, 같은 분류 대안을 정리했습니다.","inLanguage":"ko","dateModified":"2026-12-26","isPartOf":{"@id":"https://bookforai.github.io/#website"},"about":{"@id":"https://bookforai.github.io/tools/lm-studio.html#app"},"breadcrumb":{"@id":"https://bookforai.github.io/tools/lm-studio.html#breadcrumb"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://bookforai.github.io/tools/lm-studio.html#app","name":"LM Studio","url":"https://lmstudio.ai","applicationCategory":"모델·개발 플랫폼","operatingSystem":"Web","inLanguage":"ko","description":"LM Studio(모델·개발 플랫폼) 소개. 코딩 없이 PC에서 오픈모델 실행, 외출 중에도 집 PC의 로컬 AI 에이전트에게 일 시키기. 요금 무료 · 영어 위주 · 난이도 중급. 주요 기능과 활용법, 같은 분류 대안을 정리했습니다.","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"AI 대백과사전","url":"https://bookforai.github.io/"},"isPartOf":{"@id":"https://bookforai.github.io/tools/lm-studio.html#webpage"},"dateModified":"2026-12-26","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW","description":"무료"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://bookforai.github.io/tools/lm-studio.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"AI 대백과사전","item":"https://bookforai.github.io/"},{"@type":"ListItem","position":2,"name":"AI 서비스 전체 목록","item":"https://bookforai.github.io/tools/index.html"},{"@type":"ListItem","position":3,"name":"모델·개발 플랫폼","item":"https://bookforai.github.io/tools/index.html#platform"},{"@type":"ListItem","position":4,"name":"LM Studio","item":"https://bookforai.github.io/tools/lm-studio.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://bookforai.github.io/tools/lm-studio.html#faq","isPartOf":{"@id":"https://bookforai.github.io/tools/lm-studio.html#webpage"},"mainEntity":[{"@type":"Question","name":"LM Studio 서비스는 무료로 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"LM Studio 서비스는 무료로 이용할 수 있는 서비스로 정리되어 있습니다. 2026-12-26 기준이며, 무료로 열리는 기능의 범위는 LM Studio 서비스 공식 사이트의 요금 안내에서 확인하세요."}},{"@type":"Question","name":"LM Studio 서비스는 한국어를 지원하나요?","acceptedAnswer":{"@type":"Answer","text":"LM Studio 서비스는 영어 위주로 제공됩니다. 한국어가 필요하면 번역 기능을 함께 쓰거나 LM Studio 서비스 대신 한국어를 지원하는 대안을 비교해 보세요."}},{"@type":"Question","name":"LM Studio 서비스는 어떤 분에게 좋나요?","acceptedAnswer":{"@type":"Answer","text":"LM Studio 서비스는 개발자, 입문자에게 추천합니다. 코딩 없이 PC에서 오픈모델 실행, 외출 중에도 집 PC의 로컬 AI 에이전트에게 일 시키기 — 이런 상황에 쓰기 좋고 난이도는 중급입니다. 공식 사이트는 https://lmstudio.ai입니다."}}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3098318581184970"
      crossorigin="anonymous"></script>
 <style>
@@ -67,6 +68,36 @@
   .news-list{padding-left:18px}
   .news-list .date{color:var(--muted);font-size:13px}
   .tool-links{display:flex;flex-wrap:wrap;gap:10px}
+  .table-wrap{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+  .tbl{min-width:620px;border:none;border-radius:0}
+  .tbl th{white-space:normal}.tbl tbody th{width:92px;white-space:nowrap;color:var(--muted);font-weight:600}
+  .tbl a{font-weight:600}
+  @media (max-width:760px){
+  .table-wrap{overflow:visible;border:none;border-radius:0;background:transparent}
+  .tbl{display:block;width:100%;min-width:0;border:none;background:transparent;font-size:14px}
+  .tbl thead{display:none}
+  .tbl tbody{display:flex;flex-direction:column;gap:10px}
+  .tbl tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+  .tbl td{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;padding:7px 0;border:none;border-top:1px dashed var(--line);font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+  .tbl td::before{content:attr(data-label);color:var(--muted);font-size:12px;font-weight:700;line-height:1.75}
+  .tbl td:first-child{display:block;padding:0 0 6px;border-top:none;font-size:15px;font-weight:700}
+  .tbl td:first-child::before{display:none}
+  .tbl.tbl-cmp tr{padding:8px 12px 10px}
+  .tbl.tbl-cmp tbody th{display:block;width:auto;padding:0 0 2px;border:none;background:transparent;color:var(--muted);font-size:12px;font-weight:700;white-space:normal}
+  .tbl.tbl-cmp td{display:block;padding:8px 0 8px 10px;border:none;border-left:3px solid var(--pri);border-top:1px dashed var(--line);line-height:1.6}
+  .tbl.tbl-cmp td::before{display:block;color:var(--pri);font-size:12px;font-weight:800;line-height:1.4;margin-bottom:2px}
+  }
+  .tbl.tbl-cmp tbody th{width:96px}
+  .feat-faq{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:14px 16px;margin:10px 0}
+  .feat-faq h3{margin:0 0 6px;font-size:16px}
+  .feat-faq p{margin:0;font-size:14px}
+  .article-body h3{font-size:16px;margin:22px 0 8px}
+  .hub-guide{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:18px 20px;margin:16px 0 8px}
+  .hub-guide h2{margin:0 0 6px}
+  .hub-guide h3{font-size:17px;margin:22px 0 6px}
+  .hub-cat .editor{font-size:14px;color:var(--fg);margin:4px 0 6px}
+  .hub-cat .cat-news{font-size:13px;margin:6px 0 0}
+  .hub-cat .top3{font-size:14px;margin:4px 0 0}
   .src{margin:14px 0 0;font-size:13px;color:var(--muted)}
 </style>
 </head>
@@ -90,6 +121,7 @@
     <a href="../#/" data-nav="home">홈</a>
     <a href="../#/finder" data-nav="finder">AI 추천받기</a>
     <a href="../#/tools" data-nav="tools" class="on" aria-current="page">전체 목록</a>
+    <a href="../tools/index.html">서비스별 상세 목록</a>
     <a href="../#/guide" data-nav="guide">니즈별 가이드</a>
     <a href="../#/sets" data-nav="sets">유형별 세트</a>
     <p class="side-label">진단·도구</p>
@@ -100,9 +132,10 @@
     <a href="../#/compare" data-nav="compare">AI 비교</a>
     <p class="side-label">소식·보관</p>
     <a href="../#/news" data-nav="news">AI 소식·팁</a>
+    <a href="../news/index.html">AI 소식·팁 허브</a>
     <a href="../#/saved" data-nav="saved">⭐ 찜 목록<span class="nav-badge" data-saved-count="nav" hidden></span></a>
   </nav>
-  <p class="side-foot"><a href="../about.html">소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../contact.html">문의</a> · <a href="../privacy.html">개인정보</a> · <a href="../tools/index.html">전체 목록</a> · <a href="../rss.xml">RSS</a></p>
+  <p class="side-foot"><a href="../about.html">소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../contact.html">문의</a> · <a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보</a> · <a href="../tools/index.html">전체 목록</a> · <a href="../news/index.html">AI 소식 허브</a> · <a href="../rss.xml">RSS</a></p>
 </aside>
 <div class="side-backdrop" id="sideBackdrop"></div>
 <main id="main" class="wrap" tabindex="-1">
@@ -113,8 +146,8 @@
     <p class="lead">LM Studio 서비스는 LM Studio가 운영하는 해외 모델·개발 플랫폼 서비스입니다. 코딩 없이 PC에서 오픈모델 실행, 외출 중에도 집 PC의 로컬 AI 에이전트에게 일 시키기 — 이런 상황에 추천합니다.</p>
     <div class="row"><a class="btn pri" href="https://lmstudio.ai" target="_blank" rel="noopener nofollow" data-tool-out="187">공식 사이트 방문 →</a><a class="btn" href="../#/tool/187">사이트에서 보기</a><a class="btn" href="index.html#platform">모델·개발 플랫폼 전체 6개 보기</a></div>
     <div class="article-body">
-      <h2>LM Studio는 어떤 서비스인가요?</h2>
-      <p>LM Studio 서비스는 LM Studio가 운영하는 해외 모델·개발 플랫폼 분류의 AI 서비스입니다. 코딩 없이 PC에서 오픈모델 실행, 외출 중에도 집 PC의 로컬 AI 에이전트에게 일 시키기 — 이런 상황에 쓰기 좋으며, 개발자, 입문자에게 특히 추천합니다. 요금제는 무료이며 난이도는 중급입니다. 영어 위주로 제공되는 서비스입니다. 한국어가 필요한 작업은 번역 기능을 함께 쓰면 편리합니다.</p>
+      <h2>LM Studio 서비스는 어떤 서비스인가요?</h2>
+      <p>LM Studio 서비스가 속한 모델·개발 플랫폼 분류는 AI 모델을 직접 돌리거나 API로 불러 쓰는 개발자용 플랫폼입니다. 이 가운데 LM Studio 서비스는 LM Studio가 운영하는 해외 서비스로, 개발자, 입문자에게 특히 추천합니다. LM Studio 서비스의 요금 유형은 무료, 난이도는 중급, 한국어 지원은 '영어 위주'입니다.</p>
       <div class="spec-grid">
         <div><b>분류</b><span><a href="index.html#platform">모델·개발 플랫폼</a></span></div>
         <div><b>운영사</b><span>LM Studio</span></div>
@@ -133,35 +166,63 @@
         <li>iPadOS(12-22 — PC에서 돌아가는 Bionic 에이전트를 폰·태블릿에서 원격 제어: 연결된 컴퓨터의 원격 프로젝트 세션 시작·이어하기, 파일 diff 확인·생성 문서·이미지 미리보기·도구 호출 승인, LM Link(Tailscale 협업·종단간 암호화)로 PC와 연결, 여러 컴퓨터 세션 동시 실행과 완료·승인 대기 알림, 음성 받아쓰기, 클라우드·온디바이스·내 PC 로컬 모델 전환, iOS 18.5+)</li>
       </ul>
       <h2>요금과 무료 여부</h2>
-      <p>이 서비스의 요금제는 무료입니다. 무료로 이용할 수 있는 서비스로 정리되어 있습니다. 유료 플랜이나 사용 한도가 따로 있는지는 공식 사이트에서 확인하세요.</p>
+      <p>돈을 내지 않고도 LM Studio 서비스를 써 볼 수 있습니다. 코딩 없이 PC에서 오픈모델 실행, 외출 중에도 집 PC의 로컬 AI 에이전트에게 일 시키기 — 이런 일에 맞는 기능이 무료 범위에 들어 있는지 먼저 살펴보고 시작하세요.</p>
+      <p>LM Studio 서비스와 같은 모델·개발 플랫폼 분류의 AI 6개 가운데 요금 유형이 '무료'인 서비스는 3개입니다. LM Studio 서비스와 요금 유형이 같은 다른 서비스도 아래 비교표에서 함께 볼 수 있습니다.</p>
       <h2>한국어 지원과 난이도</h2>
-      <p>한국어 지원 수준은 '영어 위주'입니다. 영어 위주로 제공되는 서비스입니다. 한국어가 필요한 작업은 번역 기능을 함께 쓰면 편리합니다. 기본 기능에 익숙한 분이 여러 기능을 조합해 쓰기 좋은 중급 난이도입니다.</p>
+      <p>한국어 지원은 '영어 위주'로 표시했습니다. LM Studio 서비스는 영어 입력이 편하지만, 간단한 한국어 질문도 일부 통할 수 있으니 직접 시험해 보세요.</p>
+      <p>기본 사용법을 넘어 활용도를 높이려는 분에게 맞는 중급 난이도입니다. LM Studio 서비스는 템플릿이나 단축 기능을 알아 두면 빨라집니다.</p>
       <h2>이럴 때 추천합니다</h2>
-      <p>코딩 없이 PC에서 오픈모델 실행, 외출 중에도 집 PC의 로컬 AI 에이전트에게 일 시키기 — 이런 상황에 쓰기 좋은 서비스입니다. 추천 대상은 개발자, 입문자입니다.</p>
+      <p>LM Studio 서비스의 추천 대상은 개발자, 입문자이고 난이도는 중급입니다. 추천 상황을 한 줄로 줄이면 LM Studio 서비스는 &quot;코딩 없이 PC에서 오픈모델 실행, 외출 중에도 집 PC의 로컬 AI 에이전트에게 일 시키기&quot;일 때 쓰기 좋습니다.</p>
       <div class="tags"><span class="tag">모델·개발 플랫폼</span><span class="tag free">무료</span><span class="tag">영어 위주</span><span class="tag">난이도 중급</span></div>
       <h2>활용 시나리오</h2>
       <ol>
-        <li>코딩 없이 PC에서 오픈모델 실행, 외출 중에도 집 PC의 로컬 AI 에이전트에게 일 시키기 — 이런 상황에서 LM Studio 공식 사이트에 접속하거나 앱을 실행합니다.</li>
-        <li>자주 쓰는 기능을 조합해 반복 작업을 묶어 두면 같은 결과를 더 빠르게 만들 수 있습니다.</li>
-        <li>주요 기능 중 '로컬 모델 실행 GUI 앱'부터 써 보고, 결과가 마음에 들지 않으면 조건을 더 구체적으로 적어 다시 요청합니다.</li>
-        <li>결과물을 실제로 쓰기 전에는 사실관계·저작권·개인정보를 한 번 더 확인합니다.</li>
+        <li>코딩 없이 PC에서 오픈모델 실행, 외출 중에도 집 PC의 로컬 AI 에이전트에게 일 시키기 — 이 상황에서 LM Studio 서비스의 공식 사이트에 접속하거나 앱을 실행합니다.</li>
+        <li>LM Studio 서비스에서 '로컬 모델 실행 GUI 앱' 기능을 기본값 그대로 써 보고, 설정을 하나씩 바꿔 가며 결과가 어떻게 달라지는지 비교합니다.</li>
+        <li>LM Studio 서비스에서 나온 결과 중 마음에 드는 부분을 골라 그 부분만 다시 고쳐 달라고 요청합니다. LM Studio 서비스에서는 짧은 수정 요청을 여러 번 하는 편이 한 번에 길게 쓰는 것보다 효율적입니다.</li>
+        <li>쓸 모델과 목적을 정하고, 간단한 예제 요청으로 응답 속도와 품질을 먼저 비교합니다.</li>
+        <li>입력한 데이터가 학습에 쓰이는지 서비스 정책을 먼저 확인하고, 민감한 데이터는 보내지 마세요.</li>
       </ol>
-      <div class="tip">요금과 기능은 자주 바뀝니다. 이 페이지는 2026-12-26 기준 정리이므로, 결제 전에 LM Studio 공식 사이트에서 최신 요금제와 사용 한도를 확인하세요.</div>
+      <div class="tip">요금·기능은 수시로 바뀌니, LM Studio 서비스 공식 사이트에서 최신 내용을 확인하세요. 이 페이지는 2026-12-26에 확인한 LM Studio 서비스 정보를 바탕으로 정리했습니다.</div>
+      <h2>실전 활용 팁과 첫 요청 예시</h2>
+      <p>LM Studio 서비스를 처음 열었다면 아래 예시처럼 한 문장으로 요청해 보세요. LM Studio 서비스에 원하는 결과의 형식을 함께 적으면 첫 결과가 훨씬 쓸 만해집니다.</p>
+      <div class="tip"><b>예시 요청:</b> “무료로 내 PC에서 돌릴 수 있는 모델과 필요한 그래픽카드 메모리를 알려 줘.”</div>
+      <h3>LM Studio 서비스, 쓰기 전 체크포인트</h3>
+      <ul>
+        <li>LM Studio 서비스는 무료로 표시되어 있지만 제공 범위가 바뀔 수 있으니 공식 요금 페이지를 확인하세요.</li>
+        <li>LM Studio 서비스는 영어 위주이므로, 브라우저 번역을 켜거나 영어로 요청해 보세요.</li>
+        <li>무료 사용량·API 호출 요금·속도 한도 확인</li>
+        <li>입력 데이터가 학습에 쓰이는지 정책 확인</li>
+        <li>추천 대상(개발자, 입문자)과 내 상황이 맞는지 확인하고, LM Studio 서비스에서 자주 쓸 결과 형식(목록·표·요약)을 정해 두세요.</li>
+      </ul>
+      <h2>모델·개발 플랫폼 분류 — LM Studio 서비스와 비슷한 대안 비교</h2>
+      <p>LM Studio 서비스와 같은 모델·개발 플랫폼 분류의 대안 3곳을 요금·한국어·난이도·추천 대상·대표 기능 기준으로 나란히 놓았습니다. LM Studio 서비스는 굵은 글씨로 표시했습니다.</p>
+        <div class="table-wrap">
+          <table class="tbl tbl-cmp">
+            <thead><tr><th>항목</th><th scope="col"><b>LM Studio</b></th><th scope="col"><a href="hunyuan.html">텐센트 허닝(Hunyuan)</a></th><th scope="col"><a href="openrouter.html">OpenRouter</a></th><th scope="col"><a href="subq-savant.html">SubQ Savant(서브쿼드라틱)</a></th></tr></thead>
+            <tbody>
+            <tr><th scope="row">요금</th><td data-label="LM Studio">무료</td><td data-label="텐센트 허닝(Hunyuan)">부분무료</td><td data-label="OpenRouter">부분무료</td><td data-label="SubQ Savant(서브쿼드라틱)">유료</td></tr>
+            <tr><th scope="row">한국어</th><td data-label="LM Studio">영어 위주</td><td data-label="텐센트 허닝(Hunyuan)">일부 지원</td><td data-label="OpenRouter">영어 위주</td><td data-label="SubQ Savant(서브쿼드라틱)">일부 지원</td></tr>
+            <tr><th scope="row">난이도</th><td data-label="LM Studio">중급</td><td data-label="텐센트 허닝(Hunyuan)">고급</td><td data-label="OpenRouter">고급</td><td data-label="SubQ Savant(서브쿼드라틱)">고급</td></tr>
+            <tr><th scope="row">국내/해외</th><td data-label="LM Studio">해외</td><td data-label="텐센트 허닝(Hunyuan)">해외</td><td data-label="OpenRouter">해외</td><td data-label="SubQ Savant(서브쿼드라틱)">해외</td></tr>
+            <tr><th scope="row">추천 대상</th><td data-label="LM Studio">개발자, 입문자</td><td data-label="텐센트 허닝(Hunyuan)">개발자, 연구자</td><td data-label="OpenRouter">개발자</td><td data-label="SubQ Savant(서브쿼드라틱)">개발자, 연구자</td></tr>
+            <tr><th scope="row">대표 기능</th><td data-label="LM Studio">로컬 모델 실행 GUI 앱</td><td data-label="텐센트 허닝(Hunyuan)">텐센트의 오픈웨이트 모델과 API 플랫폼 — Hy4.1 flash(12-24, 220…</td><td data-label="OpenRouter">여러 AI 모델 API 통합</td><td data-label="SubQ Savant(서브쿼드라틱)">400만 토큰 초장문 컨텍스트 모델(Subquadratic Sparse Attenti…</td></tr>
+            <tr><th scope="row">이럴 때 추천</th><td data-label="LM Studio">코딩 없이 PC에서 오픈모델 실행, 외출 중에도 집 PC의 로컬 AI 에이전트에게 일 시키기</td><td data-label="텐센트 허닝(Hunyuan)">사무 문서·표 편집과 컴퓨터 조작에 강한 저가 오픈 모델을 직접 받아 쓰거나 API로 비교하고 싶을 때</td><td data-label="OpenRouter">하나의 API로 여러 모델 쓰기</td><td data-label="SubQ Savant(서브쿼드라틱)">코드베이스 전체나 계약서 뭉치처럼 긴 자료를 한 요청에 넣고 질문·작업을 맡기고 싶을 때</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <div class="row"><a class="btn" href="../#/compare?ids=187,189,185">LM Studio 서비스 포함 비교표 보기</a><a class="btn" href="index.html#platform">모델·개발 플랫폼 전체 목록</a></div>
+      <h2>자주 묻는 질문</h2>
+      <div class="feat-faq"><h3>LM Studio 서비스는 무료로 쓸 수 있나요?</h3><p>LM Studio 서비스는 무료로 이용할 수 있는 서비스로 정리되어 있습니다. 2026-12-26 기준이며, 무료로 열리는 기능의 범위는 LM Studio 서비스 공식 사이트의 요금 안내에서 확인하세요.</p></div>
+      <div class="feat-faq"><h3>LM Studio 서비스는 한국어를 지원하나요?</h3><p>LM Studio 서비스는 영어 위주로 제공됩니다. 한국어가 필요하면 번역 기능을 함께 쓰거나 LM Studio 서비스 대신 한국어를 지원하는 대안을 비교해 보세요.</p></div>
+      <div class="feat-faq"><h3>LM Studio 서비스는 어떤 분에게 좋나요?</h3><p>LM Studio 서비스는 개발자, 입문자에게 추천합니다. 코딩 없이 PC에서 오픈모델 실행, 외출 중에도 집 PC의 로컬 AI 에이전트에게 일 시키기 — 이런 상황에 쓰기 좋고 난이도는 중급입니다. 공식 사이트는 https://lmstudio.ai입니다.</p></div>
       <h2>같은 분류의 관련 AI 서비스</h2>
-      <p class="note">모델·개발 플랫폼 분류에는 모두 6개의 서비스가 있고, 그중 LM Studio의 주요 대안을 아래에 모았습니다. 요금·한국어 지원·난이도를 비교해 보고 고르세요.</p>
+      <p class="note">모델·개발 플랫폼 분류에는 모두 6개의 서비스가 있고, 그중 LM Studio 서비스의 주요 대안을 아래에 모았습니다. 요금·한국어 지원·난이도를 비교해 보고 고르세요.</p>
       <div class="grid">
-          <a class="tool-card" href="hugging-face.html">
-            <span class="tool-name">Hugging Face</span>
+          <a class="tool-card" href="hunyuan.html">
+            <span class="tool-name">텐센트 허닝(Hunyuan)</span>
             <span class="tool-cat">모델·개발 플랫폼 · 해외 · 난이도 고급</span>
-            <span class="tool-when">새 오픈 모델 찾기·데모 체험</span>
-            <span class="tags"><span class="tag free">무료</span><span class="tag">영어 위주</span></span>
-            <span class="promo-more">상세 페이지 →</span>
-          </a>
-          <a class="tool-card" href="ollama.html">
-            <span class="tool-name">Ollama</span>
-            <span class="tool-cat">모델·개발 플랫폼 · 해외 · 난이도 고급</span>
-            <span class="tool-when">인터넷·보안 걱정 없이 로컬 AI</span>
-            <span class="tags"><span class="tag free">무료</span><span class="tag">영어 위주</span></span>
+            <span class="tool-when">사무 문서·표 편집과 컴퓨터 조작에 강한 저가 오픈 모델을 직접 받아 쓰거나 API로 비교하고 싶을 때</span>
+            <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 일부</span></span>
             <span class="promo-more">상세 페이지 →</span>
           </a>
           <a class="tool-card" href="openrouter.html">
@@ -178,35 +239,43 @@
             <span class="tags"><span class="tag paid">유료</span><span class="tag">한국어 일부</span></span>
             <span class="promo-more">상세 페이지 →</span>
           </a>
-          <a class="tool-card" href="hunyuan.html">
-            <span class="tool-name">텐센트 허닝(Hunyuan)</span>
+          <a class="tool-card" href="hugging-face.html">
+            <span class="tool-name">Hugging Face</span>
             <span class="tool-cat">모델·개발 플랫폼 · 해외 · 난이도 고급</span>
-            <span class="tool-when">사무 문서·표 편집과 컴퓨터 조작에 강한 저가 오픈 모델을 직접 받아 쓰거나 API로 비교하고 싶을 때</span>
-            <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 일부</span></span>
+            <span class="tool-when">새 오픈 모델 찾기·데모 체험</span>
+            <span class="tags"><span class="tag free">무료</span><span class="tag">영어 위주</span></span>
+            <span class="promo-more">상세 페이지 →</span>
+          </a>
+          <a class="tool-card" href="ollama.html">
+            <span class="tool-name">Ollama</span>
+            <span class="tool-cat">모델·개발 플랫폼 · 해외 · 난이도 고급</span>
+            <span class="tool-when">인터넷·보안 걱정 없이 로컬 AI</span>
+            <span class="tags"><span class="tag free">무료</span><span class="tag">영어 위주</span></span>
             <span class="promo-more">상세 페이지 →</span>
           </a>
       </div>
-      <div class="row"><a class="btn" href="../#/compare?ids=187,184,186">LM Studio 포함 비교표 보기</a><a class="btn" href="index.html#platform">모델·개발 플랫폼 전체 목록</a></div>
+      <div class="row"><a class="btn" href="../#/compare?ids=187,189,185">LM Studio 서비스 포함 비교표 보기</a><a class="btn" href="index.html#platform">모델·개발 플랫폼 전체 목록</a></div>
       <h2>관련 AI 소식·팁</h2>
+      <p class="note">LM Studio 서비스를 직접 다룬 AI 소식·팁 3편 가운데 최근 글을 모았습니다.</p>
       <ul class="news-list">
         <li><a href="../news/lmstudio-bionic-elevenai.html">휴대폰으로 PC 에이전트를 승인한다 — LM Studio 'Bionic iOS' &amp; 무료 음성 입력 '일레븐AI'</a> <span class="date">(2026-12-25)</span></li>
         <li><a href="../news/osaurus-free-local-ai.html">내 PC에서 돌아가는 무료 AI 비서 — 오사우루스, 윈도·맥 되고 아이폰으로도 부른다</a> <span class="date">(2026-12-24)</span></li>
         <li><a href="../news/muse-glimmer-1-5-local.html">인터넷 없이 내 컴퓨터에서 돌아가는 AI — 메타 '뮤즈 글리머 1.5', 24GB 그래픽카드면 된다</a> <span class="date">(2026-12-22)</span></li>
       </ul>
-      <div class="row"><a class="btn" href="../#/news">AI 소식·팁 전체 보기</a><a class="btn" href="index.html">AI 서비스 전체 목록</a></div>
-      <p class="src">고정 주소: <a href="https://bookforai.github.io/tools/lm-studio.html">https://bookforai.github.io/tools/lm-studio.html</a> · <a href="../">AI 대백과사전 홈</a> · <a href="index.html">전체 목록</a> · <a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a></p>
+      <div class="row"><a class="btn" href="../news/index.html">AI 소식·팁 허브</a><a class="btn" href="../#/news">AI 소식·팁 전체 보기</a><a class="btn" href="index.html">AI 서비스 전체 목록</a></div>
+      <p class="src">고정 주소: <a href="https://bookforai.github.io/tools/lm-studio.html">https://bookforai.github.io/tools/lm-studio.html</a> · <a href="../">AI 대백과사전 홈</a> · <a href="index.html">전체 목록</a> · <a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../terms.html">이용약관</a></p>
     </div>
   </article>
 </main>
 <footer class="foot">
   <div class="wrap">
     <p>AI 대백과사전 · 데이터 기준일 2026-12-26 · 요금과 기능은 자주 바뀌므로 사용 전에 각 서비스 공식 사이트에서 확인해 주세요.</p>
-    <p class="foot-links"><a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../tools/index.html">AI 서비스 전체 목록</a> · <a href="../contact.html">문의·제보</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../rss.xml">RSS</a></p>
+    <p class="foot-links"><a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../tools/index.html">AI 서비스 전체 목록</a> · <a href="../news/index.html">AI 소식·팁 허브</a> · <a href="../contact.html">문의·제보</a> · <a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../rss.xml">RSS</a></p>
     <p class="foot-since">Since Dec 14, 2026</p>
     <p class="foot-copy">© 2026 AI 대백과사전. All rights reserved.</p>
   </div>
 </footer>
-<script src="../assets/nav.js?v=68"></script>
+<script src="../assets/nav.js?v=69"></script>
 <script>
 (function(){
   var root=document.documentElement, KEY="aiwiki:theme";

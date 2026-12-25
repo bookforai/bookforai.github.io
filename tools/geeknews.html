@@ -38,11 +38,12 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="stylesheet" href="../assets/styles.css?v=68">
+<link rel="stylesheet" href="../assets/styles.css?v=69">
 <script>(function(){try{var k="aiwiki:theme",v=localStorage.getItem(k),t=v?JSON.parse(v):null;if(!t)t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}try{if(!(window.matchMedia&&matchMedia("(max-width:900px)").matches)&&localStorage.getItem("aiwiki:side")!=="0")document.documentElement.classList.add("side-open");}catch(e){}})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://bookforai.github.io/tools/geeknews.html#webpage","url":"https://bookforai.github.io/tools/geeknews.html","name":"GeekNews — AI 정보 수집처 서비스 소개·요금·활용법 | AI 대백과사전","description":"GeekNews(AI 정보 수집처) 소개. 한국어로 AI·기술 소식 받기. 요금 무료 · 한국어 지원 · 난이도 입문. 주요 기능과 활용법, 같은 분류 대안을 정리했습니다.","inLanguage":"ko","dateModified":"2026-12-26","isPartOf":{"@id":"https://bookforai.github.io/#website"},"about":{"@id":"https://bookforai.github.io/tools/geeknews.html#app"},"breadcrumb":{"@id":"https://bookforai.github.io/tools/geeknews.html#breadcrumb"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://bookforai.github.io/tools/geeknews.html#app","name":"GeekNews","url":"https://news.hada.io","applicationCategory":"AI 정보 수집처","operatingSystem":"Web","inLanguage":"ko","description":"GeekNews(AI 정보 수집처) 소개. 한국어로 AI·기술 소식 받기. 요금 무료 · 한국어 지원 · 난이도 입문. 주요 기능과 활용법, 같은 분류 대안을 정리했습니다.","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"AI 대백과사전","url":"https://bookforai.github.io/"},"isPartOf":{"@id":"https://bookforai.github.io/tools/geeknews.html#webpage"},"dateModified":"2026-12-26","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW","description":"무료"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://bookforai.github.io/tools/geeknews.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"AI 대백과사전","item":"https://bookforai.github.io/"},{"@type":"ListItem","position":2,"name":"AI 서비스 전체 목록","item":"https://bookforai.github.io/tools/index.html"},{"@type":"ListItem","position":3,"name":"AI 정보 수집처","item":"https://bookforai.github.io/tools/index.html#directory"},{"@type":"ListItem","position":4,"name":"GeekNews","item":"https://bookforai.github.io/tools/geeknews.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://bookforai.github.io/tools/geeknews.html#faq","isPartOf":{"@id":"https://bookforai.github.io/tools/geeknews.html#webpage"},"mainEntity":[{"@type":"Question","name":"GeekNews 서비스는 무료로 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"GeekNews 서비스는 무료로 이용할 수 있는 서비스로 정리되어 있습니다. 2026-12-26 기준이며, 무료로 열리는 기능의 범위는 GeekNews 서비스 공식 사이트의 요금 안내에서 확인하세요."}},{"@type":"Question","name":"GeekNews 서비스는 한국어를 지원하나요?","acceptedAnswer":{"@type":"Answer","text":"GeekNews 서비스는 한국어를 지원하는 서비스로 정리되어 있습니다. 한국어로 요청하고 한국어 답변을 받는 흐름은 GeekNews 서비스에서 그대로 쓸 수 있습니다."}},{"@type":"Question","name":"GeekNews 서비스는 어떤 분에게 좋나요?","acceptedAnswer":{"@type":"Answer","text":"GeekNews 서비스는 전체에게 추천합니다. 한국어로 AI·기술 소식 받기 — 이런 상황에 쓰기 좋고 난이도는 입문입니다. 공식 사이트는 https://news.hada.io입니다."}}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3098318581184970"
      crossorigin="anonymous"></script>
 <style>
@@ -67,6 +68,36 @@
   .news-list{padding-left:18px}
   .news-list .date{color:var(--muted);font-size:13px}
   .tool-links{display:flex;flex-wrap:wrap;gap:10px}
+  .table-wrap{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+  .tbl{min-width:620px;border:none;border-radius:0}
+  .tbl th{white-space:normal}.tbl tbody th{width:92px;white-space:nowrap;color:var(--muted);font-weight:600}
+  .tbl a{font-weight:600}
+  @media (max-width:760px){
+  .table-wrap{overflow:visible;border:none;border-radius:0;background:transparent}
+  .tbl{display:block;width:100%;min-width:0;border:none;background:transparent;font-size:14px}
+  .tbl thead{display:none}
+  .tbl tbody{display:flex;flex-direction:column;gap:10px}
+  .tbl tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+  .tbl td{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;padding:7px 0;border:none;border-top:1px dashed var(--line);font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+  .tbl td::before{content:attr(data-label);color:var(--muted);font-size:12px;font-weight:700;line-height:1.75}
+  .tbl td:first-child{display:block;padding:0 0 6px;border-top:none;font-size:15px;font-weight:700}
+  .tbl td:first-child::before{display:none}
+  .tbl.tbl-cmp tr{padding:8px 12px 10px}
+  .tbl.tbl-cmp tbody th{display:block;width:auto;padding:0 0 2px;border:none;background:transparent;color:var(--muted);font-size:12px;font-weight:700;white-space:normal}
+  .tbl.tbl-cmp td{display:block;padding:8px 0 8px 10px;border:none;border-left:3px solid var(--pri);border-top:1px dashed var(--line);line-height:1.6}
+  .tbl.tbl-cmp td::before{display:block;color:var(--pri);font-size:12px;font-weight:800;line-height:1.4;margin-bottom:2px}
+  }
+  .tbl.tbl-cmp tbody th{width:96px}
+  .feat-faq{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:14px 16px;margin:10px 0}
+  .feat-faq h3{margin:0 0 6px;font-size:16px}
+  .feat-faq p{margin:0;font-size:14px}
+  .article-body h3{font-size:16px;margin:22px 0 8px}
+  .hub-guide{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:18px 20px;margin:16px 0 8px}
+  .hub-guide h2{margin:0 0 6px}
+  .hub-guide h3{font-size:17px;margin:22px 0 6px}
+  .hub-cat .editor{font-size:14px;color:var(--fg);margin:4px 0 6px}
+  .hub-cat .cat-news{font-size:13px;margin:6px 0 0}
+  .hub-cat .top3{font-size:14px;margin:4px 0 0}
   .src{margin:14px 0 0;font-size:13px;color:var(--muted)}
 </style>
 </head>
@@ -90,6 +121,7 @@
     <a href="../#/" data-nav="home">홈</a>
     <a href="../#/finder" data-nav="finder">AI 추천받기</a>
     <a href="../#/tools" data-nav="tools" class="on" aria-current="page">전체 목록</a>
+    <a href="../tools/index.html">서비스별 상세 목록</a>
     <a href="../#/guide" data-nav="guide">니즈별 가이드</a>
     <a href="../#/sets" data-nav="sets">유형별 세트</a>
     <p class="side-label">진단·도구</p>
@@ -100,9 +132,10 @@
     <a href="../#/compare" data-nav="compare">AI 비교</a>
     <p class="side-label">소식·보관</p>
     <a href="../#/news" data-nav="news">AI 소식·팁</a>
+    <a href="../news/index.html">AI 소식·팁 허브</a>
     <a href="../#/saved" data-nav="saved">⭐ 찜 목록<span class="nav-badge" data-saved-count="nav" hidden></span></a>
   </nav>
-  <p class="side-foot"><a href="../about.html">소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../contact.html">문의</a> · <a href="../privacy.html">개인정보</a> · <a href="../tools/index.html">전체 목록</a> · <a href="../rss.xml">RSS</a></p>
+  <p class="side-foot"><a href="../about.html">소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../contact.html">문의</a> · <a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보</a> · <a href="../tools/index.html">전체 목록</a> · <a href="../news/index.html">AI 소식 허브</a> · <a href="../rss.xml">RSS</a></p>
 </aside>
 <div class="side-backdrop" id="sideBackdrop"></div>
 <main id="main" class="wrap" tabindex="-1">
@@ -113,8 +146,8 @@
     <p class="lead">GeekNews 서비스는 GeekNews가 운영하는 국내 AI 정보 수집처 서비스입니다. 한국어로 AI·기술 소식 받기 — 이런 상황에 추천합니다.</p>
     <div class="row"><a class="btn pri" href="https://news.hada.io" target="_blank" rel="noopener nofollow" data-tool-out="196">공식 사이트 방문 →</a><a class="btn" href="../#/tool/196">사이트에서 보기</a><a class="btn" href="index.html#directory">AI 정보 수집처 전체 8개 보기</a></div>
     <div class="article-body">
-      <h2>GeekNews는 어떤 서비스인가요?</h2>
-      <p>GeekNews 서비스는 GeekNews가 운영하는 국내 AI 정보 수집처 분류의 AI 서비스입니다. 한국어로 AI·기술 소식 받기 — 이런 상황에 쓰기 좋으며, 전체에게 특히 추천합니다. 요금제는 무료이며 난이도는 입문입니다. 한국어를 지원하는 서비스로 정리되어 있어, 한국어로 요청하고 답변을 받을 수 있습니다.</p>
+      <h2>GeekNews 서비스는 어떤 서비스인가요?</h2>
+      <p>GeekNews 서비스가 속한 AI 정보 수집처 분류는 새로운 AI 서비스와 소식을 발견하고 정리해 주는 정보 사이트·커뮤니티입니다. 이 가운데 GeekNews 서비스는 GeekNews가 운영하는 국내 서비스로, 전체에게 특히 추천합니다. GeekNews 서비스의 요금 유형은 무료, 난이도는 입문, 한국어 지원은 '지원'입니다.</p>
       <div class="spec-grid">
         <div><b>분류</b><span><a href="index.html#directory">AI 정보 수집처</a></span></div>
         <div><b>운영사</b><span>GeekNews</span></div>
@@ -131,37 +164,58 @@
         <li>국내 개발자 기술 뉴스 큐레이션</li>
       </ul>
       <h2>요금과 무료 여부</h2>
-      <p>이 서비스의 요금제는 무료입니다. 무료로 이용할 수 있는 서비스로 정리되어 있습니다. 유료 플랜이나 사용 한도가 따로 있는지는 공식 사이트에서 확인하세요.</p>
+      <p>AI 정보 수집처 분류 8개 가운데 요금을 따로 내지 않고 쓸 수 있는 쪽이 GeekNews 서비스입니다. 무료 범위 안에서 '국내 개발자 기술 뉴스 큐레이션' 기능부터 써 보고 판단해 보세요.</p>
+      <p>GeekNews 서비스와 같은 AI 정보 수집처 분류의 AI 8개 가운데 요금 유형이 '무료'인 서비스는 8개입니다. GeekNews 서비스와 요금 유형이 같은 다른 서비스도 아래 비교표에서 함께 볼 수 있습니다.</p>
       <h2>한국어 지원과 난이도</h2>
-      <p>한국어 지원 수준은 '지원'입니다. 한국어를 지원하는 서비스로 정리되어 있어, 한국어로 요청하고 답변을 받을 수 있습니다. 처음 쓰는 분도 기본 기능부터 차근차근 시작할 수 있는 입문 난이도입니다.</p>
+      <p>한국어 지원은 '지원'입니다. GeekNews 서비스에서 한국어로 요청하고, 원하는 말투(존댓말·반말)를 지정하면 결과가 더 자연스러워집니다.</p>
+      <p>GeekNews 서비스는 처음 쓰는 분에게 맞는 입문 단계입니다. 원하는 결과의 예시를 하나 주고 따라 하게 하는 방식이 가장 빠릅니다.</p>
       <h2>이럴 때 추천합니다</h2>
-      <p>한국어로 AI·기술 소식 받기 — 이런 상황에 쓰기 좋은 서비스입니다. 추천 대상은 전체입니다.</p>
+      <p>GeekNews 서비스를 처음 켜면 '국내 개발자 기술 뉴스 큐레이션' 기능부터 찾아보세요. &quot;한국어로 AI·기술 소식 받기&quot; 같은 상황에서 손이 가는 기능이고, GeekNews 서비스의 추천 대상은 전체입니다.</p>
       <div class="tags"><span class="tag">AI 정보 수집처</span><span class="tag free">무료</span><span class="tag">한국어 지원</span><span class="tag">난이도 입문</span></div>
       <h2>활용 시나리오</h2>
       <ol>
-        <li>한국어로 AI·기술 소식 받기 — 이런 상황에서 GeekNews 공식 사이트에 접속하거나 앱을 실행합니다.</li>
-        <li>처음이라면 예시 문장이나 기본 템플릿부터 시작해, 원하는 결과의 형식을 말로 알려 주는 것이 좋습니다.</li>
-        <li>주요 기능 중 '국내 개발자 기술 뉴스 큐레이션'부터 써 보고, 결과가 마음에 들지 않으면 조건을 더 구체적으로 적어 다시 요청합니다.</li>
-        <li>결과물을 실제로 쓰기 전에는 사실관계·저작권·개인정보를 한 번 더 확인합니다.</li>
+        <li>한국어로 AI·기술 소식 받기 — 이 상황에서 GeekNews 서비스의 공식 사이트에 접속하거나 앱을 실행합니다.</li>
+        <li>GeekNews 서비스에서 '국내 개발자 기술 뉴스 큐레이션' 기능을 먼저 열고, 안내된 예시 문장에 내 상황을 한두 줄 덧붙여 요청해 봅니다.</li>
+        <li>GeekNews 서비스의 첫 결과는 초안으로 보고, 원하는 형식(목록·표·길이)을 적어 한 번 더 요청해 다듬습니다. GeekNews 서비스의 결과를 그대로 쓰기보다 한 번 고쳐 쓰는 편이 좋습니다.</li>
+        <li>찾고 싶은 AI의 용도나 키워드로 검색하고, 마음에 드는 서비스의 공식 사이트를 열어 확인합니다.</li>
+        <li>순위나 인기도는 집계 방식에 따라 달라지므로, 여러 곳을 함께 보는 것이 좋습니다.</li>
       </ol>
-      <div class="tip">요금과 기능은 자주 바뀝니다. 이 페이지는 2026-12-26 기준 정리이므로, 결제 전에 GeekNews 공식 사이트에서 최신 요금제와 사용 한도를 확인하세요.</div>
+      <div class="tip">이 정리는 2026-12-26 기준입니다. GeekNews 서비스의 요금·기능이 바뀌었을 수 있으니 GeekNews 서비스 공식 사이트에서 최신 조건을 확인하세요.</div>
+      <h2>실전 활용 팁과 첫 요청 예시</h2>
+      <p>GeekNews 서비스를 처음 열었다면 아래 예시처럼 한 문장으로 요청해 보세요. GeekNews 서비스에 원하는 결과의 형식을 함께 적으면 첫 결과가 훨씬 쓸 만해집니다.</p>
+      <div class="tip"><b>예시 요청:</b> “최근 한 달 인기 AI 순위를 뽑아 상승 폭이 큰 순으로 정리해 줘.”</div>
+      <h3>GeekNews 서비스, 쓰기 전 체크포인트</h3>
+      <ul>
+        <li>GeekNews 서비스는 무료로 표시되어 있지만 제공 범위가 바뀔 수 있으니 공식 요금 페이지를 확인하세요.</li>
+        <li>GeekNews 서비스는 한국어를 지원하므로, 첫 요청도 한국어로 그대로 적어 보세요.</li>
+        <li>소개 글의 날짜와 공식 발표 함께 확인</li>
+        <li>유료 홍보·순위 조작 글 구분해서 보기</li>
+        <li>추천 대상(전체)과 내 상황이 맞는지 확인하고, GeekNews 서비스에서 자주 쓸 결과 형식(목록·표·요약)을 정해 두세요.</li>
+      </ul>
+      <h2>AI 정보 수집처 분류 — GeekNews 서비스와 비슷한 대안 비교</h2>
+      <p>GeekNews 서비스와 같은 AI 정보 수집처 분류의 대안 3곳을 요금·한국어·난이도·추천 대상·대표 기능 기준으로 나란히 놓았습니다. GeekNews 서비스는 굵은 글씨로 표시했습니다.</p>
+        <div class="table-wrap">
+          <table class="tbl tbl-cmp">
+            <thead><tr><th>항목</th><th scope="col"><b>GeekNews</b></th><th scope="col"><a href="there-s-an-ai-for-that.html">There's An AI For That</a></th><th scope="col"><a href="lmarena.html">LMArena</a></th><th scope="col"><a href="product-hunt.html">Product Hunt</a></th></tr></thead>
+            <tbody>
+            <tr><th scope="row">요금</th><td data-label="GeekNews">무료</td><td data-label="There's An AI For That">무료</td><td data-label="LMArena">무료</td><td data-label="Product Hunt">무료</td></tr>
+            <tr><th scope="row">한국어</th><td data-label="GeekNews">지원</td><td data-label="There's An AI For That">영어 위주</td><td data-label="LMArena">영어 위주</td><td data-label="Product Hunt">영어 위주</td></tr>
+            <tr><th scope="row">난이도</th><td data-label="GeekNews">입문</td><td data-label="There's An AI For That">입문</td><td data-label="LMArena">입문</td><td data-label="Product Hunt">입문</td></tr>
+            <tr><th scope="row">국내/해외</th><td data-label="GeekNews">국내</td><td data-label="There's An AI For That">해외</td><td data-label="LMArena">해외</td><td data-label="Product Hunt">해외</td></tr>
+            <tr><th scope="row">추천 대상</th><td data-label="GeekNews">전체</td><td data-label="There's An AI For That">전체</td><td data-label="LMArena">전체</td><td data-label="Product Hunt">전체</td></tr>
+            <tr><th scope="row">대표 기능</th><td data-label="GeekNews">국내 개발자 기술 뉴스 큐레이션</td><td data-label="There's An AI For That">수만 개 AI 도구 디렉토리</td><td data-label="LMArena">사용자 투표 기반 AI 모델 순위</td><td data-label="Product Hunt">신규 제품 출시 커뮤니티</td></tr>
+            <tr><th scope="row">이럴 때 추천</th><td data-label="GeekNews">한국어로 AI·기술 소식 받기</td><td data-label="There's An AI For That">새 AI 도구를 목적별로 찾기</td><td data-label="LMArena">지금 가장 성능 좋은 모델 확인</td><td data-label="Product Hunt">오늘 출시된 AI 서비스 확인</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <div class="row"><a class="btn" href="../#/compare?ids=196,192,190">GeekNews 서비스 포함 비교표 보기</a><a class="btn" href="index.html#directory">AI 정보 수집처 전체 목록</a></div>
+      <h2>자주 묻는 질문</h2>
+      <div class="feat-faq"><h3>GeekNews 서비스는 무료로 쓸 수 있나요?</h3><p>GeekNews 서비스는 무료로 이용할 수 있는 서비스로 정리되어 있습니다. 2026-12-26 기준이며, 무료로 열리는 기능의 범위는 GeekNews 서비스 공식 사이트의 요금 안내에서 확인하세요.</p></div>
+      <div class="feat-faq"><h3>GeekNews 서비스는 한국어를 지원하나요?</h3><p>GeekNews 서비스는 한국어를 지원하는 서비스로 정리되어 있습니다. 한국어로 요청하고 한국어 답변을 받는 흐름은 GeekNews 서비스에서 그대로 쓸 수 있습니다.</p></div>
+      <div class="feat-faq"><h3>GeekNews 서비스는 어떤 분에게 좋나요?</h3><p>GeekNews 서비스는 전체에게 추천합니다. 한국어로 AI·기술 소식 받기 — 이런 상황에 쓰기 좋고 난이도는 입문입니다. 공식 사이트는 https://news.hada.io입니다.</p></div>
       <h2>같은 분류의 관련 AI 서비스</h2>
-      <p class="note">AI 정보 수집처 분류에는 모두 8개의 서비스가 있고, 그중 GeekNews의 주요 대안을 아래에 모았습니다. 요금·한국어 지원·난이도를 비교해 보고 고르세요.</p>
+      <p class="note">AI 정보 수집처 분류에는 모두 8개의 서비스가 있고, 그중 GeekNews 서비스의 주요 대안을 아래에 모았습니다. 요금·한국어 지원·난이도를 비교해 보고 고르세요.</p>
       <div class="grid">
-          <a class="tool-card" href="ai-197.html">
-            <span class="tool-name">AI타임스</span>
-            <span class="tool-cat">AI 정보 수집처 · 국내 · 난이도 입문</span>
-            <span class="tool-when">국내 AI 산업·서비스 뉴스</span>
-            <span class="tags"><span class="tag free">무료</span><span class="tag">한국어 지원</span></span>
-            <span class="promo-more">상세 페이지 →</span>
-          </a>
-          <a class="tool-card" href="lmarena.html">
-            <span class="tool-name">LMArena</span>
-            <span class="tool-cat">AI 정보 수집처 · 해외 · 난이도 입문</span>
-            <span class="tool-when">지금 가장 성능 좋은 모델 확인</span>
-            <span class="tags"><span class="tag free">무료</span><span class="tag">영어 위주</span></span>
-            <span class="promo-more">상세 페이지 →</span>
-          </a>
           <a class="tool-card" href="there-s-an-ai-for-that.html">
             <span class="tool-name">There's An AI For That</span>
             <span class="tool-cat">AI 정보 수집처 · 해외 · 난이도 입문</span>
@@ -169,17 +223,10 @@
             <span class="tags"><span class="tag free">무료</span><span class="tag">영어 위주</span></span>
             <span class="promo-more">상세 페이지 →</span>
           </a>
-          <a class="tool-card" href="futurepedia.html">
-            <span class="tool-name">Futurepedia</span>
+          <a class="tool-card" href="lmarena.html">
+            <span class="tool-name">LMArena</span>
             <span class="tool-cat">AI 정보 수집처 · 해외 · 난이도 입문</span>
-            <span class="tool-when">카테고리별 신규 도구 탐색</span>
-            <span class="tags"><span class="tag free">무료</span><span class="tag">영어 위주</span></span>
-            <span class="promo-more">상세 페이지 →</span>
-          </a>
-          <a class="tool-card" href="toolify.html">
-            <span class="tool-name">Toolify</span>
-            <span class="tool-cat">AI 정보 수집처 · 해외 · 난이도 입문</span>
-            <span class="tool-when">요즘 뜨는 AI 도구 확인</span>
+            <span class="tool-when">지금 가장 성능 좋은 모델 확인</span>
             <span class="tags"><span class="tag free">무료</span><span class="tag">영어 위주</span></span>
             <span class="promo-more">상세 페이지 →</span>
           </a>
@@ -190,29 +237,50 @@
             <span class="tags"><span class="tag free">무료</span><span class="tag">영어 위주</span></span>
             <span class="promo-more">상세 페이지 →</span>
           </a>
+          <a class="tool-card" href="toolify.html">
+            <span class="tool-name">Toolify</span>
+            <span class="tool-cat">AI 정보 수집처 · 해외 · 난이도 입문</span>
+            <span class="tool-when">요즘 뜨는 AI 도구 확인</span>
+            <span class="tags"><span class="tag free">무료</span><span class="tag">영어 위주</span></span>
+            <span class="promo-more">상세 페이지 →</span>
+          </a>
+          <a class="tool-card" href="futurepedia.html">
+            <span class="tool-name">Futurepedia</span>
+            <span class="tool-cat">AI 정보 수집처 · 해외 · 난이도 입문</span>
+            <span class="tool-when">카테고리별 신규 도구 탐색</span>
+            <span class="tags"><span class="tag free">무료</span><span class="tag">영어 위주</span></span>
+            <span class="promo-more">상세 페이지 →</span>
+          </a>
+          <a class="tool-card" href="artificial-analysis.html">
+            <span class="tool-name">Artificial Analysis</span>
+            <span class="tool-cat">AI 정보 수집처 · 해외 · 난이도 중급</span>
+            <span class="tool-when">모델별 가성비 비교</span>
+            <span class="tags"><span class="tag free">무료</span><span class="tag">영어 위주</span></span>
+            <span class="promo-more">상세 페이지 →</span>
+          </a>
       </div>
-      <div class="row"><a class="btn" href="../#/compare?ids=196,197,190">GeekNews 포함 비교표 보기</a><a class="btn" href="index.html#directory">AI 정보 수집처 전체 목록</a></div>
+      <div class="row"><a class="btn" href="../#/compare?ids=196,192,190">GeekNews 서비스 포함 비교표 보기</a><a class="btn" href="index.html#directory">AI 정보 수집처 전체 목록</a></div>
       <h2>관련 AI 소식·팁</h2>
-      <p class="note">이 서비스를 직접 다룬 칼럼이 아직 없어, 함께 읽으면 좋은 최근 AI 소식·팁을 모았습니다.</p>
+      <p class="note">이 서비스를 직접 다룬 칼럼은 아직 없어, GeekNews 서비스와 함께 읽으면 좋은 최근 글을 골랐습니다.</p>
       <ul class="news-list">
-        <li><a href="../news/chatgpt-iphone-plugins.html">아이폰 미리알림·연락처·홈·알람을 챗GPT로 — 플러스·프로 전용 플러그인, 켜는 법과 주의점</a> <span class="date">(2026-12-26)</span></li>
-        <li><a href="../news/google-vids-25-free.html">구글 비즈 AI 영상 최대 25편 무료 — 1월 31일까지, 숏폼 만드는 순서와 '25편' 계산법</a> <span class="date">(2026-12-26)</span></li>
-        <li><a href="../news/tencent-hy4-1-flash.html">텐센트 Hy4.1 플래시 오픈웨이트 공개 — 220B 중 12B만 켜는 사무·컴퓨터 조종 모델, 100만 토큰</a> <span class="date">(2026-12-26)</span></li>
+        <li><a href="../news/kakao-hearts.html">카카오 개인 AI 에이전트 '하츠' 공개 — 29일 시범 서비스, 카톡에서 두 손가락으로 부른다</a> <span class="date">(2026-12-23)</span></li>
+        <li><a href="../news/video-lipsync-upscaler.html">더빙하면 입모양까지 맞춰 준다, 흐린 영상은 4K로 — 이번 주 나온 영상 AI 2종</a> <span class="date">(2026-12-23)</span></li>
+        <li><a href="../news/gemini-helium.html">구글 '제미나이 헬륨' 공개 — 토큰 40% 덜 쓰고 코딩 비용 20~30% 낮췄다</a> <span class="date">(2026-12-22)</span></li>
       </ul>
-      <div class="row"><a class="btn" href="../#/news">AI 소식·팁 전체 보기</a><a class="btn" href="index.html">AI 서비스 전체 목록</a></div>
-      <p class="src">고정 주소: <a href="https://bookforai.github.io/tools/geeknews.html">https://bookforai.github.io/tools/geeknews.html</a> · <a href="../">AI 대백과사전 홈</a> · <a href="index.html">전체 목록</a> · <a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a></p>
+      <div class="row"><a class="btn" href="../news/index.html">AI 소식·팁 허브</a><a class="btn" href="../#/news">AI 소식·팁 전체 보기</a><a class="btn" href="index.html">AI 서비스 전체 목록</a></div>
+      <p class="src">고정 주소: <a href="https://bookforai.github.io/tools/geeknews.html">https://bookforai.github.io/tools/geeknews.html</a> · <a href="../">AI 대백과사전 홈</a> · <a href="index.html">전체 목록</a> · <a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../terms.html">이용약관</a></p>
     </div>
   </article>
 </main>
 <footer class="foot">
   <div class="wrap">
     <p>AI 대백과사전 · 데이터 기준일 2026-12-26 · 요금과 기능은 자주 바뀌므로 사용 전에 각 서비스 공식 사이트에서 확인해 주세요.</p>
-    <p class="foot-links"><a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../tools/index.html">AI 서비스 전체 목록</a> · <a href="../contact.html">문의·제보</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../rss.xml">RSS</a></p>
+    <p class="foot-links"><a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../tools/index.html">AI 서비스 전체 목록</a> · <a href="../news/index.html">AI 소식·팁 허브</a> · <a href="../contact.html">문의·제보</a> · <a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../rss.xml">RSS</a></p>
     <p class="foot-since">Since Dec 14, 2026</p>
     <p class="foot-copy">© 2026 AI 대백과사전. All rights reserved.</p>
   </div>
 </footer>
-<script src="../assets/nav.js?v=68"></script>
+<script src="../assets/nav.js?v=69"></script>
 <script>
 (function(){
   var root=document.documentElement, KEY="aiwiki:theme";

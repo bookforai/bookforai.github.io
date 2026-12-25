@@ -71,6 +71,7 @@ writeFileSync(new URL("../data/data.js", import.meta.url),
 // 네이버 서치어드바이저와 구글 모두 rss.xml 이 있으면 콘텐츠 수집·최신화 신호가 좋아집니다.
 // data/news.json 을 고치고 이 스크립트를 실행하면 rss.xml 도 함께 갱신됩니다.
 const SITE = "https://bookforai.github.io/";
+const NEWS_HUB_URL = SITE + "news/index.html";
 const FEED_TITLE = "AI 대백과사전 소식·팁";
 const FEED_DESC = "AI 대백과사전이 정리한 AI 서비스 소식과 실전 활용 팁. 새 글을 이 피드로 받아 보세요.";
 const xmlEsc = (s) => String(s == null ? "" : s)
@@ -250,6 +251,7 @@ const SIDE_GROUPS = [
     { nav: "home", href: "#/", text: "홈" },
     { nav: "finder", href: "#/finder", text: "AI 추천받기" },
     { nav: "tools", href: "#/tools", text: "전체 목록" },
+    { nav: "", href: "tools/index.html", text: "서비스별 상세 목록", plain: true },
     { nav: "guide", href: "#/guide", text: "니즈별 가이드" },
     { nav: "sets", href: "#/sets", text: "유형별 세트" }
   ] },
@@ -262,6 +264,7 @@ const SIDE_GROUPS = [
   ] },
   { label: "소식·보관", items: [
     { nav: "news", href: "#/news", text: "AI 소식·팁" },
+    { nav: "", href: "news/index.html", text: "AI 소식·팁 허브", plain: true },
     { nav: "saved", href: "#/saved", text: "⭐ 찜 목록", badge: true }
   ] }
 ];
@@ -274,13 +277,14 @@ function sidePanelHtml(prefix, active) {
   SIDE_GROUPS.forEach((g) => {
     out.push('    <p class="side-label">' + g.label + "</p>");
     g.items.forEach((it) => {
-      const cur = it.nav === active ? ' class="on" aria-current="page"' : "";
+      const cur = it.nav && it.nav === active ? ' class="on" aria-current="page"' : "";
       const badge = it.badge ? '<span class="nav-badge" data-saved-count="nav" hidden></span>' : "";
-      out.push('    <a href="' + prefix + it.href + '" data-nav="' + it.nav + '"' + cur + ">" + it.text + badge + "</a>");
+      const dnav = it.plain ? "" : ' data-nav="' + it.nav + '"';
+      out.push('    <a href="' + prefix + it.href + '"' + dnav + cur + ">" + it.text + badge + "</a>");
     });
   });
   out.push("  </nav>");
-  out.push('  <p class="side-foot"><a href="' + prefix + 'about.html">소개</a> · <a href="' + prefix + 'editorial-policy.html">편집 기준</a> · <a href="' + prefix + 'contact.html">문의</a> · <a href="' + prefix + 'privacy.html">개인정보</a> · <a href="' + prefix + 'tools/index.html">전체 목록</a> · <a href="' + prefix + 'rss.xml">RSS</a></p>');
+  out.push('  <p class="side-foot"><a href="' + prefix + 'about.html">소개</a> · <a href="' + prefix + 'editorial-policy.html">편집 기준</a> · <a href="' + prefix + 'contact.html">문의</a> · <a href="' + prefix + 'terms.html">이용약관</a> · <a href="' + prefix + 'privacy.html">개인정보</a> · <a href="' + prefix + 'tools/index.html">전체 목록</a> · <a href="' + prefix + 'news/index.html">AI 소식 허브</a> · <a href="' + prefix + 'rss.xml">RSS</a></p>');
   out.push("</aside>");
   out.push('<div class="side-backdrop" id="sideBackdrop"></div>');
   return out;
@@ -292,7 +296,7 @@ function footHtml(prefix) {
     '<footer class="foot">',
     '  <div class="wrap">',
     "    <p>AI 대백과사전 · 데이터 기준일 " + updated + " · 요금과 기능은 자주 바뀌므로 사용 전에 각 서비스 공식 사이트에서 확인해 주세요.</p>",
-    '    <p class="foot-links"><a href="' + prefix + 'about.html">사이트 소개</a> · <a href="' + prefix + 'editorial-policy.html">편집 기준</a> · <a href="' + prefix + 'tools/index.html">AI 서비스 전체 목록</a> · <a href="' + prefix + 'contact.html">문의·제보</a> · <a href="' + prefix + 'privacy.html">개인정보처리방침</a> · <a href="' + prefix + 'rss.xml">RSS</a></p>',
+    '    <p class="foot-links"><a href="' + prefix + 'about.html">사이트 소개</a> · <a href="' + prefix + 'editorial-policy.html">편집 기준</a> · <a href="' + prefix + 'tools/index.html">AI 서비스 전체 목록</a> · <a href="' + prefix + 'news/index.html">AI 소식·팁 허브</a> · <a href="' + prefix + 'contact.html">문의·제보</a> · <a href="' + prefix + 'terms.html">이용약관</a> · <a href="' + prefix + 'privacy.html">개인정보처리방침</a> · <a href="' + prefix + 'rss.xml">RSS</a></p>',
     '    <p class="foot-since">Since Dec 14, 2026</p>',
     '    <p class="foot-copy">© 2026 AI 대백과사전. All rights reserved.</p>',
     "  </div>",
@@ -543,6 +547,7 @@ function renderNewsPage(a) {
 const newsDir = new URL("../news/", import.meta.url);
 mkdirSync(newsDir, { recursive: true });
 const keep = new Set(news.map((a) => String(a.id) + ".html"));
+keep.add("index.html");
 const removed = [];
 for (const f of readdirSync(newsDir)) {
   if (!/\.html$/i.test(f)) continue;
@@ -554,6 +559,7 @@ for (const f of readdirSync(newsDir)) {
   } catch (e) { console.warn("옛 칼럼 페이지 정리 실패:", f, e.message); }
 }
 news.forEach((a) => writeFileSync(new URL(encodeURIComponent(String(a.id)) + ".html", newsDir), renderNewsPage(a)));
+writeFileSync(new URL("index.html", newsDir), renderNewsHub());
 
 // ---------- 기능 안내 정적 페이지(features/*.html) ----------
 // SPA 해시 주소(#/compare·#/mbti·#/saver)는 검색엔진이 따로 색인하기 어려워,
@@ -924,27 +930,482 @@ const catSlugOf = (c) => (CATEGORY_META[c] && CATEGORY_META[c].slug) || ("cat-" 
 const toolsHubUrl = SITE + "tools/index.html";
 const toolUrl = (t) => SITE + "tools/" + t.slug + ".html";
 
-const FREE_LINE = {
-  "무료": "무료로 이용할 수 있는 서비스로 정리되어 있습니다. 유료 플랜이나 사용 한도가 따로 있는지는 공식 사이트에서 확인하세요.",
-  "부분무료": "무료로 시작할 수 있고, 일부 기능과 사용량은 유료 플랜에서 제공되는 부분무료 서비스입니다. 무료 범위와 가격은 공식 사이트에서 확인하세요.",
-  "유료": "처음부터 유료 결제가 필요한 서비스로 정리되어 있습니다. 무료 체험과 환불 조건은 공식 사이트에서 확인하세요."
-};
-const KO_SUPPORT_LINE = {
-  "O": "한국어를 지원하는 서비스로 정리되어 있어, 한국어로 요청하고 답변을 받을 수 있습니다.",
-  "△": "한국어를 일부 지원하는 서비스입니다. 일부 기능이나 메뉴는 영어 위주일 수 있습니다.",
-  "X": "영어 위주로 제공되는 서비스입니다. 한국어가 필요한 작업은 번역 기능을 함께 쓰면 편리합니다."
-};
-const LEVEL_STEP = {
-  "입문": "처음이라면 예시 문장이나 기본 템플릿부터 시작해, 원하는 결과의 형식을 말로 알려 주는 것이 좋습니다.",
-  "중급": "자주 쓰는 기능을 조합해 반복 작업을 묶어 두면 같은 결과를 더 빠르게 만들 수 있습니다.",
-  "고급": "설정·연동·API를 활용하면 기존 업무 흐름에 맞게 동작을 세밀하게 조정할 수 있습니다."
-};
-const LEVEL_LINE = {
-  "입문": "처음 쓰는 분도 기본 기능부터 차근차근 시작할 수 있는 입문 난이도입니다.",
-  "중급": "기본 기능에 익숙한 분이 여러 기능을 조합해 쓰기 좋은 중급 난이도입니다.",
-  "고급": "설정과 연동을 세밀하게 다루는 분에게 맞는 고급 난이도입니다."
-};
+/* =====================================================================
+   v69: 서비스 상세 페이지 문장 생성 풀 (애드센스 '가치가 별로 없는 콘텐츠' 보완)
+   - 같은 문장이 197개 페이지에서 되풀이되지 않도록, 실제 메타데이터 + 결정적 해시 +
+     균등 분배(pickFrom)로 문장을 만들고, 분류별 체크리스트·프롬프트·주의점을 따로 둡니다.
+   - 글로벌 풀(요금·한국어·난이도 등)의 문장은 서비스명을 넣어 페이지마다 고유하게 만듭니다.
+   ===================================================================== */
+function fnv1a(str) {
+  let h = 0x811c9dc5;
+  const s = String(str || "");
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h >>> 0;
+}
+/* 풀에서 아직 덜 쓰인 후보를 고릅니다. 해시로 시작 위치를 정하고 사용 횟수가 가장 적은 후보를 택해 페이지 간 균등하게 나눕니다. */
+const _poolUse = new Map();
+function pickFrom(key, pool, seed) {
+  if (!pool || !pool.length) return "";
+  if (pool.length === 1) return pool[0];
+  const start = fnv1a(seed + "|" + key) % pool.length;
+  const used = _poolUse.get(key) || new Array(pool.length).fill(0);
+  let best = start, bestN = Infinity;
+  for (let k = 0; k < pool.length; k++) {
+    const i = (start + k) % pool.length;
+    if (used[i] < bestN) { bestN = used[i]; best = i; }
+  }
+  used[best]++;
+  _poolUse.set(key, used);
+  return pool[best];
+}
+/* 목록(예: 칼럼)에서 아직 가장 적게 쓴 항목 k개를 고릅니다. */
+function pickIndexes(key, n, k, seed) {
+  const used = _poolUse.get(key) || new Array(n).fill(0);
+  const start = n ? fnv1a(seed + "|" + key) % n : 0;
+  const picked = [];
+  const taken = new Set();
+  for (let step = 0; step < k && step < n; step++) {
+    let best = -1, bestN = Infinity;
+    for (let j = 0; j < n; j++) {
+      const i = (start + j) % n;
+      if (taken.has(i)) continue;
+      if (used[i] < bestN) { bestN = used[i]; best = i; }
+    }
+    if (best < 0) break;
+    taken.add(best); used[best]++; picked.push(best);
+  }
+  _poolUse.set(key, used);
+  return picked;
+}
 const KO_VALUE = { "O": "지원", "△": "일부 지원", "X": "영어 위주" }; // 표·값 자리용 짧은 표기
+
+/* 분류별 편집자 한 줄 안내·체크리스트·첫 요청 예시·주의점·시나리오 한 단계.
+   체크리스트는 35자 안팎의 짧은 문장으로 두어 같은 분류 페이지에서 반복되어도 부담이 없습니다.
+   주의점·시나리오·프롬프트는 분류마다 여러 변주를 두어 균등하게 나눠 씁니다. */
+const CATEGORY_KIT = {
+  "대화형 AI": {
+    editor: "질문·글쓰기·요약을 한 창에서 끝내고 싶을 때 먼저 보는 분류입니다. 한국어 지원과 무료 범위가 넓어 첫 AI로 무난합니다.",
+    checks: ["원하는 길이·말투·형식을 문장으로 지시", "긴 자료는 첨부·붙여넣기가 되는지 확인"],
+    prompts: [
+      "지금 내 업무 중 반복되는 일 하나를 3줄로 적어 줄게. 이 일을 어떻게 나눠 맡기면 좋을지 순서대로 알려 줘.",
+      "아래 글을 30자 제목 3개와 3줄 요약으로 정리해 줘. 말투는 공손하게.",
+      "내가 쓴 답장을 더 짧고 정중하게 고쳐 줘. 바꾼 이유도 한 줄씩 알려 줘."
+    ],
+    caution: [
+      "답변에 출처가 없는 경우가 있으니, 중요한 사실은 공식 자료로 한 번 더 확인하고 개인정보는 넣지 마세요.",
+      "긴 대화에서는 앞의 조건을 잊을 수 있으니, 필요한 조건은 다시 한 번 적어 주는 것이 좋습니다."
+    ],
+    step: "질문 하나를 넣어 답의 형식을 본 뒤, 조건(말투·분량·예시)을 덧붙여 다시 요청합니다."
+  },
+  "AI 검색·리서치": {
+    editor: "출처를 붙여 최신 정보를 찾고 정리하는 분류입니다. 사실 확인이 필요한 조사·논문·시장 자료에 강합니다.",
+    checks: ["답변에 붙은 출처 링크를 직접 열어 확인", "최신 날짜 기준으로 검색되도록 기간 지정"],
+    prompts: [
+      "이 주제의 최근 3개월 동향을 신뢰할 수 있는 출처 링크와 함께 표로 정리해 줘.",
+      "아래 주장을 뒤집어 줄 반대 근거가 있는지 찾아 보고, 각 근거의 출처를 붙여 줘.",
+      "이 논문의 핵심 주장·방법·한계를 5줄 이내로 요약하고 원문 쪽을 함께 적어 줘."
+    ],
+    caution: [
+      "검색 결과의 요약은 원문과 다를 수 있으니, 인용할 문장은 출처 페이지에서 직접 확인하세요.",
+      "날짜가 오래된 글도 섞이므로, 발표 시점을 보고 최신 정보인지 가려서 쓰세요."
+    ],
+    step: "궁금한 것을 질문으로 적고, 답변 아래 출처 링크를 열어 근거를 확인합니다."
+  },
+  "글쓰기·번역": {
+    editor: "번역·교정·카피 문장을 다듬는 분류입니다. 번역은 원문의 말투를 정해 줄 때 품질이 오릅니다.",
+    checks: ["용어집·존댓말 기준을 미리 알려 주기", "결과를 원문과 나란히 놓고 검수"],
+    prompts: [
+      "아래 문장을 자연스러운 비즈니스 한국어로 번역하고, 직역과 의역 중 어느 쪽인지 밝혀 줘.",
+      "이 글의 맞춤법·띄어쓰기를 고치고, 바뀐 부분을 표로 알려 줘.",
+      "이 상품의 장점 3개를 한 줄 문구로 다듬어 줘. 과장 표현은 빼 줘."
+    ],
+    caution: [
+      "고유명사와 수치는 번역이 틀리기 쉬우니, 계약서·공문은 원문과 대조하는 단계를 꼭 두세요.",
+      "번역문을 그대로 제출하기 전에 말투가 대상 독자에 맞는지 한 번 더 읽어 보세요."
+    ],
+    step: "번역하거나 다듬을 문장을 넣고, 말투와 용어 기준을 함께 적어 요청합니다."
+  },
+  "이미지 생성·편집": {
+    editor: "텍스트로 그림을 만들고 사진을 보정하는 분류입니다. 무료 한도와 워터마크·상업 이용 조건을 먼저 봅니다.",
+    checks: ["비율·화풍·금지 요소를 문장으로 적기", "무료 한도·워터마크·상업 이용 범위 확인"],
+    prompts: [
+      "가을 카페 신메뉴 홍보용 이미지를 1:1 비율로 만들어 줘. 따뜻한 색감, 글자 없음, 빈 공간은 오른쪽 위로.",
+      "이 사진의 배경을 지우고 인물만 남긴 뒤, 밝은 회색 배경으로 바꿔 줘.",
+      "이 그림과 비슷한 분위기의 썸네일 3안을 만들어 주고, 각각의 프롬프트도 함께 적어 줘."
+    ],
+    caution: [
+      "인물 얼굴·브랜드 로고는 초상권·상표 문제가 될 수 있으니, 실제 인물이나 로고를 흉내 내지 마세요.",
+      "결과물을 상업적으로 쓰기 전에 서비스의 상업 이용 가능 여부와 워터마크 조건을 확인하세요."
+    ],
+    step: "원하는 장면·화풍·비율을 적어 이미지를 만든 뒤, 마음에 드는 한 장을 골라 문장을 고쳐 다시 만듭니다."
+  },
+  "영상 생성·편집": {
+    editor: "장면을 만들거나 자막·더빙·편집을 돕는 분류입니다. 무료 플랜의 길이·워터마크·상업 이용 조건이 핵심입니다.",
+    checks: ["영상 길이·비율·자막 유무 확인", "무료 플랜 워터마크·길이 제한 확인"],
+    prompts: [
+      "30초 세로형 숏폼 영상 장면을 3개로 나눠 적어 줘. 첫 장면은 후킹 문장으로 시작해 줘.",
+      "이 영상에서 말이 느린 부분을 잘라내는 편집안을 타임코드와 함께 알려 줘.",
+      "이 대본으로 자막과 장면 설명을 붙인 스토리보드 표를 만들어 줘."
+    ],
+    caution: [
+      "무료 플랜에서 만든 영상의 워터마크·해상도·상업 이용 조건은 플랜마다 다르니 게시 전에 확인하세요.",
+      "음성·얼굴을 합성한 영상은 초상권과 표시 의무가 있을 수 있으니, 실제 인물을 흉내 낼 때 주의하세요."
+    ],
+    step: "만들려는 영상의 길이와 비율을 정하고, 장면 설명을 2~3개로 나눠 차례로 만들어 붙여 봅니다."
+  },
+  "음성·음악": {
+    editor: "내레이션·더빙·음악 생성 등 소리를 다루는 분류입니다. 목소리 복제와 음원 사용 조건을 꼭 봅니다.",
+    checks: ["목소리 복제·음원 상업 이용 권리 확인", "원하는 억양·속도·감정을 문장으로 적기"],
+    prompts: [
+      "이 대본을 차분한 뉴스 앵커 톤으로 읽어 주고, 문단 사이에 1초 쉼을 넣어 줘.",
+      "잔잔한 어쿠스틱 기타 중심의 30초 배경음악을 만들어 줘. 가사는 없어.",
+      "이 녹음에서 잡음을 줄이고 목소리만 남겨 줘."
+    ],
+    caution: [
+      "유명 가수·배우의 목소리나 저작권 있는 멜로디를 복제하는 것은 위험하니 피하세요.",
+      "음원을 수익화 콘텐츠에 쓸 때는 서비스의 수익화 허용 범위를 꼭 확인하세요."
+    ],
+    step: "읽을 대본이나 만들 곡의 분위기를 적어 첫 결과를 듣고, 속도·톤을 조정해 다시 만듭니다."
+  },
+  "프레젠테이션·디자인": {
+    editor: "슬라이드·카드뉴스·포스터를 빠르게 만드는 분류입니다. 내용 구조를 먼저 잡고 도구를 쓰면 수정이 쉽습니다.",
+    checks: ["발표 목적·장수·대상 청중 먼저 정하기", "사용할 템플릿·브랜드 색상 지정"],
+    prompts: [
+      "10장짜리 사내 교육용 슬라이드 목차를 만들어 줘. 한 장에 메시지 하나씩.",
+      "이 글을 카드뉴스 6장으로 바꿔 줘. 각 장에 제목과 2줄 설명.",
+      "이 발표자료의 어색한 문장을 다듬고, 제목을 더 짧게 바꿔 줘."
+    ],
+    caution: [
+      "무료 템플릿과 폰트는 상업 이용 가능한지 라이선스를 확인하고 쓰세요.",
+      "자동으로 채워진 수치나 도표가 맞는지 원본 자료와 대조해 보세요."
+    ],
+    step: "발표 주제와 장수를 정해 초안을 만들고, 마음에 드는 템플릿을 골라 문장을 다듬습니다."
+  },
+  "업무 생산성": {
+    editor: "회의록·일정·문서 정리처럼 반복 업무를 줄이는 분류입니다. 민감한 자료의 보관 정책을 먼저 봅니다.",
+    checks: ["회의 녹음 동의·자료 보관 정책 확인", "한국어 회의록 품질·요약 길이 정하기"],
+    prompts: [
+      "이 회의 녹음을 안건·결정 사항·할 일로 나눠 정리하고, 담당자와 기한을 표로 뽑아 줘.",
+      "이 메일 스레드를 3줄 요약하고, 내가 답장해야 할 일만 뽑아 줘.",
+      "이번 주 일정에서 시간이 비는 곳을 찾아 집중 작업 시간을 제안해 줘."
+    ],
+    caution: [
+      "고객 이름·계약 조건이 담긴 회의록은 서비스의 데이터 학습·보관 정책을 확인한 뒤 올리세요.",
+      "자동으로 만든 회의록은 결정 사항과 담당자가 맞는지 한 번 읽고 공유하세요."
+    ],
+    step: "정리할 회의·문서를 넣고, 원하는 형식(안건·결정·할 일)을 지정해 요약을 받습니다."
+  },
+  "데이터 분석": {
+    editor: "표와 데이터를 읽어 차트와 인사이트를 만들어 주는 분류입니다. 수치는 원본과 대조하는 습관이 필요합니다.",
+    checks: ["열 이름·단위·결측값을 먼저 확인", "원본 파일의 개인정보 열은 지우고 올리기"],
+    prompts: [
+      "이 표에서 월별 매출 추이를 꺾은선 그래프로 그리고, 눈에 띄는 변화 3가지를 알려 줘.",
+      "이 표의 지역별 평균을 구하고, 상위 5곳을 막대그래프로 보여 줘.",
+      "이 데이터에서 이상치가 의심되는 행을 찾아 이유와 함께 표로 정리해 줘."
+    ],
+    caution: [
+      "분석 결과의 숫자가 원본과 맞는지 표본 몇 개를 직접 계산해 대조해 보세요.",
+      "개인정보가 들어 있는 원본 데이터는 열을 지우거나 익명화한 뒤 올리세요."
+    ],
+    step: "분석할 표 파일을 올리고, 알고 싶은 질문을 한 문장으로 적어 결과를 확인합니다."
+  },
+  "코딩·개발": {
+    editor: "코드 작성·수정·리뷰를 돕는 분류입니다. 생성된 코드는 직접 검토하고 비밀 정보는 넣지 않습니다.",
+    checks: ["비밀키·고객 데이터·내부 코드 유출 주의", "생성된 코드는 실행 전에 직접 검토"],
+    prompts: [
+      "이 함수가 왜 느린지 원인을 찾고, 더 빠른 버전으로 고쳐 줘. 바뀐 부분을 설명해 줘.",
+      "이 오류 메시지의 원인과 해결 순서를 단계별로 알려 줘.",
+      "이 컴포넌트에 로딩 상태와 오류 처리를 추가해 줘. 기존 스타일은 유지해 줘."
+    ],
+    caution: [
+      "생성된 코드는 실행 전에 검토하고, 비밀키·고객 데이터·내부 코드를 입력하지 마세요.",
+      "코드가 그럴듯해 보여도 라이선스나 보안 문제가 있을 수 있으니, 실제 서비스에 넣기 전에 확인하세요."
+    ],
+    step: "작업할 코드나 오류 메시지를 붙여 넣고, 원하는 결과와 제약 조건을 함께 적어 요청합니다."
+  },
+  "AI 에이전트": {
+    editor: "목표를 주면 스스로 계획을 세워 검색·조작·실행까지 맡는 분류입니다. 되돌리기 어려운 동작은 승인을 걸어 둡니다.",
+    checks: ["결제·삭제·전송은 승인 단계 두기", "에이전트에게 넘길 권한 범위 먼저 정하기"],
+    prompts: [
+      "이번 주에 읽은 기사를 찾아 5개로 요약하고, 제목과 링크를 표로 정리해 줘.",
+      "이 메일 목록에서 답장이 필요한 것만 골라 초안을 써 주고, 보내기 전에 나에게 확인해 줘.",
+      "매일 아침 8시에 어제 매출 표를 요약해 알려 주는 작업을 만들어 줘."
+    ],
+    caution: [
+      "결제·삭제·메일 전송처럼 되돌리기 어려운 동작은 반드시 사람 승인을 거치게 설정하세요.",
+      "에이전트에 연결한 계정의 권한이 무엇인지 먼저 확인하고, 필요한 범위만 허용하세요."
+    ],
+    step: "맡길 일을 한 문장으로 적고, 에이전트가 세운 계획을 확인한 뒤 실행을 허용합니다."
+  },
+  "자동화·워크플로": {
+    editor: "여러 서비스의 작업을 조건에 따라 이어 주는 분류입니다. 알림만 보내는 간단한 흐름부터 만들기 좋습니다.",
+    checks: ["알림만 보내는 단순 흐름으로 먼저 시험", "연결한 앱의 계정 권한·요금 한도 확인"],
+    prompts: [
+      "새로 들어온 문의 메일을 슬랙 채널에 요약해 알려 주는 흐름을 짜 줘.",
+      "구글 폼 응답이 오면 스프레드시트에 기록하고 담당자에게 메일을 보내는 자동화를 만들어 줘.",
+      "이 흐름이 실패할 때 나에게 알림이 오도록 재시도와 오류 처리를 붙여 줘."
+    ],
+    caution: [
+      "처음에는 알림만 보내는 흐름으로 만들어, 잘 도는지 확인한 뒤 결제·삭제 같은 동작을 붙이세요.",
+      "자동화가 반복 실행되며 돈이 나갈 수 있으니, 실행 횟수와 요금 한도를 먼저 확인하세요."
+    ],
+    step: "자동화할 조건(무엇이 생기면)과 동작(무엇을 할지)을 나눠 적고, 첫 단계부터 연결합니다."
+  },
+  "예약·예매": {
+    editor: "식당·병원·숙소·공연 예약과 예매를 대신 찾아 주는 분류입니다. 결제 전 최종 내역과 취소 규정을 봅니다.",
+    checks: ["결제 전 예약 날짜·인원·취소 규정 확인", "대신 결제하는 범위(한도) 설정"],
+    prompts: [
+      "이번 주말 저녁 7시에 4명이 앉을 수 있는 강남 근처 식당 후보를 3곳 찾아 줘.",
+      "다음 달 첫째 주 금요일 부산행 기차표를 아침 8시 이후 출발로 찾아 줘.",
+      "이 예약의 취소 마감이 언제인지 확인해 알려 줘."
+    ],
+    caution: [
+      "결제나 예약 확정 전에 날짜·인원·금액과 취소 규정을 직접 한 번 더 확인하세요.",
+      "예약 대행에 맡기더라도 결제 한도와 개인정보 제공 범위를 미리 정해 두세요."
+    ],
+    step: "찾을 날짜·인원·조건을 적어 후보를 받고, 마음에 드는 곳을 골라 예약 조건을 확인합니다."
+  },
+  "여행·여가": {
+    editor: "여행 일정과 현지 맛집·명소를 찾아 주는 분류입니다. 바뀌는 영업시간은 공식 지도에서 확인합니다.",
+    checks: ["영업시간·휴무일은 공식 지도에서 재확인", "이동 동선과 소요 시간을 함께 확인"],
+    prompts: [
+      "도쿄 3박 4일 일정을 짜 줘. 아침은 가볍게, 오후는 미술관 위주로.",
+      "이 동네에서 걸어갈 수 있는 점심 맛집을 3곳 추천하고, 영업시간을 적어 줘.",
+      "이 일정의 이동 시간을 지도 기준으로 바꿔 보고, 무리한 날을 알려 줘."
+    ],
+    caution: [
+      "영업시간과 가격처럼 자주 바뀌는 정보는 공식 지도·예약처에서 한 번 더 확인하세요.",
+      "예약이 필요한 곳은 AI가 알려 준 정보만 믿지 말고 공식 사이트에서 직접 예약하세요."
+    ],
+    step: "여행지와 날짜, 원하는 분위기를 적고, 짜인 일정을 하루씩 다듬어 저장합니다."
+  },
+  "교육·학습": {
+    editor: "문제 풀이·학습 계획·외국어 공부를 돕는 분류입니다. 정답보다 풀이 과정을 설명해 달라고 요청할 때 더 유용합니다.",
+    checks: ["정답 대신 풀이 과정을 설명해 달라고 요청", "연령·수준에 맞는지, 과제 규정 확인"],
+    prompts: [
+      "이 문제를 초등 4학년이 이해할 수 있게 단계별로 설명해 줘.",
+      "하루 20분씩 일주일 영어 회화 연습 계획을 짜 줘. 주제와 예문도 함께.",
+      "내 답안에서 틀린 이유를 짚어 주고, 비슷한 문제 2개를 내 줘."
+    ],
+    caution: [
+      "학교 과제나 시험에 쓰기 전에 소속 기관의 인용·사용 규정을 확인하세요.",
+      "정답이 틀릴 수도 있으니, 풀이 과정을 함께 보여 달라고 요청해 직접 확인하세요."
+    ],
+    step: "배우고 싶은 주제와 내 수준을 적고, 설명을 들은 뒤 예제 문제로 확인합니다."
+  },
+  "마케팅·SNS": {
+    editor: "광고 문구와 SNS 콘텐츠·캠페인을 돕는 분류입니다. 과장·허위 표현과 타사 상표 사용은 피해야 합니다.",
+    checks: ["과장·허위 표현과 타사 상표 사용 피하기", "게시 전 가격·기간·혜택 재확인"],
+    prompts: [
+      "신제품 출시 SNS 글을 인스타그램용 3줄과 해시태그 5개로 써 줘.",
+      "이 광고 문구에서 과장 표현을 찾아 고치고, 근거가 필요한 부분을 표시해 줘.",
+      "이번 주 타깃 고객이 반응할 만한 콘텐츠 아이디어를 5개 제안해 줘."
+    ],
+    caution: [
+      "광고 문구의 가격·기간·혜택은 게시 전에 실제 조건과 맞는지 꼭 확인하세요.",
+      "타사 상표나 유명인 이미지를 무단으로 쓰면 문제가 되니, 직접 만든 소재를 쓰세요."
+    ],
+    step: "홍보할 대상과 채널, 말투를 적고, 나온 문구가 사실과 다르지 않은지 다듬습니다."
+  },
+  "모델·개발 플랫폼": {
+    editor: "모델을 직접 돌리거나 API로 불러 쓰는 개발자용 분류입니다. 무료 사용량·API 요금·데이터 정책을 비교합니다.",
+    checks: ["무료 사용량·API 호출 요금·속도 한도 확인", "입력 데이터가 학습에 쓰이는지 정책 확인"],
+    prompts: [
+      "이 두 모델의 가격과 컨텍스트 길이를 표로 비교해 줘.",
+      "이 API를 호출해 간단한 챗봇을 만드는 예제 코드를 보여 줘.",
+      "무료로 내 PC에서 돌릴 수 있는 모델과 필요한 그래픽카드 메모리를 알려 줘."
+    ],
+    caution: [
+      "무료 사용량과 호출 요금은 자주 바뀌니, 공식 가격 페이지에서 최신 조건을 확인하세요.",
+      "입력한 데이터가 학습에 쓰이는지 서비스 정책을 먼저 확인하고, 민감한 데이터는 보내지 마세요."
+    ],
+    step: "쓸 모델과 목적을 정하고, 간단한 예제 요청으로 응답 속도와 품질을 먼저 비교합니다."
+  },
+  "AI 정보 수집처": {
+    editor: "새 AI 서비스와 순위·소식을 발견하는 정보 사이트·커뮤니티입니다. 소개 글의 날짜와 공식을 함께 봅니다.",
+    checks: ["소개 글의 날짜와 공식 발표 함께 확인", "유료 홍보·순위 조작 글 구분해서 보기"],
+    prompts: [
+      "이번 주 새로 공개된 AI 도구 중 무료로 쓸 수 있는 것만 골라 정리해 줘.",
+      "이 도구의 공식 발표 글과 소개 글을 비교해 다른 점을 알려 줘.",
+      "최근 한 달 인기 AI 순위를 뽑아 상승 폭이 큰 순으로 정리해 줘."
+    ],
+    caution: [
+      "목록에 올라온 소개 글은 홍보성일 수 있으니, 공식 사이트와 발표 날짜를 함께 확인하세요.",
+      "순위나 인기도는 집계 방식에 따라 달라지므로, 여러 곳을 함께 보는 것이 좋습니다."
+    ],
+    step: "찾고 싶은 AI의 용도나 키워드로 검색하고, 마음에 드는 서비스의 공식 사이트를 열어 확인합니다."
+  }
+};
+
+/* 분류별 활용 시나리오 한 단계(두 번째 변주) — 분류 안에서 절반씩 나눠 씁니다 */
+const CATEGORY_STEP2 = {
+  "대화형 AI": "원하는 결과의 예시를 하나 붙여 넣고, 같은 형식으로 다른 주제의 결과를 만들어 달라고 요청합니다.",
+  "AI 검색·리서치": "질문을 좁혀 기간·지역·자료 종류를 지정하고, 답변에서 출처가 붙은 문장만 골라 메모합니다.",
+  "글쓰기·번역": "짧은 문단 하나로 먼저 시험해 말투를 맞춘 뒤, 긴 원문 전체를 넣어 번역합니다.",
+  "이미지 생성·편집": "마음에 드는 결과가 나오면 같은 문장에 더 밝게, 더 단순하게처럼 수정 방향을 덧붙여 다시 만듭니다.",
+  "영상 생성·편집": "첫 장면을 먼저 만들어 마음에 드는지 확인한 뒤, 나머지 장면을 이어 붙입니다.",
+  "음성·음악": "짧은 문장 하나로 목소리와 분위기를 먼저 들어 보고, 마음에 들면 전체 대본을 넣습니다.",
+  "프레젠테이션·디자인": "제목과 목차를 먼저 받아 고친 뒤, 그 목차로 슬라이드 초안을 만듭니다.",
+  "업무 생산성": "짧은 회의 하나로 요약 형식을 먼저 맞춰 보고, 자주 쓰는 형식이 잡히면 다른 회의에 똑같이 적용합니다.",
+  "데이터 분석": "질문을 하나씩 바꿔 가며 차트 종류와 기준(월별·지역별)을 달리해 결과를 확인합니다.",
+  "코딩·개발": "작은 함수 하나로 먼저 시험해 결과를 확인한 뒤, 같은 규칙으로 나머지 코드를 고칩니다.",
+  "AI 에이전트": "작은 일 하나를 먼저 맡겨 결과를 보고, 잘 되면 반복 작업으로 넓혀 맡깁니다.",
+  "자동화·워크플로": "첫 단계만 연결해 시험 실행을 해 보고, 잘 되면 다음 단계를 붙입니다.",
+  "예약·예매": "후보를 2~3곳 받아 가격·거리·취소 규정을 비교한 뒤 최종 예약을 진행합니다.",
+  "여행·여가": "일정 초안을 받은 뒤, 하루씩 이동 시간과 영업시간을 확인하며 고칩니다.",
+  "교육·학습": "설명을 들은 뒤 내 말로 요약해 보고, 틀린 부분만 다시 설명해 달라고 요청합니다.",
+  "마케팅·SNS": "문구 초안 3개를 받아 채널별 길이와 해시태그를 다듬습니다.",
+  "모델·개발 플랫폼": "무료 사용량 안에서 간단한 요청 하나를 보내 응답 품질과 속도를 확인합니다.",
+  "AI 정보 수집처": "관심 분야의 키워드를 저장해 두고, 새 소식이 올라오는지 주기적으로 확인합니다."
+};
+
+/* 요금 유형별 문장 (풀 길이: 무료 6 · 부분무료 12 · 유료 6 → 한 문장이 20개 페이지를 넘지 않음) */
+const PRICE_POOL = {
+  "무료": [
+    (v) => `${v.N} 서비스는 무료로 이용할 수 있는 AI로 정리되어 있습니다. 회원가입이나 결제 없이 핵심 기능을 먼저 써 보려는 분에게 맞고, 무료로 열리는 기능의 범위는 공식 사이트 요금 안내에서 확인하면 됩니다.`,
+    (v) => `${v.C} 분류 ${v.catN}개 가운데 요금을 따로 내지 않고 쓸 수 있는 쪽이 ${v.N} 서비스입니다. 무료 범위 안에서 '${v.first}' 기능부터 써 보고 판단해 보세요.`,
+    (v) => `${v.N} 서비스의 요금 유형은 무료입니다. 기본 기능에 비용이 붙지 않는 대신, 쓸 수 있는 기능의 범위와 한도는 바뀔 수 있으니 공식 요금 페이지를 다시 확인하는 습관이 좋습니다.`,
+    (v) => `돈을 내지 않고도 ${v.N} 서비스를 써 볼 수 있습니다. ${v.when} — 이런 일에 맞는 기능이 무료 범위에 들어 있는지 먼저 살펴보고 시작하세요.`,
+    (v) => `무료 요금으로 안내되는 서비스입니다. ${v.N} 서비스가 잘 맞는 용도는 "${v.when}" 쯤이고, 이 일이 반복된다면 다른 유료 옵션과 가격을 함께 견주어 보세요.`,
+    (v) => `${v.N} 서비스는 이 사이트에서 '무료'로 분류했습니다. 같은 ${v.C} 분류에 무료로 표시된 서비스가 ${v.samePrice}개 있으니, ${v.N} 서비스 하나만 보지 말고 나란히 비교해 골라도 좋습니다.`
+  ],
+  "부분무료": [
+    (v) => `${v.N} 서비스는 무료로 시작하고 일부 기능·사용량은 유료 플랜에서 여는 부분무료 AI입니다. 무료 요금제가 어디서 한도에 닿는지가 첫 번째로 볼 부분입니다.`,
+    (v) => `${v.N} 서비스의 요금 유형은 부분무료입니다. 무료 범위 안에서 먼저 써 보고, 자주 쓰게 되면 유료 플랜의 가격과 추가되는 기능을 비교하면 됩니다.`,
+    (v) => `무료 플랜이 있어 가볍게 써 보기 좋은 서비스입니다. ${v.N} 서비스에 돈을 낼 만한지 판단하려면, 무료 한도 안에서 '${v.first}' 기능을 며칠 써 본 뒤 유료 플랜으로 넘어가는 편이 안전합니다.`,
+    (v) => `${v.C} 분류에서 흔한 부분무료 구조로, ${v.N} 서비스도 기본은 무료이고 사용량·고급 기능에서 요금이 갈립니다. 결제 전에 공식 사이트의 요금표에서 두 플랜의 차이를 확인하세요.`,
+    (v) => `${v.N} 서비스는 '부분무료'로 정리되어 있습니다. 무료로 쓸 수 있는 범위와 유료로 열리는 범위가 나뉘므로, 무료 쪽만으로 원하는 결과가 나오는지 먼저 시험해 보세요.`,
+    (v) => `무료 요금제와 유료 요금제를 함께 두는 서비스입니다. ${v.N} 서비스의 무료 한도는 계정·기기·기능에 따라 다를 수 있으니, 가입 화면에 적힌 조건을 기준으로 판단하세요.`,
+    (v) => `처음에는 무료지만, 쓰는 양이 늘면 요금이 생기는 부분무료 서비스입니다. ${v.N} 서비스가 맞는 용도인지 "${v.when}" 같은 상황을 떠올리며 먼저 무료 범위로 확인해 보세요.`,
+    (v) => `${v.N} 서비스의 요금은 부분무료입니다. 같은 ${v.C} 분류 ${v.catN}개 가운데 ${v.samePrice}개가 이처럼 무료 플랜을 두고 있어, 무료 범위부터 비교해 보기 좋습니다.`,
+    (v) => `무료로 써 볼 수 있는 부분이 있으니, ${v.N} 서비스는 결제 전에 직접 써 보고 고르는 쪽이 좋습니다. 유료 플랜 가격은 공식 사이트가 가장 정확합니다.`,
+    (v) => `${v.N} 서비스는 일부 기능이 무료로 열려 있고, 더 많이 쓰거나 고급 기능을 쓸 때 유료 플랜이 필요합니다. 먼저 무료로 결과물을 하나 만들어 보고 판단하세요.`,
+    (v) => `요금제가 무료와 유료로 나뉜 서비스입니다. ${v.N} 서비스의 무료 플랜에서 되는 일과 안 되는 일을 구분해 두면, 유료 결제를 서두르지 않아도 됩니다.`,
+    (v) => `${v.N} 서비스는 부분무료입니다. 유료 플랜에 무엇이 추가되는지는 서비스마다 다르므로, ${v.M}의 공식 요금 안내에서 사용 한도·기능 범위를 꼭 대조해 보세요.`
+  ],
+  "유료": [
+    (v) => `${v.N} 서비스는 처음부터 유료 결제가 필요한 유료 서비스로 정리되어 있습니다. 요금제별 차이와 무료 체험·환불 조건을 공식 사이트에서 확인한 뒤 결정하세요.`,
+    (v) => `${v.N} 서비스의 요금 유형은 유료입니다. 무료 플랜 없이 유료 플랜으로 운영되는 쪽이라, 쓸 일이 분명할 때 결제를 고민하는 편이 좋습니다.`,
+    (v) => `${v.C} 분류에서 유료로 운영되는 서비스입니다. ${v.N} 서비스에 들일 비용이 아깝지 않은지, "${v.when}" 같은 일이 얼마나 자주 있는지부터 가늠해 보세요.`,
+    (v) => `${v.N} 서비스는 유료 요금제만 두고 있습니다. 같은 ${v.C} 분류의 무료·부분무료 대안도 함께 비교해 보고, ${v.N} 서비스가 분명히 나은 부분이 있을 때 결제하세요.`,
+    (v) => `유료 결제가 전제인 서비스입니다. 가격·환불·약정 조건은 서비스마다 다르므로 ${v.N} 서비스 공식 사이트의 요금 페이지에서 최종 조건을 확인하세요.`,
+    (v) => `${v.N} 서비스의 요금 유형은 유료입니다. 팀·기업 단위 요금이 따로 있을 수 있으니, 개인으로 쓸지 여럿이 쓸지 정한 다음 요금표를 보세요.`
+  ]
+};
+
+/* 한국어 지원 수준별 문장 (O 10 · △ 6 · X 8) */
+const KO_POOL = {
+  "O": [
+    (v) => `${v.N} 서비스는 한국어를 지원합니다. 한국어로 요청하면 한국어로 답을 받는 흐름 그대로 쓸 수 있습니다.`,
+    (v) => `한국어 지원 여부는 '지원'으로 정리했습니다. ${v.N} 서비스는 메뉴와 결과를 한국어로 보며 쓸 수 있는 쪽입니다.`,
+    (v) => `${v.N} 서비스는 한국어 UI와 한국어 응답을 지원하는 서비스입니다. 영어 원문 기능명이 함께 나와도 검색·질문은 한국어로 하면 됩니다.`,
+    (v) => `한국어로 질문하고 답을 받을 수 있는 서비스입니다. ${v.N} 서비스로 '${v.first}' 기능을 쓸 때도 한국어 문장 그대로 요청해 보세요.`,
+    (v) => `한국어를 지원하는 서비스로 정리되어 있어, ${v.N} 서비스를 처음 켜면 언어 설정이 한국어인지 먼저 확인하면 좋습니다.`,
+    (v) => `${v.N} 서비스는 한국어 입력과 출력이 되는 서비스입니다. 다만 전문 용어·고유명사는 영어 표기가 섞일 수 있으니 결과를 한 번 읽어 보세요.`,
+    (v) => `한국어 지원은 '지원'입니다. ${v.N} 서비스에서 한국어로 요청하고, 원하는 말투(존댓말·반말)를 지정하면 결과가 더 자연스러워집니다.`,
+    (v) => `한국어 요청과 결과 확인이 가능한 서비스입니다. 한국어 문서를 다룰 때도 ${v.N} 서비스에 원문을 그대로 넣고 요약을 맡길 수 있습니다.`,
+    (v) => `한국어를 지원하는 서비스입니다. ${v.N} 서비스에서 답이 어색하면 한국어 문장을 짧게 나눠 다시 요청해 보세요.`,
+    (v) => `${v.N} 서비스는 한국어 지원 서비스로 분류했습니다. 국내 자료·한국어 문서를 다루는 일이라면 이 점이 큰 장점입니다.`
+  ],
+  "△": [
+    (v) => `${v.N} 서비스는 한국어를 일부 지원합니다. 메뉴나 결과의 일부가 영어로 나올 수 있으니, 중요한 조작은 화면의 단어를 확인하며 진행하세요.`,
+    (v) => `한국어 지원 수준은 '일부'입니다. ${v.N} 서비스는 한국어로 쓸 수 있는 부분과 영어로 남는 부분이 섞여 있을 수 있습니다.`,
+    (v) => `한국어가 일부만 지원되는 서비스입니다. ${v.N} 서비스에서 막힌다면 요청을 영어로 바꾸거나 번역 도구를 옆에 두고 쓰면 편합니다.`,
+    (v) => `한국어 일부 지원으로 정리한 서비스입니다. ${v.N} 서비스의 핵심 기능은 영어 기준으로 설명이 더 자세할 수 있습니다.`,
+    (v) => `${v.N} 서비스는 한국어 지원이 일부인 쪽입니다. 결과 언어를 한국어로 지정할 수 있는지 설정 화면에서 확인해 보세요.`,
+    (v) => `기본 언어가 영어인 부분이 있는 서비스입니다. 한국어만으로 부족하면 ${v.N} 서비스에 한국어와 영어를 함께 적어 요청해 보세요.`
+  ],
+  "X": [
+    (v) => `${v.N} 서비스는 영어 위주로 제공됩니다. 한국어가 필요한 작업이라면 번역 기능을 함께 쓰거나 한국어를 지원하는 대안을 같이 보세요.`,
+    (v) => `한국어 지원 수준은 '영어 위주'입니다. ${v.N} 서비스는 영어로 요청할 때 가장 정확하고, 한국어 문장은 번역을 거쳐 넣는 편이 좋습니다.`,
+    (v) => `영어 중심의 서비스입니다. ${v.N} 서비스에서 한국어 결과가 필요하면 "answer in Korean"처럼 출력 언어를 분명히 적어 주세요.`,
+    (v) => `한국어 메뉴가 없는 서비스로 정리했습니다. ${v.N} 서비스를 쓸 때는 브라우저 번역을 켜 두면 화면을 읽기 수월합니다.`,
+    (v) => `${v.N} 서비스는 영어 위주 서비스입니다. 한국어로만 쓰고 싶다면 같은 ${v.C} 분류의 한국어 지원 대안을 함께 비교해 보세요.`,
+    (v) => `영어로 쓰는 것이 기본인 서비스입니다. ${v.N} 서비스의 도움말과 문서도 영어 기준이니, 검색할 때는 영어 키워드를 쓰면 잘 찾힙니다.`,
+    (v) => `영어 위주로 제공되는 ${v.C} 서비스입니다. ${v.N} 서비스로 한국어 작업을 하려면 결과를 받은 뒤 한국어로 다듬는 단계를 하나 더 두는 것이 좋습니다.`,
+    (v) => `한국어 지원은 '영어 위주'로 표시했습니다. ${v.N} 서비스는 영어 입력이 편하지만, 간단한 한국어 질문도 일부 통할 수 있으니 직접 시험해 보세요.`
+  ]
+};
+
+/* 난이도별 문장 (입문 10 · 중급 8 · 고급 5) */
+const LEVEL_POOL = {
+  "입문": [
+    (v) => `처음 써 보는 분도 바로 시작할 수 있는 입문 난이도입니다. ${v.N} 서비스는 화면에 보이는 안내를 따라가면 첫 요청까지 어렵지 않습니다.`,
+    (v) => `난이도는 입문입니다. ${v.N} 서비스는 예시 문장이나 기본 템플릿부터 시작하면 결과의 형식을 익히기 좋습니다.`,
+    (v) => `입문 난이도로 정리한 서비스입니다. ${v.N} 서비스는 복잡한 설정 없이 입력창에 원하는 일을 적는 것부터 해 보면 됩니다.`,
+    (v) => `${v.N} 서비스는 처음 쓰는 분에게 맞는 입문 단계입니다. 원하는 결과의 예시를 하나 주고 따라 하게 하는 방식이 가장 빠릅니다.`,
+    (v) => `기본 조작만 익히면 쓸 수 있는 입문 난이도입니다. ${v.N} 서비스는 첫 화면의 안내와 예시부터 눌러 보세요.`,
+    (v) => `어렵지 않게 시작할 수 있는 입문 난이도입니다. ${v.N} 서비스에서 처음에는 예시 문장을 그대로 넣어 결과를 보고, 조금씩 바꿔 보세요.`,
+    (v) => `난이도는 입문입니다. ${v.N} 서비스는 한 번에 하나씩 요청하고 결과를 확인하는 식으로 익히면 금방 손에 익습니다.`,
+    (v) => `${v.N} 서비스는 입문 난이도의 서비스입니다. 처음 요청은 짧게, 원하는 형식(길이·말투·예시)은 구체적으로 적는 것이 요령입니다.`,
+    (v) => `처음 쓰는 분을 위한 입문 난이도입니다. ${v.N} 서비스는 앱이나 웹의 기본 화면에서 대부분의 기능을 눌러 볼 수 있습니다.`,
+    (v) => `입문 난이도로 분류했습니다. ${v.N} 서비스로 첫 결과물을 만들 때는 완벽함보다 문장 하나를 고치는 연습을 먼저 해 보세요.`
+  ],
+  "중급": [
+    (v) => `기본 기능에 익숙한 분이 쓰기 좋은 중급 난이도입니다. ${v.N} 서비스는 여러 기능을 조합하거나 설정을 바꿀 때 제값을 합니다.`,
+    (v) => `난이도는 중급입니다. ${v.N} 서비스는 자주 쓰는 기능을 묶어 반복 작업으로 만들어 두면 같은 결과를 더 빠르게 얻을 수 있습니다.`,
+    (v) => `중급 난이도로 정리한 서비스입니다. ${v.N} 서비스는 템플릿·프롬프트·옵션을 조금씩 조정해 가며 익히는 편이 좋습니다.`,
+    (v) => `${v.N} 서비스는 기본 기능을 한 번 써 본 뒤 본격적으로 쓰기 좋은 중급 단계입니다. 설정 화면의 옵션을 하나씩 바꿔 보며 차이를 익히세요.`,
+    (v) => `어느 정도 익숙해진 뒤에 쓰기 좋은 중급 난이도입니다. ${v.N} 서비스는 한 번의 요청보다 여러 단계로 나눠 시키는 편이 결과가 좋습니다.`,
+    (v) => `중급 단계의 서비스입니다. ${v.N} 서비스는 기능이 많으니, 먼저 자주 쓸 기능 2~3개만 정해 두고 익히면 부담이 적습니다.`,
+    (v) => `난이도는 중급입니다. ${v.N} 서비스는 결과를 고치는 작업(재요청·수정)을 반복하며 자기만의 요청 문장을 만들어 가면 편해집니다.`,
+    (v) => `기본 사용법을 넘어 활용도를 높이려는 분에게 맞는 중급 난이도입니다. ${v.N} 서비스는 템플릿이나 단축 기능을 알아 두면 빨라집니다.`
+  ],
+  "고급": [
+    (v) => `설정·연동·API까지 다루는 고급 난이도입니다. ${v.N} 서비스는 기존 업무 흐름에 맞춰 동작을 세밀하게 조정할 때 힘을 냅니다.`,
+    (v) => `난이도는 고급입니다. ${v.N} 서비스는 계정 권한·연동·요금 한도를 먼저 이해한 뒤 도입하는 편이 안전합니다.`,
+    (v) => `고급 난이도로 정리한 서비스입니다. ${v.N} 서비스는 공식 문서를 펴 놓고 하나씩 설정하며 익히는 방식이 잘 맞습니다.`,
+    (v) => `${v.N} 서비스는 고급 단계의 서비스입니다. 설정값이나 연동 방식이 결과에 크게 영향을 주니, 작은 예제로 먼저 시험해 보세요.`,
+    (v) => `개발자나 운영 담당자에게 맞는 고급 난이도입니다. ${v.N} 서비스는 API 키·권한·비용 한계를 미리 정해 두고 쓰면 예측이 쉽습니다.`
+  ]
+};
+
+/* 활용 시나리오 2단계: 난이도별 (서비스명·대표 기능을 넣어 페이지마다 고유) */
+const LEVEL_STEP_POOL = {
+  "입문": [
+    (v) => `${v.N} 서비스에서 '${v.first}' 기능을 먼저 열고, 안내된 예시 문장에 내 상황을 한두 줄 덧붙여 요청해 봅니다.`,
+    (v) => `${v.N} 서비스 첫 화면에서 '${v.first}' 기능을 찾아 예시 버튼을 눌러 결과를 봅니다. 마음에 들면 같은 요청에 조건을 덧붙입니다.`,
+    (v) => `${v.N} 서비스의 기본 템플릿으로 '${v.first}' 결과물을 하나 만든 뒤, 원하는 형식을 말로 덧붙여 다시 요청합니다.`
+  ],
+  "중급": [
+    (v) => `${v.N} 서비스에서 '${v.first}' 기능을 기본값 그대로 써 보고, 설정을 하나씩 바꿔 가며 결과가 어떻게 달라지는지 비교합니다.`,
+    (v) => `${v.N} 서비스의 '${v.first}' 기능에 자주 쓰는 요청 문장을 저장해 두고, 반복 작업에 맞게 조금씩 고쳐 씁니다.`,
+    (v) => `${v.N} 서비스의 '${v.first}' 기능과 다른 기능을 조합해, 한 번에 두 단계를 묶은 요청을 만들어 봅니다.`
+  ],
+  "고급": [
+    (v) => `${v.N} 서비스에서 '${v.first}' 기능을 작은 예제로 먼저 시험한 뒤, 기존 문서·작업 흐름에 맞춰 설정값을 조정합니다.`,
+    (v) => `${v.N} 서비스의 '${v.first}' 기능을 API·연동으로 불러 쓰기 전에, 권한과 요금 한도를 먼저 정해 둡니다.`,
+    (v) => `${v.N} 서비스의 '${v.first}' 기능을 팀 작업에 붙이기 전에, 테스트 계정과 소량 데이터로 결과를 검증합니다.`
+  ]
+};
+
+/* 활용 시나리오 3단계: 결과를 다듬는 문장 (서비스명 포함 → 페이지마다 고유) */
+const REFINE_POOL = [
+  (v) => `결과가 마음에 들지 않으면 ${v.N} 서비스에 조건·예시·분량을 더 구체적으로 적어 다시 요청합니다. ${v.N} 서비스에서 원하는 형식을 말로 알려 주는 것이 가장 빠른 개선 방법입니다.`,
+  (v) => `${v.N} 서비스의 첫 결과는 초안으로 보고, 원하는 형식(목록·표·길이)을 적어 한 번 더 요청해 다듬습니다. ${v.N} 서비스의 결과를 그대로 쓰기보다 한 번 고쳐 쓰는 편이 좋습니다.`,
+  (v) => `${v.N} 서비스에서 나온 결과 중 마음에 드는 부분을 골라 그 부분만 다시 고쳐 달라고 요청합니다. ${v.N} 서비스에서는 짧은 수정 요청을 여러 번 하는 편이 한 번에 길게 쓰는 것보다 효율적입니다.`,
+  (v) => `${v.N} 서비스의 결과를 확인한 뒤 빠진 내용과 틀린 부분을 지적해 다시 요청합니다. ${v.N} 서비스에 내 상황을 예시로 하나 주면 결과가 한결 정확해집니다.`
+];
+
+/* 마무리 안내 (서비스명 포함) */
+const TIP_POOL = [
+  (v) => `${v.N} 서비스의 요금과 기능은 자주 바뀝니다. 이 페이지는 ${v.updated} 기준이므로, 결제 전에 ${v.N} 서비스 공식 사이트에서 최신 요금제와 사용 한도를 확인하세요.`,
+  (v) => `이 정리는 ${v.updated} 기준입니다. ${v.N} 서비스의 요금·기능이 바뀌었을 수 있으니 ${v.N} 서비스 공식 사이트에서 최신 조건을 확인하세요.`,
+  (v) => `${v.N} 서비스를 실제로 쓰기 전에 공식 사이트의 요금 안내와 이용 약관을 한 번 읽어 두세요. 이 페이지의 ${v.N} 서비스 데이터 기준일은 ${v.updated}입니다.`,
+  (v) => `요금·기능은 수시로 바뀌니, ${v.N} 서비스 공식 사이트에서 최신 내용을 확인하세요. 이 페이지는 ${v.updated}에 확인한 ${v.N} 서비스 정보를 바탕으로 정리했습니다.`
+];
+
+/* 이럴 때 추천합니다: 추천 상황·추천 대상을 서비스명과 함께 풀어 씀 */
+const REC_POOL = [
+  (v) => `${v.N} 서비스는 ${v.C} 분류 가운데 "${v.when}"라는 상황에 초점을 맞춘 도구입니다. ${v.N} 서비스는 ${v.targets}에게 특히 권할 만합니다.`,
+  (v) => `${v.N} 서비스를 처음 켜면 '${v.first}' 기능부터 찾아보세요. "${v.when}" 같은 상황에서 손이 가는 기능이고, ${v.N} 서비스의 추천 대상은 ${v.targets}입니다.`,
+  (v) => `비슷한 일을 하는 ${v.C} 도구가 ${v.catN}개 있지만, ${v.N} 서비스는 "${v.when}"라는 점에서 갈립니다. 추천 대상은 ${v.targets}입니다.`,
+  (v) => `${v.N} 서비스의 추천 대상은 ${v.targets}이고 난이도는 ${v.level}입니다. 추천 상황을 한 줄로 줄이면 ${v.N} 서비스는 "${v.when}"일 때 쓰기 좋습니다.`,
+  (v) => `${v.when} — 이 상황이 바로 ${v.N} 서비스를 펼치면 좋은 때입니다. ${v.N} 서비스와 비슷한 대안과 나란히 놓은 비교표는 아래에 있습니다.`,
+  (v) => `${v.N} 서비스는 ${v.region === "국내" ? "국내에서 만든" : "해외에서 만든"} ${v.C} 서비스입니다. ${v.targets} 중에서도 "${v.when}" 같은 일이 잦은 분께 ${v.N} 서비스가 잘 맞습니다.`,
+  (v) => `이런 일을 할 때 ${v.N} 서비스를 꺼내 들면 좋습니다: ${v.when}. ${v.N} 서비스의 추천 대상은 ${v.targets}입니다.`,
+  (v) => `"${v.when}" — 이 상황을 기준으로 ${v.N} 서비스를 정리했습니다. ${v.targets}에게 맞는 도구인지 아래 체크포인트로 확인해 보세요.`
+];
 
 function splitFeatures(feat) {
   const parts = [];
@@ -993,6 +1454,22 @@ const TOOL_STYLES = [
   "  .news-list{padding-left:18px}",
   "  .news-list .date{color:var(--muted);font-size:13px}",
   "  .tool-links{display:flex;flex-wrap:wrap;gap:10px}",
+  "  .table-wrap{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}",
+  "  .tbl{min-width:620px;border:none;border-radius:0}",
+  "  .tbl th{white-space:normal}.tbl tbody th{width:92px;white-space:nowrap;color:var(--muted);font-weight:600}",
+  "  .tbl a{font-weight:600}",
+  ...TBL_MOBILE_CSS,
+  "  .tbl.tbl-cmp tbody th{width:96px}",
+  "  .feat-faq{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:14px 16px;margin:10px 0}",
+  "  .feat-faq h3{margin:0 0 6px;font-size:16px}",
+  "  .feat-faq p{margin:0;font-size:14px}",
+  "  .article-body h3{font-size:16px;margin:22px 0 8px}",
+  "  .hub-guide{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:18px 20px;margin:16px 0 8px}",
+  "  .hub-guide h2{margin:0 0 6px}",
+  "  .hub-guide h3{font-size:17px;margin:22px 0 6px}",
+  "  .hub-cat .editor{font-size:14px;color:var(--fg);margin:4px 0 6px}",
+  "  .hub-cat .cat-news{font-size:13px;margin:6px 0 0}",
+  "  .hub-cat .top3{font-size:14px;margin:4px 0 0}",
   "  .src{margin:14px 0 0;font-size:13px;color:var(--muted)}"
 ];
 
@@ -1009,20 +1486,121 @@ function toolCardLink(t) {
   ].join("\n");
 }
 
+function toolVars(t) {
+  const sameCat = tools.filter((x) => x.cat === t.cat);
+  const targets = (t.target || []).length ? t.target : ["AI를 처음 찾는 분"];
+  return {
+    N: t.name, M: t.maker, C: t.cat, when: t.when, targets: targets.join(", "),
+    first: splitFeatures(t.feat)[0] || t.feat,
+    catN: sameCat.length, samePrice: sameCat.filter((x) => x.price === t.price).length,
+    region: t.region, price: t.price, ko: t.ko, level: t.level, updated
+  };
+}
+function catKit(cat) {
+  return CATEGORY_KIT[cat] || {
+    editor: cat + " 분류의 AI 서비스를 모았습니다.",
+    checks: ["공식 사이트의 기능 목록과 요금 확인", "무료 범위와 사용 한도 확인"],
+    prompts: ["하고 싶은 일을 한 문장으로 적고, 원하는 결과의 형식을 함께 알려 줘."],
+    caution: ["결과물을 쓰기 전에 사실관계·저작권·개인정보를 한 번 더 확인하세요."],
+    step: "하고 싶은 일을 적어 첫 결과를 받아 보고, 조건을 덧붙여 다시 요청합니다."
+  };
+}
+/* 같은 분류 안의 순서: 해시로 정한 결정적 순열. 각 도구에서 다음 3개(대안) · 다음 6개(관련)를 이어 붙여 고르므로
+   어떤 도구든 다른 페이지의 대안·관련 카드에 같은 횟수만큼 등장합니다(반복 상한 보장). */
+const _catOrder = new Map();
+function catOrder(cat) {
+  if (!_catOrder.has(cat)) {
+    // 요금·한국어·난이도가 같은 서비스끼리 이웃하도록 묶고, 그 안에서는 해시로 순서를 정합니다.
+    const grp = (x) => x.price + "|" + x.ko + "|" + x.level;
+    _catOrder.set(cat, tools.filter((x) => x.cat === cat).slice().sort((a, b) => grp(a).localeCompare(grp(b)) || (fnv1a(a.slug + ":order") - fnv1a(b.slug + ":order")) || (a.id - b.id)));
+  }
+  return _catOrder.get(cat);
+}
+function neighbours(t, n) {
+  const P = catOrder(t.cat);
+  const i = P.findIndex((x) => x.id === t.id);
+  const out = [];
+  for (let k = 1; k <= n && k < P.length; k++) out.push(P[(i + k) % P.length]);
+  return out;
+}
+const clip = (s, n) => { const x = String(s == null ? "" : s).trim(); return x.length <= n ? x : x.slice(0, n - 1).replace(/[\s,·—–-]+$/, "") + "…"; };
+
+function buildToolFaq(t, v) {
+  const name = v.N;
+  const q1 = v.price === "유료" ? `${name} 서비스는 무료 플랜이 있나요?` : `${name} 서비스는 무료로 쓸 수 있나요?`;
+  const a1 = v.price === "무료"
+    ? `${name} 서비스는 무료로 이용할 수 있는 서비스로 정리되어 있습니다. ${v.updated} 기준이며, 무료로 열리는 기능의 범위는 ${name} 서비스 공식 사이트의 요금 안내에서 확인하세요.`
+    : v.price === "부분무료"
+      ? `${name} 서비스는 무료로 시작하고 일부 기능·사용량은 유료 플랜에서 제공되는 부분무료 서비스입니다. 정확한 가격은 ${name} 서비스 공식 사이트의 요금 페이지에서 확인하세요.`
+      : `${name} 서비스는 처음부터 유료 결제가 필요한 유료 서비스로 정리되어 있습니다. 요금제와 체험·환불 조건은 ${name} 서비스 공식 사이트에서 확인하세요.`;
+  const q2 = `${name} 서비스는 한국어를 지원하나요?`;
+  const a2 = v.ko === "O"
+    ? `${name} 서비스는 한국어를 지원하는 서비스로 정리되어 있습니다. 한국어로 요청하고 한국어 답변을 받는 흐름은 ${name} 서비스에서 그대로 쓸 수 있습니다.`
+    : v.ko === "△"
+      ? `${name} 서비스는 한국어를 일부 지원합니다. 일부 메뉴와 결과가 영어로 나올 수 있으니 ${name} 서비스 화면의 단어를 확인하며 쓰세요.`
+      : `${name} 서비스는 영어 위주로 제공됩니다. 한국어가 필요하면 번역 기능을 함께 쓰거나 ${name} 서비스 대신 한국어를 지원하는 대안을 비교해 보세요.`;
+  const q3 = `${name} 서비스는 어떤 분에게 좋나요?`;
+  const a3 = `${name} 서비스는 ${v.targets}에게 추천합니다. ${v.when} — 이런 상황에 쓰기 좋고 난이도는 ${v.level}입니다. 공식 사이트는 ${t.url}입니다.`;
+  return [{ q: q1, a: a1 }, { q: q2, a: a2 }, { q: q3, a: a3 }];
+}
+
+/* 같은 분류 대안과 핵심 스펙 비교표 (실제 CSV 데이터) */
+function toolCompareTable(t, alts) {
+  const cols = [t].concat(alts);
+  const row = (label, fn) => '            <tr><th scope="row">' + label + "</th>" + cols.map((x) => '<td data-label="' + esc(x.name) + '">' + fn(x) + "</td>").join("") + "</tr>";
+  const head = cols.map((x) => x.id === t.id
+    ? '<th scope="col"><b>' + esc(x.name) + "</b></th>"
+    : '<th scope="col"><a href="' + esc(x.slug) + '.html">' + esc(x.name) + "</a></th>").join("");
+  return [
+    '        <div class="table-wrap">',
+    '          <table class="tbl tbl-cmp">',
+    "            <thead><tr><th>항목</th>" + head + "</tr></thead>",
+    "            <tbody>",
+    row("요금", (x) => esc(x.price)),
+    row("한국어", (x) => esc(KO_VALUE[x.ko] || x.ko || "—")),
+    row("난이도", (x) => esc(x.level)),
+    row("국내/해외", (x) => esc(x.region)),
+    row("추천 대상", (x) => esc((x.target || []).join(", "))),
+    row("대표 기능", (x) => esc(clip(splitFeatures(x.feat)[0] || x.feat, 48))),
+    row("이럴 때 추천", (x) => esc(x.when)),
+    "            </tbody>",
+    "          </table>",
+    "        </div>"
+  ].join("\n");
+}
+
 function renderToolPage(t) {
   const url = toolUrl(t);
   const desc = toolDesc(t);
   const title = t.name + " — " + t.cat + " 서비스 소개·요금·활용법 | AI 대백과사전";
+  const v = toolVars(t);
   const feats = splitFeatures(t.feat);
   const firstFeat = feats[0] || t.feat;
   const meta = CATEGORY_META[t.cat] || { slug: catSlugOf(t.cat), desc: t.cat + " 분류의 AI 서비스입니다.", tip: "" };
+  const kit = catKit(t.cat);
   const catAnchor = "index.html#" + catSlugOf(t.cat);
   const sameCat = tools.filter((x) => x.cat === t.cat);
-  const rel = relatedTools(t, 6);
-  const cmpIds = [t.id].concat(rel.slice(0, 2).map((x) => x.id)).join(",");
-  const hitNews = news.filter((a) => (a.tools || []).includes(t.name));
-  const shownNews = (hitNews.length ? hitNews : news).slice(0, hitNews.length ? 5 : 3);
+  const alts = neighbours(t, 3);
+  const rel = neighbours(t, 6);
+  const cmpIds = [t.id].concat(alts.slice(0, 2).map((x) => x.id)).join(",");
   const targets = (t.target || []).length ? t.target : ["AI를 처음 찾는 분"];
+
+  /* 문장 변주: 결정적 해시 + 균등 분배 */
+  const priceLine = pickFrom("price:" + t.price, PRICE_POOL[t.price] || PRICE_POOL["부분무료"], t.slug)(v);
+  const koLine = pickFrom("ko:" + t.ko, KO_POOL[t.ko] || KO_POOL["X"], t.slug)(v);
+  const levelLine = pickFrom("level:" + t.level, LEVEL_POOL[t.level] || LEVEL_POOL["입문"], t.slug)(v);
+  const recLine = pickFrom("rec", REC_POOL, t.slug)(v);
+  const step2 = pickFrom("levelstep:" + t.level, LEVEL_STEP_POOL[t.level] || LEVEL_STEP_POOL["입문"], t.slug)(v);
+  const step3 = pickFrom("refine", REFINE_POOL, t.slug)(v);
+  const caution = pickFrom("caution:" + t.cat, kit.caution || ["결과물을 쓰기 전에 사실관계·저작권·개인정보를 한 번 더 확인하세요."], t.slug);
+  const stepCat = pickFrom("catstep:" + t.cat, [kit.step, CATEGORY_STEP2[t.cat] || kit.step], t.slug);
+  const tipLine = pickFrom("tip", TIP_POOL, t.slug)(v);
+  const prompt = pickFrom("prompt:" + t.cat, kit.prompts || ["하고 싶은 일을 한 문장으로 적어 요청해 보세요."], t.slug);
+
+  /* 관련 AI 소식·팁: 이 서비스가 나온 칼럼이 있으면 그것을, 없으면 적게 쓰인 칼럼 3편을 균등하게 */
+  const hitNews = news.filter((a) => (a.tools || []).includes(t.name));
+  const shownNews = hitNews.length ? hitNews.slice(0, 5) : pickIndexes("news-fallback", news.length, 3, t.slug).map((i) => news[i]);
+  const faq = buildToolFaq(t, v);
 
   const webPage = {
     "@context": "https://schema.org", "@type": "WebPage", "@id": url + "#webpage", "url": url,
@@ -1046,6 +1624,23 @@ function renderToolPage(t) {
       { "@type": "ListItem", "position": 4, "name": t.name, "item": url }
     ]
   };
+  const faqLd = {
+    "@context": "https://schema.org", "@type": "FAQPage", "@id": url + "#faq",
+    "isPartOf": { "@id": url + "#webpage" },
+    "mainEntity": faq.map((x) => ({ "@type": "Question", "name": x.q, "acceptedAnswer": { "@type": "Answer", "text": x.a } }))
+  };
+
+  const checkPrice = v.price === "무료"
+    ? `${t.name} 서비스는 무료로 표시되어 있지만 제공 범위가 바뀔 수 있으니 공식 요금 페이지를 확인하세요.`
+    : v.price === "부분무료"
+      ? `${t.name} 서비스는 무료 플랜의 한도와 유료 플랜 가격을 공식 요금표에서 나란히 비교해 보세요.`
+      : `${t.name} 서비스는 유료 결제 전에 요금제 차이와 환불 조건을 공식 요금 페이지에서 확인하세요.`;
+  const checkKo = v.ko === "O"
+    ? `${t.name} 서비스는 한국어를 지원하므로, 첫 요청도 한국어로 그대로 적어 보세요.`
+    : v.ko === "△"
+      ? `${t.name} 서비스는 한국어가 일부만 지원되니, 결과 언어를 설정 화면에서 확인해 보세요.`
+      : `${t.name} 서비스는 영어 위주이므로, 브라우저 번역을 켜거나 영어로 요청해 보세요.`;
+  const checkTarget = `추천 대상(${targets.join(", ")})과 내 상황이 맞는지 확인하고, ${t.name} 서비스에서 자주 쓸 결과 형식(목록·표·요약)을 정해 두세요.`;
 
   const out = [];
   out.push("<!doctype html>");
@@ -1058,7 +1653,7 @@ function renderToolPage(t) {
   out.push('<meta name="keywords" content="' + esc([t.name, t.cat, "AI 서비스", "AI 추천", t.region, "무료 AI"].join(", ")) + '">');
   out.push('<meta name="theme-color" content="#2563eb">');
   out.push('<meta name="robots" content="index, follow, max-image-preview:large">');
-  GOOGLE_VERIFY.forEach((v) => out.push('<meta name="google-site-verification" content="' + esc(v) + '" />'));
+  GOOGLE_VERIFY.forEach((x) => out.push('<meta name="google-site-verification" content="' + esc(x) + '" />'));
   if (NAVER_VERIFY) out.push('<meta name="naver-site-verification" content="' + esc(NAVER_VERIFY) + '" />');
   out.push("<!-- Google tag (gtag.js) — GA4 -->");
   out.push('<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA_ID + '"></script>');
@@ -1092,6 +1687,7 @@ function renderToolPage(t) {
   out.push('<script type="application/ld+json">' + jsonLd(webPage) + "</script>");
   out.push('<script type="application/ld+json">' + jsonLd(appLd) + "</script>");
   out.push('<script type="application/ld+json">' + jsonLd(breadcrumb) + "</script>");
+  out.push('<script type="application/ld+json">' + jsonLd(faqLd) + "</script>");
   out.push('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADS_CLIENT + '"');
   out.push('     crossorigin="anonymous"></script>');
   out.push("<style>");
@@ -1110,8 +1706,9 @@ function renderToolPage(t) {
   out.push('    <p class="lead">' + esc(t.name + " 서비스는 " + t.maker + "가 운영하는 " + t.region + " " + t.cat + " 서비스입니다. " + t.when + " — 이런 상황에 추천합니다.") + "</p>");
   out.push('    <div class="row"><a class="btn pri" href="' + esc(t.url) + '" target="_blank" rel="noopener nofollow" data-tool-out="' + t.id + '">공식 사이트 방문 →</a><a class="btn" href="../#/tool/' + t.id + '">사이트에서 보기</a><a class="btn" href="' + esc(catAnchor) + '">' + esc(t.cat) + " 전체 " + sameCat.length + '개 보기</a></div>');
   out.push('    <div class="article-body">');
-  out.push("      <h2>" + esc(t.name) + "는 어떤 서비스인가요?</h2>");
-  out.push("      <p>" + esc(t.name + " 서비스는 " + t.maker + "가 운영하는 " + t.region + " " + t.cat + " 분류의 AI 서비스입니다. " + t.when + " — 이런 상황에 쓰기 좋으며, " + targets.join(", ") + "에게 특히 추천합니다. 요금제는 " + t.price + "이며 난이도는 " + t.level + "입니다. " + (KO_SUPPORT_LINE[t.ko] || "")) + "</p>");
+
+  out.push("      <h2>" + esc(t.name) + " 서비스는 어떤 서비스인가요?</h2>");
+  out.push("      <p>" + esc(t.name + " 서비스가 속한 " + t.cat + " 분류는 " + meta.desc + " 이 가운데 " + t.name + " 서비스는 " + t.maker + "가 운영하는 " + t.region + " 서비스로, " + targets.join(", ") + "에게 특히 추천합니다. " + t.name + " 서비스의 요금 유형은 " + t.price + ", 난이도는 " + t.level + ", 한국어 지원은 '" + (KO_VALUE[t.ko] || t.ko) + "'입니다.") + "</p>");
   out.push('      <div class="spec-grid">');
   [
     ["분류", '<a href="' + esc(catAnchor) + '">' + esc(t.cat) + "</a>"],
@@ -1123,7 +1720,7 @@ function renderToolPage(t) {
     ["추천 대상", esc(targets.join(", "))],
     ["공식 사이트", '<a href="' + esc(t.url) + '" target="_blank" rel="noopener nofollow">' + esc(t.url.replace(/^https?:\/\//, "").replace(/\/$/, "")) + " ↗</a>"],
     ["데이터 기준일", esc(updated)]
-  ].forEach(([k, v]) => out.push("        <div><b>" + k + "</b><span>" + v + "</span></div>"));
+  ].forEach(([k, val]) => out.push("        <div><b>" + k + "</b><span>" + val + "</span></div>"));
   out.push("      </div>");
 
   out.push("      <h2>주요 기능</h2>");
@@ -1132,40 +1729,66 @@ function renderToolPage(t) {
   out.push("      </ul>");
 
   out.push("      <h2>요금과 무료 여부</h2>");
-  out.push("      <p>" + esc("이 서비스의 요금제는 " + t.price + "입니다. " + (FREE_LINE[t.price] || "")) + "</p>");
+  out.push("      <p>" + esc(priceLine) + "</p>");
+  out.push("      <p>" + esc(t.name + " 서비스와 같은 " + t.cat + " 분류의 AI " + sameCat.length + "개 가운데 요금 유형이 '" + t.price + "'인 서비스는 " + v.samePrice + "개입니다. " + t.name + " 서비스와 요금 유형이 같은 다른 서비스도 아래 비교표에서 함께 볼 수 있습니다.") + "</p>");
 
   out.push("      <h2>한국어 지원과 난이도</h2>");
-  out.push("      <p>" + esc("한국어 지원 수준은 '" + (KO_VALUE[t.ko] || t.ko) + "'입니다. " + (KO_SUPPORT_LINE[t.ko] || "") + " " + (LEVEL_LINE[t.level] || "")) + "</p>");
+  out.push("      <p>" + esc(koLine) + "</p>");
+  out.push("      <p>" + esc(levelLine) + "</p>");
 
   out.push("      <h2>이럴 때 추천합니다</h2>");
-  out.push("      <p>" + esc(t.when + " — 이런 상황에 쓰기 좋은 서비스입니다. 추천 대상은 " + targets.join(", ") + "입니다.") + "</p>");
+  out.push("      <p>" + esc(recLine) + "</p>");
   out.push('      <div class="tags">' + '<span class="tag">' + esc(t.cat) + '</span><span class="tag ' + (/무료/.test(t.price) ? "free" : "paid") + '">' + esc(t.price) + '</span><span class="tag">' + esc(KO_LABEL[t.ko] || t.ko || "—") + '</span><span class="tag">난이도 ' + esc(t.level) + "</span></div>");
 
   out.push("      <h2>활용 시나리오</h2>");
   out.push("      <ol>");
   [
-    t.when + " — 이런 상황에서 " + t.name + " 공식 사이트에 접속하거나 앱을 실행합니다.",
-    LEVEL_STEP[t.level] || LEVEL_STEP["입문"],
-    "주요 기능 중 '" + firstFeat + "'부터 써 보고, 결과가 마음에 들지 않으면 조건을 더 구체적으로 적어 다시 요청합니다.",
-    "결과물을 실제로 쓰기 전에는 사실관계·저작권·개인정보를 한 번 더 확인합니다."
+    t.when + " — 이 상황에서 " + t.name + " 서비스의 공식 사이트에 접속하거나 앱을 실행합니다.",
+    step2,
+    step3,
+    stepCat,
+    caution
   ].forEach((s) => out.push("        <li>" + esc(s) + "</li>"));
   out.push("      </ol>");
-  out.push('      <div class="tip">' + esc("요금과 기능은 자주 바뀝니다. 이 페이지는 " + updated + " 기준 정리이므로, 결제 전에 " + t.name + " 공식 사이트에서 최신 요금제와 사용 한도를 확인하세요.") + "</div>");
+  out.push('      <div class="tip">' + esc(tipLine) + "</div>");
+
+  out.push("      <h2>실전 활용 팁과 첫 요청 예시</h2>");
+  out.push("      <p>" + esc(t.name + " 서비스를 처음 열었다면 아래 예시처럼 한 문장으로 요청해 보세요. " + t.name + " 서비스에 원하는 결과의 형식을 함께 적으면 첫 결과가 훨씬 쓸 만해집니다.") + "</p>");
+  out.push('      <div class="tip"><b>예시 요청:</b> “' + esc(prompt) + "”</div>");
+  out.push("      <h3>" + esc(t.name) + " 서비스, 쓰기 전 체크포인트</h3>");
+  out.push("      <ul>");
+  out.push("        <li>" + esc(checkPrice) + "</li>");
+  out.push("        <li>" + esc(checkKo) + "</li>");
+  out.push("        <li>" + esc(kit.checks[0]) + "</li>");
+  out.push("        <li>" + esc(kit.checks[1]) + "</li>");
+  out.push("        <li>" + esc(checkTarget) + "</li>");
+  out.push("      </ul>");
+
+  out.push("      <h2>" + esc(t.cat) + " 분류 — " + esc(t.name) + " 서비스와 비슷한 대안 비교</h2>");
+  out.push("      <p>" + esc(t.name + " 서비스와 같은 " + t.cat + " 분류의 대안 " + alts.length + "곳을 요금·한국어·난이도·추천 대상·대표 기능 기준으로 나란히 놓았습니다. " + t.name + " 서비스는 굵은 글씨로 표시했습니다.") + "</p>");
+  out.push(toolCompareTable(t, alts));
+  out.push('      <div class="row"><a class="btn" href="../#/compare?ids=' + cmpIds + '">' + esc(t.name + " 서비스 포함 비교표 보기") + '</a><a class="btn" href="' + esc(catAnchor) + '">' + esc(t.cat) + " 전체 목록</a></div>");
+
+  out.push("      <h2>자주 묻는 질문</h2>");
+  faq.forEach((x) => {
+    out.push('      <div class="feat-faq"><h3>' + esc(x.q) + "</h3><p>" + esc(x.a) + "</p></div>");
+  });
 
   out.push("      <h2>같은 분류의 관련 AI 서비스</h2>");
-  out.push('      <p class="note">' + esc(t.cat + " 분류에는 모두 " + sameCat.length + "개의 서비스가 있고, 그중 " + t.name + "의 주요 대안을 아래에 모았습니다. 요금·한국어 지원·난이도를 비교해 보고 고르세요.") + "</p>");
+  out.push('      <p class="note">' + esc(t.cat + " 분류에는 모두 " + sameCat.length + "개의 서비스가 있고, 그중 " + t.name + " 서비스의 주요 대안을 아래에 모았습니다. 요금·한국어 지원·난이도를 비교해 보고 고르세요.") + "</p>");
   out.push('      <div class="grid">');
   rel.forEach((x) => out.push(toolCardLink(x)));
   out.push("      </div>");
-  out.push('      <div class="row"><a class="btn" href="../#/compare?ids=' + cmpIds + '">' + esc(t.name + " 포함 비교표 보기") + '</a><a class="btn" href="' + esc(catAnchor) + '">' + esc(t.cat) + " 전체 목록</a></div>");
+  out.push('      <div class="row"><a class="btn" href="../#/compare?ids=' + cmpIds + '">' + esc(t.name + " 서비스 포함 비교표 보기") + '</a><a class="btn" href="' + esc(catAnchor) + '">' + esc(t.cat) + " 전체 목록</a></div>");
 
   out.push("      <h2>관련 AI 소식·팁</h2>");
-  if (!hitNews.length) out.push('      <p class="note">이 서비스를 직접 다룬 칼럼이 아직 없어, 함께 읽으면 좋은 최근 AI 소식·팁을 모았습니다.</p>');
+  if (hitNews.length) out.push('      <p class="note">' + esc(t.name + " 서비스를 직접 다룬 AI 소식·팁 " + hitNews.length + "편 가운데 최근 글을 모았습니다.") + "</p>");
+  else out.push('      <p class="note">' + esc("이 서비스를 직접 다룬 칼럼은 아직 없어, " + t.name + " 서비스와 함께 읽으면 좋은 최근 글을 골랐습니다.") + "</p>");
   out.push('      <ul class="news-list">');
-  shownNews.forEach((a) => out.push('        <li><a href="../news/' + encodeURIComponent(a.id) + '.html">' + esc(a.title) + '</a> <span class="date">(' + esc(a.date) + ')</span></li>'));
+  shownNews.forEach((a) => out.push('        <li><a href="../news/' + encodeURIComponent(a.id) + '.html">' + esc(a.title) + '</a> <span class="date">(' + esc(a.date) + ")</span></li>"));
   out.push("      </ul>");
-  out.push('      <div class="row"><a class="btn" href="../#/news">AI 소식·팁 전체 보기</a><a class="btn" href="index.html">AI 서비스 전체 목록</a></div>');
-  out.push('      <p class="src">고정 주소: <a href="' + url + '">' + url + '</a> · <a href="../">AI 대백과사전 홈</a> · <a href="index.html">전체 목록</a> · <a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a></p>');
+  out.push('      <div class="row"><a class="btn" href="../news/index.html">AI 소식·팁 허브</a><a class="btn" href="../#/news">AI 소식·팁 전체 보기</a><a class="btn" href="index.html">AI 서비스 전체 목록</a></div>');
+  out.push('      <p class="src">고정 주소: <a href="' + url + '">' + url + '</a> · <a href="../">AI 대백과사전 홈</a> · <a href="index.html">전체 목록</a> · <a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../terms.html">이용약관</a></p>');
   out.push("    </div>");
   out.push("  </article>");
   out.push("</main>");
@@ -1198,6 +1821,19 @@ function renderToolsHub() {
       { "@type": "ListItem", "position": 2, "name": "AI 서비스 전체 목록", "item": url }
     ]
   };
+  const pct = (n) => Math.round((n / tools.length) * 100) + "%";
+  const cntPrice = (p) => tools.filter((t) => t.price === p).length;
+  const cntKo = (k) => tools.filter((t) => t.ko === k).length;
+  const cntLevel = (l) => tools.filter((t) => t.level === l).length;
+  const cntRegion = (r) => tools.filter((t) => t.region === r).length;
+  const dist = [
+    ["요금", "무료", cntPrice("무료")], ["요금", "부분무료", cntPrice("부분무료")], ["요금", "유료", cntPrice("유료")],
+    ["한국어", "지원", cntKo("O")], ["한국어", "일부 지원", cntKo("△")], ["한국어", "영어 위주", cntKo("X")],
+    ["난이도", "입문", cntLevel("입문")], ["난이도", "중급", cntLevel("중급")], ["난이도", "고급", cntLevel("고급")],
+    ["국내/해외", "국내", cntRegion("국내")], ["국내/해외", "해외", cntRegion("해외")]
+  ];
+  const catRelatedNews = (c) => news.filter((a) => (a.tools || []).some((n) => (toolByName.get(n) || {}).cat === c)).slice(0, 3);
+
   const out = [];
   out.push("<!doctype html>");
   out.push('<html lang="ko">');
@@ -1256,26 +1892,280 @@ function renderToolsHub() {
   out.push('  <nav class="crumb" aria-label="현재 위치"><a href="../">홈</a><span>›</span><span aria-current="page">AI 서비스 전체 목록</span></nav>');
   out.push("  <h1>AI 서비스 전체 목록</h1>");
   out.push('  <p class="lead">AI 대백과사전에 정리한 ' + tools.length + '개 AI 서비스를 ' + catList.length + '개 분류로 나눠 모았습니다. 서비스 이름을 누르면 주요 기능·요금·한국어 지원·활용법을 정리한 상세 페이지로 이동합니다.</p>');
+
+  /* 에디토리얼 선택 가이드 */
+  out.push('  <section class="hub-guide" aria-labelledby="guide-h">');
+  out.push('    <h2 id="guide-h">에디토리얼 선택 가이드 — ' + tools.length + '개 AI, 어디서부터 볼까</h2>');
+  out.push('    <p>' + esc("목록을 그대로 훑는 대신, 내 상황에 맞는 범위부터 좁혀 보세요. 아래 분포표와 분류별 TOP 3, 고르는 4단계를 보면 " + tools.length + "개 서비스 가운데 어디부터 볼지 빠르게 정할 수 있습니다.") + '</p>');
+
+  out.push('    <h3>1. 한눈에 보는 분포 — 요금·한국어·난이도·국내/해외</h3>');
+  out.push('    <div class="table-wrap">');
+  out.push('      <table class="tbl">');
+  out.push("        <thead><tr><th>구분</th><th>항목</th><th>서비스 수</th><th>전체 비중</th></tr></thead>");
+  out.push("        <tbody>");
+  dist.forEach(([k, item, n]) => out.push('          <tr><td>' + esc(k) + '</td><td data-label="항목">' + esc(item) + '</td><td data-label="서비스 수">' + n + '개</td><td data-label="전체 비중">' + pct(n) + "</td></tr>"));
+  out.push("        </tbody>");
+  out.push("      </table>");
+  out.push("    </div>");
+  out.push('    <p class="note">' + esc("전체 " + tools.length + "개 가운데 " + (cntPrice("무료") + cntPrice("부분무료")) + "개가 무료이거나 무료로 시작할 수 있습니다. 처음이라면 요금 '무료'·한국어 '지원'·난이도 '입문'을 함께 켜 놓고 보는 것이 가장 빠릅니다.") + "</p>");
+
+  out.push('    <h3>2. ' + catList.length + '개 분류 핵심 요약 · 대표 추천 TOP 3</h3>');
+  out.push('    <div class="table-wrap">');
+  out.push('      <table class="tbl">');
+  out.push("        <thead><tr><th>분류</th><th>서비스 수</th><th>대표 추천 TOP 3</th><th>한 줄 요약</th></tr></thead>");
+  out.push("        <tbody>");
+  catList.forEach((c) => {
+    const list = tools.filter((t) => t.cat === c);
+    const kit = catKit(c);
+    const top = list.slice(0, 3).map((t) => '<a href="' + esc(t.slug) + '.html">' + esc(t.name) + "</a>").join(", ");
+    out.push('          <tr><td><a href="#' + esc(catSlugOf(c)) + '">' + esc(c) + '</a></td><td data-label="서비스 수">' + list.length + '개</td><td data-label="대표 추천 TOP 3">' + top + '</td><td data-label="한 줄 요약">' + esc(kit.editor) + "</td></tr>");
+  });
+  out.push("        </tbody>");
+  out.push("      </table>");
+  out.push("    </div>");
+  out.push('    <p class="note">TOP 3는 공개된 인지도와 목록 순서를 기준으로 편집자가 고른 첫 대표 서비스입니다. 같은 분류 안에서 요금·한국어·난이도를 함께 비교하려면 각 서비스 상세 페이지의 비교표를 보세요.</p>');
+
+  out.push('    <h3>3. 내 상황에 맞는 AI 고르는 4단계</h3>');
+  out.push("    <ol>");
+  [
+    ["할 일을 한 문장으로 적기", "회의록 정리, 카드뉴스 제작, 번역처럼 하려는 일을 한 문장으로 적습니다. 이 문장이 분류를 고르는 기준이 됩니다."],
+    ["요금 유형 확인", "무료인지, 무료로 시작하고 유료로 넘어가는 부분무료인지, 처음부터 유료인지 먼저 봅니다. 무료 범위만으로 원하는 결과가 나오는지부터 시험해 보세요."],
+    ["한국어 지원과 난이도 보기", "한국어로 요청하고 답을 받는 것이 중요한지, 처음 쓰는 도구인지 따져 봅니다. 한국어 일부 지원이나 영어 위주 서비스는 번역 도구를 함께 쓰면 편합니다."],
+    ["같은 분류 2~3개를 비교표에서 나란히 보기", "요금·한국어·난이도·추천 대상을 한 표에 놓고 비교한 뒤 하나를 고릅니다. 사이트의 AI 비교 화면에서 두세 개를 직접 담아 비교할 수도 있습니다."]
+  ].forEach(([h, t]) => out.push("      <li><b>" + esc(h) + "</b> — " + esc(t) + "</li>"));
+  out.push("    </ol>");
+  out.push('    <p><a class="btn pri" href="../#/compare">AI 나란히 비교 화면 열기</a> <a class="btn" href="../#/finder">질문에 답하고 AI 추천받기</a> <a class="btn" href="../news/index.html">AI 소식·팁 허브</a> <a class="btn" href="../editorial-policy.html">편집 기준</a></p>');
+  out.push("  </section>");
+
   out.push('  <nav class="cat-chips" aria-label="분류 바로가기">');
   catList.forEach((c) => out.push('    <a href="#' + esc(catSlugOf(c)) + '">' + esc(c) + " (" + tools.filter((t) => t.cat === c).length + ")</a>"));
   out.push("  </nav>");
   catList.forEach((c) => {
     const list = tools.filter((t) => t.cat === c);
     const meta = CATEGORY_META[c] || { desc: "" };
+    const kit = catKit(c);
+    const relNews = catRelatedNews(c);
     out.push('  <section class="hub-cat" id="' + esc(catSlugOf(c)) + '" aria-labelledby="h-' + esc(catSlugOf(c)) + '">');
     out.push('    <h2 id="h-' + esc(catSlugOf(c)) + '">' + esc(c) + '<span class="count">' + list.length + '개</span></h2>');
+    out.push('    <p class="editor"><b>편집자 한 줄:</b> ' + esc(kit.editor) + "</p>");
     if (meta.desc) out.push('    <p class="note">' + esc(meta.desc) + (meta.tip ? " " + esc(meta.tip) : "") + "</p>");
+    if (relNews.length) out.push('    <p class="cat-news">연결 칼럼: ' + relNews.map((a) => '<a href="../news/' + encodeURIComponent(a.id) + '.html">' + esc(a.title) + "</a>").join(" · ") + "</p>");
+    else out.push('    <p class="cat-news">연결 칼럼: 이 분류를 직접 다룬 칼럼은 아직 없습니다. <a href="../news/index.html">AI 소식·팁 허브</a>에서 최신 글을 볼 수 있습니다.</p>');
     out.push('    <div class="grid">');
     list.forEach((t) => out.push(toolCardLink(t)));
     out.push("    </div>");
     out.push("  </section>");
   });
-  out.push('  <div class="row" style="margin-top:26px"><a class="btn pri" href="../#/tools">사이트에서 검색·필터로 찾기</a><a class="btn" href="../#/compare">AI 비교표</a><a class="btn" href="../#/news">AI 소식·팁</a><a class="btn" href="../">홈</a></div>');
+  out.push('  <div class="row" style="margin-top:26px"><a class="btn pri" href="../#/tools">사이트에서 검색·필터로 찾기</a><a class="btn" href="../#/compare">AI 비교표</a><a class="btn" href="../news/index.html">AI 소식·팁 허브</a><a class="btn" href="../#/news">AI 소식·팁</a><a class="btn" href="../">홈</a></div>');
   out.push("</main>");
   footHtml("../").forEach((line) => out.push(line));
   out.push('<script src="../assets/nav.js?v=' + ASSET_V + '"></script>');
   out.push("<script>");
   out.push(FEATURE_BODY_JS);
+  out.push("</script>");
+  out.push("</body>");
+  out.push("</html>");
+  return out.join("\n") + "\n";
+}
+
+/* ---------- AI 소식·팁 허브(news/index.html) ---------- */
+function newsTopicOf(cat) {
+  if (cat === "비교·가이드") return "guide";
+  if (cat === "활용 팁") return "tips";
+  return "news"; // AI 소식 · 국내 AI · 그 밖의 분류
+}
+function renderNewsHub() {
+  const url = NEWS_HUB_URL;
+  const title = "AI 소식·팁 허브 — AI 뉴스·활용 가이드 " + news.length + "편";
+  const desc = "AI 대백과사전의 AI 소식·팁 " + news.length + "편을 핵심 가이드·비교, 최신 AI 소식·업데이트, 실전 활용 팁으로 나눠 모은 허브입니다.";
+  const topics = [
+    { key: "guide", name: "핵심 가이드·비교", id: "hub-guide", note: "여러 AI를 한눈에 비교하거나, 고르는 기준과 점검표를 정리한 가이드입니다." },
+    { key: "news", name: "최신 AI 소식·업데이트", id: "hub-news", note: "새 모델·기능 공개와 국내 AI 동향을 발표 내용 위주로 정리했습니다." },
+    { key: "tips", name: "실전 활용 팁", id: "hub-tips", note: "오늘 바로 따라 해 볼 수 있는 기능 사용법과 주의점입니다." }
+  ];
+  const todayMs = Date.parse(updated + "T00:00:00+09:00");
+  const daysAgo = (d) => { const t = Date.parse(String(d) + "T00:00:00+09:00"); return isNaN(t) ? 9999 : Math.max(0, Math.round((todayMs - t) / 86400000)); };
+  const topicCount = (key) => news.filter((a) => newsTopicOf(a.cat) === key).length;
+  const collection = {
+    "@context": "https://schema.org", "@type": "CollectionPage", "@id": url + "#webpage", "url": url,
+    "name": title + " | AI 대백과사전", "description": desc, "inLanguage": "ko", "dateModified": updated,
+    "isPartOf": { "@id": SITE + "#website" },
+    "mainEntity": {
+      "@type": "ItemList", "name": "AI 소식·팁 " + news.length + "편", "numberOfItems": news.length,
+      "itemListElement": news.map((a, i) => ({ "@type": "ListItem", "position": i + 1, "name": a.title, "url": newsUrl(a) }))
+    }
+  };
+  const breadcrumb = {
+    "@context": "https://schema.org", "@type": "BreadcrumbList", "@id": url + "#breadcrumb",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "AI 대백과사전", "item": SITE },
+      { "@type": "ListItem", "position": 2, "name": "AI 소식·팁 허브", "item": url }
+    ]
+  };
+  const out = [];
+  out.push("<!doctype html>");
+  out.push('<html lang="ko">');
+  out.push("<head>");
+  out.push('<meta charset="utf-8">');
+  out.push('<meta name="viewport" content="width=device-width, initial-scale=1">');
+  out.push("<title>" + esc(title) + " | AI 대백과사전</title>");
+  out.push('<meta name="description" content="' + esc(desc) + '">');
+  out.push('<meta name="keywords" content="AI 소식, AI 뉴스, AI 활용 팁, AI 가이드, AI 비교, AI 대백과사전">');
+  out.push('<meta name="theme-color" content="#2563eb">');
+  out.push('<meta name="robots" content="index, follow, max-image-preview:large">');
+  GOOGLE_VERIFY.forEach((v) => out.push('<meta name="google-site-verification" content="' + esc(v) + '" />'));
+  if (NAVER_VERIFY) out.push('<meta name="naver-site-verification" content="' + esc(NAVER_VERIFY) + '" />');
+  out.push("<!-- Google tag (gtag.js) — GA4 -->");
+  out.push('<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA_ID + '"></script>');
+  out.push("<script>");
+  out.push("  window.dataLayer = window.dataLayer || [];");
+  out.push("  function gtag(){dataLayer.push(arguments);}");
+  out.push("  gtag('js', new Date());");
+  out.push("  gtag('config', '" + GA_ID + "');");
+  out.push("</script>");
+  out.push('<link rel="alternate" type="application/rss+xml" title="AI 대백과사전 소식·팁" href="' + SITE + 'rss.xml">');
+  out.push('<link rel="canonical" href="' + url + '">');
+  out.push('<meta property="og:type" content="website">');
+  out.push('<meta property="og:site_name" content="AI 대백과사전">');
+  out.push('<meta property="og:locale" content="ko_KR">');
+  out.push('<meta property="og:title" content="' + esc(title + " | AI 대백과사전") + '">');
+  out.push('<meta property="og:description" content="' + esc(desc) + '">');
+  out.push('<meta property="og:url" content="' + url + '">');
+  out.push('<meta property="og:image" content="' + OG_IMAGE + '">');
+  out.push('<meta property="og:image:width" content="1200">');
+  out.push('<meta property="og:image:height" content="630">');
+  out.push('<meta property="og:image:alt" content="AI 소식·팁 허브 — AI 대백과사전">');
+  out.push('<meta name="twitter:card" content="summary_large_image">');
+  out.push('<meta name="twitter:title" content="' + esc(title + " | AI 대백과사전") + '">');
+  out.push('<meta name="twitter:description" content="' + esc(desc) + '">');
+  out.push('<meta name="twitter:image" content="' + OG_IMAGE + '">');
+  out.push('<link rel="icon" href="../favicon.ico" sizes="any">');
+  out.push('<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">');
+  out.push('<link rel="manifest" href="../manifest.webmanifest">');
+  out.push('<link rel="stylesheet" href="../assets/styles.css?v=' + ASSET_V + '">');
+  out.push('<script>' + HEAD_JS + "</script>");
+  out.push('<script type="application/ld+json">' + jsonLd(collection) + "</script>");
+  out.push('<script type="application/ld+json">' + jsonLd(breadcrumb) + "</script>");
+  out.push('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADS_CLIENT + '"');
+  out.push('     crossorigin="anonymous"></script>');
+  out.push("<style>");
+  out.push("  .crumb{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--muted);margin:0 0 14px}");
+  out.push("  .crumb a{color:var(--muted)}.crumb a:hover{color:var(--pri)}");
+  out.push("  .hub-head{margin:6px 0 18px}");
+  out.push("  .hub-head h1{font-size:26px;margin:0 0 8px}");
+  out.push("  .hub-head .lead{margin:0 0 8px}");
+  out.push("  .hub-checks{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:16px 20px;margin:16px 0 18px}");
+  out.push("  .hub-checks h2{font-size:18px;margin:0 0 8px}");
+  out.push("  .hub-checks ol{margin:0;padding-left:20px}.hub-checks li{font-size:14px;margin:6px 0}");
+  out.push("  .hub-filter{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0 6px}");
+  out.push("  .hub-filter .sep{width:1px;height:18px;background:var(--line);margin:0 4px}");
+  out.push("  .hub-filter .btn{cursor:pointer}");
+  out.push("  .hub-sec{margin-top:30px}");
+  out.push("  .hub-sec h2{font-size:21px;margin:0 0 4px}");
+  out.push("  .hub-sec h2 .count{font-size:13px;color:var(--muted);font-weight:600;margin-left:6px}");
+  out.push("  .hub-sec .sec-note{font-size:14px;color:var(--muted);margin:0 0 12px}");
+  out.push("  .hub-card{color:var(--fg);gap:8px}");
+  out.push("  .hub-card h3{font-size:16px;line-height:1.45;margin:0}");
+  out.push("  .hub-card h3 a{color:var(--fg);text-decoration:none}");
+  out.push("  .hub-card h3 a:hover{color:var(--pri);text-decoration:underline}");
+  out.push("  .hub-tools{font-size:13px;color:var(--muted);margin:0}");
+  out.push("  .hub-tools a{color:var(--pri)}");
+  out.push("  .hub-card.hide,.hub-sec.hide{display:none}");
+  out.push("  .hub-empty{border:1px dashed var(--line);border-radius:var(--r);padding:18px;text-align:center;color:var(--muted);font-size:14px}");
+  out.push("</style>");
+  out.push("</head>");
+  out.push("<body>");
+  out.push('<a class="skip" href="#main">본문 바로가기</a>');
+  topHeaderHtml("../").forEach((line) => out.push(line));
+  sidePanelHtml("../", "news").forEach((line) => out.push(line));
+  out.push('<main id="main" class="wrap" tabindex="-1">');
+  out.push('  <nav class="crumb" aria-label="현재 위치"><a href="../">홈</a><span>›</span><a href="../#/news">AI 소식·팁</a><span>›</span><span aria-current="page">AI 소식·팁 허브</span></nav>');
+  out.push('  <div class="hub-head">');
+  out.push("    <h1>AI 소식·팁 허브 — " + news.length + "편을 주제별로 모아 보기</h1>");
+  out.push('    <p class="lead">' + esc("AI 대백과사전이 정리한 AI 소식·팁 " + news.length + "편을 핵심 가이드·비교, 최신 AI 소식·업데이트, 실전 활용 팁 세 갈래로 나눠 모았습니다. 글마다 핵심 요약과 관련 AI 서비스 링크를 함께 붙였습니다.") + "</p>");
+  out.push('    <p class="note">' + esc("데이터 기준일 " + updated + " · 매일 새 글을 더하고 ") + '<a href="../rss.xml">RSS</a>' + esc("로도 받아 볼 수 있습니다. ") + '<a href="../#/news">사이트 안 AI 소식·팁 화면</a></p>');
+  out.push("  </div>");
+
+  out.push('  <section class="hub-checks" aria-labelledby="hub-checks-h">');
+  out.push('    <h2 id="hub-checks-h">AI 소식을 읽을 때 체크할 3가지</h2>');
+  out.push("    <ol>");
+  out.push("      <li><b>발표 날짜와 대상</b> — 언제 나온 기능인지, 무료·유료 어느 플랜과 어느 나라에서 쓸 수 있는지 먼저 확인합니다.</li>");
+  out.push("      <li><b>공식 발표·문서와 교차 확인</b> — 운영사 공식 블로그·도움말·발표 자료에서 같은 내용을 확인한 뒤 인용하거나 결제를 결정합니다.</li>");
+  out.push("      <li><b>요금·사용 한도 변화가 내 도구에 닿는지</b> — 이미 쓰는 서비스의 요금·한도·종료 일정이 바뀌는 소식이라면 내 요금제에 어떤 영향이 있는지 따로 확인합니다.</li>");
+  out.push("    </ol>");
+  out.push("  </section>");
+
+  out.push('  <div class="hub-filter" role="group" aria-label="주제·기간 필터">');
+  out.push('    <button type="button" class="btn sm on" data-hub-topic="all" aria-pressed="true">전체 ' + news.length + "</button>");
+  topics.forEach((tp) => out.push('    <button type="button" class="btn sm" data-hub-topic="' + tp.key + '" aria-pressed="false">' + esc(tp.name) + " " + topicCount(tp.key) + "</button>"));
+  const domestic = news.filter((a) => a.cat === "국내 AI").length;
+  if (domestic) out.push('    <button type="button" class="btn sm" data-hub-topic="domestic" aria-pressed="false">국내 AI 소식 ' + domestic + "</button>");
+  out.push('    <span class="sep" aria-hidden="true"></span>');
+  out.push('    <button type="button" class="btn sm on" data-hub-days="0" aria-pressed="true">전체 기간</button>');
+  out.push('    <button type="button" class="btn sm" data-hub-days="7" aria-pressed="false">최근 7일</button>');
+  out.push('    <button type="button" class="btn sm" data-hub-days="14" aria-pressed="false">최근 14일</button>');
+  out.push("  </div>");
+  out.push('  <p class="note" id="hubCount" aria-live="polite">' + esc("전체 " + news.length + "편을 표시하고 있습니다.") + "</p>");
+  out.push('  <noscript><p class="note">주제·기간 필터는 자바스크립트를 켜면 쓸 수 있습니다. 아래에는 모든 글이 주제별로 정리되어 있습니다.</p></noscript>');
+
+  topics.forEach((tp) => {
+    const list = news.filter((a) => newsTopicOf(a.cat) === tp.key);
+    out.push('  <section class="hub-sec" id="' + tp.id + '" data-hub-sec="' + tp.key + '" aria-labelledby="h-' + tp.id + '">');
+    out.push('    <h2 id="h-' + tp.id + '">' + esc(tp.name) + '<span class="count">' + list.length + "편</span></h2>");
+    out.push('    <p class="sec-note">' + esc(tp.note) + "</p>");
+    out.push('    <div class="news-grid">');
+    list.forEach((a) => {
+      const tk = newsTopicOf(a.cat);
+      const topicAttr = a.cat === "국내 AI" ? "news domestic" : tk;
+      const rel = (a.tools || []).map((n) => toolByName.get(n)).filter(Boolean);
+      out.push('      <article class="card news-card hub-card" data-hub-card data-topics="' + topicAttr + '" data-ago="' + daysAgo(a.date) + '">');
+      out.push('        <div class="news-meta"><span class="tag kr">' + esc(a.cat) + '</span><time datetime="' + esc(a.date) + '">' + dotted(a.date) + "</time>" + (a.minutes ? "<span>· 약 " + a.minutes + "분</span>" : "") + "</div>");
+      out.push('        <h3><a href="' + encodeURIComponent(a.id) + '.html">' + esc(a.title) + "</a></h3>");
+      out.push('        <p class="news-sum">' + esc(a.summary) + "</p>");
+      if (rel.length) out.push('        <p class="hub-tools">관련 AI: ' + rel.slice(0, 5).map((t) => '<a href="../tools/' + esc(t.slug) + '.html">' + esc(t.name) + "</a>").join(" · ") + "</p>");
+      out.push("      </article>");
+    });
+    out.push("    </div>");
+    out.push("  </section>");
+  });
+  out.push('  <p class="hub-empty" id="hubEmpty" hidden>' + esc("선택한 조건에 맞는 글이 없습니다. 주제나 기간을 넓혀 보세요.") + "</p>");
+  out.push('  <div class="row" style="margin-top:26px"><a class="btn pri" href="../#/news">사이트 안 AI 소식·팁 화면</a><a class="btn" href="../tools/index.html">AI 서비스 전체 목록</a><a class="btn" href="../rss.xml">RSS 구독</a><a class="btn" href="../">홈</a></div>');
+  out.push('  <p class="src note">' + esc("AI 대백과사전 · AI 소식·팁 허브 · 고정 주소: " + url) + " · <a href=\"../editorial-policy.html\">편집 기준</a></p>");
+  out.push("</main>");
+  footHtml("../").forEach((line) => out.push(line));
+  out.push('<script src="../assets/nav.js?v=' + ASSET_V + '"></script>');
+  out.push("<script>");
+  out.push("(function(){");
+  out.push("  var root=document.documentElement, KEY=\"aiwiki:theme\";");
+  out.push("  var themeBtn=document.getElementById(\"themeBtn\");");
+  out.push("  function themeLabel(){themeBtn.textContent=root.getAttribute(\"data-theme\")===\"dark\"?\"밝게\":\"어둡게\";}");
+  out.push("  themeBtn.addEventListener(\"click\",function(){var n=root.getAttribute(\"data-theme\")===\"dark\"?\"light\":\"dark\";root.setAttribute(\"data-theme\",n);try{localStorage.setItem(KEY,JSON.stringify(n))}catch(e){}themeLabel();});");
+  out.push("  themeLabel();");
+  out.push("  var cards=[].slice.call(document.querySelectorAll(\"[data-hub-card]\"));");
+  out.push("  var secs=[].slice.call(document.querySelectorAll(\"[data-hub-sec]\"));");
+  out.push("  var topicBtns=[].slice.call(document.querySelectorAll(\"[data-hub-topic]\"));");
+  out.push("  var dayBtns=[].slice.call(document.querySelectorAll(\"[data-hub-days]\"));");
+  out.push("  var countEl=document.getElementById(\"hubCount\"), emptyEl=document.getElementById(\"hubEmpty\");");
+  out.push("  var state={topic:\"all\",days:0};");
+  out.push("  function matches(c){");
+  out.push("    var tp=c.getAttribute(\"data-topics\")||\"\";");
+  out.push("    if(state.topic!==\"all\" && (\" \"+tp+\" \").indexOf(\" \"+state.topic+\" \")<0) return false;");
+  out.push("    if(state.days>0 && Number(c.getAttribute(\"data-ago\"))>state.days) return false;");
+  out.push("    return true;");
+  out.push("  }");
+  out.push("  function apply(){");
+  out.push("    var shown=0;");
+  out.push("    cards.forEach(function(c){var ok=matches(c);c.classList.toggle(\"hide\",!ok);if(ok)shown++;});");
+  out.push("    secs.forEach(function(s){var any=s.querySelector(\"[data-hub-card]:not(.hide)\");s.classList.toggle(\"hide\",!any);});");
+  out.push("    if(countEl)countEl.textContent=shown+\"편을 표시하고 있습니다. (전체 \"+cards.length+\"편)\";");
+  out.push("    if(emptyEl)emptyEl.hidden=shown>0;");
+  out.push("    topicBtns.forEach(function(b){var on=b.getAttribute(\"data-hub-topic\")===state.topic;b.classList.toggle(\"on\",on);b.setAttribute(\"aria-pressed\",on?\"true\":\"false\");});");
+  out.push("    dayBtns.forEach(function(b){var on=Number(b.getAttribute(\"data-hub-days\"))===state.days;b.classList.toggle(\"on\",on);b.setAttribute(\"aria-pressed\",on?\"true\":\"false\");});");
+  out.push("  }");
+  out.push("  topicBtns.forEach(function(b){b.addEventListener(\"click\",function(){state.topic=b.getAttribute(\"data-hub-topic\");apply();});});");
+  out.push("  dayBtns.forEach(function(b){b.addEventListener(\"click\",function(){state.days=Number(b.getAttribute(\"data-hub-days\"));apply();});});");
+  out.push("  apply();");
+  out.push("})();");
   out.push("</script>");
   out.push("</body>");
   out.push("</html>");
@@ -1302,7 +2192,8 @@ const TRUST_PAGES = [
   { loc: SITE + "about.html", changefreq: "monthly", priority: "0.5" },
   { loc: SITE + "editorial-policy.html", changefreq: "monthly", priority: "0.5" },
   { loc: SITE + "contact.html", changefreq: "monthly", priority: "0.5" },
-  { loc: SITE + "privacy.html", changefreq: "yearly", priority: "0.3" }
+  { loc: SITE + "privacy.html", changefreq: "yearly", priority: "0.3" },
+  { loc: SITE + "terms.html", changefreq: "monthly", priority: "0.4" }
 ];
 const sitemapUrls = [
   { loc: SITE, lastmod: updated, changefreq: "weekly", priority: "1.0" }
@@ -1310,6 +2201,7 @@ const sitemapUrls = [
   .concat([{ loc: toolsHubUrl, lastmod: updated, changefreq: "weekly", priority: "0.8" }])
   .concat(tools.map((t) => ({ loc: toolUrl(t), lastmod: updated, changefreq: "monthly", priority: "0.6" })))
   .concat(FEATURES.map((f) => ({ loc: featureUrl(f.slug), lastmod: updated, changefreq: "monthly", priority: "0.8" })))
+  .concat([{ loc: NEWS_HUB_URL, lastmod: updated, changefreq: "weekly", priority: "0.8" }])
   .concat(news.map((a) => ({ loc: newsUrl(a), lastmod: /^\d{4}-\d{2}-\d{2}$/.test(String(a.date)) ? a.date : updated, changefreq: "monthly", priority: "0.7" })));
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',

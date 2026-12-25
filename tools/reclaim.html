@@ -38,11 +38,12 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="stylesheet" href="../assets/styles.css?v=68">
+<link rel="stylesheet" href="../assets/styles.css?v=69">
 <script>(function(){try{var k="aiwiki:theme",v=localStorage.getItem(k),t=v?JSON.parse(v):null;if(!t)t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}try{if(!(window.matchMedia&&matchMedia("(max-width:900px)").matches)&&localStorage.getItem("aiwiki:side")!=="0")document.documentElement.classList.add("side-open");}catch(e){}})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://bookforai.github.io/tools/reclaim.html#webpage","url":"https://bookforai.github.io/tools/reclaim.html","name":"Reclaim — 업무 생산성 서비스 소개·요금·활용법 | AI 대백과사전","description":"Reclaim(업무 생산성) 소개. 집중 시간·습관 확보. 요금 부분무료 · 영어 위주 · 난이도 중급. 주요 기능과 활용법, 같은 분류 대안을 정리했습니다.","inLanguage":"ko","dateModified":"2026-12-26","isPartOf":{"@id":"https://bookforai.github.io/#website"},"about":{"@id":"https://bookforai.github.io/tools/reclaim.html#app"},"breadcrumb":{"@id":"https://bookforai.github.io/tools/reclaim.html#breadcrumb"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://bookforai.github.io/tools/reclaim.html#app","name":"Reclaim","url":"https://reclaim.ai","applicationCategory":"업무 생산성","operatingSystem":"Web","inLanguage":"ko","description":"Reclaim(업무 생산성) 소개. 집중 시간·습관 확보. 요금 부분무료 · 영어 위주 · 난이도 중급. 주요 기능과 활용법, 같은 분류 대안을 정리했습니다.","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"AI 대백과사전","url":"https://bookforai.github.io/"},"isPartOf":{"@id":"https://bookforai.github.io/tools/reclaim.html#webpage"},"dateModified":"2026-12-26","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW","description":"무료 플랜 있음(부분무료)"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://bookforai.github.io/tools/reclaim.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"AI 대백과사전","item":"https://bookforai.github.io/"},{"@type":"ListItem","position":2,"name":"AI 서비스 전체 목록","item":"https://bookforai.github.io/tools/index.html"},{"@type":"ListItem","position":3,"name":"업무 생산성","item":"https://bookforai.github.io/tools/index.html#work"},{"@type":"ListItem","position":4,"name":"Reclaim","item":"https://bookforai.github.io/tools/reclaim.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://bookforai.github.io/tools/reclaim.html#faq","isPartOf":{"@id":"https://bookforai.github.io/tools/reclaim.html#webpage"},"mainEntity":[{"@type":"Question","name":"Reclaim 서비스는 무료로 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"Reclaim 서비스는 무료로 시작하고 일부 기능·사용량은 유료 플랜에서 제공되는 부분무료 서비스입니다. 정확한 가격은 Reclaim 서비스 공식 사이트의 요금 페이지에서 확인하세요."}},{"@type":"Question","name":"Reclaim 서비스는 한국어를 지원하나요?","acceptedAnswer":{"@type":"Answer","text":"Reclaim 서비스는 영어 위주로 제공됩니다. 한국어가 필요하면 번역 기능을 함께 쓰거나 Reclaim 서비스 대신 한국어를 지원하는 대안을 비교해 보세요."}},{"@type":"Question","name":"Reclaim 서비스는 어떤 분에게 좋나요?","acceptedAnswer":{"@type":"Answer","text":"Reclaim 서비스는 직장인에게 추천합니다. 집중 시간·습관 확보 — 이런 상황에 쓰기 좋고 난이도는 중급입니다. 공식 사이트는 https://reclaim.ai입니다."}}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3098318581184970"
      crossorigin="anonymous"></script>
 <style>
@@ -67,6 +68,36 @@
   .news-list{padding-left:18px}
   .news-list .date{color:var(--muted);font-size:13px}
   .tool-links{display:flex;flex-wrap:wrap;gap:10px}
+  .table-wrap{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+  .tbl{min-width:620px;border:none;border-radius:0}
+  .tbl th{white-space:normal}.tbl tbody th{width:92px;white-space:nowrap;color:var(--muted);font-weight:600}
+  .tbl a{font-weight:600}
+  @media (max-width:760px){
+  .table-wrap{overflow:visible;border:none;border-radius:0;background:transparent}
+  .tbl{display:block;width:100%;min-width:0;border:none;background:transparent;font-size:14px}
+  .tbl thead{display:none}
+  .tbl tbody{display:flex;flex-direction:column;gap:10px}
+  .tbl tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+  .tbl td{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;padding:7px 0;border:none;border-top:1px dashed var(--line);font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+  .tbl td::before{content:attr(data-label);color:var(--muted);font-size:12px;font-weight:700;line-height:1.75}
+  .tbl td:first-child{display:block;padding:0 0 6px;border-top:none;font-size:15px;font-weight:700}
+  .tbl td:first-child::before{display:none}
+  .tbl.tbl-cmp tr{padding:8px 12px 10px}
+  .tbl.tbl-cmp tbody th{display:block;width:auto;padding:0 0 2px;border:none;background:transparent;color:var(--muted);font-size:12px;font-weight:700;white-space:normal}
+  .tbl.tbl-cmp td{display:block;padding:8px 0 8px 10px;border:none;border-left:3px solid var(--pri);border-top:1px dashed var(--line);line-height:1.6}
+  .tbl.tbl-cmp td::before{display:block;color:var(--pri);font-size:12px;font-weight:800;line-height:1.4;margin-bottom:2px}
+  }
+  .tbl.tbl-cmp tbody th{width:96px}
+  .feat-faq{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:14px 16px;margin:10px 0}
+  .feat-faq h3{margin:0 0 6px;font-size:16px}
+  .feat-faq p{margin:0;font-size:14px}
+  .article-body h3{font-size:16px;margin:22px 0 8px}
+  .hub-guide{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:18px 20px;margin:16px 0 8px}
+  .hub-guide h2{margin:0 0 6px}
+  .hub-guide h3{font-size:17px;margin:22px 0 6px}
+  .hub-cat .editor{font-size:14px;color:var(--fg);margin:4px 0 6px}
+  .hub-cat .cat-news{font-size:13px;margin:6px 0 0}
+  .hub-cat .top3{font-size:14px;margin:4px 0 0}
   .src{margin:14px 0 0;font-size:13px;color:var(--muted)}
 </style>
 </head>
@@ -90,6 +121,7 @@
     <a href="../#/" data-nav="home">홈</a>
     <a href="../#/finder" data-nav="finder">AI 추천받기</a>
     <a href="../#/tools" data-nav="tools" class="on" aria-current="page">전체 목록</a>
+    <a href="../tools/index.html">서비스별 상세 목록</a>
     <a href="../#/guide" data-nav="guide">니즈별 가이드</a>
     <a href="../#/sets" data-nav="sets">유형별 세트</a>
     <p class="side-label">진단·도구</p>
@@ -100,9 +132,10 @@
     <a href="../#/compare" data-nav="compare">AI 비교</a>
     <p class="side-label">소식·보관</p>
     <a href="../#/news" data-nav="news">AI 소식·팁</a>
+    <a href="../news/index.html">AI 소식·팁 허브</a>
     <a href="../#/saved" data-nav="saved">⭐ 찜 목록<span class="nav-badge" data-saved-count="nav" hidden></span></a>
   </nav>
-  <p class="side-foot"><a href="../about.html">소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../contact.html">문의</a> · <a href="../privacy.html">개인정보</a> · <a href="../tools/index.html">전체 목록</a> · <a href="../rss.xml">RSS</a></p>
+  <p class="side-foot"><a href="../about.html">소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../contact.html">문의</a> · <a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보</a> · <a href="../tools/index.html">전체 목록</a> · <a href="../news/index.html">AI 소식 허브</a> · <a href="../rss.xml">RSS</a></p>
 </aside>
 <div class="side-backdrop" id="sideBackdrop"></div>
 <main id="main" class="wrap" tabindex="-1">
@@ -113,8 +146,8 @@
     <p class="lead">Reclaim 서비스는 Reclaim.ai가 운영하는 해외 업무 생산성 서비스입니다. 집중 시간·습관 확보 — 이런 상황에 추천합니다.</p>
     <div class="row"><a class="btn pri" href="https://reclaim.ai" target="_blank" rel="noopener nofollow" data-tool-out="110">공식 사이트 방문 →</a><a class="btn" href="../#/tool/110">사이트에서 보기</a><a class="btn" href="index.html#work">업무 생산성 전체 15개 보기</a></div>
     <div class="article-body">
-      <h2>Reclaim는 어떤 서비스인가요?</h2>
-      <p>Reclaim 서비스는 Reclaim.ai가 운영하는 해외 업무 생산성 분류의 AI 서비스입니다. 집중 시간·습관 확보 — 이런 상황에 쓰기 좋으며, 직장인에게 특히 추천합니다. 요금제는 부분무료이며 난이도는 중급입니다. 영어 위주로 제공되는 서비스입니다. 한국어가 필요한 작업은 번역 기능을 함께 쓰면 편리합니다.</p>
+      <h2>Reclaim 서비스는 어떤 서비스인가요?</h2>
+      <p>Reclaim 서비스가 속한 업무 생산성 분류는 문서·회의·일정·이메일 등 반복 업무를 줄여 주는 업무용 AI입니다. 이 가운데 Reclaim 서비스는 Reclaim.ai가 운영하는 해외 서비스로, 직장인에게 특히 추천합니다. Reclaim 서비스의 요금 유형은 부분무료, 난이도는 중급, 한국어 지원은 '영어 위주'입니다.</p>
       <div class="spec-grid">
         <div><b>분류</b><span><a href="index.html#work">업무 생산성</a></span></div>
         <div><b>운영사</b><span>Reclaim.ai</span></div>
@@ -131,35 +164,70 @@
         <li>구글 캘린더 일정 자동 최적화</li>
       </ul>
       <h2>요금과 무료 여부</h2>
-      <p>이 서비스의 요금제는 부분무료입니다. 무료로 시작할 수 있고, 일부 기능과 사용량은 유료 플랜에서 제공되는 부분무료 서비스입니다. 무료 범위와 가격은 공식 사이트에서 확인하세요.</p>
+      <p>Reclaim 서비스는 일부 기능이 무료로 열려 있고, 더 많이 쓰거나 고급 기능을 쓸 때 유료 플랜이 필요합니다. 먼저 무료로 결과물을 하나 만들어 보고 판단하세요.</p>
+      <p>Reclaim 서비스와 같은 업무 생산성 분류의 AI 15개 가운데 요금 유형이 '부분무료'인 서비스는 11개입니다. Reclaim 서비스와 요금 유형이 같은 다른 서비스도 아래 비교표에서 함께 볼 수 있습니다.</p>
       <h2>한국어 지원과 난이도</h2>
-      <p>한국어 지원 수준은 '영어 위주'입니다. 영어 위주로 제공되는 서비스입니다. 한국어가 필요한 작업은 번역 기능을 함께 쓰면 편리합니다. 기본 기능에 익숙한 분이 여러 기능을 조합해 쓰기 좋은 중급 난이도입니다.</p>
+      <p>Reclaim 서비스는 영어 위주로 제공됩니다. 한국어가 필요한 작업이라면 번역 기능을 함께 쓰거나 한국어를 지원하는 대안을 같이 보세요.</p>
+      <p>중급 난이도로 정리한 서비스입니다. Reclaim 서비스는 템플릿·프롬프트·옵션을 조금씩 조정해 가며 익히는 편이 좋습니다.</p>
       <h2>이럴 때 추천합니다</h2>
-      <p>집중 시간·습관 확보 — 이런 상황에 쓰기 좋은 서비스입니다. 추천 대상은 직장인입니다.</p>
+      <p>&quot;집중 시간·습관 확보&quot; — 이 상황을 기준으로 Reclaim 서비스를 정리했습니다. 직장인에게 맞는 도구인지 아래 체크포인트로 확인해 보세요.</p>
       <div class="tags"><span class="tag">업무 생산성</span><span class="tag free">부분무료</span><span class="tag">영어 위주</span><span class="tag">난이도 중급</span></div>
       <h2>활용 시나리오</h2>
       <ol>
-        <li>집중 시간·습관 확보 — 이런 상황에서 Reclaim 공식 사이트에 접속하거나 앱을 실행합니다.</li>
-        <li>자주 쓰는 기능을 조합해 반복 작업을 묶어 두면 같은 결과를 더 빠르게 만들 수 있습니다.</li>
-        <li>주요 기능 중 '구글 캘린더 일정 자동 최적화'부터 써 보고, 결과가 마음에 들지 않으면 조건을 더 구체적으로 적어 다시 요청합니다.</li>
-        <li>결과물을 실제로 쓰기 전에는 사실관계·저작권·개인정보를 한 번 더 확인합니다.</li>
+        <li>집중 시간·습관 확보 — 이 상황에서 Reclaim 서비스의 공식 사이트에 접속하거나 앱을 실행합니다.</li>
+        <li>Reclaim 서비스에서 '구글 캘린더 일정 자동 최적화' 기능을 기본값 그대로 써 보고, 설정을 하나씩 바꿔 가며 결과가 어떻게 달라지는지 비교합니다.</li>
+        <li>Reclaim 서비스의 첫 결과는 초안으로 보고, 원하는 형식(목록·표·길이)을 적어 한 번 더 요청해 다듬습니다. Reclaim 서비스의 결과를 그대로 쓰기보다 한 번 고쳐 쓰는 편이 좋습니다.</li>
+        <li>짧은 회의 하나로 요약 형식을 먼저 맞춰 보고, 자주 쓰는 형식이 잡히면 다른 회의에 똑같이 적용합니다.</li>
+        <li>고객 이름·계약 조건이 담긴 회의록은 서비스의 데이터 학습·보관 정책을 확인한 뒤 올리세요.</li>
       </ol>
-      <div class="tip">요금과 기능은 자주 바뀝니다. 이 페이지는 2026-12-26 기준 정리이므로, 결제 전에 Reclaim 공식 사이트에서 최신 요금제와 사용 한도를 확인하세요.</div>
+      <div class="tip">이 정리는 2026-12-26 기준입니다. Reclaim 서비스의 요금·기능이 바뀌었을 수 있으니 Reclaim 서비스 공식 사이트에서 최신 조건을 확인하세요.</div>
+      <h2>실전 활용 팁과 첫 요청 예시</h2>
+      <p>Reclaim 서비스를 처음 열었다면 아래 예시처럼 한 문장으로 요청해 보세요. Reclaim 서비스에 원하는 결과의 형식을 함께 적으면 첫 결과가 훨씬 쓸 만해집니다.</p>
+      <div class="tip"><b>예시 요청:</b> “이 회의 녹음을 안건·결정 사항·할 일로 나눠 정리하고, 담당자와 기한을 표로 뽑아 줘.”</div>
+      <h3>Reclaim 서비스, 쓰기 전 체크포인트</h3>
+      <ul>
+        <li>Reclaim 서비스는 무료 플랜의 한도와 유료 플랜 가격을 공식 요금표에서 나란히 비교해 보세요.</li>
+        <li>Reclaim 서비스는 영어 위주이므로, 브라우저 번역을 켜거나 영어로 요청해 보세요.</li>
+        <li>회의 녹음 동의·자료 보관 정책 확인</li>
+        <li>한국어 회의록 품질·요약 길이 정하기</li>
+        <li>추천 대상(직장인)과 내 상황이 맞는지 확인하고, Reclaim 서비스에서 자주 쓸 결과 형식(목록·표·요약)을 정해 두세요.</li>
+      </ul>
+      <h2>업무 생산성 분류 — Reclaim 서비스와 비슷한 대안 비교</h2>
+      <p>Reclaim 서비스와 같은 업무 생산성 분류의 대안 3곳을 요금·한국어·난이도·추천 대상·대표 기능 기준으로 나란히 놓았습니다. Reclaim 서비스는 굵은 글씨로 표시했습니다.</p>
+        <div class="table-wrap">
+          <table class="tbl tbl-cmp">
+            <thead><tr><th>항목</th><th scope="col"><b>Reclaim</b></th><th scope="col"><a href="microsoft-365-copilot.html">Microsoft 365 Copilot</a></th><th scope="col"><a href="notion-ai.html">Notion AI</a></th><th scope="col"><a href="motion.html">Motion</a></th></tr></thead>
+            <tbody>
+            <tr><th scope="row">요금</th><td data-label="Reclaim">부분무료</td><td data-label="Microsoft 365 Copilot">유료</td><td data-label="Notion AI">유료</td><td data-label="Motion">유료</td></tr>
+            <tr><th scope="row">한국어</th><td data-label="Reclaim">영어 위주</td><td data-label="Microsoft 365 Copilot">지원</td><td data-label="Notion AI">지원</td><td data-label="Motion">영어 위주</td></tr>
+            <tr><th scope="row">난이도</th><td data-label="Reclaim">중급</td><td data-label="Microsoft 365 Copilot">입문</td><td data-label="Notion AI">입문</td><td data-label="Motion">중급</td></tr>
+            <tr><th scope="row">국내/해외</th><td data-label="Reclaim">해외</td><td data-label="Microsoft 365 Copilot">해외</td><td data-label="Notion AI">해외</td><td data-label="Motion">해외</td></tr>
+            <tr><th scope="row">추천 대상</th><td data-label="Reclaim">직장인</td><td data-label="Microsoft 365 Copilot">직장인</td><td data-label="Notion AI">직장인, 1인사업자, 상담·코칭</td><td data-label="Motion">직장인, 1인사업자</td></tr>
+            <tr><th scope="row">대표 기능</th><td data-label="Reclaim">구글 캘린더 일정 자동 최적화</td><td data-label="Microsoft 365 Copilot">워드</td><td data-label="Notion AI">노션 문서 작성</td><td data-label="Motion">할 일 기반 자동 일정 배치</td></tr>
+            <tr><th scope="row">이럴 때 추천</th><td data-label="Reclaim">집중 시간·습관 확보</td><td data-label="Microsoft 365 Copilot">회사 MS 오피스 업무 자동화</td><td data-label="Notion AI">노션에서 정리·요약·회의록</td><td data-label="Motion">일정·업무 우선순위 자동 관리</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <div class="row"><a class="btn" href="../#/compare?ids=110,99,100">Reclaim 서비스 포함 비교표 보기</a><a class="btn" href="index.html#work">업무 생산성 전체 목록</a></div>
+      <h2>자주 묻는 질문</h2>
+      <div class="feat-faq"><h3>Reclaim 서비스는 무료로 쓸 수 있나요?</h3><p>Reclaim 서비스는 무료로 시작하고 일부 기능·사용량은 유료 플랜에서 제공되는 부분무료 서비스입니다. 정확한 가격은 Reclaim 서비스 공식 사이트의 요금 페이지에서 확인하세요.</p></div>
+      <div class="feat-faq"><h3>Reclaim 서비스는 한국어를 지원하나요?</h3><p>Reclaim 서비스는 영어 위주로 제공됩니다. 한국어가 필요하면 번역 기능을 함께 쓰거나 Reclaim 서비스 대신 한국어를 지원하는 대안을 비교해 보세요.</p></div>
+      <div class="feat-faq"><h3>Reclaim 서비스는 어떤 분에게 좋나요?</h3><p>Reclaim 서비스는 직장인에게 추천합니다. 집중 시간·습관 확보 — 이런 상황에 쓰기 좋고 난이도는 중급입니다. 공식 사이트는 https://reclaim.ai입니다.</p></div>
       <h2>같은 분류의 관련 AI 서비스</h2>
-      <p class="note">업무 생산성 분류에는 모두 15개의 서비스가 있고, 그중 Reclaim의 주요 대안을 아래에 모았습니다. 요금·한국어 지원·난이도를 비교해 보고 고르세요.</p>
+      <p class="note">업무 생산성 분류에는 모두 15개의 서비스가 있고, 그중 Reclaim 서비스의 주요 대안을 아래에 모았습니다. 요금·한국어 지원·난이도를 비교해 보고 고르세요.</p>
       <div class="grid">
-          <a class="tool-card" href="call-md.html">
-            <span class="tool-name">Call.md</span>
-            <span class="tool-cat">업무 생산성 · 해외 · 난이도 중급</span>
-            <span class="tool-when">진행 중인 통화에서 놓친 질문·핵심을 바로 확인하고 회의록까지 남기고 싶을 때</span>
-            <span class="tags"><span class="tag free">부분무료</span><span class="tag">영어 위주</span></span>
+          <a class="tool-card" href="microsoft-365-copilot.html">
+            <span class="tool-name">Microsoft 365 Copilot</span>
+            <span class="tool-cat">업무 생산성 · 해외 · 난이도 입문</span>
+            <span class="tool-when">회사 MS 오피스 업무 자동화</span>
+            <span class="tags"><span class="tag paid">유료</span><span class="tag">한국어 지원</span></span>
             <span class="promo-more">상세 페이지 →</span>
           </a>
-          <a class="tool-card" href="otter-ai.html">
-            <span class="tool-name">Otter.ai</span>
+          <a class="tool-card" href="notion-ai.html">
+            <span class="tool-name">Notion AI</span>
             <span class="tool-cat">업무 생산성 · 해외 · 난이도 입문</span>
-            <span class="tool-when">영어 회의·인터뷰 기록</span>
-            <span class="tags"><span class="tag free">부분무료</span><span class="tag">영어 위주</span></span>
+            <span class="tool-when">노션에서 정리·요약·회의록</span>
+            <span class="tags"><span class="tag paid">유료</span><span class="tag">한국어 지원</span></span>
             <span class="promo-more">상세 페이지 →</span>
           </a>
           <a class="tool-card" href="motion.html">
@@ -176,43 +244,43 @@
             <span class="tags"><span class="tag paid">유료</span><span class="tag">영어 위주</span></span>
             <span class="promo-more">상세 페이지 →</span>
           </a>
-          <a class="tool-card" href="koji.html">
-            <span class="tool-name">Koji</span>
-            <span class="tool-cat">업무 생산성 · 해외 · 난이도 중급</span>
-            <span class="tool-when">설문으로는 알 수 없는 고객의 속마음(왜)을 인터뷰로 대량 확보하고 싶을 때</span>
-            <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 지원</span></span>
+          <a class="tool-card" href="granola.html">
+            <span class="tool-name">Granola</span>
+            <span class="tool-cat">업무 생산성 · 해외 · 난이도 입문</span>
+            <span class="tool-when">내 메모+AI 회의록</span>
+            <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 일부</span></span>
             <span class="promo-more">상세 페이지 →</span>
           </a>
-          <a class="tool-card" href="ai-101.html">
-            <span class="tool-name">클로바노트</span>
-            <span class="tool-cat">업무 생산성 · 국내 · 난이도 입문</span>
-            <span class="tool-when">회의·강의·상담 녹음 텍스트화</span>
-            <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 지원</span></span>
+          <a class="tool-card" href="fireflies.html">
+            <span class="tool-name">Fireflies</span>
+            <span class="tool-cat">업무 생산성 · 해외 · 난이도 입문</span>
+            <span class="tool-when">줌·팀즈 회의록 자동화</span>
+            <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 일부</span></span>
             <span class="promo-more">상세 페이지 →</span>
           </a>
       </div>
-      <div class="row"><a class="btn" href="../#/compare?ids=110,113,103">Reclaim 포함 비교표 보기</a><a class="btn" href="index.html#work">업무 생산성 전체 목록</a></div>
+      <div class="row"><a class="btn" href="../#/compare?ids=110,99,100">Reclaim 서비스 포함 비교표 보기</a><a class="btn" href="index.html#work">업무 생산성 전체 목록</a></div>
       <h2>관련 AI 소식·팁</h2>
-      <p class="note">이 서비스를 직접 다룬 칼럼이 아직 없어, 함께 읽으면 좋은 최근 AI 소식·팁을 모았습니다.</p>
+      <p class="note">이 서비스를 직접 다룬 칼럼은 아직 없어, Reclaim 서비스와 함께 읽으면 좋은 최근 글을 골랐습니다.</p>
       <ul class="news-list">
-        <li><a href="../news/chatgpt-iphone-plugins.html">아이폰 미리알림·연락처·홈·알람을 챗GPT로 — 플러스·프로 전용 플러그인, 켜는 법과 주의점</a> <span class="date">(2026-12-26)</span></li>
-        <li><a href="../news/google-vids-25-free.html">구글 비즈 AI 영상 최대 25편 무료 — 1월 31일까지, 숏폼 만드는 순서와 '25편' 계산법</a> <span class="date">(2026-12-26)</span></li>
-        <li><a href="../news/tencent-hy4-1-flash.html">텐센트 Hy4.1 플래시 오픈웨이트 공개 — 220B 중 12B만 켜는 사무·컴퓨터 조종 모델, 100만 토큰</a> <span class="date">(2026-12-26)</span></li>
+        <li><a href="../news/chatgpt-dots-email.html">AI가 내 이메일로 대신 답장한다 — 챗GPT '닷츠' 메일 활용법</a> <span class="date">(2026-12-16)</span></li>
+        <li><a href="../news/modu-ai-3.html">오늘 열린 '모두의 AI' 3종 완벽 활용법 — 에이닷올·톡톡박사·이음큐브</a> <span class="date">(2026-12-15)</span></li>
+        <li><a href="../news/ai-booking-calls.html">예약과 전화를 AI에게 맡기는 시대 — 어디까지 되고, 무엇을 조심할까</a> <span class="date">(2026-12-13)</span></li>
       </ul>
-      <div class="row"><a class="btn" href="../#/news">AI 소식·팁 전체 보기</a><a class="btn" href="index.html">AI 서비스 전체 목록</a></div>
-      <p class="src">고정 주소: <a href="https://bookforai.github.io/tools/reclaim.html">https://bookforai.github.io/tools/reclaim.html</a> · <a href="../">AI 대백과사전 홈</a> · <a href="index.html">전체 목록</a> · <a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a></p>
+      <div class="row"><a class="btn" href="../news/index.html">AI 소식·팁 허브</a><a class="btn" href="../#/news">AI 소식·팁 전체 보기</a><a class="btn" href="index.html">AI 서비스 전체 목록</a></div>
+      <p class="src">고정 주소: <a href="https://bookforai.github.io/tools/reclaim.html">https://bookforai.github.io/tools/reclaim.html</a> · <a href="../">AI 대백과사전 홈</a> · <a href="index.html">전체 목록</a> · <a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../terms.html">이용약관</a></p>
     </div>
   </article>
 </main>
 <footer class="foot">
   <div class="wrap">
     <p>AI 대백과사전 · 데이터 기준일 2026-12-26 · 요금과 기능은 자주 바뀌므로 사용 전에 각 서비스 공식 사이트에서 확인해 주세요.</p>
-    <p class="foot-links"><a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../tools/index.html">AI 서비스 전체 목록</a> · <a href="../contact.html">문의·제보</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../rss.xml">RSS</a></p>
+    <p class="foot-links"><a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../tools/index.html">AI 서비스 전체 목록</a> · <a href="../news/index.html">AI 소식·팁 허브</a> · <a href="../contact.html">문의·제보</a> · <a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../rss.xml">RSS</a></p>
     <p class="foot-since">Since Dec 14, 2026</p>
     <p class="foot-copy">© 2026 AI 대백과사전. All rights reserved.</p>
   </div>
 </footer>
-<script src="../assets/nav.js?v=68"></script>
+<script src="../assets/nav.js?v=69"></script>
 <script>
 (function(){
   var root=document.documentElement, KEY="aiwiki:theme";

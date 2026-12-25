@@ -38,11 +38,12 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="stylesheet" href="../assets/styles.css?v=68">
+<link rel="stylesheet" href="../assets/styles.css?v=69">
 <script>(function(){try{var k="aiwiki:theme",v=localStorage.getItem(k),t=v?JSON.parse(v):null;if(!t)t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}try{if(!(window.matchMedia&&matchMedia("(max-width:900px)").matches)&&localStorage.getItem("aiwiki:side")!=="0")document.documentElement.classList.add("side-open");}catch(e){}})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://bookforai.github.io/tools/suno.html#webpage","url":"https://bookforai.github.io/tools/suno.html","name":"Suno — 음성·음악 서비스 소개·요금·활용법 | AI 대백과사전","description":"Suno(음성·음악) 소개. 노래·CM송·배경음악 만들기. 요금 부분무료 · 한국어 지원 · 난이도 입문. 주요 기능과 활용법, 같은 분류 대안을 정리했습니다.","inLanguage":"ko","dateModified":"2026-12-26","isPartOf":{"@id":"https://bookforai.github.io/#website"},"about":{"@id":"https://bookforai.github.io/tools/suno.html#app"},"breadcrumb":{"@id":"https://bookforai.github.io/tools/suno.html#breadcrumb"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://bookforai.github.io/tools/suno.html#app","name":"Suno","url":"https://suno.com","applicationCategory":"음성·음악","operatingSystem":"Web","inLanguage":"ko","description":"Suno(음성·음악) 소개. 노래·CM송·배경음악 만들기. 요금 부분무료 · 한국어 지원 · 난이도 입문. 주요 기능과 활용법, 같은 분류 대안을 정리했습니다.","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"AI 대백과사전","url":"https://bookforai.github.io/"},"isPartOf":{"@id":"https://bookforai.github.io/tools/suno.html#webpage"},"dateModified":"2026-12-26","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW","description":"무료 플랜 있음(부분무료)"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://bookforai.github.io/tools/suno.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"AI 대백과사전","item":"https://bookforai.github.io/"},{"@type":"ListItem","position":2,"name":"AI 서비스 전체 목록","item":"https://bookforai.github.io/tools/index.html"},{"@type":"ListItem","position":3,"name":"음성·음악","item":"https://bookforai.github.io/tools/index.html#audio"},{"@type":"ListItem","position":4,"name":"Suno","item":"https://bookforai.github.io/tools/suno.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://bookforai.github.io/tools/suno.html#faq","isPartOf":{"@id":"https://bookforai.github.io/tools/suno.html#webpage"},"mainEntity":[{"@type":"Question","name":"Suno 서비스는 무료로 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"Suno 서비스는 무료로 시작하고 일부 기능·사용량은 유료 플랜에서 제공되는 부분무료 서비스입니다. 정확한 가격은 Suno 서비스 공식 사이트의 요금 페이지에서 확인하세요."}},{"@type":"Question","name":"Suno 서비스는 한국어를 지원하나요?","acceptedAnswer":{"@type":"Answer","text":"Suno 서비스는 한국어를 지원하는 서비스로 정리되어 있습니다. 한국어로 요청하고 한국어 답변을 받는 흐름은 Suno 서비스에서 그대로 쓸 수 있습니다."}},{"@type":"Question","name":"Suno 서비스는 어떤 분에게 좋나요?","acceptedAnswer":{"@type":"Answer","text":"Suno 서비스는 크리에이터, 입문자에게 추천합니다. 노래·CM송·배경음악 만들기 — 이런 상황에 쓰기 좋고 난이도는 입문입니다. 공식 사이트는 https://suno.com입니다."}}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3098318581184970"
      crossorigin="anonymous"></script>
 <style>
@@ -67,6 +68,36 @@
   .news-list{padding-left:18px}
   .news-list .date{color:var(--muted);font-size:13px}
   .tool-links{display:flex;flex-wrap:wrap;gap:10px}
+  .table-wrap{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+  .tbl{min-width:620px;border:none;border-radius:0}
+  .tbl th{white-space:normal}.tbl tbody th{width:92px;white-space:nowrap;color:var(--muted);font-weight:600}
+  .tbl a{font-weight:600}
+  @media (max-width:760px){
+  .table-wrap{overflow:visible;border:none;border-radius:0;background:transparent}
+  .tbl{display:block;width:100%;min-width:0;border:none;background:transparent;font-size:14px}
+  .tbl thead{display:none}
+  .tbl tbody{display:flex;flex-direction:column;gap:10px}
+  .tbl tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+  .tbl td{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;padding:7px 0;border:none;border-top:1px dashed var(--line);font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+  .tbl td::before{content:attr(data-label);color:var(--muted);font-size:12px;font-weight:700;line-height:1.75}
+  .tbl td:first-child{display:block;padding:0 0 6px;border-top:none;font-size:15px;font-weight:700}
+  .tbl td:first-child::before{display:none}
+  .tbl.tbl-cmp tr{padding:8px 12px 10px}
+  .tbl.tbl-cmp tbody th{display:block;width:auto;padding:0 0 2px;border:none;background:transparent;color:var(--muted);font-size:12px;font-weight:700;white-space:normal}
+  .tbl.tbl-cmp td{display:block;padding:8px 0 8px 10px;border:none;border-left:3px solid var(--pri);border-top:1px dashed var(--line);line-height:1.6}
+  .tbl.tbl-cmp td::before{display:block;color:var(--pri);font-size:12px;font-weight:800;line-height:1.4;margin-bottom:2px}
+  }
+  .tbl.tbl-cmp tbody th{width:96px}
+  .feat-faq{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:14px 16px;margin:10px 0}
+  .feat-faq h3{margin:0 0 6px;font-size:16px}
+  .feat-faq p{margin:0;font-size:14px}
+  .article-body h3{font-size:16px;margin:22px 0 8px}
+  .hub-guide{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:18px 20px;margin:16px 0 8px}
+  .hub-guide h2{margin:0 0 6px}
+  .hub-guide h3{font-size:17px;margin:22px 0 6px}
+  .hub-cat .editor{font-size:14px;color:var(--fg);margin:4px 0 6px}
+  .hub-cat .cat-news{font-size:13px;margin:6px 0 0}
+  .hub-cat .top3{font-size:14px;margin:4px 0 0}
   .src{margin:14px 0 0;font-size:13px;color:var(--muted)}
 </style>
 </head>
@@ -90,6 +121,7 @@
     <a href="../#/" data-nav="home">홈</a>
     <a href="../#/finder" data-nav="finder">AI 추천받기</a>
     <a href="../#/tools" data-nav="tools" class="on" aria-current="page">전체 목록</a>
+    <a href="../tools/index.html">서비스별 상세 목록</a>
     <a href="../#/guide" data-nav="guide">니즈별 가이드</a>
     <a href="../#/sets" data-nav="sets">유형별 세트</a>
     <p class="side-label">진단·도구</p>
@@ -100,9 +132,10 @@
     <a href="../#/compare" data-nav="compare">AI 비교</a>
     <p class="side-label">소식·보관</p>
     <a href="../#/news" data-nav="news">AI 소식·팁</a>
+    <a href="../news/index.html">AI 소식·팁 허브</a>
     <a href="../#/saved" data-nav="saved">⭐ 찜 목록<span class="nav-badge" data-saved-count="nav" hidden></span></a>
   </nav>
-  <p class="side-foot"><a href="../about.html">소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../contact.html">문의</a> · <a href="../privacy.html">개인정보</a> · <a href="../tools/index.html">전체 목록</a> · <a href="../rss.xml">RSS</a></p>
+  <p class="side-foot"><a href="../about.html">소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../contact.html">문의</a> · <a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보</a> · <a href="../tools/index.html">전체 목록</a> · <a href="../news/index.html">AI 소식 허브</a> · <a href="../rss.xml">RSS</a></p>
 </aside>
 <div class="side-backdrop" id="sideBackdrop"></div>
 <main id="main" class="wrap" tabindex="-1">
@@ -113,8 +146,8 @@
     <p class="lead">Suno 서비스는 Suno가 운영하는 해외 음성·음악 서비스입니다. 노래·CM송·배경음악 만들기 — 이런 상황에 추천합니다.</p>
     <div class="row"><a class="btn pri" href="https://suno.com" target="_blank" rel="noopener nofollow" data-tool-out="79">공식 사이트 방문 →</a><a class="btn" href="../#/tool/79">사이트에서 보기</a><a class="btn" href="index.html#audio">음성·음악 전체 14개 보기</a></div>
     <div class="article-body">
-      <h2>Suno는 어떤 서비스인가요?</h2>
-      <p>Suno 서비스는 Suno가 운영하는 해외 음성·음악 분류의 AI 서비스입니다. 노래·CM송·배경음악 만들기 — 이런 상황에 쓰기 좋으며, 크리에이터, 입문자에게 특히 추천합니다. 요금제는 부분무료이며 난이도는 입문입니다. 한국어를 지원하는 서비스로 정리되어 있어, 한국어로 요청하고 답변을 받을 수 있습니다.</p>
+      <h2>Suno 서비스는 어떤 서비스인가요?</h2>
+      <p>Suno 서비스가 속한 음성·음악 분류는 음성 합성, 녹음 정리, 음악·효과음 생성 등 소리를 다루는 AI입니다. 이 가운데 Suno 서비스는 Suno가 운영하는 해외 서비스로, 크리에이터, 입문자에게 특히 추천합니다. Suno 서비스의 요금 유형은 부분무료, 난이도는 입문, 한국어 지원은 '지원'입니다.</p>
       <div class="spec-grid">
         <div><b>분류</b><span><a href="index.html#audio">음성·음악</a></span></div>
         <div><b>운영사</b><span>Suno</span></div>
@@ -132,37 +165,58 @@
         <li>스핀(12-17, 모바일 앱에서 장르·악기·보컬·속도를 실시간으로 조절해 다음 곡 생성, 무료 월 약 30분)</li>
       </ul>
       <h2>요금과 무료 여부</h2>
-      <p>이 서비스의 요금제는 부분무료입니다. 무료로 시작할 수 있고, 일부 기능과 사용량은 유료 플랜에서 제공되는 부분무료 서비스입니다. 무료 범위와 가격은 공식 사이트에서 확인하세요.</p>
+      <p>Suno 서비스는 부분무료입니다. 유료 플랜에 무엇이 추가되는지는 서비스마다 다르므로, Suno의 공식 요금 안내에서 사용 한도·기능 범위를 꼭 대조해 보세요.</p>
+      <p>Suno 서비스와 같은 음성·음악 분류의 AI 14개 가운데 요금 유형이 '부분무료'인 서비스는 14개입니다. Suno 서비스와 요금 유형이 같은 다른 서비스도 아래 비교표에서 함께 볼 수 있습니다.</p>
       <h2>한국어 지원과 난이도</h2>
-      <p>한국어 지원 수준은 '지원'입니다. 한국어를 지원하는 서비스로 정리되어 있어, 한국어로 요청하고 답변을 받을 수 있습니다. 처음 쓰는 분도 기본 기능부터 차근차근 시작할 수 있는 입문 난이도입니다.</p>
+      <p>한국어를 지원하는 서비스로 정리되어 있어, Suno 서비스를 처음 켜면 언어 설정이 한국어인지 먼저 확인하면 좋습니다.</p>
+      <p>Suno 서비스는 입문 난이도의 서비스입니다. 처음 요청은 짧게, 원하는 형식(길이·말투·예시)은 구체적으로 적는 것이 요령입니다.</p>
       <h2>이럴 때 추천합니다</h2>
-      <p>노래·CM송·배경음악 만들기 — 이런 상황에 쓰기 좋은 서비스입니다. 추천 대상은 크리에이터, 입문자입니다.</p>
+      <p>노래·CM송·배경음악 만들기 — 이 상황이 바로 Suno 서비스를 펼치면 좋은 때입니다. Suno 서비스와 비슷한 대안과 나란히 놓은 비교표는 아래에 있습니다.</p>
       <div class="tags"><span class="tag">음성·음악</span><span class="tag free">부분무료</span><span class="tag">한국어 지원</span><span class="tag">난이도 입문</span></div>
       <h2>활용 시나리오</h2>
       <ol>
-        <li>노래·CM송·배경음악 만들기 — 이런 상황에서 Suno 공식 사이트에 접속하거나 앱을 실행합니다.</li>
-        <li>처음이라면 예시 문장이나 기본 템플릿부터 시작해, 원하는 결과의 형식을 말로 알려 주는 것이 좋습니다.</li>
-        <li>주요 기능 중 '가사 포함 노래 생성'부터 써 보고, 결과가 마음에 들지 않으면 조건을 더 구체적으로 적어 다시 요청합니다.</li>
-        <li>결과물을 실제로 쓰기 전에는 사실관계·저작권·개인정보를 한 번 더 확인합니다.</li>
+        <li>노래·CM송·배경음악 만들기 — 이 상황에서 Suno 서비스의 공식 사이트에 접속하거나 앱을 실행합니다.</li>
+        <li>Suno 서비스의 기본 템플릿으로 '가사 포함 노래 생성' 결과물을 하나 만든 뒤, 원하는 형식을 말로 덧붙여 다시 요청합니다.</li>
+        <li>Suno 서비스의 첫 결과는 초안으로 보고, 원하는 형식(목록·표·길이)을 적어 한 번 더 요청해 다듬습니다. Suno 서비스의 결과를 그대로 쓰기보다 한 번 고쳐 쓰는 편이 좋습니다.</li>
+        <li>읽을 대본이나 만들 곡의 분위기를 적어 첫 결과를 듣고, 속도·톤을 조정해 다시 만듭니다.</li>
+        <li>음원을 수익화 콘텐츠에 쓸 때는 서비스의 수익화 허용 범위를 꼭 확인하세요.</li>
       </ol>
-      <div class="tip">요금과 기능은 자주 바뀝니다. 이 페이지는 2026-12-26 기준 정리이므로, 결제 전에 Suno 공식 사이트에서 최신 요금제와 사용 한도를 확인하세요.</div>
+      <div class="tip">이 정리는 2026-12-26 기준입니다. Suno 서비스의 요금·기능이 바뀌었을 수 있으니 Suno 서비스 공식 사이트에서 최신 조건을 확인하세요.</div>
+      <h2>실전 활용 팁과 첫 요청 예시</h2>
+      <p>Suno 서비스를 처음 열었다면 아래 예시처럼 한 문장으로 요청해 보세요. Suno 서비스에 원하는 결과의 형식을 함께 적으면 첫 결과가 훨씬 쓸 만해집니다.</p>
+      <div class="tip"><b>예시 요청:</b> “이 대본을 차분한 뉴스 앵커 톤으로 읽어 주고, 문단 사이에 1초 쉼을 넣어 줘.”</div>
+      <h3>Suno 서비스, 쓰기 전 체크포인트</h3>
+      <ul>
+        <li>Suno 서비스는 무료 플랜의 한도와 유료 플랜 가격을 공식 요금표에서 나란히 비교해 보세요.</li>
+        <li>Suno 서비스는 한국어를 지원하므로, 첫 요청도 한국어로 그대로 적어 보세요.</li>
+        <li>목소리 복제·음원 상업 이용 권리 확인</li>
+        <li>원하는 억양·속도·감정을 문장으로 적기</li>
+        <li>추천 대상(크리에이터, 입문자)과 내 상황이 맞는지 확인하고, Suno 서비스에서 자주 쓸 결과 형식(목록·표·요약)을 정해 두세요.</li>
+      </ul>
+      <h2>음성·음악 분류 — Suno 서비스와 비슷한 대안 비교</h2>
+      <p>Suno 서비스와 같은 음성·음악 분류의 대안 3곳을 요금·한국어·난이도·추천 대상·대표 기능 기준으로 나란히 놓았습니다. Suno 서비스는 굵은 글씨로 표시했습니다.</p>
+        <div class="table-wrap">
+          <table class="tbl tbl-cmp">
+            <thead><tr><th>항목</th><th scope="col"><b>Suno</b></th><th scope="col"><a href="clova-dubbing.html">CLOVA Dubbing</a></th><th scope="col"><a href="krisp.html">Krisp</a></th><th scope="col"><a href="stable-audio.html">Stable Audio</a></th></tr></thead>
+            <tbody>
+            <tr><th scope="row">요금</th><td data-label="Suno">부분무료</td><td data-label="CLOVA Dubbing">부분무료</td><td data-label="Krisp">부분무료</td><td data-label="Stable Audio">부분무료</td></tr>
+            <tr><th scope="row">한국어</th><td data-label="Suno">지원</td><td data-label="CLOVA Dubbing">지원</td><td data-label="Krisp">영어 위주</td><td data-label="Stable Audio">영어 위주</td></tr>
+            <tr><th scope="row">난이도</th><td data-label="Suno">입문</td><td data-label="CLOVA Dubbing">입문</td><td data-label="Krisp">입문</td><td data-label="Stable Audio">중급</td></tr>
+            <tr><th scope="row">국내/해외</th><td data-label="Suno">해외</td><td data-label="CLOVA Dubbing">국내</td><td data-label="Krisp">해외</td><td data-label="Stable Audio">해외</td></tr>
+            <tr><th scope="row">추천 대상</th><td data-label="Suno">크리에이터, 입문자</td><td data-label="CLOVA Dubbing">입문자, 교사</td><td data-label="Krisp">직장인, 상담·코칭</td><td data-label="Stable Audio">크리에이터</td></tr>
+            <tr><th scope="row">대표 기능</th><td data-label="Suno">가사 포함 노래 생성</td><td data-label="CLOVA Dubbing">네이버 AI 보이스 더빙</td><td data-label="Krisp">실시간 통화 소음 제거</td><td data-label="Stable Audio">효과음</td></tr>
+            <tr><th scope="row">이럴 때 추천</th><td data-label="Suno">노래·CM송·배경음악 만들기</td><td data-label="CLOVA Dubbing">간단한 한국어 영상 더빙</td><td data-label="Krisp">화상회의 잡음 제거</td><td data-label="Stable Audio">영상 효과음·루프 음원</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <div class="row"><a class="btn" href="../#/compare?ids=79,78,83">Suno 서비스 포함 비교표 보기</a><a class="btn" href="index.html#audio">음성·음악 전체 목록</a></div>
+      <h2>자주 묻는 질문</h2>
+      <div class="feat-faq"><h3>Suno 서비스는 무료로 쓸 수 있나요?</h3><p>Suno 서비스는 무료로 시작하고 일부 기능·사용량은 유료 플랜에서 제공되는 부분무료 서비스입니다. 정확한 가격은 Suno 서비스 공식 사이트의 요금 페이지에서 확인하세요.</p></div>
+      <div class="feat-faq"><h3>Suno 서비스는 한국어를 지원하나요?</h3><p>Suno 서비스는 한국어를 지원하는 서비스로 정리되어 있습니다. 한국어로 요청하고 한국어 답변을 받는 흐름은 Suno 서비스에서 그대로 쓸 수 있습니다.</p></div>
+      <div class="feat-faq"><h3>Suno 서비스는 어떤 분에게 좋나요?</h3><p>Suno 서비스는 크리에이터, 입문자에게 추천합니다. 노래·CM송·배경음악 만들기 — 이런 상황에 쓰기 좋고 난이도는 입문입니다. 공식 사이트는 https://suno.com입니다.</p></div>
       <h2>같은 분류의 관련 AI 서비스</h2>
-      <p class="note">음성·음악 분류에는 모두 14개의 서비스가 있고, 그중 Suno의 주요 대안을 아래에 모았습니다. 요금·한국어 지원·난이도를 비교해 보고 고르세요.</p>
+      <p class="note">음성·음악 분류에는 모두 14개의 서비스가 있고, 그중 Suno 서비스의 주요 대안을 아래에 모았습니다. 요금·한국어 지원·난이도를 비교해 보고 고르세요.</p>
       <div class="grid">
-          <a class="tool-card" href="elevenlabs.html">
-            <span class="tool-name">ElevenLabs</span>
-            <span class="tool-cat">음성·음악 · 해외 · 난이도 입문</span>
-            <span class="tool-when">내레이션·오디오북·다국어 더빙</span>
-            <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 지원</span></span>
-            <span class="promo-more">상세 페이지 →</span>
-          </a>
-          <a class="tool-card" href="typecast.html">
-            <span class="tool-name">Typecast</span>
-            <span class="tool-cat">음성·음악 · 국내 · 난이도 입문</span>
-            <span class="tool-when">한국어 내레이션·유튜브 더빙</span>
-            <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 지원</span></span>
-            <span class="promo-more">상세 페이지 →</span>
-          </a>
           <a class="tool-card" href="clova-dubbing.html">
             <span class="tool-name">CLOVA Dubbing</span>
             <span class="tool-cat">음성·음악 · 국내 · 난이도 입문</span>
@@ -170,47 +224,62 @@
             <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 지원</span></span>
             <span class="promo-more">상세 페이지 →</span>
           </a>
-          <a class="tool-card" href="adobe-podcast.html">
-            <span class="tool-name">Adobe Podcast</span>
+          <a class="tool-card" href="krisp.html">
+            <span class="tool-name">Krisp</span>
             <span class="tool-cat">음성·음악 · 해외 · 난이도 입문</span>
-            <span class="tool-when">휴대폰 녹음을 스튜디오 음질로</span>
-            <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 지원</span></span>
+            <span class="tool-when">화상회의 잡음 제거</span>
+            <span class="tags"><span class="tag free">부분무료</span><span class="tag">영어 위주</span></span>
             <span class="promo-more">상세 페이지 →</span>
           </a>
-          <a class="tool-card" href="speechify.html">
-            <span class="tool-name">Speechify</span>
-            <span class="tool-cat">음성·음악 · 해외 · 난이도 입문</span>
-            <span class="tool-when">글을 귀로 듣고 싶을 때</span>
-            <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 지원</span></span>
+          <a class="tool-card" href="stable-audio.html">
+            <span class="tool-name">Stable Audio</span>
+            <span class="tool-cat">음성·음악 · 해외 · 난이도 중급</span>
+            <span class="tool-when">영상 효과음·루프 음원</span>
+            <span class="tags"><span class="tag free">부분무료</span><span class="tag">영어 위주</span></span>
             <span class="promo-more">상세 페이지 →</span>
           </a>
-          <a class="tool-card" href="ulpaso.html">
-            <span class="tool-name">ulpaso</span>
+          <a class="tool-card" href="google-flow-music-lyria-4.html">
+            <span class="tool-name">Google Flow Music(Lyria 4)</span>
             <span class="tool-cat">음성·음악 · 해외 · 난이도 입문</span>
-            <span class="tool-when">AI로 만든 노래에서 일부 악기·구간만 직접 고치고 싶을 때</span>
+            <span class="tool-when">가사·멜로디를 조금씩 고쳐 가며 완성도 있는 곡을 만들고 싶을 때</span>
+            <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 일부</span></span>
+            <span class="promo-more">상세 페이지 →</span>
+          </a>
+          <a class="tool-card" href="udio.html">
+            <span class="tool-name">Udio</span>
+            <span class="tool-cat">음성·음악 · 해외 · 난이도 중급</span>
+            <span class="tool-when">음악적 완성도가 높은 곡</span>
+            <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 일부</span></span>
+            <span class="promo-more">상세 페이지 →</span>
+          </a>
+          <a class="tool-card" href="cartesia.html">
+            <span class="tool-name">Cartesia(카테시아)</span>
+            <span class="tool-cat">음성·음악 · 해외 · 난이도 고급</span>
+            <span class="tool-when">한국어 더빙·AI 상담 음성을 서비스에 넣을 때</span>
             <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 지원</span></span>
             <span class="promo-more">상세 페이지 →</span>
           </a>
       </div>
-      <div class="row"><a class="btn" href="../#/compare?ids=79,76,77">Suno 포함 비교표 보기</a><a class="btn" href="index.html#audio">음성·음악 전체 목록</a></div>
+      <div class="row"><a class="btn" href="../#/compare?ids=79,78,83">Suno 서비스 포함 비교표 보기</a><a class="btn" href="index.html#audio">음성·음악 전체 목록</a></div>
       <h2>관련 AI 소식·팁</h2>
+      <p class="note">Suno 서비스를 직접 다룬 AI 소식·팁 1편 가운데 최근 글을 모았습니다.</p>
       <ul class="news-list">
         <li><a href="../news/raomusic-v4-1.html">하루 2곡 무료, 완성곡 MP3로 상업적 이용까지 — 라오뮤직 v4.1</a> <span class="date">(2026-12-24)</span></li>
       </ul>
-      <div class="row"><a class="btn" href="../#/news">AI 소식·팁 전체 보기</a><a class="btn" href="index.html">AI 서비스 전체 목록</a></div>
-      <p class="src">고정 주소: <a href="https://bookforai.github.io/tools/suno.html">https://bookforai.github.io/tools/suno.html</a> · <a href="../">AI 대백과사전 홈</a> · <a href="index.html">전체 목록</a> · <a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a></p>
+      <div class="row"><a class="btn" href="../news/index.html">AI 소식·팁 허브</a><a class="btn" href="../#/news">AI 소식·팁 전체 보기</a><a class="btn" href="index.html">AI 서비스 전체 목록</a></div>
+      <p class="src">고정 주소: <a href="https://bookforai.github.io/tools/suno.html">https://bookforai.github.io/tools/suno.html</a> · <a href="../">AI 대백과사전 홈</a> · <a href="index.html">전체 목록</a> · <a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../terms.html">이용약관</a></p>
     </div>
   </article>
 </main>
 <footer class="foot">
   <div class="wrap">
     <p>AI 대백과사전 · 데이터 기준일 2026-12-26 · 요금과 기능은 자주 바뀌므로 사용 전에 각 서비스 공식 사이트에서 확인해 주세요.</p>
-    <p class="foot-links"><a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../tools/index.html">AI 서비스 전체 목록</a> · <a href="../contact.html">문의·제보</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../rss.xml">RSS</a></p>
+    <p class="foot-links"><a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../tools/index.html">AI 서비스 전체 목록</a> · <a href="../news/index.html">AI 소식·팁 허브</a> · <a href="../contact.html">문의·제보</a> · <a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../rss.xml">RSS</a></p>
     <p class="foot-since">Since Dec 14, 2026</p>
     <p class="foot-copy">© 2026 AI 대백과사전. All rights reserved.</p>
   </div>
 </footer>
-<script src="../assets/nav.js?v=68"></script>
+<script src="../assets/nav.js?v=69"></script>
 <script>
 (function(){
   var root=document.documentElement, KEY="aiwiki:theme";

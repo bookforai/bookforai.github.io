@@ -38,11 +38,12 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="stylesheet" href="../assets/styles.css?v=68">
+<link rel="stylesheet" href="../assets/styles.css?v=69">
 <script>(function(){try{var k="aiwiki:theme",v=localStorage.getItem(k),t=v?JSON.parse(v):null;if(!t)t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}try{if(!(window.matchMedia&&matchMedia("(max-width:900px)").matches)&&localStorage.getItem("aiwiki:side")!=="0")document.documentElement.classList.add("side-open");}catch(e){}})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://bookforai.github.io/tools/microsoft-copilot.html#webpage","url":"https://bookforai.github.io/tools/microsoft-copilot.html","name":"Microsoft Copilot — 대화형 AI 서비스 소개·요금·활용법 | AI 대백과사전","description":"Microsoft Copilot(대화형 AI) 소개. 윈도우/MS 오피스 환경에서 바로 쓰고 싶을 때. 요금 부분무료 · 한국어 지원 · 난이도 입문. 주요 기능과 활용법, 같은 분류 대안을 정리했습니다.","inLanguage":"ko","dateModified":"2026-12-26","isPartOf":{"@id":"https://bookforai.github.io/#website"},"about":{"@id":"https://bookforai.github.io/tools/microsoft-copilot.html#app"},"breadcrumb":{"@id":"https://bookforai.github.io/tools/microsoft-copilot.html#breadcrumb"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://bookforai.github.io/tools/microsoft-copilot.html#app","name":"Microsoft Copilot","url":"https://copilot.microsoft.com","applicationCategory":"대화형 AI","operatingSystem":"Web","inLanguage":"ko","description":"Microsoft Copilot(대화형 AI) 소개. 윈도우/MS 오피스 환경에서 바로 쓰고 싶을 때. 요금 부분무료 · 한국어 지원 · 난이도 입문. 주요 기능과 활용법, 같은 분류 대안을 정리했습니다.","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"AI 대백과사전","url":"https://bookforai.github.io/"},"isPartOf":{"@id":"https://bookforai.github.io/tools/microsoft-copilot.html#webpage"},"dateModified":"2026-12-26","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW","description":"무료 플랜 있음(부분무료)"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://bookforai.github.io/tools/microsoft-copilot.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"AI 대백과사전","item":"https://bookforai.github.io/"},{"@type":"ListItem","position":2,"name":"AI 서비스 전체 목록","item":"https://bookforai.github.io/tools/index.html"},{"@type":"ListItem","position":3,"name":"대화형 AI","item":"https://bookforai.github.io/tools/index.html#chat"},{"@type":"ListItem","position":4,"name":"Microsoft Copilot","item":"https://bookforai.github.io/tools/microsoft-copilot.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://bookforai.github.io/tools/microsoft-copilot.html#faq","isPartOf":{"@id":"https://bookforai.github.io/tools/microsoft-copilot.html#webpage"},"mainEntity":[{"@type":"Question","name":"Microsoft Copilot 서비스는 무료로 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"Microsoft Copilot 서비스는 무료로 시작하고 일부 기능·사용량은 유료 플랜에서 제공되는 부분무료 서비스입니다. 정확한 가격은 Microsoft Copilot 서비스 공식 사이트의 요금 페이지에서 확인하세요."}},{"@type":"Question","name":"Microsoft Copilot 서비스는 한국어를 지원하나요?","acceptedAnswer":{"@type":"Answer","text":"Microsoft Copilot 서비스는 한국어를 지원하는 서비스로 정리되어 있습니다. 한국어로 요청하고 한국어 답변을 받는 흐름은 Microsoft Copilot 서비스에서 그대로 쓸 수 있습니다."}},{"@type":"Question","name":"Microsoft Copilot 서비스는 어떤 분에게 좋나요?","acceptedAnswer":{"@type":"Answer","text":"Microsoft Copilot 서비스는 직장인, 입문자에게 추천합니다. 윈도우/MS 오피스 환경에서 바로 쓰고 싶을 때 — 이런 상황에 쓰기 좋고 난이도는 입문입니다. 공식 사이트는 https://copilot.microsoft.com입니다."}}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3098318581184970"
      crossorigin="anonymous"></script>
 <style>
@@ -67,6 +68,36 @@
   .news-list{padding-left:18px}
   .news-list .date{color:var(--muted);font-size:13px}
   .tool-links{display:flex;flex-wrap:wrap;gap:10px}
+  .table-wrap{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+  .tbl{min-width:620px;border:none;border-radius:0}
+  .tbl th{white-space:normal}.tbl tbody th{width:92px;white-space:nowrap;color:var(--muted);font-weight:600}
+  .tbl a{font-weight:600}
+  @media (max-width:760px){
+  .table-wrap{overflow:visible;border:none;border-radius:0;background:transparent}
+  .tbl{display:block;width:100%;min-width:0;border:none;background:transparent;font-size:14px}
+  .tbl thead{display:none}
+  .tbl tbody{display:flex;flex-direction:column;gap:10px}
+  .tbl tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+  .tbl td{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;padding:7px 0;border:none;border-top:1px dashed var(--line);font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+  .tbl td::before{content:attr(data-label);color:var(--muted);font-size:12px;font-weight:700;line-height:1.75}
+  .tbl td:first-child{display:block;padding:0 0 6px;border-top:none;font-size:15px;font-weight:700}
+  .tbl td:first-child::before{display:none}
+  .tbl.tbl-cmp tr{padding:8px 12px 10px}
+  .tbl.tbl-cmp tbody th{display:block;width:auto;padding:0 0 2px;border:none;background:transparent;color:var(--muted);font-size:12px;font-weight:700;white-space:normal}
+  .tbl.tbl-cmp td{display:block;padding:8px 0 8px 10px;border:none;border-left:3px solid var(--pri);border-top:1px dashed var(--line);line-height:1.6}
+  .tbl.tbl-cmp td::before{display:block;color:var(--pri);font-size:12px;font-weight:800;line-height:1.4;margin-bottom:2px}
+  }
+  .tbl.tbl-cmp tbody th{width:96px}
+  .feat-faq{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:14px 16px;margin:10px 0}
+  .feat-faq h3{margin:0 0 6px;font-size:16px}
+  .feat-faq p{margin:0;font-size:14px}
+  .article-body h3{font-size:16px;margin:22px 0 8px}
+  .hub-guide{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:18px 20px;margin:16px 0 8px}
+  .hub-guide h2{margin:0 0 6px}
+  .hub-guide h3{font-size:17px;margin:22px 0 6px}
+  .hub-cat .editor{font-size:14px;color:var(--fg);margin:4px 0 6px}
+  .hub-cat .cat-news{font-size:13px;margin:6px 0 0}
+  .hub-cat .top3{font-size:14px;margin:4px 0 0}
   .src{margin:14px 0 0;font-size:13px;color:var(--muted)}
 </style>
 </head>
@@ -90,6 +121,7 @@
     <a href="../#/" data-nav="home">홈</a>
     <a href="../#/finder" data-nav="finder">AI 추천받기</a>
     <a href="../#/tools" data-nav="tools" class="on" aria-current="page">전체 목록</a>
+    <a href="../tools/index.html">서비스별 상세 목록</a>
     <a href="../#/guide" data-nav="guide">니즈별 가이드</a>
     <a href="../#/sets" data-nav="sets">유형별 세트</a>
     <p class="side-label">진단·도구</p>
@@ -100,9 +132,10 @@
     <a href="../#/compare" data-nav="compare">AI 비교</a>
     <p class="side-label">소식·보관</p>
     <a href="../#/news" data-nav="news">AI 소식·팁</a>
+    <a href="../news/index.html">AI 소식·팁 허브</a>
     <a href="../#/saved" data-nav="saved">⭐ 찜 목록<span class="nav-badge" data-saved-count="nav" hidden></span></a>
   </nav>
-  <p class="side-foot"><a href="../about.html">소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../contact.html">문의</a> · <a href="../privacy.html">개인정보</a> · <a href="../tools/index.html">전체 목록</a> · <a href="../rss.xml">RSS</a></p>
+  <p class="side-foot"><a href="../about.html">소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../contact.html">문의</a> · <a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보</a> · <a href="../tools/index.html">전체 목록</a> · <a href="../news/index.html">AI 소식 허브</a> · <a href="../rss.xml">RSS</a></p>
 </aside>
 <div class="side-backdrop" id="sideBackdrop"></div>
 <main id="main" class="wrap" tabindex="-1">
@@ -113,8 +146,8 @@
     <p class="lead">Microsoft Copilot 서비스는 Microsoft가 운영하는 해외 대화형 AI 서비스입니다. 윈도우/MS 오피스 환경에서 바로 쓰고 싶을 때 — 이런 상황에 추천합니다.</p>
     <div class="row"><a class="btn pri" href="https://copilot.microsoft.com" target="_blank" rel="noopener nofollow" data-tool-out="4">공식 사이트 방문 →</a><a class="btn" href="../#/tool/4">사이트에서 보기</a><a class="btn" href="index.html#chat">대화형 AI 전체 18개 보기</a></div>
     <div class="article-body">
-      <h2>Microsoft Copilot는 어떤 서비스인가요?</h2>
-      <p>Microsoft Copilot 서비스는 Microsoft가 운영하는 해외 대화형 AI 분류의 AI 서비스입니다. 윈도우/MS 오피스 환경에서 바로 쓰고 싶을 때 — 이런 상황에 쓰기 좋으며, 직장인, 입문자에게 특히 추천합니다. 요금제는 부분무료이며 난이도는 입문입니다. 한국어를 지원하는 서비스로 정리되어 있어, 한국어로 요청하고 답변을 받을 수 있습니다.</p>
+      <h2>Microsoft Copilot 서비스는 어떤 서비스인가요?</h2>
+      <p>Microsoft Copilot 서비스가 속한 대화형 AI 분류는 질문과 답변, 글쓰기, 요약, 번역까지 한 창에서 처리하는 범용 대화형 AI 서비스입니다. 이 가운데 Microsoft Copilot 서비스는 Microsoft가 운영하는 해외 서비스로, 직장인, 입문자에게 특히 추천합니다. Microsoft Copilot 서비스의 요금 유형은 부분무료, 난이도는 입문, 한국어 지원은 '지원'입니다.</p>
       <div class="spec-grid">
         <div><b>분류</b><span><a href="index.html#chat">대화형 AI</a></span></div>
         <div><b>운영사</b><span>Microsoft</span></div>
@@ -133,48 +166,62 @@
         <li>오피스 연동 대화형 AI</li>
       </ul>
       <h2>요금과 무료 여부</h2>
-      <p>이 서비스의 요금제는 부분무료입니다. 무료로 시작할 수 있고, 일부 기능과 사용량은 유료 플랜에서 제공되는 부분무료 서비스입니다. 무료 범위와 가격은 공식 사이트에서 확인하세요.</p>
+      <p>Microsoft Copilot 서비스는 무료로 시작하고 일부 기능·사용량은 유료 플랜에서 여는 부분무료 AI입니다. 무료 요금제가 어디서 한도에 닿는지가 첫 번째로 볼 부분입니다.</p>
+      <p>Microsoft Copilot 서비스와 같은 대화형 AI 분류의 AI 18개 가운데 요금 유형이 '부분무료'인 서비스는 11개입니다. Microsoft Copilot 서비스와 요금 유형이 같은 다른 서비스도 아래 비교표에서 함께 볼 수 있습니다.</p>
       <h2>한국어 지원과 난이도</h2>
-      <p>한국어 지원 수준은 '지원'입니다. 한국어를 지원하는 서비스로 정리되어 있어, 한국어로 요청하고 답변을 받을 수 있습니다. 처음 쓰는 분도 기본 기능부터 차근차근 시작할 수 있는 입문 난이도입니다.</p>
+      <p>한국어 지원 여부는 '지원'으로 정리했습니다. Microsoft Copilot 서비스는 메뉴와 결과를 한국어로 보며 쓸 수 있는 쪽입니다.</p>
+      <p>어렵지 않게 시작할 수 있는 입문 난이도입니다. Microsoft Copilot 서비스에서 처음에는 예시 문장을 그대로 넣어 결과를 보고, 조금씩 바꿔 보세요.</p>
       <h2>이럴 때 추천합니다</h2>
-      <p>윈도우/MS 오피스 환경에서 바로 쓰고 싶을 때 — 이런 상황에 쓰기 좋은 서비스입니다. 추천 대상은 직장인, 입문자입니다.</p>
+      <p>Microsoft Copilot 서비스를 처음 켜면 '윈도우' 기능부터 찾아보세요. &quot;윈도우/MS 오피스 환경에서 바로 쓰고 싶을 때&quot; 같은 상황에서 손이 가는 기능이고, Microsoft Copilot 서비스의 추천 대상은 직장인, 입문자입니다.</p>
       <div class="tags"><span class="tag">대화형 AI</span><span class="tag free">부분무료</span><span class="tag">한국어 지원</span><span class="tag">난이도 입문</span></div>
       <h2>활용 시나리오</h2>
       <ol>
-        <li>윈도우/MS 오피스 환경에서 바로 쓰고 싶을 때 — 이런 상황에서 Microsoft Copilot 공식 사이트에 접속하거나 앱을 실행합니다.</li>
-        <li>처음이라면 예시 문장이나 기본 템플릿부터 시작해, 원하는 결과의 형식을 말로 알려 주는 것이 좋습니다.</li>
-        <li>주요 기능 중 '윈도우'부터 써 보고, 결과가 마음에 들지 않으면 조건을 더 구체적으로 적어 다시 요청합니다.</li>
-        <li>결과물을 실제로 쓰기 전에는 사실관계·저작권·개인정보를 한 번 더 확인합니다.</li>
+        <li>윈도우/MS 오피스 환경에서 바로 쓰고 싶을 때 — 이 상황에서 Microsoft Copilot 서비스의 공식 사이트에 접속하거나 앱을 실행합니다.</li>
+        <li>Microsoft Copilot 서비스 첫 화면에서 '윈도우' 기능을 찾아 예시 버튼을 눌러 결과를 봅니다. 마음에 들면 같은 요청에 조건을 덧붙입니다.</li>
+        <li>Microsoft Copilot 서비스에서 나온 결과 중 마음에 드는 부분을 골라 그 부분만 다시 고쳐 달라고 요청합니다. Microsoft Copilot 서비스에서는 짧은 수정 요청을 여러 번 하는 편이 한 번에 길게 쓰는 것보다 효율적입니다.</li>
+        <li>질문 하나를 넣어 답의 형식을 본 뒤, 조건(말투·분량·예시)을 덧붙여 다시 요청합니다.</li>
+        <li>긴 대화에서는 앞의 조건을 잊을 수 있으니, 필요한 조건은 다시 한 번 적어 주는 것이 좋습니다.</li>
       </ol>
-      <div class="tip">요금과 기능은 자주 바뀝니다. 이 페이지는 2026-12-26 기준 정리이므로, 결제 전에 Microsoft Copilot 공식 사이트에서 최신 요금제와 사용 한도를 확인하세요.</div>
+      <div class="tip">Microsoft Copilot 서비스의 요금과 기능은 자주 바뀝니다. 이 페이지는 2026-12-26 기준이므로, 결제 전에 Microsoft Copilot 서비스 공식 사이트에서 최신 요금제와 사용 한도를 확인하세요.</div>
+      <h2>실전 활용 팁과 첫 요청 예시</h2>
+      <p>Microsoft Copilot 서비스를 처음 열었다면 아래 예시처럼 한 문장으로 요청해 보세요. Microsoft Copilot 서비스에 원하는 결과의 형식을 함께 적으면 첫 결과가 훨씬 쓸 만해집니다.</p>
+      <div class="tip"><b>예시 요청:</b> “내가 쓴 답장을 더 짧고 정중하게 고쳐 줘. 바꾼 이유도 한 줄씩 알려 줘.”</div>
+      <h3>Microsoft Copilot 서비스, 쓰기 전 체크포인트</h3>
+      <ul>
+        <li>Microsoft Copilot 서비스는 무료 플랜의 한도와 유료 플랜 가격을 공식 요금표에서 나란히 비교해 보세요.</li>
+        <li>Microsoft Copilot 서비스는 한국어를 지원하므로, 첫 요청도 한국어로 그대로 적어 보세요.</li>
+        <li>원하는 길이·말투·형식을 문장으로 지시</li>
+        <li>긴 자료는 첨부·붙여넣기가 되는지 확인</li>
+        <li>추천 대상(직장인, 입문자)과 내 상황이 맞는지 확인하고, Microsoft Copilot 서비스에서 자주 쓸 결과 형식(목록·표·요약)을 정해 두세요.</li>
+      </ul>
+      <h2>대화형 AI 분류 — Microsoft Copilot 서비스와 비슷한 대안 비교</h2>
+      <p>Microsoft Copilot 서비스와 같은 대화형 AI 분류의 대안 3곳을 요금·한국어·난이도·추천 대상·대표 기능 기준으로 나란히 놓았습니다. Microsoft Copilot 서비스는 굵은 글씨로 표시했습니다.</p>
+        <div class="table-wrap">
+          <table class="tbl tbl-cmp">
+            <thead><tr><th>항목</th><th scope="col"><b>Microsoft Copilot</b></th><th scope="col"><a href="madlen.html">매들랭(Madlen)</a></th><th scope="col"><a href="le-chat.html">Le Chat</a></th><th scope="col"><a href="grok.html">Grok</a></th></tr></thead>
+            <tbody>
+            <tr><th scope="row">요금</th><td data-label="Microsoft Copilot">부분무료</td><td data-label="매들랭(Madlen)">부분무료</td><td data-label="Le Chat">부분무료</td><td data-label="Grok">부분무료</td></tr>
+            <tr><th scope="row">한국어</th><td data-label="Microsoft Copilot">지원</td><td data-label="매들랭(Madlen)">지원</td><td data-label="Le Chat">지원</td><td data-label="Grok">지원</td></tr>
+            <tr><th scope="row">난이도</th><td data-label="Microsoft Copilot">입문</td><td data-label="매들랭(Madlen)">입문</td><td data-label="Le Chat">입문</td><td data-label="Grok">입문</td></tr>
+            <tr><th scope="row">국내/해외</th><td data-label="Microsoft Copilot">해외</td><td data-label="매들랭(Madlen)">국내</td><td data-label="Le Chat">해외</td><td data-label="Grok">해외</td></tr>
+            <tr><th scope="row">추천 대상</th><td data-label="Microsoft Copilot">직장인, 입문자</td><td data-label="매들랭(Madlen)">입문자, 크리에이터</td><td data-label="Le Chat">직장인, 개발자</td><td data-label="Grok">마케터, 크리에이터</td></tr>
+            <tr><th scope="row">대표 기능</th><td data-label="Microsoft Copilot">윈도우</td><td data-label="매들랭(Madlen)">크리에이터가 설계한 장면</td><td data-label="Le Chat">유럽산 AI 챗봇 — 5월 Le Chat에서 Mistral Vibe로 통합 개편(같은…</td><td data-label="Grok">X(트위터) 실시간 정보 기반 대화</td></tr>
+            <tr><th scope="row">이럴 때 추천</th><td data-label="Microsoft Copilot">윈도우/MS 오피스 환경에서 바로 쓰고 싶을 때</td><td data-label="매들랭(Madlen)">웹툰·웹소설 같은 여성향 이야기를 캐릭터와 대화로 직접 이어 가고 싶을 때</td><td data-label="Le Chat">유럽 데이터 규정 친화 서비스가 필요할 때</td><td data-label="Grok">실시간 이슈·트렌드를 빠르게 파악할 때</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <div class="row"><a class="btn" href="../#/compare?ids=4,18,8">Microsoft Copilot 서비스 포함 비교표 보기</a><a class="btn" href="index.html#chat">대화형 AI 전체 목록</a></div>
+      <h2>자주 묻는 질문</h2>
+      <div class="feat-faq"><h3>Microsoft Copilot 서비스는 무료로 쓸 수 있나요?</h3><p>Microsoft Copilot 서비스는 무료로 시작하고 일부 기능·사용량은 유료 플랜에서 제공되는 부분무료 서비스입니다. 정확한 가격은 Microsoft Copilot 서비스 공식 사이트의 요금 페이지에서 확인하세요.</p></div>
+      <div class="feat-faq"><h3>Microsoft Copilot 서비스는 한국어를 지원하나요?</h3><p>Microsoft Copilot 서비스는 한국어를 지원하는 서비스로 정리되어 있습니다. 한국어로 요청하고 한국어 답변을 받는 흐름은 Microsoft Copilot 서비스에서 그대로 쓸 수 있습니다.</p></div>
+      <div class="feat-faq"><h3>Microsoft Copilot 서비스는 어떤 분에게 좋나요?</h3><p>Microsoft Copilot 서비스는 직장인, 입문자에게 추천합니다. 윈도우/MS 오피스 환경에서 바로 쓰고 싶을 때 — 이런 상황에 쓰기 좋고 난이도는 입문입니다. 공식 사이트는 https://copilot.microsoft.com입니다.</p></div>
       <h2>같은 분류의 관련 AI 서비스</h2>
-      <p class="note">대화형 AI 분류에는 모두 18개의 서비스가 있고, 그중 Microsoft Copilot의 주요 대안을 아래에 모았습니다. 요금·한국어 지원·난이도를 비교해 보고 고르세요.</p>
+      <p class="note">대화형 AI 분류에는 모두 18개의 서비스가 있고, 그중 Microsoft Copilot 서비스의 주요 대안을 아래에 모았습니다. 요금·한국어 지원·난이도를 비교해 보고 고르세요.</p>
       <div class="grid">
-          <a class="tool-card" href="chatgpt.html">
-            <span class="tool-name">ChatGPT</span>
-            <span class="tool-cat">대화형 AI · 해외 · 난이도 입문</span>
-            <span class="tool-when">무엇이든 처음 AI를 써볼 때, 만능 비서가 필요할 때</span>
-            <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 지원</span></span>
-            <span class="promo-more">상세 페이지 →</span>
-          </a>
-          <a class="tool-card" href="claude.html">
-            <span class="tool-name">Claude</span>
-            <span class="tool-cat">대화형 AI · 해외 · 난이도 입문</span>
-            <span class="tool-when">보고서·논문 등 긴 자료를 읽고 정리하거나 글 품질이 중요할 때</span>
-            <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 지원</span></span>
-            <span class="promo-more">상세 페이지 →</span>
-          </a>
-          <a class="tool-card" href="gemini.html">
-            <span class="tool-name">Gemini</span>
-            <span class="tool-cat">대화형 AI · 해외 · 난이도 입문</span>
-            <span class="tool-when">구글 계정 자료와 연결해 쓰고 싶을 때</span>
-            <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 지원</span></span>
-            <span class="promo-more">상세 페이지 →</span>
-          </a>
-          <a class="tool-card" href="grok.html">
-            <span class="tool-name">Grok</span>
-            <span class="tool-cat">대화형 AI · 해외 · 난이도 입문</span>
-            <span class="tool-when">실시간 이슈·트렌드를 빠르게 파악할 때</span>
+          <a class="tool-card" href="madlen.html">
+            <span class="tool-name">매들랭(Madlen)</span>
+            <span class="tool-cat">대화형 AI · 국내 · 난이도 입문</span>
+            <span class="tool-when">웹툰·웹소설 같은 여성향 이야기를 캐릭터와 대화로 직접 이어 가고 싶을 때</span>
             <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 지원</span></span>
             <span class="promo-more">상세 페이지 →</span>
           </a>
@@ -185,36 +232,57 @@
             <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 지원</span></span>
             <span class="promo-more">상세 페이지 →</span>
           </a>
-          <a class="tool-card" href="poe.html">
-            <span class="tool-name">Poe</span>
+          <a class="tool-card" href="grok.html">
+            <span class="tool-name">Grok</span>
             <span class="tool-cat">대화형 AI · 해외 · 난이도 입문</span>
-            <span class="tool-when">여러 AI를 비교해보고 싶을 때</span>
+            <span class="tool-when">실시간 이슈·트렌드를 빠르게 파악할 때</span>
             <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 지원</span></span>
             <span class="promo-more">상세 페이지 →</span>
           </a>
+          <a class="tool-card" href="claude.html">
+            <span class="tool-name">Claude</span>
+            <span class="tool-cat">대화형 AI · 해외 · 난이도 입문</span>
+            <span class="tool-when">보고서·논문 등 긴 자료를 읽고 정리하거나 글 품질이 중요할 때</span>
+            <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 지원</span></span>
+            <span class="promo-more">상세 페이지 →</span>
+          </a>
+          <a class="tool-card" href="deepseek.html">
+            <span class="tool-name">DeepSeek</span>
+            <span class="tool-cat">대화형 AI · 해외 · 난이도 중급</span>
+            <span class="tool-when">수학·논리 문제, 저렴한 API가 필요할 때</span>
+            <span class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 지원</span></span>
+            <span class="promo-more">상세 페이지 →</span>
+          </a>
+          <a class="tool-card" href="meta-ai.html">
+            <span class="tool-name">Meta AI</span>
+            <span class="tool-cat">대화형 AI · 해외 · 난이도 입문</span>
+            <span class="tool-when">SNS 안에서 가볍게 AI를 쓸 때</span>
+            <span class="tags"><span class="tag free">무료</span><span class="tag">한국어 일부</span></span>
+            <span class="promo-more">상세 페이지 →</span>
+          </a>
       </div>
-      <div class="row"><a class="btn" href="../#/compare?ids=4,1,2">Microsoft Copilot 포함 비교표 보기</a><a class="btn" href="index.html#chat">대화형 AI 전체 목록</a></div>
+      <div class="row"><a class="btn" href="../#/compare?ids=4,18,8">Microsoft Copilot 서비스 포함 비교표 보기</a><a class="btn" href="index.html#chat">대화형 AI 전체 목록</a></div>
       <h2>관련 AI 소식·팁</h2>
-      <p class="note">이 서비스를 직접 다룬 칼럼이 아직 없어, 함께 읽으면 좋은 최근 AI 소식·팁을 모았습니다.</p>
+      <p class="note">이 서비스를 직접 다룬 칼럼은 아직 없어, Microsoft Copilot 서비스와 함께 읽으면 좋은 최근 글을 골랐습니다.</p>
       <ul class="news-list">
-        <li><a href="../news/chatgpt-iphone-plugins.html">아이폰 미리알림·연락처·홈·알람을 챗GPT로 — 플러스·프로 전용 플러그인, 켜는 법과 주의점</a> <span class="date">(2026-12-26)</span></li>
-        <li><a href="../news/google-vids-25-free.html">구글 비즈 AI 영상 최대 25편 무료 — 1월 31일까지, 숏폼 만드는 순서와 '25편' 계산법</a> <span class="date">(2026-12-26)</span></li>
-        <li><a href="../news/tencent-hy4-1-flash.html">텐센트 Hy4.1 플래시 오픈웨이트 공개 — 220B 중 12B만 켜는 사무·컴퓨터 조종 모델, 100만 토큰</a> <span class="date">(2026-12-26)</span></li>
+        <li><a href="../news/chatgpt-live-video.html">카메라를 비추면 챗GPT가 같이 본다 — GPT-Live-1.2 실시간 영상·화면 공유 쓰는 법</a> <span class="date">(2026-12-20)</span></li>
+        <li><a href="../news/claude-voice-translate.html">말로 쓰고 말로 통역한다 — 클로드 받아쓰기·실시간 번역·퀵 라이트 쓰는 법</a> <span class="date">(2026-12-19)</span></li>
+        <li><a href="../news/naver-bird-launch.html">네이버 '버드' 열렸다 — 설치·입장부터 첫 장보기와 예약까지</a> <span class="date">(2026-12-18)</span></li>
       </ul>
-      <div class="row"><a class="btn" href="../#/news">AI 소식·팁 전체 보기</a><a class="btn" href="index.html">AI 서비스 전체 목록</a></div>
-      <p class="src">고정 주소: <a href="https://bookforai.github.io/tools/microsoft-copilot.html">https://bookforai.github.io/tools/microsoft-copilot.html</a> · <a href="../">AI 대백과사전 홈</a> · <a href="index.html">전체 목록</a> · <a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a></p>
+      <div class="row"><a class="btn" href="../news/index.html">AI 소식·팁 허브</a><a class="btn" href="../#/news">AI 소식·팁 전체 보기</a><a class="btn" href="index.html">AI 서비스 전체 목록</a></div>
+      <p class="src">고정 주소: <a href="https://bookforai.github.io/tools/microsoft-copilot.html">https://bookforai.github.io/tools/microsoft-copilot.html</a> · <a href="../">AI 대백과사전 홈</a> · <a href="index.html">전체 목록</a> · <a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../terms.html">이용약관</a></p>
     </div>
   </article>
 </main>
 <footer class="foot">
   <div class="wrap">
     <p>AI 대백과사전 · 데이터 기준일 2026-12-26 · 요금과 기능은 자주 바뀌므로 사용 전에 각 서비스 공식 사이트에서 확인해 주세요.</p>
-    <p class="foot-links"><a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../tools/index.html">AI 서비스 전체 목록</a> · <a href="../contact.html">문의·제보</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../rss.xml">RSS</a></p>
+    <p class="foot-links"><a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../tools/index.html">AI 서비스 전체 목록</a> · <a href="../news/index.html">AI 소식·팁 허브</a> · <a href="../contact.html">문의·제보</a> · <a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../rss.xml">RSS</a></p>
     <p class="foot-since">Since Dec 14, 2026</p>
     <p class="foot-copy">© 2026 AI 대백과사전. All rights reserved.</p>
   </div>
 </footer>
-<script src="../assets/nav.js?v=68"></script>
+<script src="../assets/nav.js?v=69"></script>
 <script>
 (function(){
   var root=document.documentElement, KEY="aiwiki:theme";
