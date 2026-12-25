@@ -1,12 +1,12 @@
 /* 자동 생성 파일: scripts/build-data.mjs 로 다시 만드세요. */
 window.AI_DATA = {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "tools": [
   {
    "id": 1,
    "name": "ChatGPT",
    "cat": "대화형 AI",
-   "feat": "대화·글쓰기·이미지 생성·오디오·영상 이해·에이전트(GPT-6.3 Astra)·화면 조작(Skydive)·닷츠 이메일(대신 발송·회신)·음성 GPT-Live-1.2(12-18, 실시간 영상·화면 공유, Plus 이상·무료는 Quip, 11개 언어 41개 목소리)·Skydive 윈도우(12-18, Plus는 1월 2일까지 주 1시간)·애플워치 닷츠 음성 통화(12-18, 유료 플랜)·사운드 생성(12-23, 효과음·배경음·기악·음성 레이어링 — GPT-6.3 Astra로 장면을 보고 소리를 맞추고 시점·크기 조절, 유료 플랜(Go 이상) 웹·데스크톱, ChatGPT는 Work 모드·높은 추론 필요, Instant·API 미지원, 노래·가사·보컬·음성 복제·업로드 오디오 편집 불가, SynthID 워터마크)·Samsung SmartThings 공식 플러그인(12-24, 스마트싱스 랩스 실험판 — SmartThings MCP 기반, 조명·TV 등 기기 자연어 제어·장면 실행·재실 모드(홈·외출·취침)·기기 활동 조회, 잠금장치는 조회만, 무료)",
+   "feat": "대화·글쓰기·이미지 생성·오디오·영상 이해·에이전트(GPT-6.3 Astra)·화면 조작(Skydive)·닷츠 이메일(대신 발송·회신)·음성 GPT-Live-1.2(12-18, 실시간 영상·화면 공유, Plus 이상·무료는 Quip, 11개 언어 41개 목소리)·Skydive 윈도우(12-18, Plus는 1월 2일까지 주 1시간)·애플워치 닷츠 음성 통화(12-18, 유료 플랜)·사운드 생성(12-23, 효과음·배경음·기악·음성 레이어링 — GPT-6.3 Astra로 장면을 보고 소리를 맞추고 시점·크기 조절, 유료 플랜(Go 이상) 웹·데스크톱, ChatGPT는 Work 모드·높은 추론 필요, Instant·API 미지원, 노래·가사·보컬·음성 복제·업로드 오디오 편집 불가, SynthID 워터마크)·Samsung SmartThings 공식 플러그인(12-24, 스마트싱스 랩스 실험판 — SmartThings MCP 기반, 조명·TV 등 기기 자연어 제어·장면 실행·재실 모드(홈·외출·취침)·기기 활동 조회, 잠금장치는 조회만, 무료)·iPhone 리마인더·연락처·홈·알람 플러그인(12-17, Plus·Pro — 설정>플러그인에서 연결·아이폰마다 권한 승인, 연락처 조회·전화 리마인더·Home 조명·가전 제어·알람 설정, 알람은 시계 앱에 안 보이고 플러그인 설정에서 관리)·데스크톱 앱 인텔 맥 지원 2027-01-15 종료·ChatGPT Classic 2027-01-30 종료(12-23 공지)",
    "when": "무엇이든 처음 AI를 써볼 때, 만능 비서가 필요할 때",
    "target": [
     "입문자",
@@ -20,7 +20,7 @@ window.AI_DATA = {
    "region": "해외",
    "maker": "OpenAI",
    "url": "https://chatgpt.com",
-   "added": "2026-12-21",
+   "added": "2026-12-26",
    "status": "운영중",
    "slug": "chatgpt"
   },
@@ -150,7 +150,7 @@ window.AI_DATA = {
    "id": 8,
    "name": "Le Chat",
    "cat": "대화형 AI",
-   "feat": "빠른 응답의 유럽산 AI 챗봇, Mistral 5 Nano·Flash(12-17 프리뷰 — NVIDIA와 공동 개발한 오픈웨이트 모델: Flash 422B(24B 활성)·Nano 95B(7B 활성), 100만 토큰 문맥·이미지 입력, Artificial Analysis 지능지수 Flash 40으로 중국 밖 오픈 모델 최고, API 입력 $0.21·출력 $0.60(Flash)·입력 $0.105·출력 $0.30(Nano), 유료 사용자는 Mistral Vibe에서 사용, 12-23 Product Hunt 2위)",
+   "feat": "유럽산 AI 챗봇 — 5월 Le Chat에서 Mistral Vibe로 통합 개편(같은 주소 chat.mistral.ai, 일과 코딩을 한 에이전트로 묶은 Work·Code 모드·@스킬, Vibe Desktop 맥·윈도), Mistral 5 Nano·Flash(12-17 프리뷰 — NVIDIA와 공동 개발한 오픈웨이트 모델: Flash 422B(24B 활성)·Nano 95B(7B 활성), 100만 토큰 문맥·이미지 입력, Artificial Analysis 지능지수 Flash 40으로 중국 밖 오픈 모델 최고, API 입력 $0.21·출력 $0.60(Flash)·입력 $0.105·출력 $0.30(Nano), 유료 사용자는 Mistral Vibe에서 사용, 12-23 Product Hunt 2위)",
    "when": "유럽 데이터 규정 친화 서비스가 필요할 때",
    "target": [
     "직장인",
@@ -162,7 +162,7 @@ window.AI_DATA = {
    "region": "해외",
    "maker": "Mistral AI",
    "url": "https://chat.mistral.ai",
-   "added": "2026-12-24",
+   "added": "2026-12-26",
    "status": "운영중",
    "slug": "le-chat"
   },
@@ -1468,6 +1468,49 @@ window.AI_DATA = {
   },
   {
    "id": 74,
+   "name": "Google Vids(구글 비즈)",
+   "cat": "영상 생성·편집",
+   "feat": "구글 계정으로 브라우저(vids.new)에서 만드는 AI 영상 제작 앱 — 문서·슬라이드·설명 텍스트·사진을 넣어 홍보·설명·2026 회고 영상 만들기, Omni 2.1 Flash로 장면·영상 생성·Lyria 3.5로 배경음악, AI 아바타·자동 자막·템플릿, MP4 내보내기·YouTube 비공개 업로드, 12-16~2027-01-31 연말 한정 AI 영상 최대 25편 무료(개인 Google·Workspace 계정, 기존 월 4편에서 확대), 개인 무료 계정 기본 한도는 AI 영상 클립 60초·AI 아바타 6개·크레딧 50개(매월 1일 오전 12시 태평양 시간 초기화·이월 없음, 보이스오버 1·이미지 편집 1·도움받아 만들기 5크레딧), 유료는 Google Workspace·Google AI Plus/Pro/Ultra(영상 500~10,000초·아바타 25~500개), Safari에서는 편집·댓글 불가",
+   "when": "구글 계정으로 홍보 영상·회고 영상·자막·배경음악까지 무료 한도 안에서 만들고 싶을 때",
+   "target": [
+    "입문자",
+    "마케터",
+    "교사",
+    "1인사업자"
+   ],
+   "price": "부분무료",
+   "ko": "O",
+   "level": "입문",
+   "region": "해외",
+   "maker": "Google",
+   "url": "https://vids.new",
+   "added": "2026-12-26",
+   "status": "운영중",
+   "slug": "google-vids"
+  },
+  {
+   "id": 75,
+   "name": "mumoo(뮤무)",
+   "cat": "영상 생성·편집",
+   "feat": "노래의 훅(10~30초)을 올리면 비트에 맞춰 컷을 나눈 1080×1920 세로 영상(릴스·틱톡·쇼츠)을 만들어 주는 음악 홍보·가사 영상 도구 — 한 곡으로 8가지 영상 옵션, 큐레이션 무드보드 또는 내 사진·영상 업로드, 어떤 언어든 자동 싱크 가사 영상, 가사 폰트·색·효과·모션 변경, 5초·8초 Spotify 캔버스 무료(워터마크 없음), 클라우드 렌더링, 휴대폰·PC 브라우저에서 바로 사용, 첫 영상 무료(워터마크 없음)·구독 없이 $5에 20편 종량제(크레딧 만료 없음)·영상당 25센트부터, Spotify·Apple Music·YouTube 등 스마트 링크 무료, v1.1.3(12-25) 30초 영상·HD 렌더링 개선",
+   "when": "내 노래·음원을 릴스·틱톡·쇼츠 홍보 영상과 가사 영상으로 구독 없이 빠르게 만들고 싶을 때",
+   "target": [
+    "크리에이터",
+    "1인사업자",
+    "입문자"
+   ],
+   "price": "부분무료",
+   "ko": "△",
+   "level": "입문",
+   "region": "국내",
+   "maker": "mumoo",
+   "url": "https://mumoo.app",
+   "added": "2026-12-26",
+   "status": "운영중",
+   "slug": "mumoo"
+  },
+  {
+   "id": 76,
    "name": "ElevenLabs",
    "cat": "음성·음악",
    "feat": "자연스러운 음성 합성·목소리 복제·더빙, Voice Design v4(설명으로 새 목소리 생성·리믹스), 보이스 체인저 v2(12-14, 말·노래의 감정·리듬 유지, 억양·멜로디·속도 조절), Eleven Lipsync(12-17, 첫 립싱크 모델 — 더빙한 오디오에 맞춰 말하는 사람 입 모양만 합성, 1080p 분당 $3.30·4K 50% 추가), Dubbing v2.5(노래·대사 한 번에 더빙)",
@@ -1487,7 +1530,7 @@ window.AI_DATA = {
    "slug": "elevenlabs"
   },
   {
-   "id": 75,
+   "id": 77,
    "name": "Typecast",
    "cat": "음성·음악",
    "feat": "한국어 AI 성우·감정 표현",
@@ -1507,7 +1550,7 @@ window.AI_DATA = {
    "slug": "typecast"
   },
   {
-   "id": 76,
+   "id": 78,
    "name": "CLOVA Dubbing",
    "cat": "음성·음악",
    "feat": "네이버 AI 보이스 더빙",
@@ -1527,7 +1570,7 @@ window.AI_DATA = {
    "slug": "clova-dubbing"
   },
   {
-   "id": 77,
+   "id": 79,
    "name": "Suno",
    "cat": "음성·음악",
    "feat": "가사 포함 노래 생성, 스핀(12-17, 모바일 앱에서 장르·악기·보컬·속도를 실시간으로 조절해 다음 곡 생성, 무료 월 약 30분)",
@@ -1547,7 +1590,7 @@ window.AI_DATA = {
    "slug": "suno"
   },
   {
-   "id": 78,
+   "id": 80,
    "name": "Udio",
    "cat": "음성·음악",
    "feat": "고음질 음악 생성",
@@ -1566,7 +1609,7 @@ window.AI_DATA = {
    "slug": "udio"
   },
   {
-   "id": 79,
+   "id": 81,
    "name": "Stable Audio",
    "cat": "음성·음악",
    "feat": "효과음·배경음 생성",
@@ -1585,7 +1628,7 @@ window.AI_DATA = {
    "slug": "stable-audio"
   },
   {
-   "id": 80,
+   "id": 82,
    "name": "Adobe Podcast",
    "cat": "음성·음악",
    "feat": "녹음 음질 개선(잡음 제거)",
@@ -1605,7 +1648,7 @@ window.AI_DATA = {
    "slug": "adobe-podcast"
   },
   {
-   "id": 81,
+   "id": 83,
    "name": "Krisp",
    "cat": "음성·음악",
    "feat": "실시간 통화 소음 제거·회의 기록, 개발자용 보이스 아이솔레이션 API",
@@ -1625,7 +1668,7 @@ window.AI_DATA = {
    "slug": "krisp"
   },
   {
-   "id": 82,
+   "id": 84,
    "name": "Speechify",
    "cat": "음성·음악",
    "feat": "문서를 음성으로 읽어주기",
@@ -1645,7 +1688,7 @@ window.AI_DATA = {
    "slug": "speechify"
   },
   {
-   "id": 83,
+   "id": 85,
    "name": "Cartesia(카테시아)",
    "cat": "음성·음악",
    "feat": "실시간 음성합성(Sonic 3.6)·음성 복제·44개 언어, 첫 소리 90ms 이하 API",
@@ -1666,7 +1709,7 @@ window.AI_DATA = {
    "slug": "cartesia"
   },
   {
-   "id": 84,
+   "id": 86,
    "name": "Google Flow Music(Lyria 4)",
    "cat": "음성·음악",
    "feat": "Lyria 4 기반 노래 생성·편집, 내 녹음·허밍을 재료로 곡 만들기, 섹션·스템·장르 수정, 가사 번역(영·서·불·이·포·일), Veo 뮤직비디오",
@@ -1686,7 +1729,7 @@ window.AI_DATA = {
    "slug": "google-flow-music-lyria-4"
   },
   {
-   "id": 85,
+   "id": 87,
    "name": "ulpaso",
    "cat": "음성·음악",
    "feat": "가사·분위기만으로 노래와 커버 생성, 트랙·구간별 편집(드럼만 줄이기, 베이스만 듣기), 8성부 합창 보컬 신시사이저, 피아노 악보 입력, 스템 분리·믹싱, WAV 내보내기",
@@ -1706,7 +1749,7 @@ window.AI_DATA = {
    "slug": "ulpaso"
   },
   {
-   "id": 86,
+   "id": 88,
    "name": "Fish Audio(피시 오디오)",
    "cat": "음성·음악",
    "feat": "텍스트 음성합성·10~15초 음성 복제·감정 태그([angry]·[whisper] 등)·68개 언어(한국어 포함)·200만+ 보이스 라이브러리, Realtime1-Mini 실시간 음성 에이전트(12-20, 77ms·10개 언어·오픈 웨이트), 무료 월 8,000크레딧(약 7분)",
@@ -1726,7 +1769,7 @@ window.AI_DATA = {
    "slug": "fish-audio"
   },
   {
-   "id": 87,
+   "id": 89,
    "name": "RaoMusic",
    "cat": "음성·음악",
    "feat": "텍스트 프롬프트나 가사로 약 1분 만에 보컬·악기·믹싱 포함 완성곡 생성, 한 스튜디오에서 Suno v6·Google Lyria 3.5·ElevenLabs·MiniMax·Mureka 등 7개 이상 음악 엔진을 골라 쓸 수 있음, 무료 계정도 매달 50크레딧·하루 2곡(Rao Free)과 상업적 이용 라이선스 포함(구독 시 인증서 PDF), 보컬·악기 추가, 가사 바꿔 다시 부르기, 장르 바꾸기, 노래 연장, 키즈송, AI 가수 같은 도구, 구독 월 $9·$19·$35(연 결제 $7·$14·$25) 또는 일회성 크레딧 팩 $10·$20·$50, 한국어 포함 10개 언어·K-pop 전용 페이지, 12-23 새 무료 모델 추가(하루 2곡 무제한 다운로드)",
@@ -1746,7 +1789,7 @@ window.AI_DATA = {
    "slug": "raomusic"
   },
   {
-   "id": 88,
+   "id": 90,
    "name": "Gamma",
    "cat": "프레젠테이션·디자인",
    "feat": "프롬프트로 PPT·문서·웹페이지 생성",
@@ -1768,7 +1811,7 @@ window.AI_DATA = {
    "slug": "gamma"
   },
   {
-   "id": 89,
+   "id": 91,
    "name": "Canva",
    "cat": "프레젠테이션·디자인",
    "feat": "디자인 템플릿+AI(매직 스튜디오)",
@@ -1789,7 +1832,7 @@ window.AI_DATA = {
    "slug": "canva"
   },
   {
-   "id": 90,
+   "id": 92,
    "name": "미리캔버스",
    "cat": "프레젠테이션·디자인",
    "feat": "국내 템플릿 디자인+AI 기능",
@@ -1807,10 +1850,10 @@ window.AI_DATA = {
    "url": "https://www.miricanvas.com",
    "added": "2026-12-14",
    "status": "운영중",
-   "slug": "ai-90"
+   "slug": "ai-92"
   },
   {
-   "id": 91,
+   "id": 93,
    "name": "Beautiful.ai",
    "cat": "프레젠테이션·디자인",
    "feat": "자동 레이아웃 정리 PPT",
@@ -1829,7 +1872,7 @@ window.AI_DATA = {
    "slug": "beautiful-ai"
   },
   {
-   "id": 92,
+   "id": 94,
    "name": "Napkin",
    "cat": "프레젠테이션·디자인",
    "feat": "글을 도식·다이어그램으로 변환",
@@ -1850,7 +1893,7 @@ window.AI_DATA = {
    "slug": "napkin"
   },
   {
-   "id": 93,
+   "id": 95,
    "name": "Pitch",
    "cat": "프레젠테이션·디자인",
    "feat": "협업형 발표자료 제작",
@@ -1870,7 +1913,7 @@ window.AI_DATA = {
    "slug": "pitch"
   },
   {
-   "id": 94,
+   "id": 96,
    "name": "Figma",
    "cat": "프레젠테이션·디자인",
    "feat": "UI 디자인+AI 시안·프로토타입",
@@ -1890,7 +1933,7 @@ window.AI_DATA = {
    "slug": "figma"
   },
   {
-   "id": 95,
+   "id": 97,
    "name": "Looka",
    "cat": "프레젠테이션·디자인",
    "feat": "AI 로고·브랜드 키트",
@@ -1909,7 +1952,7 @@ window.AI_DATA = {
    "slug": "looka"
   },
   {
-   "id": 96,
+   "id": 98,
    "name": "Playyy",
    "cat": "프레젠테이션·디자인",
    "feat": "무한 캔버스에서 AI 디자인 에이전트로 편집 가능한 디자인·슬라이드·문서·웹사이트·스프레드시트를 만드는 도구, 결과가 납작한 이미지가 아니라 실제 레이어로 열려 글자·사진·도형을 클릭해 고치거나 원하는 부분만 짚어 말로 수정, 웹사이트 주소를 넣으면 로고·색·폰트를 브랜드 키트로 만들어 모든 결과물에 적용, 제품 사진 하나로 모델 착용·배경 정리·색상별·다른 각도·장면 배치(쇼핑몰 상세페이지), GPT Image 2.6·Nano Banana Pro·FLUX 3·Seedream 5.5 등 모델 자동 선택, 이미지 레이어 분리, PPTX·PDF·XLSX·CSV·PNG/JPG 내보내기, 무료 시작(매일 보너스 크레딧·워터마크 없음)·유료 플랜(월 크레딧·4K·동시 작업 확대, 상업적 이용은 유료), 한국어 미지원, 12-23 Product Hunt 1위(223점)",
@@ -1930,7 +1973,7 @@ window.AI_DATA = {
    "slug": "playyy"
   },
   {
-   "id": 97,
+   "id": 99,
    "name": "Microsoft 365 Copilot",
    "cat": "업무 생산성",
    "feat": "워드·엑셀·PPT·아웃룩 AI",
@@ -1949,7 +1992,7 @@ window.AI_DATA = {
    "slug": "microsoft-365-copilot"
   },
   {
-   "id": 98,
+   "id": 100,
    "name": "Notion AI",
    "cat": "업무 생산성",
    "feat": "노션 문서 작성·요약·워크스페이스 검색",
@@ -1970,7 +2013,7 @@ window.AI_DATA = {
    "slug": "notion-ai"
   },
   {
-   "id": 99,
+   "id": 101,
    "name": "클로바노트",
    "cat": "업무 생산성",
    "feat": "한국어 음성 기록·요약",
@@ -1988,10 +2031,10 @@ window.AI_DATA = {
    "url": "https://clovanote.naver.com",
    "added": "2026-12-14",
    "status": "운영중",
-   "slug": "ai-99"
+   "slug": "ai-101"
   },
   {
-   "id": 100,
+   "id": 102,
    "name": "다글로",
    "cat": "업무 생산성",
    "feat": "음성·영상 받아쓰기·요약",
@@ -2008,10 +2051,10 @@ window.AI_DATA = {
    "url": "https://daglo.ai",
    "added": "2026-12-14",
    "status": "운영중",
-   "slug": "ai-100"
+   "slug": "ai-102"
   },
   {
-   "id": 101,
+   "id": 103,
    "name": "Otter.ai",
    "cat": "업무 생산성",
    "feat": "영어 회의 실시간 기록",
@@ -2030,7 +2073,7 @@ window.AI_DATA = {
    "slug": "otter-ai"
   },
   {
-   "id": 102,
+   "id": 104,
    "name": "Fireflies",
    "cat": "업무 생산성",
    "feat": "화상회의 자동 녹음·요약",
@@ -2049,7 +2092,7 @@ window.AI_DATA = {
    "slug": "fireflies"
   },
   {
-   "id": 103,
+   "id": 105,
    "name": "tl;dv",
    "cat": "업무 생산성",
    "feat": "구글밋·줌 회의 녹화·요약",
@@ -2068,7 +2111,7 @@ window.AI_DATA = {
    "slug": "tl-dv"
   },
   {
-   "id": 104,
+   "id": 106,
    "name": "Granola",
    "cat": "업무 생산성",
    "feat": "봇 없이 회의 메모 보강",
@@ -2088,7 +2131,7 @@ window.AI_DATA = {
    "slug": "granola"
   },
   {
-   "id": 105,
+   "id": 107,
    "name": "릴리스(Lilys AI)",
    "cat": "업무 생산성",
    "feat": "유튜브·PDF·웹 요약 노트",
@@ -2108,7 +2151,7 @@ window.AI_DATA = {
    "slug": "lilys-ai"
   },
   {
-   "id": 106,
+   "id": 108,
    "name": "ChatPDF",
    "cat": "업무 생산성",
    "feat": "PDF와 대화하며 질의응답",
@@ -2128,7 +2171,7 @@ window.AI_DATA = {
    "slug": "chatpdf"
   },
   {
-   "id": 107,
+   "id": 109,
    "name": "Motion",
    "cat": "업무 생산성",
    "feat": "할 일 기반 자동 일정 배치",
@@ -2148,7 +2191,7 @@ window.AI_DATA = {
    "slug": "motion"
   },
   {
-   "id": 108,
+   "id": 110,
    "name": "Reclaim",
    "cat": "업무 생산성",
    "feat": "구글 캘린더 일정 자동 최적화",
@@ -2167,7 +2210,7 @@ window.AI_DATA = {
    "slug": "reclaim"
   },
   {
-   "id": 109,
+   "id": 111,
    "name": "Morgen(모르겐)",
    "cat": "업무 생산성",
    "feat": "구글·아웃룩·애플 캘린더와 노션·투두이스트·리니어 할 일을 한 화면에 모아 AI 일일 플래너가 빈 시간에 자동 배치, 일정이 바뀌면 다시 계획, 14일 체험 뒤 월 15달러(연 결제)·30달러(월 결제), Morgen MCP(12-22 Product Hunt 2위, Claude·ChatGPT·Cursor·Claude Code에서 일정·할 일 조회·변경, Todoist·노션 등 다른 앱 할 일 읽기, 이동 시간 조회, 14일 체험 포함)",
@@ -2187,7 +2230,7 @@ window.AI_DATA = {
    "slug": "morgen"
   },
   {
-   "id": 110,
+   "id": 112,
    "name": "Koji",
    "cat": "업무 생산성",
    "feat": "AI 면접관이 음성·채팅·전화로 고객 인터뷰를 진행하고 애매한 답에는 꼬리 질문, 33개 언어(한국어 포함)·질문 자동 번역, 테마·인용·품질 점수 리포트 자동 작성, 링크·패널 모집, Claude·ChatGPT·Cursor에서 MCP로 실행, 가입 시 100크레딧(텍스트 인터뷰 약 8건) 무료·Pro 월 99유로부터",
@@ -2209,7 +2252,7 @@ window.AI_DATA = {
    "slug": "koji"
   },
   {
-   "id": 111,
+   "id": 113,
    "name": "Call.md",
    "cat": "업무 생산성",
    "feat": "컴퓨터에서 버튼 한 번으로 통화 녹음(봇이 회의에 들어가지 않음)·줌·구글 미트·팀스·페이스타임 지원, 실시간 전사, 말이 45초 넘게 이어지거나 질문이 20초째 답 없이 남거나 분당 180단어 넘게 말하면 짧은 코칭 팁, 통화 중 Ask로 Claude·ChatGPT에 현재 전사 내용 질문, 통화 뒤 요약·리뷰 페이지·마크다운 파일, 녹음은 내 VideoDB 계정에 저장, 맥·윈도 앱(12-22 Product Hunt 15위)",
@@ -2230,7 +2273,7 @@ window.AI_DATA = {
    "slug": "call-md"
   },
   {
-   "id": 112,
+   "id": 114,
    "name": "Julius AI",
    "cat": "데이터 분석",
    "feat": "엑셀·CSV 업로드 후 대화로 분석·차트",
@@ -2250,7 +2293,7 @@ window.AI_DATA = {
    "slug": "julius-ai"
   },
   {
-   "id": 113,
+   "id": 115,
    "name": "Rows",
    "cat": "데이터 분석",
    "feat": "AI 내장 스프레드시트",
@@ -2270,7 +2313,7 @@ window.AI_DATA = {
    "slug": "rows"
   },
   {
-   "id": 114,
+   "id": 116,
    "name": "Google AI Studio",
    "cat": "코딩·개발",
    "feat": "구글 최신 모델 무료 테스트·앱 빌드",
@@ -2289,7 +2332,7 @@ window.AI_DATA = {
    "slug": "google-ai-studio"
   },
   {
-   "id": 115,
+   "id": 117,
    "name": "GitHub Copilot",
    "cat": "코딩·개발",
    "feat": "코드 자동완성·코딩 에이전트",
@@ -2308,7 +2351,7 @@ window.AI_DATA = {
    "slug": "github-copilot"
   },
   {
-   "id": 116,
+   "id": 118,
    "name": "Cursor",
    "cat": "코딩·개발",
    "feat": "AI 중심 코드 에디터",
@@ -2327,7 +2370,7 @@ window.AI_DATA = {
    "slug": "cursor"
   },
   {
-   "id": 117,
+   "id": 119,
    "name": "Claude Code",
    "cat": "코딩·개발",
    "feat": "터미널 기반 코딩 에이전트",
@@ -2346,7 +2389,7 @@ window.AI_DATA = {
    "slug": "claude-code"
   },
   {
-   "id": 118,
+   "id": 120,
    "name": "OpenAI Codex",
    "cat": "코딩·개발",
    "feat": "클라우드 코딩 에이전트",
@@ -2365,7 +2408,7 @@ window.AI_DATA = {
    "slug": "openai-codex"
   },
   {
-   "id": 119,
+   "id": 121,
    "name": "Windsurf",
    "cat": "코딩·개발",
    "feat": "에이전트형 코드 에디터",
@@ -2384,7 +2427,7 @@ window.AI_DATA = {
    "slug": "windsurf"
   },
   {
-   "id": 120,
+   "id": 122,
    "name": "Replit",
    "cat": "코딩·개발",
    "feat": "브라우저에서 앱 개발·배포 에이전트",
@@ -2405,7 +2448,7 @@ window.AI_DATA = {
    "slug": "replit"
   },
   {
-   "id": 121,
+   "id": 123,
    "name": "Lovable",
    "cat": "코딩·개발",
    "feat": "말로 웹앱 만들기(노코드)",
@@ -2425,7 +2468,7 @@ window.AI_DATA = {
    "slug": "lovable"
   },
   {
-   "id": 122,
+   "id": 124,
    "name": "Bolt",
    "cat": "코딩·개발",
    "feat": "프롬프트로 풀스택 웹앱 생성",
@@ -2445,7 +2488,7 @@ window.AI_DATA = {
    "slug": "bolt"
   },
   {
-   "id": 123,
+   "id": 125,
    "name": "v0",
    "cat": "코딩·개발",
    "feat": "프롬프트로 웹 UI·앱 생성",
@@ -2465,7 +2508,7 @@ window.AI_DATA = {
    "slug": "v0"
   },
   {
-   "id": 124,
+   "id": 126,
    "name": "Kilo Code(킬로)",
    "cat": "코딩·개발",
    "feat": "오픈소스(MIT) AI 코딩 에이전트, VS Code·JetBrains·CLI·Slack에서 500+ 모델 선택",
@@ -2484,7 +2527,7 @@ window.AI_DATA = {
    "slug": "kilo-code"
   },
   {
-   "id": 125,
+   "id": 127,
    "name": "Perplexity for Engineering(퍼플렉시티 엔지니어링)",
    "cat": "코딩·개발",
    "feat": "작업 중간에 다른 모델로 바꿔 쓰는 코딩 에이전트(Mac 앱·CLI), 연결된 노트북·서버·GPU에서 실행, 노트북을 덮어도 계속 도는 Teammates, Claude Code·Codex 설정·MCP 가져오기",
@@ -2503,27 +2546,27 @@ window.AI_DATA = {
    "slug": "perplexity-for-engineering"
   },
   {
-   "id": 126,
+   "id": 128,
    "name": "Google Antigravity(안티그래비티)",
    "cat": "코딩·개발",
-   "feat": "에이전트에 맡겨 코딩·문서 작업을 병렬로 진행하는 개발 플랫폼(데스크톱 앱·CLI·IDE 확장·Python SDK), 병렬 백그라운드 에이전트·서브에이전트·브라우저 조작·예약 작업, Antigravity Mobile(12-21, Android 14+·iOS 26+ — 폰에서 원격 에이전트 실행·진행 확인·명령 승인, 내 PC 원격 제어), 무료 월 $0(주간 한도, Gemini Helium·Hydrogen 포함)·Google AI Pro 월 $19.99·Ultra $99.99부터, 앱 화면은 영어만",
+   "feat": "에이전트에 맡겨 코딩·문서 작업을 병렬로 진행하는 개발 플랫폼(데스크톱 앱·CLI·IDE 확장·Python SDK), 병렬 백그라운드 에이전트·서브에이전트·브라우저 조작·예약 작업, Antigravity Mobile(12-21, Android 14+·iOS 26+ — 폰에서 원격 에이전트 실행·진행 확인·명령 승인, 내 PC 원격 제어), 무료 월 $0(주간 한도, Gemini Helium·Hydrogen 포함)·Google AI Pro 월 $19.99·Ultra $99.99부터, 앱 화면 30개 언어(12-25 — 한국어 포함, 실행 시 시스템 언어 자동 일치·설정>외관>언어에서 즉시 전환), v2.43.0(12-22, 향상된 파일 뷰어·/theme 테마 플러그인·원격 에이전트 모든 개인 Google 계정 개방), 연말 Gemini 쿼터 리셋(12-25)",
    "when": "AI 에이전트에게 코딩을 맡기고 폰에서도 진행 상황과 승인을 챙기고 싶을 때",
    "target": [
     "개발자",
     "직장인"
    ],
    "price": "부분무료",
-   "ko": "△",
+   "ko": "O",
    "level": "고급",
    "region": "해외",
    "maker": "Google",
    "url": "https://antigravity.google/",
-   "added": "2026-12-23",
+   "added": "2026-12-26",
    "status": "운영중",
    "slug": "google-antigravity"
   },
   {
-   "id": 127,
+   "id": 129,
    "name": "OpenVFX",
    "cat": "코딩·개발",
    "feat": "개발자와 AI 코딩 에이전트를 위한 무료 오픈소스 2D·3D 게임 시각효과(VFX) 라이브러리(zlib), 폭발·번개·마법·포탈·타격·힐·UI 피드백 등 7,130개+ 효과를 TypeScript·JS·WebGL2·Three.js·Canvas 2D·Phaser·PixiJS용으로 제공, 자연어 검색 API(https://openvfx.ai/api/search)와 원격 MCP 서버(https://openvfx.ai/mcp, Streamable HTTP·비로그인)로 AI 코딩 에이전트가 바로 호출, 효과 소스를 프로젝트에 복사해 색·크기·강도·스타일 조정, 한국어 사이트·문서(https://openvfx.ai/ko/) 제공",
@@ -2542,7 +2585,7 @@ window.AI_DATA = {
    "slug": "openvfx"
   },
   {
-   "id": 128,
+   "id": 130,
    "name": "Devin",
    "cat": "코딩·개발",
    "feat": "스스로 계획하고 코드를 작성·테스트해 PR까지 만드는 자율 AI 소프트웨어 엔지니어, 클라우드 또는 내 PC에서 실행되고 자체 브라우저와 윈도·맥·리눅스 가상 머신에서 직접 테스트, 슬랙·팀즈에서 @Devin 호출로 스레드 응답, Devin Bots(Software Factory·QA Engineer·Product Engineer·Security Reviewer 등), Devin for iPhone·iPad(12-23 — 말이나 글로 세션 시작, 알림을 받고 폰에서 PR 검토·머지, 앱을 닫아도 클라우드에서 계속 작업), 무료 $0(라이트 한도)·Pro 월 $20·Max 월 $200·Teams 월 $80(최대 100명)·Enterprise, 화면·문서는 영어만(한국어 지시는 가능)",
@@ -2562,7 +2605,7 @@ window.AI_DATA = {
    "slug": "devin"
   },
   {
-   "id": 129,
+   "id": 131,
    "name": "Manus",
    "cat": "AI 에이전트",
    "feat": "조사·자료 작성 등 복합 업무를 스스로 수행",
@@ -2582,7 +2625,7 @@ window.AI_DATA = {
    "slug": "manus"
   },
   {
-   "id": 130,
+   "id": 132,
    "name": "ChatGPT 에이전트",
    "cat": "AI 에이전트",
    "feat": "웹 탐색·예약·자료 작성 자동 수행, 닷츠 이메일로 문의·회신 대행",
@@ -2598,10 +2641,10 @@ window.AI_DATA = {
    "url": "https://chatgpt.com",
    "added": "2026-12-14",
    "status": "운영중",
-   "slug": "chatgpt-130"
+   "slug": "chatgpt-132"
   },
   {
-   "id": 131,
+   "id": 133,
    "name": "GPTs / Gems",
    "cat": "자동화·워크플로",
    "feat": "나만의 맞춤 챗봇 만들기",
@@ -2622,7 +2665,7 @@ window.AI_DATA = {
    "slug": "gpts-gems"
   },
   {
-   "id": 132,
+   "id": 134,
    "name": "Zapier",
    "cat": "자동화·워크플로",
    "feat": "앱 연결 업무 자동화+AI 에이전트",
@@ -2643,7 +2686,7 @@ window.AI_DATA = {
    "slug": "zapier"
   },
   {
-   "id": 133,
+   "id": 135,
    "name": "Make",
    "cat": "자동화·워크플로",
    "feat": "시각적 시나리오 자동화",
@@ -2663,7 +2706,7 @@ window.AI_DATA = {
    "slug": "make"
   },
   {
-   "id": 134,
+   "id": 136,
    "name": "n8n",
    "cat": "자동화·워크플로",
    "feat": "오픈소스 워크플로·AI 에이전트 구축",
@@ -2682,7 +2725,7 @@ window.AI_DATA = {
    "slug": "n8n"
   },
   {
-   "id": 135,
+   "id": 137,
    "name": "Lindy",
    "cat": "AI 에이전트",
    "feat": "메일·일정 처리 AI 직원",
@@ -2702,7 +2745,7 @@ window.AI_DATA = {
    "slug": "lindy"
   },
   {
-   "id": 136,
+   "id": 138,
    "name": "Dify",
    "cat": "자동화·워크플로",
    "feat": "노코드 AI 챗봇·에이전트 빌더",
@@ -2722,7 +2765,7 @@ window.AI_DATA = {
    "slug": "dify"
   },
   {
-   "id": 137,
+   "id": 139,
    "name": "Claude Duet",
    "cat": "AI 에이전트",
    "feat": "메일·캘린더 연동 선제 업무 비서(Claude Opus 5.5 기반)",
@@ -2742,7 +2785,7 @@ window.AI_DATA = {
    "slug": "claude-duet"
   },
   {
-   "id": 138,
+   "id": 140,
    "name": "Meta 뮤즈(Muse)",
    "cat": "AI 에이전트",
    "feat": "11번가·무신사·요기요 등 국내 서비스 연동 개인 AI 에이전트, 뮤즈 이미지 2·뮤즈 비디오 2(12-16, 4~30초 영상·대사·효과음·장면 일관성), 뮤즈 리얼타임 보이스(12-17, 200+ 목소리·API 공개), 뮤즈 글리머 1.5(12-18, 30B 오픈웨이트(Apache 2.0) 로컬 모델 — 32GB 맥·소비자용 GPU에서 코딩·에이전트 작업, 100만 토큰 문맥·이미지·영상 입력, dev.meta.ai·허깅페이스 배포, 12-23 Product Hunt 9위)",
@@ -2762,7 +2805,7 @@ window.AI_DATA = {
    "slug": "meta-muse"
   },
   {
-   "id": 139,
+   "id": 141,
    "name": "Google Gemini 에이전트",
    "cat": "AI 에이전트",
    "feat": "Gmail·캘린더·드라이브 연결 아침 브리핑, 메일·일정·웹 작업 대신 처리, 한 대화에서 최대 15개 작업 동시 진행(한국 무료·전화·결제는 미지원)",
@@ -2782,7 +2825,7 @@ window.AI_DATA = {
    "slug": "google-gemini"
   },
   {
-   "id": 140,
+   "id": 142,
    "name": "버드(bird)",
    "cat": "AI 에이전트",
    "feat": "네이버 검색·쇼핑·예약·지도·캘린더 연동 개인 AI 에이전트, 아침 브리핑·가격 지켜보기·알림장 정리, 버드끼리 약속 조율",
@@ -2802,7 +2845,7 @@ window.AI_DATA = {
    "slug": "bird"
   },
   {
-   "id": 141,
+   "id": 143,
    "name": "액트엔진 AI",
    "cat": "자동화·워크플로",
    "feat": "노코드 CS·예약·세일즈 에이전트 구축(약 10분), 노션·구글 문서·쇼피파이 연동, 웹사이트·라인·카카오톡 배포, 스타터 월 49달러부터(공개 베타 50% 할인)",
@@ -2822,7 +2865,7 @@ window.AI_DATA = {
    "slug": "ai"
   },
   {
-   "id": 142,
+   "id": 144,
    "name": "KrosAI MCP",
    "cat": "자동화·워크플로",
    "feat": "AI 음성 에이전트에 실제 전화번호를 붙여 주는 MCP 서버 — Claude·ChatGPT·Cursor·VS Code·Codex CLI에서 Streamable HTTP·OAuth 2.1로 연결해 번호 검색·개통(나이지리아·케냐·가나·미국·영국), ElevenLabs·Vapi·Retell·LiveKit 등 음성 에이전트를 번호에 연결, 통화 기록·전사·녹음 조회, SIP 상태·번호 이전 진단, KYC·부정탐지 내장, Starter 월 $10(번호 2개·수신만)·Growth 월 $49(무제한 번호·발신·동시 5통), 초과 사용 분당 $0.02~$0.03, 음성 AI 요금 별도",
@@ -2842,7 +2885,7 @@ window.AI_DATA = {
    "slug": "krosai-mcp"
   },
   {
-   "id": 143,
+   "id": 145,
    "name": "클릭(Click)",
    "cat": "AI 에이전트",
    "feat": "내 폰에 설치된 카카오톡·카카오T·배민·쿠팡·당근 앱을 직접 조작해 메시지·택시·주문·중고거래를 대신 처리, 개인 070 번호로 전화·문자, Gmail 메일·일정 관리(안드로이드 전용·초대제)",
@@ -2862,7 +2905,7 @@ window.AI_DATA = {
    "slug": "click"
   },
   {
-   "id": 144,
+   "id": 146,
    "name": "태리(Tarry)",
    "cat": "AI 에이전트",
    "feat": "폰 채팅으로 부탁하면 내 PC에 설치된 클로드 코드·코덱스가 처리해 할 일·북마크·일정·메모를 탭에 그대로 저장, 구글 캘린더 양방향 연동, 기억 지도·메모장·파일 저장소, 스킬·MCP 확장, PC가 꺼져 있으면 요청을 쌓아 두었다가 켜지면 처리, 앱 무료(오픈소스 MIT)·AI 사용량은 내 API 키로 별도 결제",
@@ -2883,7 +2926,7 @@ window.AI_DATA = {
    "slug": "tarry"
   },
   {
-   "id": 145,
+   "id": 147,
    "name": "AgentCall(에이전트콜)",
    "cat": "AI 에이전트",
    "feat": "AI 에이전트(Claude Code·Codex·Cursor 등)가 구글 미트·줌·팀스 회의에 참석해 실시간으로 듣고 여러 언어로 말하기·화면 공유·채팅, 발화자 구분 전사(현재 영어), 무료 6시간 뒤 시간당 0.35달러부터·Pro 월 29달러",
@@ -2904,7 +2947,7 @@ window.AI_DATA = {
    "slug": "agentcall"
   },
   {
-   "id": 146,
+   "id": 148,
    "name": "Osaurus",
    "cat": "AI 에이전트",
    "feat": "내 컴퓨터에서 AI 에이전트를 돌리는 무료 오픈소스(맥·윈도, MIT) 로컬 AI 허브, 맥(애플 실리콘·MLX)과 윈도 11(CUDA·Vulkan)에서 오픈 모델을 로컬 실행하거나 ChatGPT·Claude·Gemini·OpenRouter 등 클라우드 모델 연결, 에이전트별 메모리·스킬·도구·작업 폴더·권한을 내 PC에 보관해 모델을 바꿔도 유지, 파일 수정·명령 실행 전에 승인 요청과 되돌리기, 워크플로·예약 실행, 오프라인 동작, 클라우드로 보내기 전 이름·이메일·전화번호를 가리는 프라이버시 필터, MCP 서버·클라이언트, 127.0.0.1:1337 로컬 API 서버, Osaurus for iPhone·iPad(12-23 — 페어링 코드·종단간 암호화, 작업은 내 PC에서 실행), 무료(계정 불필요·로컬 사용 무제한)·클라우드 모델은 내 API 키나 선택형 Osaurus Cloud 크레딧, 2026 마이크로소프트 스토어 어워드 Hidden Gem, GitHub 8,300+스타·다운로드 325K+",
@@ -2924,7 +2967,7 @@ window.AI_DATA = {
    "slug": "osaurus"
   },
   {
-   "id": 147,
+   "id": 149,
    "name": "Instinct",
    "cat": "AI 에이전트",
    "feat": "문자·전화로 부리는 개인 AI 에이전트 — 식당 예약·항공권·청구서 결제·구독 해지·일정 변경을 대신 처리, 휴대폰과 컴퓨터를 사람처럼 조작해 API 없는 서비스도 사용, 이메일·캘린더·문서·쇼핑 앱 연결, 구매 전 확인·Link나 신용카드 결제, iMessage·SMS·RCS·Signal·Telegram·iOS·Android 앱, 친구와 함께 쓰는 그룹 채팅(함께 일정 조율·티켓·카풀), 초대·대기명단제 얼리 액세스(현재 무료, 베타)",
@@ -2944,7 +2987,7 @@ window.AI_DATA = {
    "slug": "instinct"
   },
   {
-   "id": 148,
+   "id": 150,
    "name": "Pana",
    "cat": "AI 에이전트",
    "feat": "내 전용 클라우드 컴퓨터에서 24시간 돌아가는 개인 AI 비서 — 웹·iOS·Android 앱에서 대화, Gmail·Google 캘린더·드라이브·Slack·Notion·GitHub·Linear·Dropbox 연결, 메일 정리·회의 준비·후속 조치·조사 대행, 말로 설명하면 트래커·폼·간단한 CRM 같은 개인 앱(트릭)을 만들어 실행, 정해진 시간에 반복하는 루틴(평일 아침 브리핑), Pana Circle(다른 사람의 Pana와 직접 일정 조율·파일 공유, 승인 없이는 공유·실행 안 함), 초대 전용 베타·미국 거주자만·영어만, 베타 동안 무료이되 본인 Claude Pro·Max 또는 ChatGPT 유료 플랜으로 작동",
@@ -2965,7 +3008,28 @@ window.AI_DATA = {
    "slug": "pana"
   },
   {
-   "id": 149,
+   "id": 151,
+   "name": "Hover(호버)",
+   "cat": "AI 에이전트",
+   "feat": "말이나 글로 시키면 내 맥 화면을 보고 마우스·키보드를 직접 조작해 앱을 넘나들며 일을 처리하는 오픈소스(MIT) 컴퓨터 조작 에이전트 — H Company의 오픈웨이트 모델 Holo4 27B(자체 측정 OSWorld 85.2%) 기반, API·MCP·커넥터 없이 눈에 보이는 대로 클릭·입력, Control+H로 음성 명령(온디바이스 음성 모델 483MB 내장 또는 ElevenLabs 연결)·⌥⌘Space로 글 입력·Esc 두 번으로 정지, 작업 중 말로 방향 수정, 결제·되돌릴 수 없는 작업은 승인 요청과 취소 카운트다운, 비밀번호 관리자·시크릿 창·은행·세금·의료 사이트는 스크린샷에서 가림, Apple Silicon(M1 이상)·macOS 14 이상(윈도 미지원), 화면·요청은 H Company 서버(미국)로 전송 후 스크린샷 즉시 삭제(기록 30/90일 보관), 12-31까지 H 계정 무료·이후 API 유료, 응답은 영어(음성 입력은 프랑스어 등 유럽 언어 중심)",
+   "when": "맥에서 반복되는 클릭·입력·복사 붙여넣기 작업을 말로 시키고 화면을 보며 승인하고 싶을 때",
+   "target": [
+    "직장인",
+    "1인사업자",
+    "개발자"
+   ],
+   "price": "부분무료",
+   "ko": "X",
+   "level": "중급",
+   "region": "해외",
+   "maker": "H Company",
+   "url": "https://hcompany.ai/hover",
+   "added": "2026-12-26",
+   "status": "운영중",
+   "slug": "hover"
+  },
+  {
+   "id": 152,
    "name": "피클(Pickle)",
    "cat": "예약·예매",
    "feat": "웹 작업·전화·예약·주문·일정 관리를 대신 끝내 주는 나만의 AI 에이전트",
@@ -2986,7 +3050,7 @@ window.AI_DATA = {
    "slug": "pickle"
   },
   {
-   "id": 150,
+   "id": 153,
    "name": "Buffy(버피)",
    "cat": "예약·예매",
    "feat": "맛집·여행 예약과 주문·메일 회신을 대신 처리(결제는 내가 승인), Gmail·캘린더·Slack 연결",
@@ -3007,7 +3071,7 @@ window.AI_DATA = {
    "slug": "buffy"
   },
   {
-   "id": 151,
+   "id": 154,
    "name": "키링(Keyring)",
    "cat": "예약·예매",
    "feat": "KTX·숙소·식당·병원 예약, 전화 대신 걸기, 구독 해지·포인트 챙기기, 쇼핑 가격 감시, 친구 키링과 약속 잡기",
@@ -3027,7 +3091,7 @@ window.AI_DATA = {
    "slug": "keyring"
   },
   {
-   "id": 152,
+   "id": 155,
    "name": "Boski",
    "cat": "예약·예매",
    "feat": "문자(iMessage·왓츠앱·텔레그램)로 원하는 물건을 말하면 최저가 비교·구매·배송 추적·반품까지 대행, 결제 전 승인 카드로 확인, 구독 해지·항공 재예약·식당·숙소 예약, 위시리스트 가격 감시, 잘못 산 경우 최대 200달러 보장, 매주 무료 사용량 갱신·Regular 주 5달러(영어)",
@@ -3047,7 +3111,7 @@ window.AI_DATA = {
    "slug": "boski"
   },
   {
-   "id": 153,
+   "id": 156,
    "name": "Recupra",
    "cat": "예약·예매",
    "feat": "병원 예약 시스템(EHR 40종 이상)에 연결해 취소·노쇼로 빈 진료 시간을 대기자·이탈 환자에게 전화·문자로 연락해 바로 예약까지 마침, 빈자리 채우기 25달러·노쇼 재예약 25달러·이탈 환자 복귀 40달러·예약 확정 5달러 등 결과가 날 때만 과금, 월 고정비·설치비 없음, HIPAA 준수(미국 병원 대상·12-22 Product Hunt 3위)",
@@ -3067,7 +3131,7 @@ window.AI_DATA = {
    "slug": "recupra"
   },
   {
-   "id": 154,
+   "id": 157,
    "name": "마인드트립(Mindtrip)",
    "cat": "여행·여가",
    "feat": "AI 여행 비서로 항공·숙소·맛집·액티비티 검색과 예약",
@@ -3087,7 +3151,7 @@ window.AI_DATA = {
    "slug": "mindtrip"
   },
   {
-   "id": 155,
+   "id": 158,
    "name": "레일라(Layla)",
    "cat": "여행·여가",
    "feat": "대화로 여행 일정을 짜고 숙소·액티비티 예약까지 연결하는 AI 여행 플래너",
@@ -3107,7 +3171,7 @@ window.AI_DATA = {
    "slug": "layla"
   },
   {
-   "id": 156,
+   "id": 159,
    "name": "원더플랜(Wonderplan)",
    "cat": "여행·여가",
    "feat": "여행지·기간·예산·취향을 넣으면 AI가 하루 일정을 짜 주는 무료 여행 플래너",
@@ -3127,7 +3191,7 @@ window.AI_DATA = {
    "slug": "wonderplan"
   },
   {
-   "id": 157,
+   "id": 160,
    "name": "가이드긱(GuideGeek)",
    "cat": "여행·여가",
    "feat": "WhatsApp·인스타그램·메신저·웹 대화로 여행지·일정·항공·숙소·맛집 정보를 알려 주는 무료 AI 여행 비서",
@@ -3147,7 +3211,7 @@ window.AI_DATA = {
    "slug": "guidegeek"
   },
   {
-   "id": 158,
+   "id": 161,
    "name": "원더로그(Wanderlog)",
    "cat": "여행·여가",
    "feat": "AI 일정 생성·AI 어시스턴트·경로 최적화·예약 가져오기·공동 편집을 갖춘 여행 계획 앱",
@@ -3167,7 +3231,7 @@ window.AI_DATA = {
    "slug": "wanderlog"
   },
   {
-   "id": 159,
+   "id": 162,
    "name": "로밍어라운드(Roam Around)",
    "cat": "여행·여가",
    "feat": "도시·기간·취향을 입력하면 AI가 하루 단위 일정을 짜 주는 여행 플래너(하루 2개 무료)",
@@ -3186,7 +3250,7 @@ window.AI_DATA = {
    "slug": "roam-around"
   },
   {
-   "id": 160,
+   "id": 163,
    "name": "AI콕콕 플래너",
    "cat": "여행·여가",
    "feat": "국내 여행지·기간·동행·취향에 맞춰 공식 관광 데이터로 코스를 짜 주는 AI 플래너",
@@ -3203,10 +3267,10 @@ window.AI_DATA = {
    "url": "https://korean.visitkorea.or.kr/list/travelcourse.do?service=abc&detailType=area",
    "added": "2026-12-16",
    "status": "운영중",
-   "slug": "ai-160"
+   "slug": "ai-163"
   },
   {
-   "id": 161,
+   "id": 164,
    "name": "Khanmigo",
    "cat": "교육·학습",
    "feat": "소크라테스식 AI 튜터·교사 도우미",
@@ -3226,7 +3290,7 @@ window.AI_DATA = {
    "slug": "khanmigo"
   },
   {
-   "id": 162,
+   "id": 165,
    "name": "MagicSchool",
    "cat": "교육·학습",
    "feat": "교사용 수업안·평가지 생성",
@@ -3245,7 +3309,7 @@ window.AI_DATA = {
    "slug": "magicschool"
   },
   {
-   "id": 163,
+   "id": 166,
    "name": "Brisk Teaching",
    "cat": "교육·학습",
    "feat": "크롬 확장 교사 도우미(피드백·퀴즈)",
@@ -3264,7 +3328,7 @@ window.AI_DATA = {
    "slug": "brisk-teaching"
   },
   {
-   "id": 164,
+   "id": 167,
    "name": "Quizlet",
    "cat": "교육·학습",
    "feat": "AI 학습카드·퀴즈",
@@ -3283,7 +3347,7 @@ window.AI_DATA = {
    "slug": "quizlet"
   },
   {
-   "id": 165,
+   "id": 168,
    "name": "스픽(Speak)",
    "cat": "교육·학습",
    "feat": "AI 영어 회화 튜터",
@@ -3303,7 +3367,7 @@ window.AI_DATA = {
    "slug": "speak"
   },
   {
-   "id": 166,
+   "id": 169,
    "name": "Duolingo",
    "cat": "교육·학습",
    "feat": "게임형 외국어 학습+AI 대화",
@@ -3323,7 +3387,7 @@ window.AI_DATA = {
    "slug": "duolingo"
   },
   {
-   "id": 167,
+   "id": 170,
    "name": "노라(Nora)",
    "cat": "교육·학습",
    "feat": "8개 언어 실시간 음성 회화 튜터·말하는 대로 교정",
@@ -3343,7 +3407,7 @@ window.AI_DATA = {
    "slug": "nora"
   },
   {
-   "id": 168,
+   "id": 171,
    "name": "말해보카(Epop)",
    "cat": "교육·학습",
    "feat": "어휘·문법·리스닝·AI 실전 회화 종합 학습",
@@ -3363,7 +3427,7 @@ window.AI_DATA = {
    "slug": "epop"
   },
   {
-   "id": 169,
+   "id": 172,
    "name": "플랭(Plang)",
    "cat": "교육·학습",
    "feat": "20만 현지 영상·AI 영어식 사고·발음 교정",
@@ -3383,7 +3447,7 @@ window.AI_DATA = {
    "slug": "plang"
   },
   {
-   "id": 170,
+   "id": 173,
    "name": "링글 AI 스피킹(Ringle)",
    "cat": "교육·학습",
    "feat": "직무 맞춤 영어 회화·AI 롤플레잉·AI 전화영어",
@@ -3402,7 +3466,7 @@ window.AI_DATA = {
    "slug": "ai-ringle"
   },
   {
-   "id": 171,
+   "id": 174,
    "name": "Talkpal",
    "cat": "교육·학습",
    "feat": "130개 이상 언어 AI 롤플레이·토론·전화 회화",
@@ -3422,7 +3486,7 @@ window.AI_DATA = {
    "slug": "talkpal"
   },
   {
-   "id": 172,
+   "id": 175,
    "name": "ELSA Speak",
    "cat": "교육·학습",
    "feat": "음소 단위 영어 발음·억양 교정 AI 코치",
@@ -3442,7 +3506,7 @@ window.AI_DATA = {
    "slug": "elsa-speak"
   },
   {
-   "id": 173,
+   "id": 176,
    "name": "Praktika",
    "cat": "교육·학습",
    "feat": "14개 언어 실사 아바타 AI 튜터 실시간 회화",
@@ -3462,7 +3526,7 @@ window.AI_DATA = {
    "slug": "praktika"
   },
   {
-   "id": 174,
+   "id": 177,
    "name": "콴다(QANDA)",
    "cat": "교육·학습",
    "feat": "사진으로 문제 풀이·AI 튜터",
@@ -3481,7 +3545,7 @@ window.AI_DATA = {
    "slug": "qanda"
   },
   {
-   "id": 175,
+   "id": 178,
    "name": "AdCreative.ai",
    "cat": "마케팅·SNS",
    "feat": "광고 배너·카피 자동 생성",
@@ -3501,7 +3565,7 @@ window.AI_DATA = {
    "slug": "adcreative-ai"
   },
   {
-   "id": 176,
+   "id": 179,
    "name": "Predis.ai",
    "cat": "마케팅·SNS",
    "feat": "SNS 게시물·캡션 자동 생성·예약",
@@ -3521,7 +3585,7 @@ window.AI_DATA = {
    "slug": "predis-ai"
   },
   {
-   "id": 177,
+   "id": 180,
    "name": "Wellows(웰로우즈)",
    "cat": "마케팅·SNS",
    "feat": "ChatGPT·Gemini·구글 AI 검색에서 브랜드 인용·노출 순위 측정과 개선안",
@@ -3542,7 +3606,7 @@ window.AI_DATA = {
    "slug": "wellows"
   },
   {
-   "id": 178,
+   "id": 181,
    "name": "캠펭(Campeng)",
    "cat": "마케팅·SNS",
    "feat": "상품 URL·키워드만 넣으면 고객 리뷰·검색량 분석부터 광고 배너·카드뉴스 제작까지 자동, 6개 광고 매체 규격 지원, Lite 월 6만원·Pro 월 30만원",
@@ -3562,7 +3626,7 @@ window.AI_DATA = {
    "slug": "campeng"
   },
   {
-   "id": 179,
+   "id": 182,
    "name": "ChatGPT for Marketing",
    "cat": "마케팅·SNS",
    "feat": "브랜드 가이드·고객 조사·과거 캠페인을 기억해 캠페인 기획·브리프·광고 소재·성과 측정까지, Canva·Figma·HubSpot·Adobe·Salesforce 등 50여 개 도구 연동(Plus 이상, Free·Go 제외)",
@@ -3582,7 +3646,7 @@ window.AI_DATA = {
    "slug": "chatgpt-for-marketing"
   },
   {
-   "id": 180,
+   "id": 183,
    "name": "Tinct AI(팅트)",
    "cat": "마케팅·SNS",
    "feat": "광고·캠페인마다 맞는 랜딩페이지를 브랜드 분석으로 자동 생성(구글 애즈·ChatGPT 광고의 광고그룹·키워드·타깃 계정별 변형 페이지), 기존 페이지와 전환 성과 비교 측정, 내 도메인으로 호스팅, 무료 월 30크레딧·유료 플랜 별도(유로 결제, 무료는 Made with Tinct 배지), HubSpot·Salesforce·Attio 연동과 MCP 서버는 Pro(12-22 Product Hunt 4위)",
@@ -3602,7 +3666,7 @@ window.AI_DATA = {
    "slug": "tinct-ai"
   },
   {
-   "id": 181,
+   "id": 184,
    "name": "Hugging Face",
    "cat": "모델·개발 플랫폼",
    "feat": "오픈소스 AI 모델·데이터 허브",
@@ -3622,7 +3686,7 @@ window.AI_DATA = {
    "slug": "hugging-face"
   },
   {
-   "id": 182,
+   "id": 185,
    "name": "OpenRouter",
    "cat": "모델·개발 플랫폼",
    "feat": "여러 AI 모델 API 통합",
@@ -3641,7 +3705,7 @@ window.AI_DATA = {
    "slug": "openrouter"
   },
   {
-   "id": 183,
+   "id": 186,
    "name": "Ollama",
    "cat": "모델·개발 플랫폼",
    "feat": "내 PC에서 AI 모델 실행",
@@ -3660,7 +3724,7 @@ window.AI_DATA = {
    "slug": "ollama"
   },
   {
-   "id": 184,
+   "id": 187,
    "name": "LM Studio",
    "cat": "모델·개발 플랫폼",
    "feat": "로컬 모델 실행 GUI 앱, Bionic for iOS·iPadOS(12-22 — PC에서 돌아가는 Bionic 에이전트를 폰·태블릿에서 원격 제어: 연결된 컴퓨터의 원격 프로젝트 세션 시작·이어하기, 파일 diff 확인·생성 문서·이미지 미리보기·도구 호출 승인, LM Link(Tailscale 협업·종단간 암호화)로 PC와 연결, 여러 컴퓨터 세션 동시 실행과 완료·승인 대기 알림, 음성 받아쓰기, 클라우드·온디바이스·내 PC 로컬 모델 전환, iOS 18.5+)",
@@ -3680,7 +3744,7 @@ window.AI_DATA = {
    "slug": "lm-studio"
   },
   {
-   "id": 185,
+   "id": 188,
    "name": "SubQ Savant(서브쿼드라틱)",
    "cat": "모델·개발 플랫폼",
    "feat": "400만 토큰 초장문 컨텍스트 모델(Subquadratic Sparse Attention) — 12-21 공개한 SubQ Savant 1.5, 한 요청에 4,194,304토큰 입력(RULER 4M 90.8%), 대형 코드베이스·다중 문서 질의·장기 에이전트 작업, 도구 호출·구조화 출력(JSON 스키마)·이미지·PDF 입력, 추론 항상 켜짐(low·high·max), 모델 ID subq-savant-1.5(콘솔·OpenRouter·Vercel AI Gateway·Baseten 등), 100만 토큰당 입력 $0.05·캐시 $0.005·출력 $0.25(12-27까지 50% 할인, 정가 $0.10/$0.50), 문맥 길이 할증 없음, Artificial Analysis 코딩 에이전트 지수 51.3",
@@ -3700,7 +3764,27 @@ window.AI_DATA = {
    "slug": "subq-savant"
   },
   {
-   "id": 186,
+   "id": 189,
+   "name": "텐센트 허닝(Hunyuan)",
+   "cat": "모델·개발 플랫폼",
+   "feat": "텐센트의 오픈웨이트 모델과 API 플랫폼 — Hy4.1 flash(12-24, 220B MoE·토큰당 12B 활성·64B Engram, 100만 토큰 문맥·텍스트·이미지 입력, PPT·Word·표 편집 등 사무 작업과 프런트엔드 생성 강화, WorkBuddy 자동 컴퓨터 조작 OSWorld 2.1 74.9%, 입력 100만 토큰 0.5위안·출력 2위안·캐시 0.02위안, Hugging Face·ModelScope·AtomGit에 BF16·INT4 공개 — Tencent Hy 라이선스, 연매출 5,000만 달러 초과·월 1억 사용자 초과 제공 사업자는 별도 허가), 텐센트 WorkBuddy·위안바오·ima·QQ 등에 탑재, WorkBuddy에서 2027-01-31까지 Hy4.1 flash 무료, API는 텐센트 클라우드 TokenHub·OpenRouter에서 제공, 지원 언어 중국어 중심(한국어는 평가셋에 포함)",
+   "when": "사무 문서·표 편집과 컴퓨터 조작에 강한 저가 오픈 모델을 직접 받아 쓰거나 API로 비교하고 싶을 때",
+   "target": [
+    "개발자",
+    "연구자"
+   ],
+   "price": "부분무료",
+   "ko": "△",
+   "level": "고급",
+   "region": "해외",
+   "maker": "Tencent(텐센트)",
+   "url": "https://hunyuan.tencent.com",
+   "added": "2026-12-26",
+   "status": "운영중",
+   "slug": "hunyuan"
+  },
+  {
+   "id": 190,
    "name": "LMArena",
    "cat": "AI 정보 수집처",
    "feat": "사용자 투표 기반 AI 모델 순위",
@@ -3719,7 +3803,7 @@ window.AI_DATA = {
    "slug": "lmarena"
   },
   {
-   "id": 187,
+   "id": 191,
    "name": "Artificial Analysis",
    "cat": "AI 정보 수집처",
    "feat": "모델 성능·속도·가격 비교",
@@ -3739,7 +3823,7 @@ window.AI_DATA = {
    "slug": "artificial-analysis"
   },
   {
-   "id": 188,
+   "id": 192,
    "name": "There's An AI For That",
    "cat": "AI 정보 수집처",
    "feat": "수만 개 AI 도구 디렉토리",
@@ -3758,7 +3842,7 @@ window.AI_DATA = {
    "slug": "there-s-an-ai-for-that"
   },
   {
-   "id": 189,
+   "id": 193,
    "name": "Futurepedia",
    "cat": "AI 정보 수집처",
    "feat": "AI 도구 디렉토리·튜토리얼",
@@ -3777,7 +3861,7 @@ window.AI_DATA = {
    "slug": "futurepedia"
   },
   {
-   "id": 190,
+   "id": 194,
    "name": "Toolify",
    "cat": "AI 정보 수집처",
    "feat": "트래픽 기반 AI 도구 순위",
@@ -3796,7 +3880,7 @@ window.AI_DATA = {
    "slug": "toolify"
   },
   {
-   "id": 191,
+   "id": 195,
    "name": "Product Hunt",
    "cat": "AI 정보 수집처",
    "feat": "신규 제품 출시 커뮤니티",
@@ -3815,7 +3899,7 @@ window.AI_DATA = {
    "slug": "product-hunt"
   },
   {
-   "id": 192,
+   "id": 196,
    "name": "GeekNews",
    "cat": "AI 정보 수집처",
    "feat": "국내 개발자 기술 뉴스 큐레이션",
@@ -3834,7 +3918,7 @@ window.AI_DATA = {
    "slug": "geeknews"
   },
   {
-   "id": 193,
+   "id": 197,
    "name": "AI타임스",
    "cat": "AI 정보 수집처",
    "feat": "국내 AI 전문 언론",
@@ -3850,7 +3934,7 @@ window.AI_DATA = {
    "url": "https://www.aitimes.com",
    "added": "2026-12-14",
    "status": "운영중",
-   "slug": "ai-193"
+   "slug": "ai-197"
   }
  ],
  "needs": [

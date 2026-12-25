@@ -1,6 +1,6 @@
 # AI 대백과사전 웹사이트
 
-공개된 AI 서비스 193개를 18개 분류로 정리하고, 하고 싶은 일과 사용자 유형에 맞춰 AI를 추천하는 웹사이트입니다.
+공개된 AI 서비스 197개를 18개 분류로 정리하고, 하고 싶은 일과 사용자 유형에 맞춰 AI를 추천하는 웹사이트입니다.
 서버나 데이터베이스가 필요 없는 정적 사이트라서 무료 호스팅에 그대로 올릴 수 있습니다.
 
 ## 기능
@@ -14,9 +14,9 @@
 - **🧠 AI 성향 밸런스 게임**: `#/balance`에서 6문항 양자택일(새 AI 소식·글쓰기·이미지·검색·구독료·마감)에 답하면 ⚡ 효율형 AI 집사 / 🎨 감성형 창작러 / 🔍 팩트체커 탐정 / 💸 가성비 만렙러 / 🚀 얼리어답터 모험가 / 📚 공부 벌레 6가지 중 하나로 판정합니다. 성향 지도(상위 3개 점수 막대)와 어울리는 AI 3종 카드(상세·찜·비교 연결), `#/balance?t=ababab` 결과 주소와 공유 버튼, `#/compare?ids=...` 3종 비교까지 이어집니다 (`assets/fun.js`, `scripts/test-fun.mjs`로 검증 — 6문항 × 선택지 2개를 타입마다 정확히 2칸씩 나눠 어떤 성향도 '나올 수 없는 결과'가 되지 않습니다)
 - **🧬 MBTI별 나만의 AI**: `#/mbti`에서 일상·업무·AI 활용 상황의 15문항 양자택일(축별 EI·SN·TF 각 4문항+마지막 1문항 가중치 2 = 합 5, JP 3문항 = 합 3 → 축마다 가중치 합이 홀수라 **동점 불가**, 16유형 모두 도달)에 답하면 16가지 MBTI 유형 중 하나로 판정합니다. 각 유형마다 이모지·별명·한 줄 요약·AI 활용 스타일·팁과 **`data/tools.csv`에 실제로 있는 찰떡 AI 3종**(카드→상세·비교표 연결), 4개 축 성향 게이지 바, 찰떡 짝꿍 MBTI(클릭 시 해당 유형 결과 미리보기)를 보여 줍니다. 결과 주소는 `#/mbti?t=ENFP&s=60-35-30-45`(유형 코드 + 축 비율)로 복원되고 `#/mbti?t=ENFP`만으로도 열립니다. 결과 공유 버튼은 `assets/share.js`의 OS 공유 시트·공유 패널과 연결되고, `📋 결과 텍스트 복사`는 `나는 [ENFP · 아이디어 폭주 탐험가]! 찰떡 AI: 챗GPT, 감마, 수노 👉 https://bookforai.github.io/#/mbti?t=ENFP&s=...` 문구를 한 번에 복사합니다 (`assets/fun.js`, `scripts/test-mbti.mjs`로 32768가지 답 전수·공유 파라미터 복원·화면 흐름 검증)
 - **💸 내 AI 구독료 절약 계산기**: `#/saver`에서 유료 AI 13종(ChatGPT Plus·Claude Pro·Gemini Advanced·Perplexity Pro·Midjourney·Cursor·GitHub Copilot·Notion AI·Otter.ai·DeepL·Canva·ElevenLabs·Suno)을 체크하면 월/연 구독료와 무료·부분무료 대안으로 바꿨을 때의 예상 절약액(월·연·하루)을 바로 계산합니다. 체크한 구독마다 **실제 `data/tools.csv`의 무료 대안 1~2개**를 카드로 띄우고(상세·찜 연결), 대안 2~3개를 `#/compare?ids=...`로 한 표에서 비교할 수 있습니다. 체크 상태가 `#/saver?s=chatgpt-plus,suno-pro` 주소에 남아 공유 링크로 그대로 복원됩니다. 달러 요금은 환율 1,400원/달러 기준 대략 원화로 함께 표시하고, 화면에도 같은 기준과 주의 문구를 적었습니다 (`assets/fun.js`)
-- **칼럼 개별 정적 페이지**: 글마다 `news/{id}.html`을 자동 생성합니다(제목·설명·canonical·OG·Twitter 카드·GA4·애드센스·JSON-LD `Article`/`BreadcrumbList`·본문 전체·AI 카드·비교표·다른 글 링크). 검색엔진이 글 하나씩 색인하고, 공유 링크도 이 고정 주소로 나갑니다. `sitemap.xml`(홈·신뢰 페이지 4·전체 목록 허브·서비스 상세 193·기능 안내 3·칼럼 34 = 236개 URL)과 `rss.xml`의 `<link>`/`<guid>`도 같은 주소로 함께 갱신됩니다. 칼럼에 나오는 AI 카드에는 해당 `tools/{slug}.html` 상세 페이지 링크도 함께 붙습니다
+- **칼럼 개별 정적 페이지**: 글마다 `news/{id}.html`을 자동 생성합니다(제목·설명·canonical·OG·Twitter 카드·GA4·애드센스·JSON-LD `Article`/`BreadcrumbList`·본문 전체·AI 카드·비교표·다른 글 링크). 검색엔진이 글 하나씩 색인하고, 공유 링크도 이 고정 주소로 나갑니다. `sitemap.xml`(홈·신뢰 페이지 4·전체 목록 허브·서비스 상세 197·기능 안내 3·칼럼 34 = 240개 URL)과 `rss.xml`의 `<link>`/`<guid>`도 같은 주소로 함께 갱신됩니다. 칼럼에 나오는 AI 카드에는 해당 `tools/{slug}.html` 상세 페이지 링크도 함께 붙습니다
 - **기능 안내 정적 페이지**: `features/ai-compare.html`(AI 비교)·`features/ai-mbti.html`(AI MBTI 테스트)·`features/ai-saver.html`(AI 구독료 절약 계산기)를 자동 생성합니다. 해시 주소(`#/compare`·`#/mbti`·`#/saver`)는 검색엔진이 따로 색인하기 어려워, 핵심 기능마다 고정 주소의 안내 페이지에 비교표·설명·구조화 데이터(`WebPage`·`BreadcrumbList`·`FAQPage`)와 사이트 기능 링크를 넣고 `sitemap.xml`에 포함합니다
-- **AI 서비스 상세 정적 페이지**: `data/tools.csv`의 193개 서비스를 각각 `tools/{slug}.html`로 자동 생성합니다(서비스명·분류·운영사·한 줄 소개·주요 기능 목록·요금·한국어 지원·난이도·추천 대상·활용 시나리오·공식 사이트 링크·같은 분류 관련 서비스 6개·비교표 링크·관련 AI 소식·팁·JSON-LD `SoftwareApplication`/`WebPage`/`BreadcrumbList`·공통 푸터). `tools/index.html`은 18개 분류별 193개 서비스를 모은 허브(CollectionPage·ItemList)입니다. `build-data.mjs`를 실행하면 새 서비스 페이지가 자동 생성되고 사라진 서비스 페이지는 정리됩니다
+- **AI 서비스 상세 정적 페이지**: `data/tools.csv`의 197개 서비스를 각각 `tools/{slug}.html`로 자동 생성합니다(서비스명·분류·운영사·한 줄 소개·주요 기능 목록·요금·한국어 지원·난이도·추천 대상·활용 시나리오·공식 사이트 링크·같은 분류 관련 서비스 6개·비교표 링크·관련 AI 소식·팁·JSON-LD `SoftwareApplication`/`WebPage`/`BreadcrumbList`·공통 푸터). `tools/index.html`은 18개 분류별 197개 서비스를 모은 허브(CollectionPage·ItemList)입니다. `build-data.mjs`를 실행하면 새 서비스 페이지가 자동 생성되고 사라진 서비스 페이지는 정리됩니다
 - **신뢰 페이지 4종**: `about.html`(사이트 소개)·`editorial-policy.html`(편집 기준)·`contact.html`(문의·제보)·`privacy.html`(개인정보처리방침). 모든 정적 페이지 푸터와 `index.html` 푸터에서 연결되며 `sitemap.xml`에 포함됩니다. 문의처는 `careershiny@naver.com`와 GitHub 이슈(`bookforai/bookforai.github.io/issues`)입니다
 - **상세 화면 강화**: 모든 AI 상세 창에 ① 분류·기능에 맞는 '바로 따라 해볼 첫 질문 3개'(문장마다 복사 버튼·토스트·`prompt_copy` 이벤트) ② 같은 일의 다음 단계로 이어 쓰는 '같이 쓰면 좋은 짝꿍 AI' 2~3개 ③ 같은 분류의 '비슷한 무료·대체 AI' 2~3개를 카드로 연결해 상세→상세 탐색이 이어집니다 (`assets/engage.js`)
 - **칼럼 끝 연쇄 추천**: 글 본문 맨 아래에 '이 글 속 AI 나란히 비교하기' 카드(`#/compare?ids=...`로 바로 이동)와 다음 읽을 칼럼 2편(제목·요약·읽는 시간) 카드
@@ -52,7 +52,7 @@ scripts/test-fun.mjs     즐길거리 자동 테스트 — 64가지 답 판정·
 scripts/test-mbti.mjs    MBTI 자동 테스트 — 15문항 32768가지 답 전수 판정·16유형 도달성·동점 불가·공유 파라미터 복원·화면 흐름(jsdom) (node scripts/test-mbti.mjs)
 rss.xml                  AI 소식·팁 RSS 피드 (news.json에서 자동 생성, 손으로 고치지 않음)
 sitemap.xml              검색엔진용 주소 목록 (홈·신뢰 페이지·전체 목록 허브·서비스 상세·기능 안내·칼럼 정적 페이지, 자동 생성)
-tools/{slug}.html        AI 서비스 상세 정적 페이지 193개 (자동 생성, 손으로 고치지 않음)
+tools/{slug}.html        AI 서비스 상세 정적 페이지 197개 (자동 생성, 손으로 고치지 않음)
 tools/index.html         AI 서비스 전체 목록 허브 (자동 생성)
 about.html, editorial-policy.html, contact.html, privacy.html  신뢰 페이지 4종 (직접 작성)
 news/{id}.html           칼럼 개별 정적 페이지 (자동 생성, 손으로 고치지 않음. 글을 지우면 다음 빌드에서 함께 정리됨)
@@ -119,10 +119,10 @@ Cloudflare Pages는 Build command에 `node scripts/build-data.mjs`, Output direc
 
 ## 검색엔진 최적화(SEO) 메모
 - `index.html`의 title·description·Open Graph 문구는 핵심 검색어(AI 대백과사전, AI 백과사전, AI 사이트 추천, AI 추천, AI 비교, 무료 AI)를 자연스럽게 담고 있습니다. description은 네이버 권장 80자 이내를 지키세요. 화면 이동 시 제목을 바꾸는 코드는 `assets/app.js`의 `route()`에 있습니다.
-- 구조화 데이터는 `WebSite`(사이트 정보 + `SearchAction`), `CollectionPage`+`ItemList`(193개 목록), `FAQPage`(하단 자주 묻는 질문) 세 가지이며, 화면에 보이는 문장과 같아야 합니다. `?q=검색어` 주소는 전체 목록 검색으로 이어집니다.
+- 구조화 데이터는 `WebSite`(사이트 정보 + `SearchAction`), `CollectionPage`+`ItemList`(197개 목록), `FAQPage`(하단 자주 묻는 질문) 세 가지이며, 화면에 보이는 문장과 같아야 합니다. `?q=검색어` 주소는 전체 목록 검색으로 이어집니다.
 - 칼럼 정적 페이지: `news/{id}.html`은 `data/news.json`에서 자동 생성되며, 칼럼 하나가 검색 결과에서 독립된 문서로 잡히도록 `Article`·`BreadcrumbList` 구조화 데이터와 고유 canonical을 넣습니다. 사이트 안의 `#/news?id=...` 화면은 그대로 두고, **공유 버튼은 정적 주소**를 씁니다.
 - 기능 안내 정적 페이지: `features/ai-compare.html`·`features/ai-mbti.html`·`features/ai-saver.html`은 `scripts/build-data.mjs`가 `data/tools.csv`와 `assets/fun.js`(MBTI 16유형·구독료 13종)를 읽어 생성합니다. `WebPage`·`BreadcrumbList`(+MBTI `FAQPage`) 구조화 데이터, 표, 사이트 기능(`#/compare`·`#/mbti`·`#/saver`) 링크를 담고 `sitemap.xml`에 들어갑니다.
-- 서비스 상세·허브 정적 페이지: `tools/{slug}.html` 193개와 `tools/index.html`은 같은 스크립트가 `data/tools.csv`에서 생성합니다. 서비스마다 `SoftwareApplication`·`WebPage`·`BreadcrumbList`(홈 → 전체 목록 → 분류 → 서비스) 구조화 데이터와 고유 title·description을 넣고, `sitemap.xml`에 모두 포함합니다. 슬러그는 서비스명의 영문·숫자를 쓰고(한글명은 `ai-{id}`), 겹치면 `-{id}`를 붙입니다.
+- 서비스 상세·허브 정적 페이지: `tools/{slug}.html` 197개와 `tools/index.html`은 같은 스크립트가 `data/tools.csv`에서 생성합니다. 서비스마다 `SoftwareApplication`·`WebPage`·`BreadcrumbList`(홈 → 전체 목록 → 분류 → 서비스) 구조화 데이터와 고유 title·description을 넣고, `sitemap.xml`에 모두 포함합니다. 슬러그는 서비스명의 영문·숫자를 쓰고(한글명은 `ai-{id}`), 겹치면 `-{id}`를 붙입니다.
 - 신뢰 페이지·푸터: 애드센스 ‘가치가 별로 없는 콘텐츠’ 보완(v66)으로 `about.html`·`editorial-policy.html`·`contact.html`·`privacy.html`을 추가하고, 모든 정적 페이지 푸터(`footHtml`)와 `index.html` 푸터를 이 4개 페이지·`tools/index.html`과 연결했습니다.
 - RSS 피드: `rss.xml`은 `data/news.json`에서 자동 생성되며 `index.html` head의 `<link rel="alternate" type="application/rss+xml">`로 알립니다. 각 item의 `<description>`에는 네이버 RSS 제출 안내에 맞춰 요약과 본문 전체를 CDATA(엔터티 인코딩 HTML)로 담습니다. 네이버 서치어드바이저·구글 서치콘솔의 RSS 제출에 이 주소를 쓰세요.
 - 네이버 검색(Yeti) 대비: `index.html`의 `<section class="ssr-fallback">`은 자바스크립트를 실행하지 않는 로봇을 위해 h1·h2·18개 분류별 h3(분류 필터 링크·대표 AI 내부 링크)·무료 통계·고르는 기준·칼럼/기능 안내 정적 페이지 링크를 첫 HTML에 담습니다. `privacy.html`을 포함한 모든 HTML에 `naver-site-verification`·RSS 링크·OG 태그를 유지하세요. `scripts/test-seo.mjs`의 네이버 점검 항목(분류 18개 링크·대표 AI·설명 80자·중복 문서·RSS 본문 전체·JSON-LD)을 통과해야 합니다.

@@ -157,6 +157,12 @@
     "subq": "SubQ Savant(서브쿼드라틱)", "subquadratic": "SubQ Savant(서브쿼드라틱)", "subq.ai": "SubQ Savant(서브쿼드라틱)", "서브쿼드라틱": "SubQ Savant(서브쿼드라틱)", "사반트": "SubQ Savant(서브쿼드라틱)", "savant": "SubQ Savant(서브쿼드라틱)",
     "pana": "Pana", "heypana": "Pana", "pana.ai": "Pana", "파나": "Pana", "헤이파나": "Pana",
     "wonderreel": "WonderReel", "wonderreel.io": "WonderReel", "원더리얼": "WonderReel", "원더릴": "WonderReel"
+,
+    "vibe": "Le Chat", "mistral vibe": "Le Chat", "미스트랄바이브": "Le Chat", "미스트랄 바이브": "Le Chat", "바이브": "Le Chat",
+    "hover": "Hover(호버)", "호버": "Hover(호버)", "hover ai": "Hover(호버)", "hcompany": "Hover(호버)", "h컴퍼니": "Hover(호버)", "맥음성에이전트": "Hover(호버)",
+    "googlevids": "Google Vids(구글 비즈)", "google vids": "Google Vids(구글 비즈)", "구글비즈": "Google Vids(구글 비즈)", "구글vids": "Google Vids(구글 비즈)", "vids": "Google Vids(구글 비즈)", "vids.new": "Google Vids(구글 비즈)", "비즈": "Google Vids(구글 비즈)",
+    "mumoo": "mumoo(뮤무)", "뮤무": "mumoo(뮤무)", "mumoo.app": "mumoo(뮤무)", "뮤직비디오": "mumoo(뮤무)", "가사영상": "mumoo(뮤무)",
+    "hunyuan": "텐센트 허닝(Hunyuan)", "텐센트허닝": "텐센트 허닝(Hunyuan)", "허닝": "텐센트 허닝(Hunyuan)", "혼위안": "텐센트 허닝(Hunyuan)", "텐센트": "텐센트 허닝(Hunyuan)", "hy4.1": "텐센트 허닝(Hunyuan)", "hy4.1 flash": "텐센트 허닝(Hunyuan)", "workbuddy": "텐센트 허닝(Hunyuan)", "워크버디": "텐센트 허닝(Hunyuan)"
   };
 
   /* ---------- 유의어 사전 (일상어 → 실제 데이터에 쓰인 말) ---------- */
