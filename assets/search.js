@@ -59,7 +59,7 @@
     "포토룸": "Photoroom", "포토룸ai": "Photoroom",
     "리무브bg": "remove.bg", "리무브": "remove.bg", "배경제거": ["remove.bg", "Photoroom"], "누끼": ["remove.bg", "Photoroom"],
     "매그니픽": "Magnific", "매그니피크": "Magnific",
-    "베오": "Google Veo(Flow)", "veo": "Google Veo(Flow)", "구글베오": "Google Veo(Flow)",
+    "베오": "Google Veo(Flow)", "veo": "Google Veo(Flow)", "구글베오": "Google Veo(Flow)", "flow agent": "Google Veo(Flow)", "플로우 에이전트": "Google Veo(Flow)", "flow.google.com": "Google Veo(Flow)", "플로우에이전트": "Google Veo(Flow)",
     "소라": "Sora", "런웨이": "Runway", "클링": "Kling", "피카": "Pika", "피카ai": "Pika",
     "루마": "Luma Dream Machine", "드림머신": "Luma Dream Machine", "루마드림머신": "Luma Dream Machine",
     "하이루오": "Hailuo", "하일루오": "Hailuo", "힉스필드": "Higgsfield",
@@ -162,7 +162,13 @@
     "hover": "Hover(호버)", "호버": "Hover(호버)", "hover ai": "Hover(호버)", "hcompany": "Hover(호버)", "h컴퍼니": "Hover(호버)", "맥음성에이전트": "Hover(호버)",
     "googlevids": "Google Vids(구글 비즈)", "google vids": "Google Vids(구글 비즈)", "구글비즈": "Google Vids(구글 비즈)", "구글vids": "Google Vids(구글 비즈)", "vids": "Google Vids(구글 비즈)", "vids.new": "Google Vids(구글 비즈)", "비즈": "Google Vids(구글 비즈)",
     "mumoo": "mumoo(뮤무)", "뮤무": "mumoo(뮤무)", "mumoo.app": "mumoo(뮤무)", "뮤직비디오": "mumoo(뮤무)", "가사영상": "mumoo(뮤무)",
-    "hunyuan": "텐센트 허닝(Hunyuan)", "텐센트허닝": "텐센트 허닝(Hunyuan)", "허닝": "텐센트 허닝(Hunyuan)", "혼위안": "텐센트 허닝(Hunyuan)", "텐센트": "텐센트 허닝(Hunyuan)", "hy4.1": "텐센트 허닝(Hunyuan)", "hy4.1 flash": "텐센트 허닝(Hunyuan)", "workbuddy": "텐센트 허닝(Hunyuan)", "워크버디": "텐센트 허닝(Hunyuan)"
+    "hunyuan": "텐센트 허닝(Hunyuan)", "텐센트허닝": "텐센트 허닝(Hunyuan)", "허닝": "텐센트 허닝(Hunyuan)", "혼위안": "텐센트 허닝(Hunyuan)", "텐센트": "텐센트 허닝(Hunyuan)", "hy4.1": "텐센트 허닝(Hunyuan)", "hy4.1 flash": "텐센트 허닝(Hunyuan)", "workbuddy": "텐센트 허닝(Hunyuan)", "워크버디": "텐센트 허닝(Hunyuan)",
+    "hearts": "하츠(Hearts)", "하츠": "하츠(Hearts)", "카카오하츠": "하츠(Hearts)", "카카오 하츠": "하츠(Hearts)", "hearts.kakao.com": "하츠(Hearts)", "카카오에이전트": "하츠(Hearts)", "죠르디": "하츠(Hearts)",
+    "happyshrimp": "HappyShrimp 2.0(해피슈림프)", "해피슈림프": "HappyShrimp 2.0(해피슈림프)", "해피 슈림프": "HappyShrimp 2.0(해피슈림프)", "happyshrimp.ai": "HappyShrimp 2.0(해피슈림프)", "알리바바음악": "HappyShrimp 2.0(해피슈림프)",
+    "secondbrain": "Second Brain for AI 4.2(세컨드 브레인)", "second brain": "Second Brain for AI 4.2(세컨드 브레인)", "세컨드브레인": "Second Brain for AI 4.2(세컨드 브레인)", "세컨드 브레인": "Second Brain for AI 4.2(세컨드 브레인)", "thesecondbrain": "Second Brain for AI 4.2(세컨드 브레인)", "ai공용메모리": "Second Brain for AI 4.2(세컨드 브레인)",
+    "gpt-6.2 cyber": "GPT-6.2 Cyber", "gpt 6.2 cyber": "GPT-6.2 Cyber", "gpt6.2": "GPT-6.2 Cyber", "사이버모델": "GPT-6.2 Cyber", "daybreak": "GPT-6.2 Cyber", "gpt-6.2-cyber": "GPT-6.2 Cyber",
+    "loglane": "Loglane", "로그레인": "Loglane", "loglane.dev": "Loglane", "polylane": "Loglane", "폴리레인": "Loglane",
+    "neutrino": "Neutrino-2(뉴트리노-2)", "neutrino-2": "Neutrino-2(뉴트리노-2)", "뉴트리노": "Neutrino-2(뉴트리노-2)", "뉴트리노-2": "Neutrino-2(뉴트리노-2)", "fermion": "Neutrino-2(뉴트리노-2)", "페르미온": "Neutrino-2(뉴트리노-2)"
   };
 
   /* ---------- 유의어 사전 (일상어 → 실제 데이터에 쓰인 말) ---------- */

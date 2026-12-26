@@ -975,7 +975,7 @@ check("서비스 상세 페이지 FAQ 3개 + FAQPage JSON-LD + 대안 비교표 
 });
 check("서비스 상세 페이지 문장 중복 감사 — 35자 이상 같은 문장이 20개 페이지 이상 반복 0건", () => {
   const MIN = 35;
-  const LIMIT = Math.ceil(T.length * 0.1); // 197 → 20개 페이지
+  const LIMIT = Math.ceil(T.length * 0.1); // 203 → 21개 페이지
   const counts = new Map();
   T.forEach((t) => {
     const h = toolPages.get(t.slug) || "";
