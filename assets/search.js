@@ -168,7 +168,14 @@
     "secondbrain": "Second Brain for AI 4.2(세컨드 브레인)", "second brain": "Second Brain for AI 4.2(세컨드 브레인)", "세컨드브레인": "Second Brain for AI 4.2(세컨드 브레인)", "세컨드 브레인": "Second Brain for AI 4.2(세컨드 브레인)", "thesecondbrain": "Second Brain for AI 4.2(세컨드 브레인)", "ai공용메모리": "Second Brain for AI 4.2(세컨드 브레인)",
     "gpt-6.2 cyber": "GPT-6.2 Cyber", "gpt 6.2 cyber": "GPT-6.2 Cyber", "gpt6.2": "GPT-6.2 Cyber", "사이버모델": "GPT-6.2 Cyber", "daybreak": "GPT-6.2 Cyber", "gpt-6.2-cyber": "GPT-6.2 Cyber",
     "loglane": "Loglane", "로그레인": "Loglane", "loglane.dev": "Loglane", "polylane": "Loglane", "폴리레인": "Loglane",
-    "neutrino": "Neutrino-2(뉴트리노-2)", "neutrino-2": "Neutrino-2(뉴트리노-2)", "뉴트리노": "Neutrino-2(뉴트리노-2)", "뉴트리노-2": "Neutrino-2(뉴트리노-2)", "fermion": "Neutrino-2(뉴트리노-2)", "페르미온": "Neutrino-2(뉴트리노-2)"
+    "neutrino": "Neutrino-2(뉴트리노-2)", "neutrino-2": "Neutrino-2(뉴트리노-2)", "뉴트리노": "Neutrino-2(뉴트리노-2)", "뉴트리노-2": "Neutrino-2(뉴트리노-2)", "fermion": "Neutrino-2(뉴트리노-2)", "페르미온": "Neutrino-2(뉴트리노-2)",
+    "yuzu": "Yuzu Video(유즈)", "yuzu video": "Yuzu Video(유즈)", "유즈": "Yuzu Video(유즈)", "유즈비디오": "Yuzu Video(유즈)", "pixai": "Yuzu Video(유즈)", "픽사이": "Yuzu Video(유즈)", "애니메이션영상": "Yuzu Video(유즈)",
+    "t3": "T3 Code", "t3code": "T3 Code", "t3 code": "T3 Code", "t3.codes": "T3 Code", "티쓰리코드": "T3 Code", "코딩에이전트관제": "T3 Code",
+    "solidcraft": "SolidCraft", "솔리드크래프트": "SolidCraft", "solidcraft.io": "SolidCraft", "3dcad": "SolidCraft", "3d캐드": "SolidCraft", "파라메트릭cad": "SolidCraft",
+    "fixa": "Fixa 2.0", "fixa 2.0": "Fixa 2.0", "fixa.dev": "Fixa 2.0", "픽사ai": "Fixa 2.0", "클라우드개발자": "Fixa 2.0",
+    "heymint": "Hey Mint(헤이 민트)", "hey mint": "Hey Mint(헤이 민트)", "헤이민트": "Hey Mint(헤이 민트)", "헤이 민트": "Hey Mint(헤이 민트)", "hey-mint": "Hey Mint(헤이 민트)", "맥노치": "Hey Mint(헤이 민트)", "노치어시스턴트": "Hey Mint(헤이 민트)",
+    "openclaw": "OpenClaw(오픈클로)", "open claw": "OpenClaw(오픈클로)", "오픈클로": "OpenClaw(오픈클로)", "openclaw.ai": "OpenClaw(오픈클로)", "클로우": "OpenClaw(오픈클로)", "오픈클로우": "OpenClaw(오픈클로)",
+    "raven": "LangChain raven-1(래븐원)", "raven-1": "LangChain raven-1(래븐원)", "래븐": "LangChain raven-1(래븐원)", "래븐원": "LangChain raven-1(래븐원)", "langchain": "LangChain raven-1(래븐원)", "랭체인": "LangChain raven-1(래븐원)", "langsmith": "LangChain raven-1(래븐원)"
   };
 
   /* ---------- 유의어 사전 (일상어 → 실제 데이터에 쓰인 말) ---------- */
