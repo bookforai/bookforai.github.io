@@ -54,6 +54,7 @@ scripts/test-mbti.mjs    MBTI 자동 테스트 — 15문항 32768가지 답 전�
 rss.xml                  AI 소식·팁 RSS 피드 (news.json에서 자동 생성, 손으로 고치지 않음)
 sitemap.xml              검색엔진용 주소 목록 258개 (홈·신뢰 페이지 5·전체 목록 허브·서비스 상세·기능 안내·소식 허브·칼럼 정적 페이지, 자동 생성)
 scripts/audit-duplicates.py  tools/*.html 203개 문장 중복 감사 (35자 이상 같은 문장이 20개 페이지 이상 반복되는지)
+scripts/make-og-cover.py  공유용 대표 이미지(assets/og-cover-fixed.png·og-cover.png) 생성 — Pillow + Noto Sans KR
 tools/{slug}.html        AI 서비스 상세 정적 페이지 203개 (자동 생성, 손으로 고치지 않음)
 tools/index.html         AI 서비스 전체 목록 에디토리얼 허브 (자동 생성)
 news/index.html          AI 소식·팁 주제별 큐레이션 허브 (자동 생성, 손으로 고치지 않음)
@@ -129,7 +130,7 @@ Cloudflare Pages는 Build command에 `node scripts/build-data.mjs`, Output direc
 - 신뢰 페이지·푸터: 애드센스 ‘가치가 별로 없는 콘텐츠’ 보완(v66)으로 `about.html`·`editorial-policy.html`·`contact.html`·`privacy.html`을 추가하고, 모든 정적 페이지 푸터(`footHtml`)와 `index.html` 푸터를 이 4개 페이지·`tools/index.html`과 연결했습니다. v69에서 `terms.html`(이용약관·면책조항)을 더하고, 푸터·사이드바·초기 정적 HTML(index.html의 `ssr-fallback`)을 `terms.html`·`news/index.html`·편집 기준과 연결했습니다.
 - RSS 피드: `rss.xml`은 `data/news.json`에서 자동 생성되며 `index.html` head의 `<link rel="alternate" type="application/rss+xml">`로 알립니다. 각 item의 `<description>`에는 네이버 RSS 제출 안내에 맞춰 요약과 본문 전체를 CDATA(엔터티 인코딩 HTML)로 담습니다. 네이버 서치어드바이저·구글 서치콘솔의 RSS 제출에 이 주소를 쓰세요.
 - 네이버 검색(Yeti) 대비: `index.html`의 `<section class="ssr-fallback">`은 자바스크립트를 실행하지 않는 로봇을 위해 h1·h2·18개 분류별 h3(분류 필터 링크·대표 AI 내부 링크)·무료 통계·고르는 기준·칼럼/기능 안내 정적 페이지 링크를 첫 HTML에 담습니다. `privacy.html`을 포함한 모든 HTML에 `naver-site-verification`·RSS 링크·OG 태그를 유지하세요. `scripts/test-seo.mjs`의 네이버 점검 항목(분류 18개 링크·대표 AI·설명 80자·중복 문서·RSS 본문 전체·JSON-LD)을 통과해야 합니다.
-- 공유용 대표 이미지는 `assets/og-cover.png`(1200×630)입니다. 문구를 바꿀 때 이미지도 함께 바꾸면 좋습니다.
+- 공유용 대표 이미지는 `assets/og-cover-fixed.png`(1200×630, 고정 문구)입니다. 서비스 개수·분류 수처럼 바뀌는 숫자는 이미지에 넣지 않습니다. 문구를 바꿀 때는 `python3 scripts/make-og-cover.py`로 다시 만들고 새 파일 이름(과 `scripts/build-data.mjs`의 `OG_IMAGE`, 정적 HTML·`scripts/test-seo.mjs`)을 함께 바꿔야 SNS의 예전 이미지 캐시를 피할 수 있습니다. 구 주소용으로 같은 이미지를 `assets/og-cover.png`에도 둡니다.
 - 검색엔진 등록: Google Search Console·네이버 서치어드바이저에 `https://bookforai.github.io/` 등록, `sitemap.xml`·`rss.xml` 제출, robots.txt 확인(`Googlebot`·`Yeti`·`Daumoa`·`Bingbot`·`*` 모두 허용).
 - 커밋 전 `npm test`로 검색·찜 기능과 SEO 점검(`scripts/test-seo.mjs`)을 한 번에 확인하세요.
 

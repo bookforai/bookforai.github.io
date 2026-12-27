@@ -142,7 +142,7 @@ const ADS_CLIENT = (indexHtml.match(/adsbygoogle\.js\?client=([\w-]+)/) || [])[1
 const NAVER_VERIFY = (indexHtml.match(/name="naver-site-verification" content="([^"]+)"/) || [])[1] || "";
 const GOOGLE_VERIFY = [...indexHtml.matchAll(/name="google-site-verification" content="([^"]+)"/g)].map((m) => m[1]);
 
-const OG_IMAGE = SITE + "assets/og-cover.png";
+const OG_IMAGE = SITE + "assets/og-cover-fixed.png";
 // HTML 본문·속성용 이스케이프(따옴표는 속성 구분자인 " 만 막습니다).
 const esc = (s) => String(s == null ? "" : s)
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

@@ -123,7 +123,7 @@ check("og:title / og:description / og:url / og:image", () => {
 });
 check("og:image 절대 주소·og:url 일치", () => {
   const img = meta("og:image", "property"), url = meta("og:url", "property");
-  return /^https:\/\/bookforai\.github\.io\/assets\/og-cover\.png$/.test(img) && url === "https://bookforai.github.io/"
+  return /^https:\/\/bookforai\.github\.io\/assets\/og-cover-fixed\.png$/.test(img) && url === "https://bookforai.github.io/"
     ? true : { ok: false, why: `image=${img} url=${url}` };
 });
 check("RSS 자동 발견 링크(head)", () => {
@@ -424,7 +424,7 @@ check("칼럼 페이지 title·description·canonical·OG·Twitter", () => {
     if (og("type") !== "article") bad.push(a.id + ": og:type");
     if (og("url") !== canon) bad.push(a.id + ": og:url");
     if (!og("title") || !og("description")) bad.push(a.id + ": og:title/description");
-    if (og("image") !== "https://bookforai.github.io/assets/og-cover.png") bad.push(a.id + ": og:image");
+    if (og("image") !== "https://bookforai.github.io/assets/og-cover-fixed.png") bad.push(a.id + ": og:image");
     const tw = (k) => (h.match(new RegExp('<meta name="twitter:' + k + '" content="([^"]*)"')) || [])[1] || "";
     if (tw("card") !== "summary_large_image" || !tw("title") || !tw("image")) bad.push(a.id + ": twitter 카드");
     if (!/index,\s*follow/.test((h.match(/<meta name="robots" content="([^"]*)"/) || [])[1] || "")) bad.push(a.id + ": robots meta");
@@ -575,7 +575,7 @@ check("기능 페이지 title·description(80자 이내)·canonical·OG·Twitter
     if (!h.includes('<link rel="canonical" href="' + canon + '">')) bad.push(s + ": canonical");
     const og = (k) => (h.match(new RegExp('<meta property="og:' + k + '" content="([^"]*)"')) || [])[1] || "";
     if (og("url") !== canon) bad.push(s + ": og:url");
-    if (!og("title") || !og("description") || og("image") !== "https://bookforai.github.io/assets/og-cover.png") bad.push(s + ": og");
+    if (!og("title") || !og("description") || og("image") !== "https://bookforai.github.io/assets/og-cover-fixed.png") bad.push(s + ": og");
     const tw = (k) => (h.match(new RegExp('<meta name="twitter:' + k + '" content="([^"]*)"')) || [])[1] || "";
     if (tw("card") !== "summary_large_image" || !tw("title") || !tw("image")) bad.push(s + ": twitter 카드");
     if (!/index,\s*follow/.test((h.match(/<meta name="robots" content="([^"]*)"/) || [])[1] || "")) bad.push(s + ": robots meta");
