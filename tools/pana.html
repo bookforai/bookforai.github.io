@@ -38,7 +38,7 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="stylesheet" href="../assets/styles.css?v=75">
+<link rel="stylesheet" href="../assets/styles.css?v=76">
 <script>(function(){try{var k="aiwiki:theme",v=localStorage.getItem(k),t=v?JSON.parse(v):null;if(!t)t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}try{if(!(window.matchMedia&&matchMedia("(max-width:900px)").matches)&&localStorage.getItem("aiwiki:side")!=="0")document.documentElement.classList.add("side-open");}catch(e){}})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://bookforai.github.io/tools/pana.html#webpage","url":"https://bookforai.github.io/tools/pana.html","name":"Pana — AI 에이전트 서비스 소개·요금·활용법 | AI 대백과사전","description":"Pana(AI 에이전트) 소개. 메일·일정·작은 업무 앱까지 내 전용 AI 비서에게 맡기고 싶을 때(미국·유료 Claude/ChatGPT 플랜 필요). 요금 부분무료 · 영어 위주 · 난이도 중급. 주요 기능과 활용법, 같은 분류 대안을 정리했습니다.","inLanguage":"ko","dateModified":"2026-12-29","isPartOf":{"@id":"https://bookforai.github.io/#website"},"about":{"@id":"https://bookforai.github.io/tools/pana.html#app"},"breadcrumb":{"@id":"https://bookforai.github.io/tools/pana.html#breadcrumb"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://bookforai.github.io/tools/pana.html#app","name":"Pana","url":"https://www.heypana.ai","applicationCategory":"AI 에이전트","operatingSystem":"Web","inLanguage":"ko","description":"Pana(AI 에이전트) 소개. 메일·일정·작은 업무 앱까지 내 전용 AI 비서에게 맡기고 싶을 때(미국·유료 Claude/ChatGPT 플랜 필요). 요금 부분무료 · 영어 위주 · 난이도 중급. 주요 기능과 활용법, 같은 분류 대안을 정리했습니다.","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"AI 대백과사전","url":"https://bookforai.github.io/"},"isPartOf":{"@id":"https://bookforai.github.io/tools/pana.html#webpage"},"dateModified":"2026-12-29","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW","description":"무료 플랜 있음(부분무료)"}}</script>
@@ -98,6 +98,10 @@
   .hub-cat .editor{font-size:14px;color:var(--fg);margin:4px 0 6px}
   .hub-cat .cat-news{font-size:13px;margin:6px 0 0}
   .hub-cat .top3{font-size:14px;margin:4px 0 0}
+  .tag.ended{color:#b91c1c;border-color:currentColor;font-weight:700}
+  .ended-banner{border:1px solid #fca5a5;background:#fef2f2;color:#7f1d1d;border-radius:var(--r);padding:14px 16px;margin:14px 0 4px}
+  .ended-banner b{display:block;font-size:16px;margin-bottom:4px}
+  .ended-banner p{margin:0;font-size:14px}
   .src{margin:14px 0 0;font-size:13px;color:var(--muted)}
 </style>
 </head>
@@ -141,7 +145,7 @@
 <main id="main" class="wrap" tabindex="-1">
   <nav class="crumb" aria-label="현재 위치"><a href="../">홈</a><span>›</span><a href="index.html">AI 서비스 전체 목록</a><span>›</span><a href="index.html#agent">AI 에이전트</a><span>›</span><span aria-current="page">Pana</span></nav>
   <article class="article">
-    <div class="news-meta"><span class="tag kr">AI 에이전트</span><span>AI 서비스 상세</span><time datetime="2026-12-29">2026.12.29</time></div>
+    <div class="news-meta"><span class="tag kr">AI 에이전트</span><span>AI 서비스 상세</span><span>서비스 확인일 <time datetime="2026-12-25">2026.12.25</time></span></div>
     <h1>Pana — AI 에이전트 서비스 소개·요금·활용법</h1>
     <p class="lead">Pana 서비스는 Palo Alto Collaboration Company가 운영하는 해외 AI 에이전트 서비스입니다. 메일·일정·작은 업무 앱까지 내 전용 AI 비서에게 맡기고 싶을 때(미국·유료 Claude/ChatGPT 플랜 필요) — 이런 상황에 추천합니다.</p>
     <div class="row"><a class="btn pri" href="https://www.heypana.ai" target="_blank" rel="noopener nofollow" data-tool-out="159">공식 사이트 방문 →</a><a class="btn" href="../#/tool/159">사이트에서 보기</a><a class="btn" href="index.html#agent">AI 에이전트 전체 19개 보기</a></div>
@@ -157,8 +161,10 @@
         <div><b>난이도</b><span>중급</span></div>
         <div><b>추천 대상</b><span>1인사업자, 직장인, 크리에이터</span></div>
         <div><b>공식 사이트</b><span><a href="https://www.heypana.ai" target="_blank" rel="noopener nofollow">www.heypana.ai ↗</a></span></div>
-        <div><b>데이터 기준일</b><span>2026-12-29</span></div>
+        <div><b>서비스 확인일</b><span>2026-12-25</span></div>
+        <div><b>목록 갱신일</b><span>2026-12-29</span></div>
       </div>
+      <p class="note">Pana 서비스의 확인일(2026-12-25)은 이 서비스 정보를 마지막으로 확인해 정리한 날짜이고, 목록 갱신일(2026-12-29)은 사이트 전체 목록을 다시 만든 날짜입니다.</p>
       <h2>주요 기능</h2>
       <ul>
         <li>내 전용 클라우드 컴퓨터에서 24시간 돌아가는 개인 AI 비서 — 웹</li>
@@ -193,7 +199,7 @@
       <p>한국어 지원 수준은 '영어 위주'입니다. Pana 서비스는 영어로 요청할 때 가장 정확하고, 한국어 문장은 번역을 거쳐 넣는 편이 좋습니다.</p>
       <p>어느 정도 익숙해진 뒤에 쓰기 좋은 중급 난이도입니다. Pana 서비스는 한 번의 요청보다 여러 단계로 나눠 시키는 편이 결과가 좋습니다.</p>
       <h2>이럴 때 추천합니다</h2>
-      <p>Pana 서비스를 처음 켜면 '내 전용 클라우드 컴퓨터에서 24시간 돌아가는 개인 AI 비서 — 웹' 기능부터 찾아보세요. &quot;메일·일정·작은 업무 앱까지 내 전용 AI 비서에게 맡기고 싶을 때(미국·유료 Claude/ChatGPT 플랜 필요)&quot; 같은 상황에서 손이 가는 기능이고, Pana 서비스의 추천 대상은 1인사업자, 직장인, 크리에이터입니다.</p>
+      <p>Pana 서비스는 해외에서 만든 AI 에이전트 서비스입니다. 1인사업자, 직장인, 크리에이터 중에서도 &quot;메일·일정·작은 업무 앱까지 내 전용 AI 비서에게 맡기고 싶을 때(미국·유료 Claude/ChatGPT 플랜 필요)&quot; 같은 일이 잦은 분께 Pana 서비스가 잘 맞습니다.</p>
       <div class="tags"><span class="tag">AI 에이전트</span><span class="tag free">부분무료</span><span class="tag">영어 위주</span><span class="tag">난이도 중급</span></div>
       <h2>활용 시나리오</h2>
       <ol>
@@ -203,7 +209,7 @@
         <li>작은 일 하나를 먼저 맡겨 결과를 보고, 잘 되면 반복 작업으로 넓혀 맡깁니다.</li>
         <li>결제·삭제·메일 전송처럼 되돌리기 어려운 동작은 반드시 사람 승인을 거치게 설정하세요.</li>
       </ol>
-      <div class="tip">Pana 서비스를 실제로 쓰기 전에 공식 사이트의 요금 안내와 이용 약관을 한 번 읽어 두세요. 이 페이지의 Pana 서비스 데이터 기준일은 2026-12-29입니다.</div>
+      <div class="tip">Pana 서비스는 2026-12-25에 확인한 정보를 바탕으로 정리했습니다. 목록 갱신일(2026-12-29)은 사이트 전체 목록을 다시 만든 날짜이므로, Pana 서비스의 실제 요금 안내와 이용 약관은 공식 사이트에서 확인하세요.</div>
       <h2>실전 활용 팁과 첫 요청 예시</h2>
       <p>Pana 서비스를 처음 열었다면 아래 예시처럼 한 문장으로 요청해 보세요. Pana 서비스에 원하는 결과의 형식을 함께 적으면 첫 결과가 훨씬 쓸 만해집니다.</p>
       <div class="tip"><b>예시 요청:</b> “매일 아침 8시에 어제 매출 표를 요약해 알려 주는 작업을 만들어 줘.”</div>
@@ -286,9 +292,9 @@
       <h2>관련 AI 소식·팁</h2>
       <p class="note">이 서비스를 직접 다룬 칼럼은 아직 없어, Pana 서비스와 함께 읽으면 좋은 최근 글을 골랐습니다.</p>
       <ul class="news-list">
-        <li><a href="../news/modu-ai-ktx-updates.html">'모두의 AI' 출시 2주 차 대대적 개선 — KT 이음큐브 31일부터 KTX 예매·결제, SKT 전화 처리 4배, 카카오 '지금 실행'</a> <span class="date">(2026-12-28)</span></li>
-        <li><a href="../news/google-antigravity-free-hosting.html">구글 앤티그래비티, 카드 없이 웹 앱 10개 무료 호스팅 — Cloud Run 원격 배포 조건과 '무료'의 경계</a> <span class="date">(2026-12-28)</span></li>
-        <li><a href="../news/skills-sh-malicious-skills-warning.html">인기 1위 AI 스킬도 믿으면 위험 — skills.sh 악성 스킬 1만 개 사건과 설치 전 5가지 체크</a> <span class="date">(2026-12-28)</span></li>
+        <li><a href="../news/mistral-5-nano-flash.html">미스트랄 5 나노·플래시 공개 — 오픈웨이트에 100만 토큰, 수학올림피아드 만점에 1달러 안쪽</a> <span class="date">(2026-12-24)</span></li>
+        <li><a href="../news/ideogram-4-6-layerize.html">포스터를 레이어로 쪼개 준다 — 이디오그램 '4.6 레이어라이즈', 글자도 다시 타자 가능</a> <span class="date">(2026-12-24)</span></li>
+        <li><a href="../news/raomusic-v4-1.html">하루 2곡 무료, 완성곡 MP3로 상업적 이용까지 — 라오뮤직 v4.1</a> <span class="date">(2026-12-24)</span></li>
       </ul>
       <div class="row"><a class="btn" href="../news/index.html">AI 소식·팁 허브</a><a class="btn" href="../#/news">AI 소식·팁 전체 보기</a><a class="btn" href="index.html">AI 서비스 전체 목록</a></div>
       <p class="src">고정 주소: <a href="https://bookforai.github.io/tools/pana.html">https://bookforai.github.io/tools/pana.html</a> · <a href="../">AI 대백과사전 홈</a> · <a href="index.html">전체 목록</a> · <a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../terms.html">이용약관</a></p>
@@ -297,13 +303,13 @@
 </main>
 <footer class="foot">
   <div class="wrap">
-    <p>AI 대백과사전 · 데이터 기준일 2026-12-29 · 요금과 기능은 자주 바뀌므로 사용 전에 각 서비스 공식 사이트에서 확인해 주세요.</p>
+    <p>AI 대백과사전 · 목록 갱신일 2026-12-29 · 서비스별 확인일은 각 상세 페이지에 표시합니다. 요금과 기능은 자주 바뀌므로 사용 전에 각 서비스 공식 사이트에서 확인해 주세요.</p>
     <p class="foot-links"><a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../tools/index.html">AI 서비스 전체 목록</a> · <a href="../news/index.html">AI 소식·팁 허브</a> · <a href="../contact.html">문의·제보</a> · <a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../rss.xml">RSS</a></p>
     <p class="foot-since">Since Dec 14, 2026</p>
     <p class="foot-copy">© 2026 AI 대백과사전. All rights reserved.</p>
   </div>
 </footer>
-<script src="../assets/nav.js?v=75"></script>
+<script src="../assets/nav.js?v=76"></script>
 <script>
 (function(){
   var root=document.documentElement, KEY="aiwiki:theme";

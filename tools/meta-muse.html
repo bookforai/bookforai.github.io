@@ -38,7 +38,7 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="stylesheet" href="../assets/styles.css?v=75">
+<link rel="stylesheet" href="../assets/styles.css?v=76">
 <script>(function(){try{var k="aiwiki:theme",v=localStorage.getItem(k),t=v?JSON.parse(v):null;if(!t)t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}try{if(!(window.matchMedia&&matchMedia("(max-width:900px)").matches)&&localStorage.getItem("aiwiki:side")!=="0")document.documentElement.classList.add("side-open");}catch(e){}})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://bookforai.github.io/tools/meta-muse.html#webpage","url":"https://bookforai.github.io/tools/meta-muse.html","name":"Meta 뮤즈(Muse) — AI 에이전트 서비스 소개·요금·활용법 | AI 대백과사전","description":"Meta 뮤즈(Muse)(AI 에이전트) 소개. 쇼핑·여행·배달 등 일상 예약과 주문을 AI에 맡기고 싶을 때. 요금 부분무료 · 한국어 지원 · 난이도 입문. 주요 기능과 활용법, 같은 분류 대안을 정리했습니다.","inLanguage":"ko","dateModified":"2026-12-29","isPartOf":{"@id":"https://bookforai.github.io/#website"},"about":{"@id":"https://bookforai.github.io/tools/meta-muse.html#app"},"breadcrumb":{"@id":"https://bookforai.github.io/tools/meta-muse.html#breadcrumb"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://bookforai.github.io/tools/meta-muse.html#app","name":"Meta 뮤즈(Muse)","url":"https://muse.ai","applicationCategory":"AI 에이전트","operatingSystem":"Web","inLanguage":"ko","description":"Meta 뮤즈(Muse)(AI 에이전트) 소개. 쇼핑·여행·배달 등 일상 예약과 주문을 AI에 맡기고 싶을 때. 요금 부분무료 · 한국어 지원 · 난이도 입문. 주요 기능과 활용법, 같은 분류 대안을 정리했습니다.","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"AI 대백과사전","url":"https://bookforai.github.io/"},"isPartOf":{"@id":"https://bookforai.github.io/tools/meta-muse.html#webpage"},"dateModified":"2026-12-29","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW","description":"무료 플랜 있음(부분무료)"}}</script>
@@ -98,6 +98,10 @@
   .hub-cat .editor{font-size:14px;color:var(--fg);margin:4px 0 6px}
   .hub-cat .cat-news{font-size:13px;margin:6px 0 0}
   .hub-cat .top3{font-size:14px;margin:4px 0 0}
+  .tag.ended{color:#b91c1c;border-color:currentColor;font-weight:700}
+  .ended-banner{border:1px solid #fca5a5;background:#fef2f2;color:#7f1d1d;border-radius:var(--r);padding:14px 16px;margin:14px 0 4px}
+  .ended-banner b{display:block;font-size:16px;margin-bottom:4px}
+  .ended-banner p{margin:0;font-size:14px}
   .src{margin:14px 0 0;font-size:13px;color:var(--muted)}
 </style>
 </head>
@@ -141,7 +145,7 @@
 <main id="main" class="wrap" tabindex="-1">
   <nav class="crumb" aria-label="현재 위치"><a href="../">홈</a><span>›</span><a href="index.html">AI 서비스 전체 목록</a><span>›</span><a href="index.html#agent">AI 에이전트</a><span>›</span><span aria-current="page">Meta 뮤즈(Muse)</span></nav>
   <article class="article">
-    <div class="news-meta"><span class="tag kr">AI 에이전트</span><span>AI 서비스 상세</span><time datetime="2026-12-29">2026.12.29</time></div>
+    <div class="news-meta"><span class="tag kr">AI 에이전트</span><span>AI 서비스 상세</span><span>서비스 확인일 <time datetime="2026-12-24">2026.12.24</time></span></div>
     <h1>Meta 뮤즈(Muse) — AI 에이전트 서비스 소개·요금·활용법</h1>
     <p class="lead">Meta 뮤즈(Muse) 서비스는 Meta가 운영하는 해외 AI 에이전트 서비스입니다. 쇼핑·여행·배달 등 일상 예약과 주문을 AI에 맡기고 싶을 때 — 이런 상황에 추천합니다.</p>
     <div class="row"><a class="btn pri" href="https://muse.ai" target="_blank" rel="noopener nofollow" data-tool-out="149">공식 사이트 방문 →</a><a class="btn" href="../#/tool/149">사이트에서 보기</a><a class="btn" href="index.html#agent">AI 에이전트 전체 19개 보기</a></div>
@@ -157,8 +161,10 @@
         <div><b>난이도</b><span>입문</span></div>
         <div><b>추천 대상</b><span>입문자, 직장인</span></div>
         <div><b>공식 사이트</b><span><a href="https://muse.ai" target="_blank" rel="noopener nofollow">muse.ai ↗</a></span></div>
-        <div><b>데이터 기준일</b><span>2026-12-29</span></div>
+        <div><b>서비스 확인일</b><span>2026-12-24</span></div>
+        <div><b>목록 갱신일</b><span>2026-12-29</span></div>
       </div>
+      <p class="note">Meta 뮤즈(Muse) 서비스의 확인일(2026-12-24)은 이 서비스 정보를 마지막으로 확인해 정리한 날짜이고, 목록 갱신일(2026-12-29)은 사이트 전체 목록을 다시 만든 날짜입니다.</p>
       <h2>주요 기능</h2>
       <ul>
         <li>11번가</li>
@@ -181,12 +187,12 @@
       <h2>활용 시나리오</h2>
       <ol>
         <li>쇼핑·여행·배달 등 일상 예약과 주문을 AI에 맡기고 싶을 때 — 이 상황에서 Meta 뮤즈(Muse) 서비스의 공식 사이트에 접속하거나 앱을 실행합니다.</li>
-        <li>Meta 뮤즈(Muse) 서비스 첫 화면에서 '11번가' 기능을 찾아 예시 버튼을 눌러 결과를 봅니다. 마음에 들면 같은 요청에 조건을 덧붙입니다.</li>
+        <li>Meta 뮤즈(Muse) 서비스에서 '11번가' 기능을 먼저 열고, 안내된 예시 문장에 내 상황을 한두 줄 덧붙여 요청해 봅니다.</li>
         <li>Meta 뮤즈(Muse) 서비스에서 나온 결과 중 마음에 드는 부분을 골라 그 부분만 다시 고쳐 달라고 요청합니다. Meta 뮤즈(Muse) 서비스에서는 짧은 수정 요청을 여러 번 하는 편이 한 번에 길게 쓰는 것보다 효율적입니다.</li>
         <li>작은 일 하나를 먼저 맡겨 결과를 보고, 잘 되면 반복 작업으로 넓혀 맡깁니다.</li>
         <li>결제·삭제·메일 전송처럼 되돌리기 어려운 동작은 반드시 사람 승인을 거치게 설정하세요.</li>
       </ol>
-      <div class="tip">Meta 뮤즈(Muse) 서비스의 요금과 기능은 자주 바뀝니다. 이 페이지는 2026-12-29 기준이므로, 결제 전에 Meta 뮤즈(Muse) 서비스 공식 사이트에서 최신 요금제와 사용 한도를 확인하세요.</div>
+      <div class="tip">Meta 뮤즈(Muse) 서비스 정보는 2026-12-24에 확인한 내용이고, 이 사이트의 목록 갱신일은 2026-12-29입니다. 요금과 기능이 바뀌었을 수 있으니 결제 전에 Meta 뮤즈(Muse) 서비스 공식 사이트에서 최신 조건을 확인하세요.</div>
       <h2>실전 활용 팁과 첫 요청 예시</h2>
       <p>Meta 뮤즈(Muse) 서비스를 처음 열었다면 아래 예시처럼 한 문장으로 요청해 보세요. Meta 뮤즈(Muse) 서비스에 원하는 결과의 형식을 함께 적으면 첫 결과가 훨씬 쓸 만해집니다.</p>
       <div class="tip"><b>예시 요청:</b> “이 메일 목록에서 답장이 필요한 것만 골라 초안을 써 주고, 보내기 전에 나에게 확인해 줘.”</div>
@@ -279,13 +285,13 @@
 </main>
 <footer class="foot">
   <div class="wrap">
-    <p>AI 대백과사전 · 데이터 기준일 2026-12-29 · 요금과 기능은 자주 바뀌므로 사용 전에 각 서비스 공식 사이트에서 확인해 주세요.</p>
+    <p>AI 대백과사전 · 목록 갱신일 2026-12-29 · 서비스별 확인일은 각 상세 페이지에 표시합니다. 요금과 기능은 자주 바뀌므로 사용 전에 각 서비스 공식 사이트에서 확인해 주세요.</p>
     <p class="foot-links"><a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../tools/index.html">AI 서비스 전체 목록</a> · <a href="../news/index.html">AI 소식·팁 허브</a> · <a href="../contact.html">문의·제보</a> · <a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../rss.xml">RSS</a></p>
     <p class="foot-since">Since Dec 14, 2026</p>
     <p class="foot-copy">© 2026 AI 대백과사전. All rights reserved.</p>
   </div>
 </footer>
-<script src="../assets/nav.js?v=75"></script>
+<script src="../assets/nav.js?v=76"></script>
 <script>
 (function(){
   var root=document.documentElement, KEY="aiwiki:theme";

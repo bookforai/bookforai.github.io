@@ -23,18 +23,19 @@ function parseCSV(text) {
 }
 const read = f => parseCSV(readFileSync(new URL("../data/" + f, import.meta.url), "utf8"));
 
-const tools = read("tools.csv")
-  .filter(r => r["상태"] !== "종료")
-  .map((r, i) => ({
-    id: i + 1, name: r["서비스명"], cat: r["대분류"], feat: r["주요 기능"], when: r["이럴 때 추천"],
-    target: r["추천 대상"].split(",").map(s => s.trim()).filter(Boolean),
-    price: r["요금"], ko: r["한국어 지원"], level: r["난이도"], region: r["국내/해외"],
-    maker: r["운영사"], url: r["URL"], added: r["등록일"], status: r["상태"]
-  }));
+// tools.csv의 모든 행을 읽습니다. 상태가 '종료'인 서비스도 기록 보존을 위해 행을 지우지 않고
+// 상세 페이지를 남기되, 운영 중 목록(tools)·추천·통계·비교에서는 빼고 ended로 따로 둡니다.
+// id는 CSV 행 순서로 고정해 두어, 서비스가 종료 처리돼도 다른 서비스의 id(#/tool/{id})가 바뀌지 않습니다.
+const allTools = read("tools.csv").map((r, i) => ({
+  id: i + 1, name: r["서비스명"], cat: r["대분류"], feat: r["주요 기능"], when: r["이럴 때 추천"],
+  target: r["추천 대상"].split(",").map(s => s.trim()).filter(Boolean),
+  price: r["요금"], ko: r["한국어 지원"], level: r["난이도"], region: r["국내/해외"],
+  maker: r["운영사"], url: r["URL"], added: r["등록일"], checked: r["등록일"], status: r["상태"] || "운영중"
+}));
 // 각 서비스의 정적 상세 페이지 주소(tools/{slug}.html)용 슬러그. 영문·숫자만 남기고, 겹치면 id를 붙입니다.
 {
   const seenSlugs = new Set();
-  tools.forEach((t) => {
+  allTools.forEach((t) => {
     let base = String(t.name).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
     if (base.length < 2 || !/[a-z]/.test(base)) base = "ai-" + t.id;
     let slug = base;
@@ -43,6 +44,8 @@ const tools = read("tools.csv")
     t.slug = slug;
   });
 }
+const tools = allTools.filter(t => t.status !== "종료");
+const ended = allTools.filter(t => t.status === "종료");
 const needs = read("needs.csv").map(r => ({ group: r["분류"], task: r["하고 싶은 일"], first: r["1순위"], alt: r["대안"], free: r["무료·국내 대안"] }));
 const sets = read("sets.csv").map(r => ({ type: r["유형"], set: r["기본 세트"] }));
 
@@ -65,7 +68,7 @@ news = news
 // 기준일은 한국 시간 날짜로 적습니다. (예전에는 UTC 기준이라 새벽 2~3시 실행이 전날로 찍혔습니다)
 const updated = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date());
 writeFileSync(new URL("../data/data.js", import.meta.url),
-  "/* 자동 생성 파일: scripts/build-data.mjs 로 다시 만드세요. */\nwindow.AI_DATA = " + JSON.stringify({ updated, tools, needs, sets, news }, null, 1) + ";\n");
+  "/* 자동 생성 파일: scripts/build-data.mjs 로 다시 만드세요. */\nwindow.AI_DATA = " + JSON.stringify({ updated, tools, ended, needs, sets, news }, null, 1) + ";\n");
 
 // ---------- RSS 피드(rss.xml) 생성 ----------
 // 네이버 서치어드바이저와 구글 모두 rss.xml 이 있으면 콘텐츠 수집·최신화 신호가 좋아집니다.
@@ -295,7 +298,7 @@ function footHtml(prefix) {
   return [
     '<footer class="foot">',
     '  <div class="wrap">',
-    "    <p>AI 대백과사전 · 데이터 기준일 " + updated + " · 요금과 기능은 자주 바뀌므로 사용 전에 각 서비스 공식 사이트에서 확인해 주세요.</p>",
+    "    <p>AI 대백과사전 · 목록 갱신일 " + updated + " · 서비스별 확인일은 각 상세 페이지에 표시합니다. 요금과 기능은 자주 바뀌므로 사용 전에 각 서비스 공식 사이트에서 확인해 주세요.</p>",
     '    <p class="foot-links"><a href="' + prefix + 'about.html">사이트 소개</a> · <a href="' + prefix + 'editorial-policy.html">편집 기준</a> · <a href="' + prefix + 'tools/index.html">AI 서비스 전체 목록</a> · <a href="' + prefix + 'news/index.html">AI 소식·팁 허브</a> · <a href="' + prefix + 'contact.html">문의·제보</a> · <a href="' + prefix + 'terms.html">이용약관</a> · <a href="' + prefix + 'privacy.html">개인정보처리방침</a> · <a href="' + prefix + 'rss.xml">RSS</a></p>',
     '    <p class="foot-since">Since Dec 14, 2026</p>',
     '    <p class="foot-copy">© 2026 AI 대백과사전. All rights reserved.</p>',
@@ -764,7 +767,7 @@ function buildCompareFeature() {
     "      <h2>비교할 때 꼭 보는 네 가지</h2>",
     "      <ol>",
     "        <li><b>요금</b> — 완전 무료인지, 무료로 시작하다 한도에서 유료로 바뀌는지, 처음부터 유료인지 구분해 보세요. 전체 " + tools.length + "개 중 " + tools.filter((t) => t.price === "무료").length + "개가 완전 무료, " + tools.filter((t) => t.price === "부분무료").length + "개가 부분 무료입니다.</li>",
-    "        <li><b>한국어 지원</b> — 한국어로 질문하고 한국어 답을 받을 수 있는지 확인하세요. 한국어 중심으로 쓸 거라면 뤼튼·CLOVA X 같은 국내 서비스도 함께 비교해 보세요.</li>",
+    "        <li><b>한국어 지원</b> — 한국어로 질문하고 한국어 답을 받을 수 있는지 확인하세요. 한국어 중심으로 쓸 거라면 뤼튼·에이닷올 같은 국내 서비스도 함께 비교해 보세요.</li>",
     "        <li><b>난이도</b> — 입문용은 대화창에 말을 걸면 바로 쓸 수 있고, 중급 이상은 설정·프롬프트·연동이 필요할 수 있습니다.</li>",
     "        <li><b>이럴 때 추천</b> — 기능이 많아도 내가 하려는 일에 맞는지가 가장 중요합니다. 상세 설명의 '이럴 때 추천'과 '첫 질문 3개'를 보고 고르세요.</li>",
     "      </ol>"
@@ -1388,12 +1391,12 @@ const REFINE_POOL = [
   (v) => `${v.N} 서비스의 결과를 확인한 뒤 빠진 내용과 틀린 부분을 지적해 다시 요청합니다. ${v.N} 서비스에 내 상황을 예시로 하나 주면 결과가 한결 정확해집니다.`
 ];
 
-/* 마무리 안내 (서비스명 포함) */
+/* 마무리 안내 (서비스명 포함) — 서비스별 확인일(v.checked)과 사이트 목록 갱신일(v.updated)을 구분해 적습니다 */
 const TIP_POOL = [
-  (v) => `${v.N} 서비스의 요금과 기능은 자주 바뀝니다. 이 페이지는 ${v.updated} 기준이므로, 결제 전에 ${v.N} 서비스 공식 사이트에서 최신 요금제와 사용 한도를 확인하세요.`,
-  (v) => `이 정리는 ${v.updated} 기준입니다. ${v.N} 서비스의 요금·기능이 바뀌었을 수 있으니 ${v.N} 서비스 공식 사이트에서 최신 조건을 확인하세요.`,
-  (v) => `${v.N} 서비스를 실제로 쓰기 전에 공식 사이트의 요금 안내와 이용 약관을 한 번 읽어 두세요. 이 페이지의 ${v.N} 서비스 데이터 기준일은 ${v.updated}입니다.`,
-  (v) => `요금·기능은 수시로 바뀌니, ${v.N} 서비스 공식 사이트에서 최신 내용을 확인하세요. 이 페이지는 ${v.updated}에 확인한 ${v.N} 서비스 정보를 바탕으로 정리했습니다.`
+  (v) => `${v.N} 서비스 정보는 ${v.checked}에 확인한 내용이고, 이 사이트의 목록 갱신일은 ${v.updated}입니다. 요금과 기능이 바뀌었을 수 있으니 결제 전에 ${v.N} 서비스 공식 사이트에서 최신 조건을 확인하세요.`,
+  (v) => `이 페이지의 ${v.N} 서비스 정보 확인일은 ${v.checked}, 목록 갱신일은 ${v.updated}입니다. ${v.N} 서비스의 요금·기능은 자주 바뀌니 공식 사이트의 최신 안내를 함께 확인하세요.`,
+  (v) => `${v.N} 서비스는 ${v.checked}에 확인한 정보를 바탕으로 정리했습니다. 목록 갱신일(${v.updated})은 사이트 전체 목록을 다시 만든 날짜이므로, ${v.N} 서비스의 실제 요금 안내와 이용 약관은 공식 사이트에서 확인하세요.`,
+  (v) => `요금·기능은 수시로 바뀍니다. ${v.N} 서비스의 정보 확인일은 ${v.checked}이고, 사이트의 목록 갱신일은 ${v.updated}입니다. 최신 조건은 ${v.N} 서비스 공식 사이트에서 확인하세요.`
 ];
 
 /* 이럴 때 추천합니다: 추천 상황·추천 대상을 서비스명과 함께 풀어 씀 */
@@ -1471,14 +1474,19 @@ const TOOL_STYLES = [
   "  .hub-cat .editor{font-size:14px;color:var(--fg);margin:4px 0 6px}",
   "  .hub-cat .cat-news{font-size:13px;margin:6px 0 0}",
   "  .hub-cat .top3{font-size:14px;margin:4px 0 0}",
+  "  .tag.ended{color:#b91c1c;border-color:currentColor;font-weight:700}",
+  "  .ended-banner{border:1px solid #fca5a5;background:#fef2f2;color:#7f1d1d;border-radius:var(--r);padding:14px 16px;margin:14px 0 4px}",
+  "  .ended-banner b{display:block;font-size:16px;margin-bottom:4px}",
+  "  .ended-banner p{margin:0;font-size:14px}",
   "  .src{margin:14px 0 0;font-size:13px;color:var(--muted)}"
 ];
 
 function toolCardLink(t) {
   const price = /무료/.test(t.price || "") ? "free" : "paid";
+  const endedTag = t.status === "종료" ? '<span class="tag ended">종료</span>' : "";
   return [
     '          <a class="tool-card" href="' + esc(t.slug) + '.html">',
-    '            <span class="tool-name">' + esc(t.name) + "</span>",
+    '            <span class="tool-name">' + esc(t.name) + endedTag + "</span>",
     '            <span class="tool-cat">' + esc(t.cat) + " · " + esc(t.region) + " · 난이도 " + esc(t.level) + "</span>",
     '            <span class="tool-when">' + esc(t.when) + "</span>",
     '            <span class="tags"><span class="tag ' + price + '">' + esc(t.price) + '</span><span class="tag">' + esc(KO_LABEL[t.ko] || t.ko || "—") + "</span></span>",
@@ -1494,7 +1502,7 @@ function toolVars(t) {
     N: t.name, M: t.maker, C: t.cat, when: t.when, targets: targets.join(", "),
     first: splitFeatures(t.feat)[0] || t.feat,
     catN: sameCat.length, samePrice: sameCat.filter((x) => x.price === t.price).length,
-    region: t.region, price: t.price, ko: t.ko, level: t.level, updated
+    region: t.region, price: t.price, ko: t.ko, level: t.level, updated, checked: t.checked || t.added || updated
   };
 }
 function catKit(cat) {
@@ -1530,7 +1538,7 @@ function buildToolFaq(t, v) {
   const name = v.N;
   const q1 = v.price === "유료" ? `${name} 서비스는 무료 플랜이 있나요?` : `${name} 서비스는 무료로 쓸 수 있나요?`;
   const a1 = v.price === "무료"
-    ? `${name} 서비스는 무료로 이용할 수 있는 서비스로 정리되어 있습니다. ${v.updated} 기준이며, 무료로 열리는 기능의 범위는 ${name} 서비스 공식 사이트의 요금 안내에서 확인하세요.`
+    ? `${name} 서비스는 무료로 이용할 수 있는 서비스로 정리되어 있습니다. 서비스 정보 확인일은 ${v.checked}이며, 무료로 열리는 기능의 범위는 ${name} 서비스 공식 사이트의 요금 안내에서 확인하세요.`
     : v.price === "부분무료"
       ? `${name} 서비스는 무료로 시작하고 일부 기능·사용량은 유료 플랜에서 제공되는 부분무료 서비스입니다. 정확한 가격은 ${name} 서비스 공식 사이트의 요금 페이지에서 확인하세요.`
       : `${name} 서비스는 처음부터 유료 결제가 필요한 유료 서비스로 정리되어 있습니다. 요금제와 체험·환불 조건은 ${name} 서비스 공식 사이트에서 확인하세요.`;
@@ -1702,7 +1710,7 @@ function renderToolPage(t) {
   out.push('<main id="main" class="wrap" tabindex="-1">');
   out.push('  <nav class="crumb" aria-label="현재 위치"><a href="../">홈</a><span>›</span><a href="index.html">AI 서비스 전체 목록</a><span>›</span><a href="' + esc(catAnchor) + '">' + esc(t.cat) + '</a><span>›</span><span aria-current="page">' + esc(t.name) + "</span></nav>");
   out.push('  <article class="article">');
-  out.push('    <div class="news-meta"><span class="tag kr">' + esc(t.cat) + '</span><span>AI 서비스 상세</span><time datetime="' + updated + '">' + dotted(updated) + "</time></div>");
+  out.push('    <div class="news-meta"><span class="tag kr">' + esc(t.cat) + '</span><span>AI 서비스 상세</span><span>서비스 확인일 <time datetime="' + esc(t.checked) + '">' + dotted(t.checked) + "</time></span></div>");
   out.push("    <h1>" + esc(t.name + " — " + t.cat + " 서비스 소개·요금·활용법") + "</h1>");
   out.push('    <p class="lead">' + esc(t.name + " 서비스는 " + t.maker + "가 운영하는 " + t.region + " " + t.cat + " 서비스입니다. " + t.when + " — 이런 상황에 추천합니다.") + "</p>");
   out.push('    <div class="row"><a class="btn pri" href="' + esc(t.url) + '" target="_blank" rel="noopener nofollow" data-tool-out="' + t.id + '">공식 사이트 방문 →</a><a class="btn" href="../#/tool/' + t.id + '">사이트에서 보기</a><a class="btn" href="' + esc(catAnchor) + '">' + esc(t.cat) + " 전체 " + sameCat.length + '개 보기</a></div>');
@@ -1720,9 +1728,11 @@ function renderToolPage(t) {
     ["난이도", esc(t.level)],
     ["추천 대상", esc(targets.join(", "))],
     ["공식 사이트", '<a href="' + esc(t.url) + '" target="_blank" rel="noopener nofollow">' + esc(t.url.replace(/^https?:\/\//, "").replace(/\/$/, "")) + " ↗</a>"],
-    ["데이터 기준일", esc(updated)]
+    ["서비스 확인일", esc(t.checked)],
+    ["목록 갱신일", esc(updated)]
   ].forEach(([k, val]) => out.push("        <div><b>" + k + "</b><span>" + val + "</span></div>"));
   out.push("      </div>");
+  out.push('      <p class="note">' + esc(t.name + " 서비스의 확인일(" + t.checked + ")은 이 서비스 정보를 마지막으로 확인해 정리한 날짜이고, 목록 갱신일(" + updated + ")은 사이트 전체 목록을 다시 만든 날짜입니다.") + "</p>");
 
   out.push("      <h2>주요 기능</h2>");
   out.push("      <ul>");
@@ -1789,6 +1799,134 @@ function renderToolPage(t) {
   shownNews.forEach((a) => out.push('        <li><a href="../news/' + encodeURIComponent(a.id) + '.html">' + esc(a.title) + '</a> <span class="date">(' + esc(a.date) + ")</span></li>"));
   out.push("      </ul>");
   out.push('      <div class="row"><a class="btn" href="../news/index.html">AI 소식·팁 허브</a><a class="btn" href="../#/news">AI 소식·팁 전체 보기</a><a class="btn" href="index.html">AI 서비스 전체 목록</a></div>');
+  out.push('      <p class="src">고정 주소: <a href="' + url + '">' + url + '</a> · <a href="../">AI 대백과사전 홈</a> · <a href="index.html">전체 목록</a> · <a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../terms.html">이용약관</a></p>');
+  out.push("    </div>");
+  out.push("  </article>");
+  out.push("</main>");
+  footHtml("../").forEach((line) => out.push(line));
+  out.push('<script src="../assets/nav.js?v=' + ASSET_V + '"></script>');
+  out.push("<script>");
+  out.push(FEATURE_BODY_JS);
+  out.push("</script>");
+  out.push("</body>");
+  out.push("</html>");
+  return out.join("\n") + "\n";
+}
+
+/* 종료된 서비스의 기록 페이지(tools/{slug}.html). 추천·목록에서는 빼되 종료 안내와 기록은 남깁니다. */
+function renderEndedPage(t) {
+  const url = toolUrl(t);
+  const title = t.name + " (종료) — " + t.cat + " 서비스 기록 | AI 대백과사전";
+  let desc = t.name + " 서비스는 " + t.checked + " 확인 기준 종료된 " + t.cat + " 서비스입니다. 종료 안내와 주요 기능, 같은 분류의 운영 중 대안을 정리했습니다.";
+  if (desc.length > 155) desc = desc.slice(0, 154).replace(/\s\S*$/, "") + "…";
+  const catAnchor = "index.html#" + catSlugOf(t.cat);
+  const feats = splitFeatures(t.feat);
+  const alts = tools.filter((x) => x.cat === t.cat).slice(0, 3);
+  const catN = tools.filter((x) => x.cat === t.cat).length;
+  const webPage = {
+    "@context": "https://schema.org", "@type": "WebPage", "@id": url + "#webpage", "url": url,
+    "name": title, "description": desc, "inLanguage": "ko", "dateModified": updated,
+    "isPartOf": { "@id": SITE + "#website" }, "about": { "@type": "Thing", "name": t.name + " (종료된 AI 서비스)" },
+    "breadcrumb": { "@id": url + "#breadcrumb" }
+  };
+  const breadcrumb = {
+    "@context": "https://schema.org", "@type": "BreadcrumbList", "@id": url + "#breadcrumb",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "AI 대백과사전", "item": SITE },
+      { "@type": "ListItem", "position": 2, "name": "AI 서비스 전체 목록", "item": toolsHubUrl },
+      { "@type": "ListItem", "position": 3, "name": t.cat, "item": toolsHubUrl + "#" + catSlugOf(t.cat) },
+      { "@type": "ListItem", "position": 4, "name": t.name + " (종료)", "item": url }
+    ]
+  };
+  const out = [];
+  out.push("<!doctype html>");
+  out.push('<html lang="ko">');
+  out.push("<head>");
+  out.push('<meta charset="utf-8">');
+  out.push('<meta name="viewport" content="width=device-width, initial-scale=1">');
+  out.push("<title>" + esc(title) + "</title>");
+  out.push('<meta name="description" content="' + esc(desc) + '">');
+  out.push('<meta name="keywords" content="' + esc([t.name, t.cat, "AI 서비스 종료", "AI 대백과사전"].join(", ")) + '">');
+  out.push('<meta name="theme-color" content="#2563eb">');
+  out.push('<meta name="robots" content="index, follow, max-image-preview:large">');
+  GOOGLE_VERIFY.forEach((x) => out.push('<meta name="google-site-verification" content="' + esc(x) + '" />'));
+  if (NAVER_VERIFY) out.push('<meta name="naver-site-verification" content="' + esc(NAVER_VERIFY) + '" />');
+  out.push("<!-- Google tag (gtag.js) — GA4 -->");
+  out.push('<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA_ID + '"></script>');
+  out.push("<script>");
+  out.push("  window.dataLayer = window.dataLayer || [];");
+  out.push("  function gtag(){dataLayer.push(arguments);}");
+  out.push("  gtag('js', new Date());");
+  out.push("  gtag('config', '" + GA_ID + "');");
+  out.push("</script>");
+  out.push('<link rel="alternate" type="application/rss+xml" title="AI 대백과사전 소식·팁" href="' + SITE + 'rss.xml">');
+  out.push('<link rel="canonical" href="' + url + '">');
+  out.push('<meta property="og:type" content="website">');
+  out.push('<meta property="og:site_name" content="AI 대백과사전">');
+  out.push('<meta property="og:locale" content="ko_KR">');
+  out.push('<meta property="og:title" content="' + esc(title) + '">');
+  out.push('<meta property="og:description" content="' + esc(desc) + '">');
+  out.push('<meta property="og:url" content="' + url + '">');
+  out.push('<meta property="og:image" content="' + OG_IMAGE + '">');
+  out.push('<meta property="og:image:width" content="1200">');
+  out.push('<meta property="og:image:height" content="630">');
+  out.push('<meta property="og:image:alt" content="' + esc(t.name + " (종료) — AI 대백과사전") + '">');
+  out.push('<meta name="twitter:card" content="summary_large_image">');
+  out.push('<meta name="twitter:title" content="' + esc(title) + '">');
+  out.push('<meta name="twitter:description" content="' + esc(desc) + '">');
+  out.push('<meta name="twitter:image" content="' + OG_IMAGE + '">');
+  out.push('<link rel="icon" href="../favicon.ico" sizes="any">');
+  out.push('<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">');
+  out.push('<link rel="manifest" href="../manifest.webmanifest">');
+  out.push('<link rel="stylesheet" href="../assets/styles.css?v=' + ASSET_V + '">');
+  out.push('<script>' + HEAD_JS + "</script>");
+  out.push('<script type="application/ld+json">' + jsonLd(webPage) + "</script>");
+  out.push('<script type="application/ld+json">' + jsonLd(breadcrumb) + "</script>");
+  out.push('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADS_CLIENT + '"');
+  out.push('     crossorigin="anonymous"></script>');
+  out.push("<style>");
+  TOOL_STYLES.forEach((line) => out.push(line));
+  out.push("</style>");
+  out.push("</head>");
+  out.push("<body>");
+  out.push('<a class="skip" href="#main">본문 바로가기</a>');
+  topHeaderHtml("../").forEach((line) => out.push(line));
+  sidePanelHtml("../", "tools").forEach((line) => out.push(line));
+  out.push('<main id="main" class="wrap" tabindex="-1">');
+  out.push('  <nav class="crumb" aria-label="현재 위치"><a href="../">홈</a><span>›</span><a href="index.html">AI 서비스 전체 목록</a><span>›</span><a href="' + esc(catAnchor) + '">' + esc(t.cat) + '</a><span>›</span><span aria-current="page">' + esc(t.name) + " (종료)</span></nav>");
+  out.push('  <article class="article">');
+  out.push('    <div class="news-meta"><span class="tag kr">' + esc(t.cat) + '</span><span>AI 서비스 상세</span><span class="tag ended">종료</span><span>서비스 확인일 <time datetime="' + esc(t.checked) + '">' + dotted(t.checked) + "</time></span></div>");
+  out.push("    <h1>" + esc(t.name + " — " + t.cat + " 서비스 기록 (종료)") + "</h1>");
+  out.push('    <p class="lead">' + esc(t.name + " 서비스는 " + t.maker + "가 운영했던 " + t.region + " " + t.cat + " 서비스로, 지금은 종료되었습니다. 이 페이지는 종료 사실과 기록을 남기기 위해 유지합니다.") + "</p>");
+  out.push('    <div class="ended-banner"><b>종료된 서비스입니다</b><p>' + esc(t.when) + "</p></div>");
+  out.push('    <div class="article-body">');
+  out.push('      <div class="spec-grid">');
+  [
+    ["상태", "종료"],
+    ["분류", '<a href="' + esc(catAnchor) + '">' + esc(t.cat) + "</a>"],
+    ["운영사", esc(t.maker)],
+    ["국내/해외", esc(t.region)],
+    ["요금(종료 전)", esc(t.price)],
+    ["한국어 지원(종료 전)", esc(KO_VALUE[t.ko] || t.ko || "—")],
+    ["난이도(종료 전)", esc(t.level)],
+    ["추천 대상(종료 전)", esc((t.target || []).join(", "))],
+    ["서비스 확인일", esc(t.checked)],
+    ["목록 갱신일", esc(updated)],
+    ["종료 당시 공식 주소", '<a href="' + esc(t.url) + '" target="_blank" rel="noopener nofollow">' + esc(t.url.replace(/^https?:\/\//, "").replace(/\/$/, "")) + " ↗</a>"]
+  ].forEach(([k, val]) => out.push("        <div><b>" + k + "</b><span>" + val + "</span></div>"));
+  out.push("      </div>");
+  out.push('      <p class="note">' + esc(t.name + "의 확인일(" + t.checked + ")은 이 서비스의 종료·상태 정보를 마지막으로 확인한 날짜이고, 목록 갱신일(" + updated + ")은 사이트 전체 목록을 다시 만든 날짜입니다.") + "</p>");
+  out.push("      <h2>종료 안내와 주요 기능</h2>");
+  out.push("      <ul>");
+  feats.forEach((f) => out.push("        <li>" + esc(f) + "</li>"));
+  out.push("      </ul>");
+  out.push("      <p>" + esc(t.name + " 서비스는 종료되어 AI 대백과사전의 운영 중 목록·추천·비교에서 제외했습니다. 기록 보존을 위해 이 상세 페이지와 행은 남겨 두었고, 공식 사이트는 종료로 접속되지 않을 수 있습니다.") + "</p>");
+  out.push("      <h2>" + esc(t.cat) + " 분류 — 운영 중인 대안 " + alts.length + "곳</h2>");
+  out.push('      <p class="note">' + esc(t.cat + " 분류에는 지금 운영 중인 서비스가 " + catN + "개 있습니다. " + t.name + " 대신 살펴볼 수 있는 운영 중 서비스를 골랐습니다.") + "</p>");
+  out.push('      <div class="grid">');
+  alts.forEach((x) => out.push(toolCardLink(x)));
+  out.push("      </div>");
+  out.push('      <div class="row"><a class="btn" href="' + esc(catAnchor) + '">' + esc(t.cat) + ' 전체 목록</a><a class="btn" href="../#/tools">사이트에서 검색·필터로 찾기</a><a class="btn" href="../news/index.html">AI 소식·팁 허브</a></div>');
   out.push('      <p class="src">고정 주소: <a href="' + url + '">' + url + '</a> · <a href="../">AI 대백과사전 홈</a> · <a href="index.html">전체 목록</a> · <a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../terms.html">이용약관</a></p>');
   out.push("    </div>");
   out.push("  </article>");
@@ -1893,7 +2031,7 @@ function renderToolsHub() {
   out.push('<main id="main" class="wrap" tabindex="-1">');
   out.push('  <nav class="crumb" aria-label="현재 위치"><a href="../">홈</a><span>›</span><span aria-current="page">AI 서비스 전체 목록</span></nav>');
   out.push("  <h1>AI 서비스 전체 목록</h1>");
-  out.push('  <p class="lead">AI 대백과사전에 정리한 ' + tools.length + '개 AI 서비스를 ' + catList.length + '개 분류로 나눠 모았습니다. 서비스 이름을 누르면 주요 기능·요금·한국어 지원·활용법을 정리한 상세 페이지로 이동합니다.</p>');
+  out.push('  <p class="lead">AI 대백과사전에 정리한 운영 중 AI 서비스 ' + tools.length + '개를 ' + catList.length + '개 분류로 나눠 모았습니다.' + (ended.length ? ' 서비스가 종료되어 목록에서 뺀 ' + ended.length + '개는 기록 페이지로 따로 보관합니다(전체 등재 ' + (tools.length + ended.length) + '개).' : '') + ' 서비스 이름을 누르면 주요 기능·요금·한국어 지원·활용법을 정리한 상세 페이지로 이동합니다. 목록 갱신일은 ' + updated + '이고, 서비스별 확인일은 각 상세 페이지에 표시합니다.</p>');
 
   /* 에디토리얼 선택 가이드 */
   out.push('  <section class="hub-guide" aria-labelledby="guide-h">');
@@ -1958,6 +2096,15 @@ function renderToolsHub() {
     out.push("    </div>");
     out.push("  </section>");
   });
+  if (ended.length) {
+    out.push('  <section class="hub-cat hub-ended" id="ended" aria-labelledby="h-ended">');
+    out.push('    <h2 id="h-ended">종료된 서비스<span class="count">' + ended.length + '개</span></h2>');
+    out.push('    <p class="note">서비스가 종료되어 운영 중 목록·추천·비교에서는 빼고, 기록 보존을 위해 상세 페이지만 남겨 둔 서비스입니다.</p>');
+    out.push('    <div class="grid">');
+    ended.forEach((t) => out.push(toolCardLink(t)));
+    out.push("    </div>");
+    out.push("  </section>");
+  }
   out.push('  <div class="row" style="margin-top:26px"><a class="btn pri" href="../#/tools">사이트에서 검색·필터로 찾기</a><a class="btn" href="../#/compare">AI 비교표</a><a class="btn" href="../news/index.html">AI 소식·팁 허브</a><a class="btn" href="../#/news">AI 소식·팁</a><a class="btn" href="../">홈</a></div>');
   out.push("</main>");
   footHtml("../").forEach((line) => out.push(line));
@@ -2086,7 +2233,7 @@ function renderNewsHub() {
   out.push('  <div class="hub-head">');
   out.push("    <h1>AI 소식·팁 허브 — " + news.length + "편을 주제별로 모아 보기</h1>");
   out.push('    <p class="lead">' + esc("AI 대백과사전이 정리한 AI 소식·팁 " + news.length + "편을 핵심 가이드·비교, 최신 AI 소식·업데이트, 실전 활용 팁 세 갈래로 나눠 모았습니다. 글마다 핵심 요약과 관련 AI 서비스 링크를 함께 붙였습니다.") + "</p>");
-  out.push('    <p class="note">' + esc("데이터 기준일 " + updated + " · 매일 새 글을 더하고 ") + '<a href="../rss.xml">RSS</a>' + esc("로도 받아 볼 수 있습니다. ") + '<a href="../#/news">사이트 안 AI 소식·팁 화면</a></p>');
+  out.push('    <p class="note">' + esc("목록 갱신일 " + updated + " · 매일 새 글을 더하고 ") + '<a href="../rss.xml">RSS</a>' + esc("로도 받아 볼 수 있습니다. ") + '<a href="../#/news">사이트 안 AI 소식·팁 화면</a></p>');
   out.push("  </div>");
 
   out.push('  <section class="hub-checks" aria-labelledby="hub-checks-h">');
@@ -2178,10 +2325,11 @@ function renderNewsHub() {
 const toolsDir = new URL("../tools/", import.meta.url);
 mkdirSync(toolsDir, { recursive: true });
 tools.forEach((t) => writeFileSync(new URL(t.slug + ".html", toolsDir), renderToolPage(t)));
+ended.forEach((t) => writeFileSync(new URL(t.slug + ".html", toolsDir), renderEndedPage(t)));
 writeFileSync(new URL("index.html", toolsDir), renderToolsHub());
 // 옛 서비스 페이지 정리(이름이 바뀌어 슬러그가 사라진 경우)
 {
-  const keepSlugs = new Set(tools.map((t) => t.slug + ".html"));
+  const keepSlugs = new Set(tools.concat(ended).map((t) => t.slug + ".html"));
   keepSlugs.add("index.html");
   for (const f of readdirSync(toolsDir)) {
     if (!/\.html$/i.test(f) || keepSlugs.has(f)) continue;
@@ -2202,7 +2350,7 @@ const sitemapUrls = [
   { loc: SITE, lastmod: updated, changefreq: "weekly", priority: "1.0" }
 ].concat(TRUST_PAGES.map((p) => ({ loc: p.loc, lastmod: updated, changefreq: p.changefreq, priority: p.priority })))
   .concat([{ loc: toolsHubUrl, lastmod: updated, changefreq: "weekly", priority: "0.8" }])
-  .concat(tools.map((t) => ({ loc: toolUrl(t), lastmod: updated, changefreq: "monthly", priority: "0.6" })))
+  .concat(tools.concat(ended).map((t) => ({ loc: toolUrl(t), lastmod: updated, changefreq: "monthly", priority: "0.6" })))
   .concat(FEATURES.map((f) => ({ loc: featureUrl(f.slug), lastmod: updated, changefreq: "monthly", priority: "0.8" })))
   .concat([{ loc: NEWS_HUB_URL, lastmod: updated, changefreq: "weekly", priority: "0.8" }])
   .concat(news.map((a) => ({ loc: newsUrl(a), lastmod: /^\d{4}-\d{2}-\d{2}$/.test(String(a.date)) ? a.date : updated, changefreq: "monthly", priority: "0.7" })));
@@ -2222,6 +2370,6 @@ const sitemap = [
 ].join("\n");
 writeFileSync(new URL("../sitemap.xml", import.meta.url), sitemap);
 
-console.log(`완료: AI ${tools.length}개, 니즈 ${needs.length}개, 세트 ${sets.length}개, 칼럼 ${news.length}편 (기준일 ${updated})`);
-console.log(`rss.xml 생성: ${news.length}건 · sitemap.xml URL ${sitemapUrls.length}개 · 칼럼 정적 페이지 ${news.length}개 · 기능 안내 ${FEATURES.length}개 · AI 서비스 상세 ${tools.length}개 (자산 v${ASSET_V})`);
+console.log(`완료: AI 운영중 ${tools.length}개(종료 ${ended.length}개 포함 전체 등재 ${tools.length + ended.length}개), 니즈 ${needs.length}개, 세트 ${sets.length}개, 칼럼 ${news.length}편 (목록 갱신일 ${updated})`);
+console.log(`rss.xml 생성: ${news.length}건 · sitemap.xml URL ${sitemapUrls.length}개 · 칼럼 정적 페이지 ${news.length}개 · 기능 안내 ${FEATURES.length}개 · AI 서비스 상세 ${tools.length + ended.length}개 (자산 v${ASSET_V})`);
 if (removed.length) console.log(`정리한 옛 페이지: ${removed.join(", ")}`);

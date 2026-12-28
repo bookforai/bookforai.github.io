@@ -1,7 +1,19 @@
 (function () {
   "use strict";
-  var D = window.AI_DATA || { tools: [], needs: [], sets: [] };
+  var D = window.AI_DATA || { tools: [], ended: [], needs: [], sets: [] };
   var T = D.tools;
+  /* 종료된 서비스(상태=종료): 목록·추천·비교·통계에서는 빠지고, 검색어·#/tool/{id}로 들어오면 종료 안내만 보여 줍니다. */
+  var E = D.ended || [];
+  var ENDED_ALIAS = { "소라": "sora", "클로바": "clova x", "클로바x": "clova x", "클로바엑스": "clova x", "하이퍼클로바": "clova x" };
+  function endedMatches(q) {
+    var nq = norm(q);
+    if (!nq) return [];
+    var target = ENDED_ALIAS[nq] || nq;
+    return E.filter(function (t) {
+      var nn = norm(t.name);
+      return nn.indexOf(target) >= 0 || target.indexOf(nn) >= 0;
+    });
+  }
   var main = document.getElementById("main");
   var CAT_ORDER = [];
   T.forEach(function (t) {
@@ -320,6 +332,38 @@
     /* 모달을 여는 사이 브라우저·광고 스크립트가 스크롤을 옮겼다면 보던 자리로 돌려 놓습니다. */
     if (Math.abs((window.pageYOffset || 0) - modalScrollY) > 2) scrollInstant(modalScrollY);
   }
+  /* 종료된 서비스(#/tool/{id}) — 상세 정보 대신 종료 안내와 운영 중 대안을 보여 줍니다. */
+  function openEnded(id) {
+    var t = E.filter(function (x) { return x.id === +id; })[0];
+    if (!t) return;
+    keepPageY();
+    currentTool = null;
+    lastFocus = document.activeElement;
+    var alts = T.filter(function (x) { return x.cat === t.cat; }).slice(0, 3);
+    document.getElementById("modalBody").innerHTML =
+      '<div class="tool-head"><div><div class="tool-cat">' + esc(t.cat) + '</div><h2 id="mTitle" style="margin:2px 0">' + esc(t.name) + ' <span class="tag ended">종료</span></h2></div><button class="icon-btn" data-close aria-label="닫기">닫기</button></div>' +
+      '<div class="ended-banner"><b>종료된 서비스입니다</b><p>' + esc(t.when) + '</p></div>' +
+      '<dl class="dl">' +
+      "<dt>주요 기능</dt><dd>" + esc(t.feat) + "</dd>" +
+      "<dt>운영사</dt><dd>" + esc(t.maker) + " (" + esc(t.region) + ")</dd>" +
+      "<dt>서비스 확인일</dt><dd>" + esc(t.checked) + "</dd></dl>" +
+      '<div class="row"><a class="btn pri" href="tools/' + esc(t.slug) + '.html">종료 기록 페이지 보기 →</a></div>' +
+      '<p class="note">이 서비스는 종료되어 운영 중 목록·추천·비교에서 빠졌습니다. 같은 분류의 운영 중 대안은 아래에서 볼 수 있습니다.</p>' +
+      (alts.length ? '<h3 class="sec-h">' + esc(t.cat) + ' 운영 중 대안</h3><div class="pair-grid">' +
+        alts.map(function (x) { return pairCard(x, x.when, "alternative"); }).join("") + "</div>" : "");
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    var box = modal.querySelector(".modal-box");
+    if (box) box.scrollTop = 0;
+    var c = modal.querySelector("[data-close].icon-btn");
+    if (c) {
+      try { c.focus({ preventScroll: true }); } catch (e) { c.focus(); }
+    }
+    if (location.hash.indexOf("#/tool/") !== 0) toolReturnHash = location.hash || "#/";
+    if (location.hash !== "#/tool/" + t.id) history.replaceState(null, "", "#/tool/" + t.id);
+    document.title = t.name + " (종료) 정보 | AI 대백과사전";
+    if (Math.abs((window.pageYOffset || 0) - modalScrollY) > 2) scrollInstant(modalScrollY);
+  }
   function closeModal() {
     modal.hidden = true;
     document.body.style.overflow = "";
@@ -377,12 +421,12 @@
     }).join("");
     main.innerHTML =
       '<section class="hero"><h1>하고 싶은 일로 찾는 AI 대백과사전</h1>' +
-      '<p class="lead">공개된 AI 서비스 ' + T.length + "개를 " + CAT_ORDER.length + "개 분류로 정리했습니다. 이름이나 하고 싶은 일을 검색하거나, 몇 가지 질문에 답하고 추천을 받아 보세요.</p>" +
+      '<p class="lead">공개된 운영 중 AI 서비스 ' + T.length + "개를 " + CAT_ORDER.length + "개 분류로 정리했습니다." + (E.length ? " 서비스가 종료된 " + E.length + "개는 기록 페이지로 따로 보관합니다(전체 등재 " + (T.length + E.length) + "개)." : "") + " 이름이나 하고 싶은 일을 검색하거나, 몇 가지 질문에 답하고 추천을 받아 보세요.</p>" +
       '<form class="search" id="homeSearch" role="search"><input id="homeQ" type="search" placeholder="예: 챗지피티, 누끼, 피피티, 회의록처럼 편한 말로" aria-label="AI 검색"><button class="btn pri" type="submit">검색</button></form>' +
       '<p class="note home-search-tip">‘지피티’, ‘누끼’, ‘공짜 그림’, ‘회의 받아쓰기’처럼 일상어로 찾아도 됩니다. 띄어쓰기와 대소문자는 상관없어요.</p>' +
       '<div class="row"><a class="btn" href="#/finder">질문에 답하고 추천받기</a><a class="btn pri" href="#/quiz">1분 AI 조합 테스트</a><a class="btn" href="#/mbti">🧬 MBTI AI 테스트</a><a class="btn" href="#/compare">AI 나란히 비교</a><a class="btn" href="#/saved" data-saved-count="link">⭐ 찜한 AI (0)</a><a class="btn" href="#/guide">니즈별 가이드 보기</a>' +
       (SHARE ? SHARE.control("site", null, { label: "사이트 공유" }) : "") + "</div>" +
-      '<div class="stats"><div class="stat"><b>' + T.length + '</b><span>등록된 AI</span></div><div class="stat"><b>' + CAT_ORDER.length + '</b><span>분류</span></div>' +
+      '<div class="stats"><div class="stat"><b>' + T.length + '</b><span>운영 중 AI</span></div>' + (E.length ? '<div class="stat"><b>' + E.length + '</b><span>종료(기록)</span></div>' : '') + '<div class="stat"><b>' + CAT_ORDER.length + '</b><span>분류</span></div>' +
       '<div class="stat"><b>' + free + '</b><span>무료로 시작 가능</span></div><div class="stat"><b>' + kr + '</b><span>국내 서비스</span></div>' +
       '<div class="stat"><b>' + D.needs.length + "</b><span>니즈별 추천</span></div></div></section>" +
       '<h2>자주 찾는 일</h2><div class="chips">' + quick.map(function (n) {
@@ -443,7 +487,7 @@
     });
     main.innerHTML =
       "<h1>" + (savedOnly ? "⭐ 내가 찜한 AI" : "전체 AI 목록") + "</h1>" +
-      '<p class="lead">' + (savedOnly ? "찜한 AI는 이 브라우저에 저장되어 다음에 올 때도 그대로 남습니다. 별표를 다시 누르면 빠집니다." : "왼쪽 조건을 고르면 바로 걸러집니다. 카드를 누르면 자세한 정보가 나옵니다.") + "</p>" +
+      '<p class="lead">' + (savedOnly ? "찜한 AI는 이 브라우저에 저장되어 다음에 올 때도 그대로 남습니다. 별표를 다시 누르면 빠집니다." : "왼쪽 조건을 고르면 바로 걸러집니다. 카드를 누르면 자세한 정보가 나옵니다. 운영 중인 AI만 보이며, 서비스가 종료되어 목록에서 뺀 " + E.length + "개는 기록 페이지에 보관되어 있습니다.") + "</p>" +
       '<div class="layout"><aside class="side" id="side" aria-label="필터"></aside><section>' +
       '<div class="toolbar"><input id="q" type="search" placeholder="이름·기능·편한 말로 검색 (예: 챗지피티, 누끼, 피피티, 회의록)" value="' + esc(st.q) + '" aria-label="검색">' +
       '<select id="sort" aria-label="정렬"><option value="default">관련도·분류순</option><option value="name">이름순</option><option value="free">무료 우선</option><option value="easy">쉬운 순</option><option value="recent">최근 등록순</option></select>' +
@@ -451,6 +495,7 @@
       '<div class="saved-row"><button class="chip saved-chip' + (savedOnly ? " on" : "") + '" id="savedChip" data-saved-count="chip" aria-pressed="' + savedOnly + '">⭐ 찜한 AI만 보기 (' + SAVED.count() + ')</button>' +
       (savedOnly ? '<a class="note saved-back" href="#/tools">전체 목록으로 돌아가기</a>' : '<span class="note">카드 오른쪽 ☆를 누르면 나만의 AI 함에 담깁니다.</span>') + "</div>" +
       '<div class="search-hint" id="sHint" hidden></div>' +
+      '<div class="ended-note" id="endedNote" hidden></div>' +
       '<div class="count" id="count"></div><div class="grid" id="list"></div></section></div>';
     document.getElementById("sort").value = st.sort;
     function baseList() {
@@ -514,8 +559,18 @@
       else if (st.sort === "free") list.sort(function (a, b) { return pr[a.price] - pr[b.price] || a.id - b.id; });
       else if (st.sort === "easy") list.sort(function (a, b) { return lv[a.level] - lv[b.level] || a.id - b.id; });
       else if (st.sort === "recent") list.sort(function (a, b) { return b.added.localeCompare(a.added) || b.id - a.id; });
-      document.getElementById("count").textContent = list.length + "개 / 전체 " + base.length + "개" + (rank && st.sort === "default" ? " · 관련도 높은 순" : "");
+      document.getElementById("count").textContent = list.length + "개 / 운영 중 " + base.length + "개" + (E.length ? " (종료 " + E.length + "개는 목록 제외)" : "") + (rank && st.sort === "default" ? " · 관련도 높은 순" : "");
       drawHint(search);
+      var en = document.getElementById("endedNote");
+      if (en) {
+        var em = savedOnly ? [] : endedMatches(st.q);
+        if (em.length) {
+          en.innerHTML = '<b>종료된 서비스</b> — ' + em.map(function (t) {
+            return '<a href="tools/' + esc(t.slug) + '.html">' + esc(t.name) + " (종료) 기록 보기</a>";
+          }).join(" · ") + "";
+          en.hidden = false;
+        } else { en.innerHTML = ""; en.hidden = true; }
+      }
       document.getElementById("list").innerHTML = list.length ? list.map(function (t) { return card(t); }).join("") :
         '<div class="empty">' + (savedOnly && !base.length ? "아직 찜한 AI가 없습니다.<br>마음에 드는 AI의 ☆ 버튼을 눌러 나만의 AI 함을 채워 보세요.<br><a class=\"btn pri\" href=\"#/tools\" style=\"margin-top:12px;display:inline-block\">전체 목록 둘러보기</a>" : (search ? "조건에 맞는 AI가 없습니다. 다른 말로 검색하거나 조건을 줄여 보세요." : "조건에 맞는 AI가 없습니다. 조건을 줄여 보세요.")) + "</div>";
       var qs = [];
@@ -791,7 +846,7 @@
     { label: "ChatGPT vs Claude vs Gemini", desc: "대화형 AI 3대장", names: ["ChatGPT", "Claude", "Gemini"] },
     { label: "Midjourney vs Gemini 이미지 vs Ideogram", desc: "이미지 생성", names: ["Midjourney", "Gemini 이미지(Nano Banana)", "Ideogram"] },
     { label: "Cursor vs Claude Code vs Windsurf", desc: "코딩·개발", names: ["Cursor", "Claude Code", "Windsurf"] },
-    { label: "뤼튼 vs CLOVA X vs 톡톡박사", desc: "한국어 무료", names: ["뤼튼(wrtn)", "CLOVA X", "톡톡박사"] }
+    { label: "뤼튼 vs 에이닷올 vs 톡톡박사", desc: "한국어 무료", names: ["뤼튼(wrtn)", "에이닷올(A.ll)", "톡톡박사"] }
   ];
   function presetIds(p) {
     return p.names.map(function (n) {
@@ -877,7 +932,7 @@
   var LANG_LABEL = { ko: "한국어 우선", en: "영어도 무관" };
   var EXP_LABEL = { new: "처음 시작", mid: "가끔 사용", pro: "매일 사용" };
   var ROLE = {
-    chat: { main: ["ChatGPT", "Claude", "Gemini"], assist: ["NotebookLM", "릴리스(Lilys AI)", "Gamma"], free: ["CLOVA X", "뤼튼(wrtn)", "Gemini"], why: "읽은 자료와 쓴 글을 다시 노트·발표자료로 정리할 때" },
+    chat: { main: ["ChatGPT", "Claude", "Gemini"], assist: ["NotebookLM", "릴리스(Lilys AI)", "Gamma"], free: ["에이닷올(A.ll)", "뤼튼(wrtn)", "Gemini"], why: "읽은 자료와 쓴 글을 다시 노트·발표자료로 정리할 때" },
     image: { main: ["Midjourney", "Gemini 이미지(Nano Banana)", "ChatGPT 이미지"], assist: ["Canva", "CapCut", "Vrew"], free: ["Ideogram", "Canva", "Leonardo.Ai"], why: "만든 이미지를 카드뉴스·영상으로 묶을 때" },
     work: { main: ["클로바노트", "ChatGPT", "Claude"], assist: ["Gamma", "Notion AI", "Zapier"], free: ["다글로", "Granola", "릴리스(Lilys AI)"], why: "정리한 회의 내용을 보고서·발표자료로 바꿀 때" },
     dev: { main: ["Cursor", "Claude Code", "GitHub Copilot"], assist: ["ChatGPT", "Claude", "Google AI Studio"], free: ["Google AI Studio", "GitHub Copilot", "Cursor"], why: "막힌 코드를 설명하고 오류를 찾을 때" },
@@ -1601,10 +1656,11 @@
     else if (page === "news") viewNews(params);
     else if (page.indexOf("tool/") === 0) {
       var tid = page.split("/")[1];
-      var tt = T.filter(function (x) { return x.id === +tid; })[0];
-      pageTitle = tt ? tt.name + " 정보" : "";
+      var tt = T.filter(function (x) { return x.id === +tid; })[0] || E.filter(function (x) { return x.id === +tid; })[0];
+      pageTitle = tt ? tt.name + (tt.status === "종료" ? " (종료)" : "") + " 정보" : "";
       if (!document.getElementById("homeSearch")) viewHome();
-      openTool(tid);
+      if (T.some(function (x) { return x.id === +tid; })) openTool(tid);
+      else openEnded(tid);
     } else {
       page = "home";
       viewHome();

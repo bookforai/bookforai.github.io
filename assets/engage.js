@@ -665,12 +665,12 @@
   var PREFERRED = [
     "ChatGPT", "Claude", "Gemini", "Perplexity", "NotebookLM", "Gamma", "Canva", "미리캔버스",
     "클로바노트", "다글로", "Notion AI", "릴리스(Lilys AI)", "Midjourney", "Gemini 이미지(Nano Banana)",
-    "Ideogram", "Leonardo.Ai", "Sora", "CapCut", "Vrew", "OpusClip", "Suno", "Typecast", "ElevenLabs",
+    "Ideogram", "Leonardo.Ai", "Kling", "CapCut", "Vrew", "OpusClip", "Suno", "Typecast", "ElevenLabs",
     "DeepL", "파파고", "Grammarly", "Cursor", "GitHub Copilot", "Replit", "Lovable", "Julius AI",
     "Zapier", "Make", "Manus", "피클(Pickle)", "마인드트립(Mindtrip)", "레일라(Layla)",
     "원더플랜(Wonderplan)", "가이드긱(GuideGeek)", "원더로그(Wanderlog)", "AI콕콕 플래너", "로밍어라운드(Roam Around)",
     "Khanmigo", "MagicSchool", "스픽(Speak)", "AdCreative.ai", "Predis.ai", "Hugging Face",
-    "OpenRouter", "LMArena", "GeekNews", "뤼튼(wrtn)", "CLOVA X", "에이닷올(A.ll)", "톡톡박사"
+    "OpenRouter", "LMArena", "GeekNews", "뤼튼(wrtn)", "에이닷올(A.ll)", "톡톡박사"
   ];
   var PREF_RANK = {};
   PREFERRED.forEach(function (n, i) { PREF_RANK[n] = i; });

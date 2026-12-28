@@ -17,7 +17,9 @@ function loadGlobal(file) {
 }
 
 const DATA = loadGlobal("data/data.js").AI_DATA;
-const T = DATA.tools;
+const T = DATA.tools;            // 운영 중 서비스
+const ENDED = DATA.ended || [];  // 상태=종료(기록 페이지로만 남긴) 서비스
+const T_ALL = T.concat(ENDED);
 const newsRaw = JSON.parse(read("data/news.json"));
 const news = (Array.isArray(newsRaw) ? newsRaw : newsRaw.articles || []).filter((a) => a && a.id && a.title);
 const html = read("index.html");
@@ -260,21 +262,23 @@ check("CollectionPage + ItemList 링크", () => {
   if (!c.isPartOf || !(String(c.isPartOf["@id"] || "").indexOf("#website") >= 0)) return { ok: false, why: "isPartOf(#website) 없음" };
   return true;
 });
-check(`ItemList ${T.length}개 전부 데이터와 일치`, () => {
+check(`ItemList 운영 중 ${T.length}개 전부 데이터와 일치`, () => {
   const c = byType("CollectionPage");
   const list = c && c.mainEntity;
   if (!list || list["@type"] !== "ItemList") return { ok: false, why: "mainEntity ItemList 없음" };
-  if (list.numberOfItems !== T.length) return { ok: false, why: `numberOfItems=${list.numberOfItems} (데이터 ${T.length})` };
+  if (list.numberOfItems !== T.length) return { ok: false, why: `numberOfItems=${list.numberOfItems} (운영 중 ${T.length})` };
   const els = list.itemListElement || [];
   if (els.length !== T.length) return { ok: false, why: `itemListElement ${els.length}개` };
   const bad = [];
   els.forEach((el, i) => {
     const t = T[i];
     if (!t) return bad.push(`position ${el.position}: 데이터 없음`);
-    if (el.position !== t.id) bad.push(`position ${el.position} ≠ id ${t.id}`);
+    if (el.position !== i + 1) bad.push(`position ${el.position} ≠ 순번 ${i + 1}`);
     if (el.name !== t.name) bad.push(`이름 ${el.name} ≠ ${t.name}`);
     if (String(el.url || "").replace(/\/$/, "") !== String(t.url || "").replace(/\/$/, "")) bad.push(`URL ${el.name}: ${el.url} ≠ ${t.url}`);
   });
+  const endedNames = ENDED.map((t) => t.name);
+  if (els.some((el) => endedNames.includes(el.name))) bad.push("ItemList에 종료 서비스 포함");
   return bad.length ? { ok: false, why: bad.slice(0, 3).join(" / ") } : true;
 });
 check("FAQPage 질문이 본문과 일치", () => {
@@ -390,6 +394,7 @@ const toolCanon = (t) => "https://bookforai.github.io/tools/" + t.slug + ".html"
 const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const pages = new Map();
 const toolPages = new Map();
+const endedPages = new Map();
 const trustPages = new Map();
 
 check(`news/*.html ${news.length}편 데이터와 일치`, () => {
@@ -507,12 +512,12 @@ check("칼럼 페이지 본문·AI 카드·비교표·다른 글 링크", () => 
   return bad.length ? { ok: false, why: bad.slice(0, 5).join(" / ") } : true;
 });
 
-check(`sitemap.xml URL ${1 + TRUST_FILES.length + 1 + T.length + FEATURE_SLUGS.length + 1 + news.length}개(홈·신뢰 페이지·전체 목록·서비스 상세·기능 안내·소식 허브·칼럼)`, () => {
+check(`sitemap.xml URL ${1 + TRUST_FILES.length + 1 + T_ALL.length + FEATURE_SLUGS.length + 1 + news.length}개(홈·신뢰 페이지·전체 목록·서비스 상세·기능 안내·소식 허브·칼럼)`, () => {
   const locs = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
   const want = ["https://bookforai.github.io/"]
     .concat(TRUST_CANON)
     .concat([TOOLS_HUB_CANON])
-    .concat(T.map(toolCanon))
+    .concat(T_ALL.map(toolCanon))
     .concat(FEATURE_SLUGS.map(featCanon))
     .concat([NEWS_HUB_CANON])
     .concat(news.map(canonOf));
@@ -520,7 +525,7 @@ check(`sitemap.xml URL ${1 + TRUST_FILES.length + 1 + T.length + FEATURE_SLUGS.l
   const missing = want.filter((u) => !locs.includes(u));
   if (missing.length) return { ok: false, why: "빠짐: " + missing.join(", ") };
   const bad = [];
-  TRUST_CANON.concat([TOOLS_HUB_CANON], T.map(toolCanon)).concat([NEWS_HUB_CANON]).forEach((u) => {
+  TRUST_CANON.concat([TOOLS_HUB_CANON], T_ALL.map(toolCanon)).concat([NEWS_HUB_CANON]).forEach((u) => {
     const re = new RegExp("<loc>" + escRe(u) + "</loc>\\s*<lastmod>(\\d{4}-\\d{2}-\\d{2})</lastmod>");
     const m = sitemap.match(re);
     if (!m) bad.push(u + ": lastmod 없음");
@@ -658,13 +663,14 @@ check("신뢰 페이지 필수 내용(GA4·애드센스 ID, localStorage, 외부
 });
 
 /* ---------- 7-3. AI 서비스 상세 정적 페이지(tools/*.html) ---------- */
-check(`tools/*.html ${T.length}개 파일 + tools/index.html 존재`, () => {
+check(`tools/*.html 운영 중 ${T.length}개 + 종료 기록 ${ENDED.length}개 + tools/index.html 존재`, () => {
   const dir = new URL("tools/", root);
   if (!existsSync(dir)) return { ok: false, why: "tools 폴더 없음" };
   const files = readdirSync(dir).filter((f) => /\.html$/i.test(f)).sort();
-  const want = T.map((t) => t.slug + ".html").concat(["index.html"]).sort();
+  const want = T_ALL.map((t) => t.slug + ".html").concat(["index.html"]).sort();
   if (JSON.stringify(files) !== JSON.stringify(want)) return { ok: false, why: `파일 ${files.length}개 / 기대 ${want.length}개` };
   T.forEach((t) => toolPages.set(t.slug, read("tools/" + t.slug + ".html")));
+  ENDED.forEach((t) => endedPages.set(t.slug, read("tools/" + t.slug + ".html")));
   toolPages.set("index", read("tools/index.html"));
   return true;
 });
@@ -741,6 +747,45 @@ check("서비스 상세 페이지 JSON-LD SoftwareApplication·WebPage·Breadcru
   });
   return bad.length ? { ok: false, why: bad.slice(0, 5).join(" / ") } : true;
 });
+/* ---------- 7-4. 날짜 표기(서비스 확인일/목록 갱신일)와 종료 기록 페이지 ---------- */
+check("서비스 상세 페이지: 서비스 확인일(CSV 날짜)과 목록 갱신일을 구분 표시", () => {
+  const bad = [];
+  T.forEach((t) => {
+    const h = toolPages.get(t.slug) || "";
+    if (!h.includes("<b>서비스 확인일</b><span>" + t.checked + "</span>")) bad.push(t.slug + ": 서비스 확인일");
+    if (!h.includes("<b>목록 갱신일</b><span>" + DATA.updated + "</span>")) bad.push(t.slug + ": 목록 갱신일");
+    if (t.checked !== DATA.updated && h.includes(DATA.updated + "에 확인한")) bad.push(t.slug + ": 빌드 날짜를 확인일처럼 표기");
+    if (!h.includes('datetime="' + t.checked + '"')) bad.push(t.slug + ": 확인일 time");
+  });
+  return bad.length ? { ok: false, why: bad.slice(0, 5).join(" / ") } : true;
+});
+check(`종료 기록 페이지 ${ENDED.length}개: 종료 배지·안내·확인일·목록 갱신일·운영 중 대안`, () => {
+  const bad = [];
+  ENDED.forEach((t) => {
+    const h = endedPages.get(t.slug) || "";
+    if (!h) return bad.push(t.slug + ": 파일 없음");
+    if (!h.includes("종료된 서비스입니다")) bad.push(t.slug + ": 종료 안내");
+    if (!/class="tag ended">종료</.test(h)) bad.push(t.slug + ": 종료 배지");
+    if (!h.includes(t.name) || !h.includes(t.maker)) bad.push(t.slug + ": 기본 정보");
+    if (!h.includes("<b>서비스 확인일</b><span>" + t.checked + "</span>")) bad.push(t.slug + ": 서비스 확인일");
+    if (!h.includes("<b>목록 갱신일</b><span>" + DATA.updated + "</span>")) bad.push(t.slug + ": 목록 갱신일");
+    if (!h.includes("<b>상태</b><span>종료</span>")) bad.push(t.slug + ": 상태");
+    if (!h.includes('href="index.html#') || !h.includes('href="../"')) bad.push(t.slug + ": 이동 링크");
+    if (h.includes('class="btn pri" href="' + String(t.url).replace(/&/g, "&amp;") + '"')) bad.push(t.slug + ": 종료 서비스에 공식 사이트 방문 버튼");
+    TRUST_FILES.forEach((x) => { if (!h.includes('href="../' + x + '"')) bad.push(t.slug + ": 푸터 " + x); });
+    const alt = T.filter((x) => x.cat === t.cat)[0];
+    if (alt && !h.includes('href="' + alt.slug + '.html"')) bad.push(t.slug + ": 운영 중 대안 링크");
+  });
+  return bad.length ? { ok: false, why: bad.slice(0, 5).join(" / ") } : true;
+});
+check("tools/index.html: 종료된 서비스 섹션과 운영 중 목록 분리", () => {
+  const h = toolPages.get("index") || "";
+  const bad = ENDED.filter((t) => !h.includes('href="' + t.slug + '.html"')).map((t) => t.name);
+  if (!h.includes('id="ended"')) bad.push("종료 섹션 없음");
+  if (!h.includes("운영 중 AI 서비스 " + T.length + "개")) bad.push("운영 중 개수 표기");
+  return bad.length ? { ok: false, why: bad.join(", ") } : true;
+});
+
 check("tools/index.html 허브: 18개 분류·193개 서비스 링크·ItemList", () => {
   const h = toolPages.get("index") || "";
   const bad = [];

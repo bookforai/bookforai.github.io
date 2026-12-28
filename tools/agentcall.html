@@ -38,7 +38,7 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="stylesheet" href="../assets/styles.css?v=75">
+<link rel="stylesheet" href="../assets/styles.css?v=76">
 <script>(function(){try{var k="aiwiki:theme",v=localStorage.getItem(k),t=v?JSON.parse(v):null;if(!t)t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}try{if(!(window.matchMedia&&matchMedia("(max-width:900px)").matches)&&localStorage.getItem("aiwiki:side")!=="0")document.documentElement.classList.add("side-open");}catch(e){}})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://bookforai.github.io/tools/agentcall.html#webpage","url":"https://bookforai.github.io/tools/agentcall.html","name":"AgentCall(에이전트콜) — AI 에이전트 서비스 소개·요금·활용법 | AI 대백과사전","description":"AgentCall(에이전트콜)(AI 에이전트) 소개. AI 에이전트가 회의에 참석해 발표·질의응답·회의록을 맡게 하고 싶을 때. 요금 부분무료 · 한국어 일부 · 난이도 고급. 주요 기능과 활용법, 같은 분류 대안을 정리했습니다.","inLanguage":"ko","dateModified":"2026-12-29","isPartOf":{"@id":"https://bookforai.github.io/#website"},"about":{"@id":"https://bookforai.github.io/tools/agentcall.html#app"},"breadcrumb":{"@id":"https://bookforai.github.io/tools/agentcall.html#breadcrumb"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://bookforai.github.io/tools/agentcall.html#app","name":"AgentCall(에이전트콜)","url":"https://agentcall.dev","applicationCategory":"AI 에이전트","operatingSystem":"Web","inLanguage":"ko","description":"AgentCall(에이전트콜)(AI 에이전트) 소개. AI 에이전트가 회의에 참석해 발표·질의응답·회의록을 맡게 하고 싶을 때. 요금 부분무료 · 한국어 일부 · 난이도 고급. 주요 기능과 활용법, 같은 분류 대안을 정리했습니다.","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"AI 대백과사전","url":"https://bookforai.github.io/"},"isPartOf":{"@id":"https://bookforai.github.io/tools/agentcall.html#webpage"},"dateModified":"2026-12-29","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW","description":"무료 플랜 있음(부분무료)"}}</script>
@@ -98,6 +98,10 @@
   .hub-cat .editor{font-size:14px;color:var(--fg);margin:4px 0 6px}
   .hub-cat .cat-news{font-size:13px;margin:6px 0 0}
   .hub-cat .top3{font-size:14px;margin:4px 0 0}
+  .tag.ended{color:#b91c1c;border-color:currentColor;font-weight:700}
+  .ended-banner{border:1px solid #fca5a5;background:#fef2f2;color:#7f1d1d;border-radius:var(--r);padding:14px 16px;margin:14px 0 4px}
+  .ended-banner b{display:block;font-size:16px;margin-bottom:4px}
+  .ended-banner p{margin:0;font-size:14px}
   .src{margin:14px 0 0;font-size:13px;color:var(--muted)}
 </style>
 </head>
@@ -141,7 +145,7 @@
 <main id="main" class="wrap" tabindex="-1">
   <nav class="crumb" aria-label="현재 위치"><a href="../">홈</a><span>›</span><a href="index.html">AI 서비스 전체 목록</a><span>›</span><a href="index.html#agent">AI 에이전트</a><span>›</span><span aria-current="page">AgentCall(에이전트콜)</span></nav>
   <article class="article">
-    <div class="news-meta"><span class="tag kr">AI 에이전트</span><span>AI 서비스 상세</span><time datetime="2026-12-29">2026.12.29</time></div>
+    <div class="news-meta"><span class="tag kr">AI 에이전트</span><span>AI 서비스 상세</span><span>서비스 확인일 <time datetime="2026-12-21">2026.12.21</time></span></div>
     <h1>AgentCall(에이전트콜) — AI 에이전트 서비스 소개·요금·활용법</h1>
     <p class="lead">AgentCall(에이전트콜) 서비스는 Pattern AI Labs가 운영하는 해외 AI 에이전트 서비스입니다. AI 에이전트가 회의에 참석해 발표·질의응답·회의록을 맡게 하고 싶을 때 — 이런 상황에 추천합니다.</p>
     <div class="row"><a class="btn pri" href="https://agentcall.dev" target="_blank" rel="noopener nofollow" data-tool-out="156">공식 사이트 방문 →</a><a class="btn" href="../#/tool/156">사이트에서 보기</a><a class="btn" href="index.html#agent">AI 에이전트 전체 19개 보기</a></div>
@@ -157,8 +161,10 @@
         <div><b>난이도</b><span>고급</span></div>
         <div><b>추천 대상</b><span>개발자, 직장인, 1인사업자</span></div>
         <div><b>공식 사이트</b><span><a href="https://agentcall.dev" target="_blank" rel="noopener nofollow">agentcall.dev ↗</a></span></div>
-        <div><b>데이터 기준일</b><span>2026-12-29</span></div>
+        <div><b>서비스 확인일</b><span>2026-12-21</span></div>
+        <div><b>목록 갱신일</b><span>2026-12-29</span></div>
       </div>
+      <p class="note">AgentCall(에이전트콜) 서비스의 확인일(2026-12-21)은 이 서비스 정보를 마지막으로 확인해 정리한 날짜이고, 목록 갱신일(2026-12-29)은 사이트 전체 목록을 다시 만든 날짜입니다.</p>
       <h2>주요 기능</h2>
       <ul>
         <li>AI 에이전트(Claude Code·Codex·Cursor 등)가 구글 미트</li>
@@ -182,11 +188,11 @@
       <ol>
         <li>AI 에이전트가 회의에 참석해 발표·질의응답·회의록을 맡게 하고 싶을 때 — 이 상황에서 AgentCall(에이전트콜) 서비스의 공식 사이트에 접속하거나 앱을 실행합니다.</li>
         <li>AgentCall(에이전트콜) 서비스의 'AI 에이전트(Claude Code·Codex·Cursor 등)가 구글 미트' 기능을 API·연동으로 불러 쓰기 전에, 권한과 요금 한도를 먼저 정해 둡니다.</li>
-        <li>AgentCall(에이전트콜) 서비스의 첫 결과는 초안으로 보고, 원하는 형식(목록·표·길이)을 적어 한 번 더 요청해 다듬습니다. AgentCall(에이전트콜) 서비스의 결과를 그대로 쓰기보다 한 번 고쳐 쓰는 편이 좋습니다.</li>
+        <li>AgentCall(에이전트콜) 서비스의 결과를 확인한 뒤 빠진 내용과 틀린 부분을 지적해 다시 요청합니다. AgentCall(에이전트콜) 서비스에 내 상황을 예시로 하나 주면 결과가 한결 정확해집니다.</li>
         <li>맡길 일을 한 문장으로 적고, 에이전트가 세운 계획을 확인한 뒤 실행을 허용합니다.</li>
         <li>에이전트에 연결한 계정의 권한이 무엇인지 먼저 확인하고, 필요한 범위만 허용하세요.</li>
       </ol>
-      <div class="tip">요금·기능은 수시로 바뀌니, AgentCall(에이전트콜) 서비스 공식 사이트에서 최신 내용을 확인하세요. 이 페이지는 2026-12-29에 확인한 AgentCall(에이전트콜) 서비스 정보를 바탕으로 정리했습니다.</div>
+      <div class="tip">요금·기능은 수시로 바뀍니다. AgentCall(에이전트콜) 서비스의 정보 확인일은 2026-12-21이고, 사이트의 목록 갱신일은 2026-12-29입니다. 최신 조건은 AgentCall(에이전트콜) 서비스 공식 사이트에서 확인하세요.</div>
       <h2>실전 활용 팁과 첫 요청 예시</h2>
       <p>AgentCall(에이전트콜) 서비스를 처음 열었다면 아래 예시처럼 한 문장으로 요청해 보세요. AgentCall(에이전트콜) 서비스에 원하는 결과의 형식을 함께 적으면 첫 결과가 훨씬 쓸 만해집니다.</p>
       <div class="tip"><b>예시 요청:</b> “이 메일 목록에서 답장이 필요한 것만 골라 초안을 써 주고, 보내기 전에 나에게 확인해 줘.”</div>
@@ -269,9 +275,9 @@
       <h2>관련 AI 소식·팁</h2>
       <p class="note">이 서비스를 직접 다룬 칼럼은 아직 없어, AgentCall(에이전트콜) 서비스와 함께 읽으면 좋은 최근 글을 골랐습니다.</p>
       <ul class="news-list">
-        <li><a href="../news/mistral-5-nano-flash.html">미스트랄 5 나노·플래시 공개 — 오픈웨이트에 100만 토큰, 수학올림피아드 만점에 1달러 안쪽</a> <span class="date">(2026-12-24)</span></li>
-        <li><a href="../news/ideogram-4-6-layerize.html">포스터를 레이어로 쪼개 준다 — 이디오그램 '4.6 레이어라이즈', 글자도 다시 타자 가능</a> <span class="date">(2026-12-24)</span></li>
-        <li><a href="../news/raomusic-v4-1.html">하루 2곡 무료, 완성곡 MP3로 상업적 이용까지 — 라오뮤직 v4.1</a> <span class="date">(2026-12-24)</span></li>
+        <li><a href="../news/chatgpt-iphone-plugins.html">아이폰 미리알림·연락처·홈·알람을 챗GPT로 — 플러스·프로 전용 플러그인, 켜는 법과 주의점</a> <span class="date">(2026-12-26)</span></li>
+        <li><a href="../news/google-vids-25-free.html">구글 비즈 AI 영상 최대 25편 무료 — 1월 31일까지, 숏폼 만드는 순서와 '25편' 계산법</a> <span class="date">(2026-12-26)</span></li>
+        <li><a href="../news/chatgpt-sound-smartthings.html">ChatGPT 사운드 생성·삼성 SmartThings 플러그인 공개 — 장면 보고 소리를 맞추는 GPT-6.3 Astra</a> <span class="date">(2026-12-25)</span></li>
       </ul>
       <div class="row"><a class="btn" href="../news/index.html">AI 소식·팁 허브</a><a class="btn" href="../#/news">AI 소식·팁 전체 보기</a><a class="btn" href="index.html">AI 서비스 전체 목록</a></div>
       <p class="src">고정 주소: <a href="https://bookforai.github.io/tools/agentcall.html">https://bookforai.github.io/tools/agentcall.html</a> · <a href="../">AI 대백과사전 홈</a> · <a href="index.html">전체 목록</a> · <a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../terms.html">이용약관</a></p>
@@ -280,13 +286,13 @@
 </main>
 <footer class="foot">
   <div class="wrap">
-    <p>AI 대백과사전 · 데이터 기준일 2026-12-29 · 요금과 기능은 자주 바뀌므로 사용 전에 각 서비스 공식 사이트에서 확인해 주세요.</p>
+    <p>AI 대백과사전 · 목록 갱신일 2026-12-29 · 서비스별 확인일은 각 상세 페이지에 표시합니다. 요금과 기능은 자주 바뀌므로 사용 전에 각 서비스 공식 사이트에서 확인해 주세요.</p>
     <p class="foot-links"><a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../tools/index.html">AI 서비스 전체 목록</a> · <a href="../news/index.html">AI 소식·팁 허브</a> · <a href="../contact.html">문의·제보</a> · <a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../rss.xml">RSS</a></p>
     <p class="foot-since">Since Dec 14, 2026</p>
     <p class="foot-copy">© 2026 AI 대백과사전. All rights reserved.</p>
   </div>
 </footer>
-<script src="../assets/nav.js?v=75"></script>
+<script src="../assets/nav.js?v=76"></script>
 <script>
 (function(){
   var root=document.documentElement, KEY="aiwiki:theme";
