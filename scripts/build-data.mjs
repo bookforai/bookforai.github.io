@@ -879,9 +879,10 @@ function buildSaverFeature() {
   ].join("\n");
   return {
     slug: "ai-saver", crumb: "AI 구독료 절약 계산기",
-    title: "AI 구독료 절약 계산기 — 유료 AI " + subs.length + "개 구독료와 무료 대안",
+    // title(메타·프리뷰)에는 바뀌는 구독료 개수를 넣지 않는다(본문 h1·lead에만 표기).
+    title: "AI 구독료 절약 계산기 — 유료 AI 구독료와 무료 대안",
     h1: "AI 구독료 절약 계산기 — 유료 AI " + subs.length + "개 구독료와 무료 대안",
-    desc: "유료 AI " + subs.length + "개 구독료를 원화로 비교하고, 무료·부분무료 대안으로 바꿀 때 아끼는 돈을 계산해 드립니다.",
+    desc: "유료 AI 구독료를 원화로 비교하고, 무료·부분무료 대안으로 바꿀 때 아끼는 돈을 계산해 드립니다.",
     keywords: ["AI 구독료 계산기", "AI 구독료 절약", "ChatGPT Plus 요금", "Claude Pro 요금", "AI 무료 대안", "AI 추천", "AI 대백과사전"],
     about: "유료 AI 구독료와 무료 대안",
     lead: "유료 AI " + subs.length + "개의 월 구독료를 원화로 비교하고, 무료·부분무료 대안으로 바꿨을 때 아끼는 돈을 계산해 드립니다.",
@@ -1804,8 +1805,9 @@ function renderToolPage(t) {
 
 function renderToolsHub() {
   const url = toolsHubUrl;
-  const title = "AI 서비스 전체 목록 — " + catList.length + "개 분류 · " + tools.length + "개";
-  const desc = "AI 대백과사전에 정리한 " + tools.length + "개 AI 서비스를 " + catList.length + "개 분류별로 모은 전체 목록입니다. 서비스별 상세 페이지에서 요금·한국어 지원·주요 기능을 확인하세요.";
+  // 메타·프리뷰 태그에는 바뀌는 개수 숫자를 넣지 않는다(본문 통계에만 표기).
+  const title = "AI 서비스 전체 목록 — 목적별·분류별 AI 모음";
+  const desc = "AI 대백과사전에 정리한 AI 서비스를 분류별로 모은 전체 목록입니다. 서비스별 상세 페이지에서 요금·한국어 지원·주요 기능을 확인하세요.";
   const collection = {
     "@context": "https://schema.org", "@type": "CollectionPage", "@id": url + "#webpage", "url": url,
     "name": title, "description": desc, "inLanguage": "ko", "isPartOf": { "@id": SITE + "#website" },
@@ -1976,8 +1978,9 @@ function newsTopicOf(cat) {
 }
 function renderNewsHub() {
   const url = NEWS_HUB_URL;
-  const title = "AI 소식·팁 허브 — AI 뉴스·활용 가이드 " + news.length + "편";
-  const desc = "AI 대백과사전의 AI 소식·팁 " + news.length + "편을 핵심 가이드·비교, 최신 AI 소식·업데이트, 실전 활용 팁으로 나눠 모은 허브입니다.";
+  // 메타·프리뷰 태그에는 바뀌는 글 수를 넣지 않는다(본문 통계에만 표기).
+  const title = "AI 소식·팁 허브 — AI 뉴스·활용 가이드";
+  const desc = "AI 대백과사전의 AI 소식·팁을 핵심 가이드·비교, 최신 AI 소식·업데이트, 실전 활용 팁으로 나눠 모은 허브입니다.";
   const topics = [
     { key: "guide", name: "핵심 가이드·비교", id: "hub-guide", note: "여러 AI를 한눈에 비교하거나, 고르는 기준과 점검표를 정리한 가이드입니다." },
     { key: "news", name: "최신 AI 소식·업데이트", id: "hub-news", note: "새 모델·기능 공개와 국내 AI 동향을 발표 내용 위주로 정리했습니다." },

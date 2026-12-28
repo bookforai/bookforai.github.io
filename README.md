@@ -123,6 +123,7 @@ Cloudflare Pages는 Build command에 `node scripts/build-data.mjs`, Output direc
 
 ## 검색엔진 최적화(SEO) 메모
 - `index.html`의 title·description·Open Graph 문구는 핵심 검색어(AI 대백과사전, AI 백과사전, AI 사이트 추천, AI 추천, AI 비교, 무료 AI)를 자연스럽게 담고 있습니다. description은 네이버 권장 80자 이내를 지키세요. 화면 이동 시 제목을 바꾸는 코드는 `assets/app.js`의 `route()`에 있습니다.
+- 링크 프리뷰 메타 태그(`meta description`·`og:title`·`og:description`·`og:image:alt`·`twitter:title`·`twitter:description`)에는 서비스 개수·분류 수·칼럼 편 수·구독료 개수처럼 바뀌는 숫자를 넣지 않습니다(2026-12-28 사용자 요청). 개수는 본문·JSON-LD 통계에만 적고, 메타 태그는 고정 문구로 둡니다(`tools/index.html`·`news/index.html`·`features/ai-saver.html`도 같습니다).
 - 구조화 데이터는 `WebSite`(사이트 정보 + `SearchAction`), `CollectionPage`+`ItemList`(210개 목록), `FAQPage`(하단 자주 묻는 질문) 세 가지이며, 화면에 보이는 문장과 같아야 합니다. `?q=검색어` 주소는 전체 목록 검색으로 이어집니다.
 - 칼럼 정적 페이지: `news/{id}.html`은 `data/news.json`에서 자동 생성되며, 칼럼 하나가 검색 결과에서 독립된 문서로 잡히도록 `Article`·`BreadcrumbList` 구조화 데이터와 고유 canonical을 넣습니다. 사이트 안의 `#/news?id=...` 화면은 그대로 두고, **공유 버튼은 정적 주소**를 씁니다.
 - 기능 안내 정적 페이지: `features/ai-compare.html`·`features/ai-mbti.html`·`features/ai-saver.html`은 `scripts/build-data.mjs`가 `data/tools.csv`와 `assets/fun.js`(MBTI 16유형·구독료 13종)를 읽어 생성합니다. `WebPage`·`BreadcrumbList`(+MBTI `FAQPage`) 구조화 데이터, 표, 사이트 기능(`#/compare`·`#/mbti`·`#/saver`) 링크를 담고 `sitemap.xml`에 들어갑니다.
