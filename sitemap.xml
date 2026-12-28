@@ -1369,6 +1369,36 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://bookforai.github.io/news/pocketcu-mcp.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bookforai.github.io/news/gemini-cryptanalysis-safeguards.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bookforai.github.io/news/claude-desktop-umber-finch.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bookforai.github.io/news/claude-projects-messaging.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bookforai.github.io/news/magi-2-open-weights.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://bookforai.github.io/news/modu-ai-ktx-updates.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
