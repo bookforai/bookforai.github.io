@@ -4,7 +4,7 @@
   var T = D.tools;
   /* 종료된 서비스(상태=종료): 목록·추천·비교·통계에서는 빠지고, 검색어·#/tool/{id}로 들어오면 종료 안내만 보여 줍니다. */
   var E = D.ended || [];
-  var ENDED_ALIAS = { "소라": "sora", "클로바": "clova x", "클로바x": "clova x", "클로바엑스": "clova x", "하이퍼클로바": "clova x" };
+  var ENDED_ALIAS = { "소라": "sora", "클로바": "clova x", "클로바x": "clova x", "클로바엑스": "clova x", "하이퍼클로바": "clova x", "리무브bg": "remove.bg", "리무브": "remove.bg", "removebg": "remove.bg", "gpts": "gpts/gems", "gems": "gpts/gems", "젬스": "gpts/gems", "지피티스": "gpts/gems", "커스텀gpt": "gpts/gems", "맞춤gpt": "gpts/gems" };
   function endedMatches(q) {
     var nq = norm(q);
     if (!nq) return [];
@@ -195,7 +195,7 @@
 
   /* ---------- 서비스명 매칭 (가이드 표의 이름 → 데이터베이스) ---------- */
   var IDX = {};
-  var ALIAS = { "copilot": "Microsoft Copilot", "chatgpt무료": "ChatGPT", "gems": "GPTs / Gems", "gpts": "GPTs / Gems" };
+  var ALIAS = { "copilot": "Microsoft Copilot", "chatgpt무료": "ChatGPT" };
   T.forEach(function (t) {
     var full = norm(t.name);
     IDX[full] = t;

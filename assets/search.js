@@ -12,7 +12,6 @@
   var ALIAS = {
     "챗gpt": "ChatGPT", "챗지피티": "ChatGPT", "지피티": "ChatGPT", "gpt": "ChatGPT", "chatgpt": "ChatGPT",
     "오픈ai챗": "ChatGPT", "챗": "ChatGPT",
-    "지피티스": "GPTs / Gems", "gpts": "GPTs / Gems", "젬스": "GPTs / Gems",
     "달리": "ChatGPT 이미지", "dalle": "ChatGPT 이미지", "dall-e": "ChatGPT 이미지", "챗지피티이미지": "ChatGPT 이미지",
     "챗지피티에이전트": "ChatGPT 에이전트",
     "클로드": "Claude", "클로드ai": "Claude", "앤트로픽": "Claude", "anthropic": "Claude",
@@ -56,7 +55,7 @@
     "플럭스": "FLUX", "크레아": "Krea",
     "리크래프트": "Recraft", "프리픽": "Freepik AI", "프리픽ai": "Freepik AI",
     "포토룸": "Photoroom", "포토룸ai": "Photoroom",
-    "리무브bg": "remove.bg", "리무브": "remove.bg", "배경제거": ["remove.bg", "Photoroom"], "누끼": ["remove.bg", "Photoroom"],
+    "배경제거": ["Photoroom", "Canva"], "누끼": ["Photoroom", "Canva"],
     "매그니픽": "Magnific", "매그니피크": "Magnific",
     "베오": "Google Veo(Flow)", "veo": "Google Veo(Flow)", "구글베오": "Google Veo(Flow)", "flow agent": "Google Veo(Flow)", "플로우 에이전트": "Google Veo(Flow)", "flow.google.com": "Google Veo(Flow)", "플로우에이전트": "Google Veo(Flow)",
     "런웨이": "Runway", "클링": "Kling", "피카": "Pika", "피카ai": "Pika",
@@ -174,7 +173,14 @@
     "fixa": "Fixa 2.0", "fixa 2.0": "Fixa 2.0", "fixa.dev": "Fixa 2.0", "픽사ai": "Fixa 2.0", "클라우드개발자": "Fixa 2.0",
     "heymint": "Hey Mint(헤이 민트)", "hey mint": "Hey Mint(헤이 민트)", "헤이민트": "Hey Mint(헤이 민트)", "헤이 민트": "Hey Mint(헤이 민트)", "hey-mint": "Hey Mint(헤이 민트)", "맥노치": "Hey Mint(헤이 민트)", "노치어시스턴트": "Hey Mint(헤이 민트)",
     "openclaw": "OpenClaw(오픈클로)", "open claw": "OpenClaw(오픈클로)", "오픈클로": "OpenClaw(오픈클로)", "openclaw.ai": "OpenClaw(오픈클로)", "클로우": "OpenClaw(오픈클로)", "오픈클로우": "OpenClaw(오픈클로)",
-    "raven": "LangChain raven-1(래븐원)", "raven-1": "LangChain raven-1(래븐원)", "래븐": "LangChain raven-1(래븐원)", "래븐원": "LangChain raven-1(래븐원)", "langchain": "LangChain raven-1(래븐원)", "랭체인": "LangChain raven-1(래븐원)", "langsmith": "LangChain raven-1(래븐원)"
+    "raven": "LangChain raven-1(래븐원)", "raven-1": "LangChain raven-1(래븐원)", "래븐": "LangChain raven-1(래븐원)", "래븐원": "LangChain raven-1(래븐원)", "langchain": "LangChain raven-1(래븐원)", "랭체인": "LangChain raven-1(래븐원)", "langsmith": "LangChain raven-1(래븐원)",
+    "tinyasr": "TinyASR", "타이니asr": "TinyASR",
+    "noca": "NVIDIA 오픈 컴퓨터 에이전트(NOCA)", "엔비디아": "NVIDIA 오픈 컴퓨터 에이전트(NOCA)", "엔비디아noca": "NVIDIA 오픈 컴퓨터 에이전트(NOCA)", "오픈컴퓨터에이전트": "NVIDIA 오픈 컴퓨터 에이전트(NOCA)", "컴퓨터사용에이전트": "NVIDIA 오픈 컴퓨터 에이전트(NOCA)",
+    "hermes": "Hermes Agent", "hermes agent": "Hermes Agent", "헤르메스": "Hermes Agent", "헤르메스에이전트": "Hermes Agent", "nous": "Hermes Agent",
+    "image2ppt": "Image2PPT", "이미지2ppt": "Image2PPT", "이미지투ppt": "Image2PPT",
+    "roque": "Roque",
+    "stepcode": "Step Code", "step code": "Step Code", "스텝코드": "Step Code", "stepfun": "Step Code", "스텝펀": "Step Code",
+    "clipstyles": "ClipStyles", "clip styles": "ClipStyles", "클립스타일스": "ClipStyles", "클립스타일": "ClipStyles"
   };
 
   /* ---------- 유의어 사전 (일상어 → 실제 데이터에 쓰인 말) ---------- */

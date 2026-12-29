@@ -13,7 +13,7 @@
 콘텐츠 제작,감성적인 고품질 이미지,Midjourney,"FLUX, Leonardo",Gemini 이미지
 콘텐츠 제작,사진을 말로 편집·합성,Gemini 이미지(Nano Banana),ChatGPT 이미지,Adobe Firefly
 콘텐츠 제작,글자가 들어간 포스터·로고,Ideogram,"Recraft, ChatGPT 이미지",Canva
-콘텐츠 제작,상품 사진·배경 제거,Photoroom,remove.bg,미리캔버스
+콘텐츠 제작,상품 사진·배경 제거,Photoroom,Canva,미리캔버스
 콘텐츠 제작,텍스트로 영상 생성,Google Veo,"Runway, Kling",Hailuo
 콘텐츠 제작,사진을 움직이는 영상으로,Kling,"Runway, Luma",Pika
 콘텐츠 제작,얼굴 없이 강의·홍보 영상,HeyGen,Synthesia,Vrew
@@ -31,7 +31,7 @@
 회의·업무 자동화,엑셀 데이터 분석,Julius AI,"ChatGPT, Microsoft 365 Copilot",Rows
 회의·업무 자동화,여러 단계 업무 통째로 맡기기,Manus,ChatGPT 에이전트,Genspark
 회의·업무 자동화,앱끼리 연결해 자동화,Zapier,Make,n8n(자체 설치)
-회의·업무 자동화,나만의 업무용 챗봇,GPTs / Gems,Dify,Gems
+회의·업무 자동화,나만의 업무용 챗봇,Dify,"ChatGPT, n8n",Gemini
 개발·서비스 만들기,코딩 몰라도 웹앱 만들기,Lovable,"Bolt, Replit",v0
 개발·서비스 만들기,개발자 코드 보조,Cursor,"GitHub Copilot, Windsurf",Google AI Studio
 개발·서비스 만들기,큰 프로젝트 위임,Claude Code,OpenAI Codex,-

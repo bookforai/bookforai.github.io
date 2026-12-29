@@ -1,6 +1,6 @@
 /* 자동 생성 파일: scripts/build-data.mjs 로 다시 만드세요. */
 window.AI_DATA = {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "tools": [
   {
    "id": 1,
@@ -29,7 +29,7 @@ window.AI_DATA = {
    "id": 2,
    "name": "Claude",
    "cat": "대화형 AI",
-   "feat": "긴 문서 분석, 자연스러운 글쓰기, 코딩, 홈 화면 위젯(12-14 베타), 받아쓰기 60개 언어·실시간 통역·퀵 라이트(12-17 베타), Opus 5.6·Sonnet 5.6(12-21, 무료는 Sonnet 5.6 기본·Opus 5.6은 유료 플랜, 코딩·차트·3D·공간 이해 향상, API 100만 토큰 입력 $4·출력 $20), Claude 3D Builds(설명으로 3D 모델을 만들어 내보내기), 연말 유료 플랜 사용량 최대 2배(1/3까지), 프로젝트끼리 메시지(12-22 베타 — Pro·Max·Ultra, 보내는 프로젝트 대화에서 다른 프로젝트를 이름으로 지목해 질문·결정·작업 인계, 첫 메시지에 Allow once·Always allow·Deny 선택, 프로젝트 설정에서 끄면 허용 기록 삭제, 답은 보낸 대화에 돌아옴, 터미널 CLI·VS Code·JetBrains 확장 미지원)",
+   "feat": "긴 문서 분석, 자연스러운 글쓰기, 코딩, 홈 화면 위젯(12-14 베타), 받아쓰기 60개 언어·실시간 통역·퀵 라이트(12-17 베타), Opus 5.6·Sonnet 5.6(12-21, 무료는 Sonnet 5.6 기본·Opus 5.6은 유료 플랜, 코딩·차트·3D·공간 이해 향상, API 100만 토큰 입력 $4·출력 $20), Claude 3D Builds(설명으로 3D 모델을 만들어 내보내기), 연말 유료 플랜 사용량 최대 2배(1/3까지), 프로젝트끼리 메시지(12-22 베타 — Pro·Max·Ultra, 보내는 프로젝트 대화에서 다른 프로젝트를 이름으로 지목해 질문·결정·작업 인계, 첫 메시지에 Allow once·Always allow·Deny 선택, 프로젝트 설정에서 끄면 허용 기록 삭제, 답은 보낸 대화에 돌아옴, 터미널 CLI·VS Code·JetBrains 확장 미지원), 저장 로그인(12-18 베타 — 웹·Mac·iOS의 클라우드 브라우저에서 저장해 둔 사이트 아이디·비밀번호로 Claude가 대신 로그인, 비밀번호는 채팅에 안 보이고 기본은 패스키로 매번 승인·'항상 허용'은 해제 전까지 자동 로그인, 미국 Pro·Max·Ultra 순차 제공, 은행·SSO 등 일부 사이트 제외, 저장한 비밀번호는 90일 뒤 만료)",
    "when": "보고서·논문 등 긴 자료를 읽고 정리하거나 글 품질이 중요할 때",
    "target": [
     "직장인",
@@ -43,8 +43,8 @@ window.AI_DATA = {
    "region": "해외",
    "maker": "Anthropic",
    "url": "https://claude.ai",
-   "added": "2026-12-29",
-   "checked": "2026-12-29",
+   "added": "2026-12-30",
+   "checked": "2026-12-30",
    "status": "운영중",
    "slug": "claude"
   },
@@ -685,7 +685,7 @@ window.AI_DATA = {
    "id": 34,
    "name": "QuillBot",
    "cat": "글쓰기·번역",
-   "feat": "영어 문장 바꿔쓰기·요약",
+   "feat": "영어 문장 바꿔쓰기·요약 (12-21 공지: AI 채팅·Chat PDF·PDF 요약기·AI 글·이미지 생성·텍스트 읽어 주기·음성 받아쓰기 등 생성형 도구 대거 종료 — 무료 플랜은 2026-12-28 접근 종료, Premium은 구독 갱신 시점(2027-01-14부터) 종료, 바꿔쓰기·요약·문법 검사 등 핵심 도구는 유지)",
    "when": "영어 문장을 다양하게 표현하고 싶을 때",
    "target": [
     "학생",
@@ -697,8 +697,8 @@ window.AI_DATA = {
    "region": "해외",
    "maker": "QuillBot",
    "url": "https://quillbot.com",
-   "added": "2026-12-14",
-   "checked": "2026-12-14",
+   "added": "2026-12-30",
+   "checked": "2026-12-30",
    "status": "운영중",
    "slug": "quillbot"
   },
@@ -1037,26 +1037,6 @@ window.AI_DATA = {
    "slug": "photoroom"
   },
   {
-   "id": 51,
-   "name": "remove.bg",
-   "cat": "이미지 생성·편집",
-   "feat": "원클릭 배경 제거",
-   "when": "사진 배경만 빠르게 지울 때",
-   "target": [
-    "입문자"
-   ],
-   "price": "부분무료",
-   "ko": "O",
-   "level": "입문",
-   "region": "해외",
-   "maker": "Canva",
-   "url": "https://www.remove.bg",
-   "added": "2026-12-14",
-   "checked": "2026-12-14",
-   "status": "운영중",
-   "slug": "remove-bg"
-  },
-  {
    "id": 52,
    "name": "Magnific",
    "cat": "이미지 생성·편집",
@@ -1247,7 +1227,7 @@ window.AI_DATA = {
    "id": 62,
    "name": "Higgsfield",
    "cat": "영상 생성·편집",
-   "feat": "영화식 카메라 무빙 프리셋 영상",
+   "feat": "영화식 카메라 무빙 프리셋 영상, MAGI-2 Pro(12-29 공개 — 4820억 파라미터 MAGI-2 기반 후처리 영상 모델, 연속 학습·미세조정·증류로 자연스러운 연기·질감·색심도 향상 및 추론 단계 감소, 오픈 웨이트 예정, Higgsfield에서 초당 $0.08~ 제공)",
    "when": "광고·뮤직비디오 느낌 연출",
    "target": [
     "크리에이터",
@@ -1259,8 +1239,8 @@ window.AI_DATA = {
    "region": "해외",
    "maker": "Higgsfield",
    "url": "https://higgsfield.ai",
-   "added": "2026-12-14",
-   "checked": "2026-12-14",
+   "added": "2026-12-30",
+   "checked": "2026-12-30",
    "status": "운영중",
    "slug": "higgsfield"
   },
@@ -2928,28 +2908,6 @@ window.AI_DATA = {
    "slug": "chatgpt-141"
   },
   {
-   "id": 142,
-   "name": "GPTs / Gems",
-   "cat": "자동화·워크플로",
-   "feat": "나만의 맞춤 챗봇 만들기",
-   "when": "반복 업무용 전용 AI 비서 만들기",
-   "target": [
-    "교사",
-    "상담·코칭",
-    "1인사업자"
-   ],
-   "price": "부분무료",
-   "ko": "O",
-   "level": "입문",
-   "region": "해외",
-   "maker": "OpenAI / Google",
-   "url": "https://chatgpt.com/gpts",
-   "added": "2026-12-14",
-   "checked": "2026-12-14",
-   "status": "운영중",
-   "slug": "gpts-gems"
-  },
-  {
    "id": 143,
    "name": "Zapier",
    "cat": "자동화·워크플로",
@@ -4541,6 +4499,152 @@ window.AI_DATA = {
    "checked": "2026-12-29",
    "status": "운영중",
    "slug": "scenemixer"
+  },
+  {
+   "id": 219,
+   "name": "TinyASR",
+   "cat": "음성·음악",
+   "feat": "텔레그램이 공개한 온디바이스 오픈소스 음성 인식(ASR) 라이브러리 (30~38MiB INT4 Zipformer 모델 1개로 75개 언어·문자 변형, 한국어 포함 FLEURS WER 5.5 / 인터넷 없이 폰·데스크톱·브라우저(WASM)에서 실시간 스트리밍 받아쓰기와 정확도 높은 2차 패스 / 문장부호·대소문자·단어 타임스탬프·자동 문단 나누기·Silero VAD·발화 차례 감지 / 78개 언어 음성 언어 식별 tinylid 약 4MiB / Rust 라이브러리·C API, 브라우저 데모 / Apache 2.0 오픈소스, 12-29 Product Hunt 16위)",
+   "when": "인터넷 없이 내 폰·PC에서 한국어를 포함한 여러 언어 음성을 받아쓰고 싶을 때",
+   "target": [
+    "개발자",
+    "크리에이터"
+   ],
+   "price": "무료",
+   "ko": "O",
+   "level": "중급",
+   "region": "해외",
+   "maker": "Telegram(오픈소스)",
+   "url": "https://github.com/dkaraush/tinyasr",
+   "added": "2026-12-30",
+   "checked": "2026-12-30",
+   "status": "운영중",
+   "slug": "tinyasr"
+  },
+  {
+   "id": 220,
+   "name": "NVIDIA 오픈 컴퓨터 에이전트(NOCA)",
+   "cat": "AI 에이전트",
+   "feat": "NVIDIA의 오픈소스(Apache 2.0) 컴퓨터 사용 에이전트 연구 툴킷 (12-29 Product Hunt 5위 / 자연어 작업을 주면 격리된 가상 머신에서 데스크톱 앱·브라우저·터미널을 조작 / OpenShell 샌드박스로 파일·네트워크 접근을 통제하고 도구 승인·실행 기록·결과를 검사 / 계획 모델과 실행 모델을 따로 골라 비교, Go CLI 하나로 여러 VM·샌드박스를 병렬 실행 / OSWorld 1.0 Claude Opus 5.5 88.1% 등 벤치마크 공개 / Python 에이전트, 문서 docs.nvidia.com/noca)",
+   "when": "데스크톱 앱·브라우저·터미널을 조작하는 컴퓨터 사용 에이전트를 안전하게 연구·평가하고 싶을 때",
+   "target": [
+    "개발자",
+    "연구자"
+   ],
+   "price": "무료",
+   "ko": "X",
+   "level": "고급",
+   "region": "해외",
+   "maker": "NVIDIA",
+   "url": "https://github.com/NVIDIA/NOCA",
+   "added": "2026-12-30",
+   "checked": "2026-12-30",
+   "status": "운영중",
+   "slug": "nvidia-noca"
+  },
+  {
+   "id": 221,
+   "name": "Hermes Agent",
+   "cat": "AI 에이전트",
+   "feat": "Nous Research의 스스로 발전하는 자율 AI 에이전트 (오픈소스 MIT, 12-29 v1.1.2 / 텔레그램·디스코드·슬랙·왓츠앱·시그널·이메일·CLI에서 같은 에이전트와 기억 사용 / 프로젝트를 배우고 스킬을 자동 생성하는 영구 기억, 자연어로 반복 보고서·브리핑 예약 / 격리된 서브에이전트에게 작업 분담, 웹 검색·브라우저 자동화·비전·이미지 생성·음성 합성 / 로컬·Docker·SSH·Singularity·Modal 샌드박스 / 무료·종량제, Plus $20/월(클라우드 에이전트 포함)·Super $100·Ultra $200 / v1.1.2 완료 작업 반복 예약 카드·파일 버전 기록·크로스머신 그룹 채팅)",
+   "when": "텔레그램·슬랙 같은 내 메신저에서 기억을 가진 자율 AI 에이전트를 상시 굴리고 싶을 때",
+   "target": [
+    "개발자",
+    "1인사업자"
+   ],
+   "price": "부분무료",
+   "ko": "X",
+   "level": "중급",
+   "region": "해외",
+   "maker": "Nous Research",
+   "url": "https://hermes-agent.nousresearch.com/",
+   "added": "2026-12-30",
+   "checked": "2026-12-30",
+   "status": "운영중",
+   "slug": "hermes-agent"
+  },
+  {
+   "id": 222,
+   "name": "Image2PPT",
+   "cat": "프레젠테이션·디자인",
+   "feat": "PPT 스크린샷·PDF·이미지 전용 PPTX를 편집 가능한 파워포인트로 되살리는 변환 도구 (12-29 TAAFT 공개 / 글자·도형·표·커넥터를 PowerPoint 개체로 재구성하고 사진·일러스트는 이미지로 유지 / 브라우저에서 바로 수정하고 PPTX로 다운로드, Google Slides·Keynote에서도 열림 / ChatGPT·Gemini·NotebookLM이 만든 슬라이드 이미지·PDF 페이지 지원 / 작업당 최대 50장, 이미지·PDF 35MB·웹 업로드 합계 90MB / 한국어 포함 슬라이드 글자를 원문 그대로 재구성(UI는 영어·중국어·일본어 4개 언어) / 크레딧제 구독 없음 — 신규 가입 3크레딧(7일), 30장 $5.99·80장 $11.49·200장 $24.99, 실패 페이지 자동 환불, 기본 계정 내보내기에는 우하단 'Made with image2ppt.com' 문구가 붙고 크레딧을 한 번이라도 사면 사라짐)",
+   "when": "PPT 스크린샷·PDF·AI가 만든 슬라이드 이미지를 편집 가능한 파워포인트로 되살리고 싶을 때",
+   "target": [
+    "직장인",
+    "학생",
+    "교사"
+   ],
+   "price": "부분무료",
+   "ko": "O",
+   "level": "입문",
+   "region": "해외",
+   "maker": "Image2PPT",
+   "url": "https://image2ppt.com/",
+   "added": "2026-12-30",
+   "checked": "2026-12-30",
+   "status": "운영중",
+   "slug": "image2ppt"
+  },
+  {
+   "id": 223,
+   "name": "Roque",
+   "cat": "코딩·개발",
+   "feat": "여러 코딩 에이전트를 한 워크스페이스에서 쓰는 무료 데스크톱 앱 (12-29 Product Hunt 13위, v0.1.23, macOS·Windows·Linux / Claude Code·Codex·OpenCode·Antigravity CLI·Devin 등 27개 에이전트를 이미 쓰는 CLI와 로그인으로 실행 / 프로젝트 기억(Brain)을 저장소 안 마크다운 노트로 두고 에이전트가 파일을 열 때 해당 메모를 받아, 대화 중간에 에이전트를 바꿔도 맥락 유지 / 한 요청을 여러 에이전트에 나눠 맡기고 변경은 하나씩 유지·취소, 역할을 가진 봇끼리 리뷰 / 저장소 보안 스캔(Shield), 휴대폰에서 승인(테스트 중) / 자체 계정 없음, 모델·플랜별 사용 비용 대시보드, 원격 측정 끄기 가능)",
+   "when": "클로드 코드·코덱스 등 여러 코딩 에이전트를 같은 프로젝트 기억으로 오가며 쓰고 싶을 때",
+   "target": [
+    "개발자"
+   ],
+   "price": "무료",
+   "ko": "X",
+   "level": "중급",
+   "region": "해외",
+   "maker": "Roque",
+   "url": "https://roque.run/",
+   "added": "2026-12-30",
+   "checked": "2026-12-30",
+   "status": "운영중",
+   "slug": "roque"
+  },
+  {
+   "id": 224,
+   "name": "Step Code",
+   "cat": "코딩·개발",
+   "feat": "StepFun(스텝펀)의 장시간 작업용 코딩 에이전트 (12-29 Product Hunt 15위, 오픈소스 MIT / 데스크톱 앱(Mac·Windows)과 터미널에서 실행, 자사 Step 5 모델과 연동하되 다른 모델 공급자·API 키·커스텀 엔드포인트 지원 / 파일별로 컨텍스트를 나눈 서브에이전트 병렬 작업, /goal로 장기 목표 위임·/cron 예약 실행 / 내장 StepPage 정적 사이트 호스팅으로 만든 페이지를 링크로 공유·버전 롤백 / Claude Code·Codex 대화 가져오기(로그인 전 로컬 처리), MCP·Agent Skills·Claude Code 플러그인 대부분 호환 / 컨텍스트 압축 뒤에도 최근 명령·읽은 파일 기억, 같은 도구 호출 3회 반복 시 확인 / Step Plan 월 $13.99(Flash Plus 1,600M 크레딧)·$29·$59 또는 Open Platform API 키 종량제)",
+   "when": "오래 걸리는 코딩 작업을 서브에이전트로 병렬 처리하고 결과를 링크로 바로 공유하고 싶을 때",
+   "target": [
+    "개발자"
+   ],
+   "price": "부분무료",
+   "ko": "X",
+   "level": "중급",
+   "region": "해외",
+   "maker": "StepFun(스텝펀)",
+   "url": "https://platform.stepfun.ai/step-code",
+   "added": "2026-12-30",
+   "checked": "2026-12-30",
+   "status": "운영중",
+   "slug": "step-code"
+  },
+  {
+   "id": 225,
+   "name": "ClipStyles",
+   "cat": "영상 생성·편집",
+   "feat": "Claude Code에 붙여 말하는 영상 원본을 세로 릴스·쇼츠 한 편으로 완성하는 편집 스위트 (12-29 Product Hunt 공개 / 말이 없는 구간·필러·리테이크 컷, 사람 누끼 분리, 말한 단어를 큰 글씨로 뒤에 배치, 목소리에 맞춘 자막, 느린 카메라 무빙, 효과음·음성 레벨 정리 / 11가지 스타일(Bigword·Swiss·Craft·Chrome·Glass·Collage·Marquee·Paperboard 등), 1080×1920 30fps / 렌더링은 내 컴퓨터에서(Claude Code + Windows NVIDIA GPU 또는 Mac M1 이상), 스틸로 먼저 확인 뒤 렌더 / 첫 100명 $19 한 번 결제·새 스타일 포함)",
+   "when": "클로드 코드로 말하는 영상 원본을 큰 글씨·자막이 들어간 세로 릴스·쇼츠로 자동 편집하고 싶을 때",
+   "target": [
+    "크리에이터",
+    "마케터"
+   ],
+   "price": "유료",
+   "ko": "X",
+   "level": "중급",
+   "region": "해외",
+   "maker": "ClipStyles",
+   "url": "https://clipstyles.com/",
+   "added": "2026-12-30",
+   "checked": "2026-12-30",
+   "status": "운영중",
+   "slug": "clipstyles"
   }
  ],
  "ended": [
@@ -4566,6 +4670,26 @@ window.AI_DATA = {
    "slug": "clova-x"
   },
   {
+   "id": 51,
+   "name": "remove.bg",
+   "cat": "이미지 생성·편집",
+   "feat": "원클릭 배경 제거 (서비스 종료: 2026-12-01 09:00 CET 독립 웹사이트 종료 — Canva 도움말 '배경 제거 기능이 Canva로 이전', API는 Leonardo.Ai로 이전, 미사용 크레딧 소멸)",
+   "when": "종료된 서비스 — 사진 배경만 빠르게 지울 때 (대안: Photoroom, Canva)",
+   "target": [
+    "입문자"
+   ],
+   "price": "부분무료",
+   "ko": "O",
+   "level": "입문",
+   "region": "해외",
+   "maker": "Canva",
+   "url": "https://www.remove.bg",
+   "added": "2026-12-30",
+   "checked": "2026-12-30",
+   "status": "종료",
+   "slug": "remove-bg"
+  },
+  {
    "id": 55,
    "name": "Sora",
    "cat": "영상 생성·편집",
@@ -4584,6 +4708,28 @@ window.AI_DATA = {
    "checked": "2026-12-29",
    "status": "종료",
    "slug": "sora"
+  },
+  {
+   "id": 142,
+   "name": "GPTs / Gems",
+   "cat": "자동화·워크플로",
+   "feat": "나만의 맞춤 챗봇 만들기 (서비스 종료: OpenAI 맞춤 GPT(Custom GPTs) 2026-12-11 10:00 PT 표준 종료 — 모든 ChatGPT 플랜 대상, 플러그인(지침→스킬·참조 파일)·프로젝트로 이전, FedRAMP·승인 연기 Enterprise 워크스페이스는 2027-02-28 종료 / Google Gems는 2026-12-17 Gemini 앱에서 제거되고 스킬(Skills)로 전환 — OpenAI·Google 공식 도움말)",
+   "when": "종료된 서비스 — 반복 업무용 전용 AI 비서 만들기 (대안: Dify, ChatGPT 플러그인·프로젝트, Gemini 스킬)",
+   "target": [
+    "교사",
+    "상담·코칭",
+    "1인사업자"
+   ],
+   "price": "부분무료",
+   "ko": "O",
+   "level": "입문",
+   "region": "해외",
+   "maker": "OpenAI / Google",
+   "url": "https://chatgpt.com/gpts",
+   "added": "2026-12-30",
+   "checked": "2026-12-30",
+   "status": "종료",
+   "slug": "gpts-gems"
   }
  ],
  "needs": [
@@ -4689,7 +4835,7 @@ window.AI_DATA = {
    "group": "콘텐츠 제작",
    "task": "상품 사진·배경 제거",
    "first": "Photoroom",
-   "alt": "remove.bg",
+   "alt": "Canva",
    "free": "미리캔버스"
   },
   {
@@ -4814,9 +4960,9 @@ window.AI_DATA = {
   {
    "group": "회의·업무 자동화",
    "task": "나만의 업무용 챗봇",
-   "first": "GPTs / Gems",
-   "alt": "Dify",
-   "free": "Gems"
+   "first": "Dify",
+   "alt": "ChatGPT, n8n",
+   "free": "Gemini"
   },
   {
    "group": "개발·서비스 만들기",
@@ -5681,7 +5827,7 @@ window.AI_DATA = {
    "minutes": 6,
    "tools": [
     "Gemini",
-    "GPTs / Gems"
+    "Dify"
    ],
    "body": [
     {

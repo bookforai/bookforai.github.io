@@ -85,20 +85,20 @@ check("캡컷", "음차-캡컷", (l) => l[0] && l[0].tool.name === "CapCut");
 /* ---------- 2. 부분 단어 ---------- */
 check("지피", "부분어-지피", (l) => l[0] && l[0].tool.name === "ChatGPT");
 check("chatg", "부분어-chatg", (l) => l[0] && l[0].tool.name === "ChatGPT");
-check("remove.bg", "부분어-remove.bg", (l) => l[0] && l[0].tool.name === "remove.bg");
+check("photoroom", "부분어-photoroom", (l) => l[0] && l[0].tool.name === "Photoroom");
 check("CHATGPT", "부분어-대문자", (l) => l[0] && l[0].tool.name === "ChatGPT");
 check("챗 지피티", "부분어-띄어쓰기", (l) => l[0] && l[0].tool.name === "ChatGPT");
 check("  미드저니  ", "부분어-앞뒤공백", (l) => l[0] && l[0].tool.name === "Midjourney");
 check("노트북 엘엠", "부분어-노트북LM", (l) => has(l, 2, "NotebookLM"));
 
 /* ---------- 3. 유의어 ---------- */
-check("누끼", "유의어-누끼", (l) => has(l, 2, "remove.bg") && has(l, 2, "Photoroom"));
-check("배경제거", "유의어-배경제거", (l) => has(l, 3, "remove.bg"));
+check("누끼", "유의어-누끼", (l) => has(l, 2, "Photoroom") && has(l, 3, "Canva"));
+check("배경제거", "유의어-배경제거", (l) => has(l, 3, "Photoroom"));
 check("피피티", "유의어-피피티", (l) => has(l, 3, "Gamma"));
 check("ppt", "유의어-ppt", (l) => has(l, 3, "Gamma"));
 check("파워포인트", "유의어-파워포인트", (l) => has(l, 3, "Gamma"));
 check("쇼츠", "유의어-쇼츠", (l) => has(l, 3, "OpusClip") || has(l, 3, "CapCut"));
-check("릴스", "유의어-릴스", (l) => has(l, 3, "CapCut") || has(l, 3, "OpusClip"));
+check("릴스", "유의어-릴스", (l) => has(l, 3, "CapCut") || has(l, 3, "OpusClip") || has(l, 3, "ClipStyles"));
 check("자막", "유의어-자막", (l) => has(l, 3, "CapCut") || has(l, 3, "Vrew"));
 check("회의 받아쓰기", "유의어-회의 받아쓰기", (l) => has(l, 8, "클로바노트") && has(l, 8, "다글로"));
 check("녹취", "유의어-녹취", (l) => has(l, 6, "클로바노트") || has(l, 6, "다글로"));
