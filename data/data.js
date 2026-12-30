@@ -1,6 +1,6 @@
 /* 자동 생성 파일: scripts/build-data.mjs 로 다시 만드세요. */
 window.AI_DATA = {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "tools": [
   {
    "id": 1,
@@ -198,7 +198,7 @@ window.AI_DATA = {
    "id": 10,
    "name": "Kimi",
    "cat": "대화형 AI",
-   "feat": "초장문 문서 처리 특화 챗봇, Kimi K3.2 Flash(12-22, 첫 고속 소형 모델 — 100만 토큰 문맥·이미지·영상 입력, Kimi.ai·앱·Kimi Work·Kimi Code에서 사용, API 100만 토큰 입력 $0.30·출력 $1.20)",
+   "feat": "초장문 문서 처리 특화 챗봇, Kimi K3.2 Flash(12-22, 첫 고속 소형 모델 — 100만 토큰 문맥·이미지·영상 입력, Kimi.ai·앱·Kimi Work·Kimi Code에서 사용, API 100만 토큰 입력 $0.30·출력 $1.20), Kimi Life Science Plugin(12-30 — Kimi Work·Kimi.ai의 플러그인→Industry Solutions에서 설치, 20개 연구 스킬과 10개 이상 생의학 DB 연결(PubMed·Open Targets·ClinicalTrials.gov·ChEMBL·RCSB PDB·AlphaFold DB·UniProt), 약물 표적 평가·오믹스 분석·단백질 설계(BoltzGen·Chai-1·Boltz-2·ESM)·학술지용 다패널 그림·원고 작성, ChimeraX·Slurm 클러스터 연동, 초기 버전)",
    "when": "매우 긴 문서를 한 번에 넣고 싶을 때",
    "target": [
     "연구자",
@@ -210,8 +210,8 @@ window.AI_DATA = {
    "region": "해외",
    "maker": "Moonshot AI",
    "url": "https://www.kimi.com",
-   "added": "2026-12-23",
-   "checked": "2026-12-23",
+   "added": "2026-12-31",
+   "checked": "2026-12-31",
    "status": "운영중",
    "slug": "kimi"
   },
@@ -326,7 +326,7 @@ window.AI_DATA = {
    "id": 17,
    "name": "Character.AI",
    "cat": "대화형 AI",
-   "feat": "캐릭터와의 역할극 대화",
+   "feat": "캐릭터와의 역할극 대화 (12-17 미국 법원이 소비자 플랫폼의 Smirks and Pangs 인수 승인(약 $3,200만, 12-31 무렵 거래 완료 예정) — 인수 후에도 같은 이름으로 계속 운영, 대부분 계정·캐릭터·대화 기록 유지 / 18세 미만 계정·데이터는 이전되지 않고 이용 종료, 연령 확인·전문가(의사·변호사·회계사) 캐릭터 제한 도입 예고)",
    "when": "외국어 연습, 재미있는 캐릭터 대화",
    "target": [
     "입문자",
@@ -338,8 +338,8 @@ window.AI_DATA = {
    "region": "해외",
    "maker": "Character.AI",
    "url": "https://character.ai",
-   "added": "2026-12-14",
-   "checked": "2026-12-14",
+   "added": "2026-12-31",
+   "checked": "2026-12-31",
    "status": "운영중",
    "slug": "character-ai"
   },
@@ -390,7 +390,7 @@ window.AI_DATA = {
    "id": 20,
    "name": "NotebookLM",
    "cat": "AI 검색·리서치",
-   "feat": "내 자료 기반 요약·Q&A·오디오 개요 생성",
+   "feat": "내 자료 기반 요약·Q&A·오디오 개요 생성 (2026-07-16 'Gemini Notebook'으로 이름 변경 — 같은 제품으로 기존 노트북 유지, notebooklm.google.com은 notebook.google.com으로 연결 / 노트북마다 보안 클라우드 컴퓨터로 코드를 직접 실행해 분석(Pro 순차 확대), Gemini 앱·검색 연동 / 오디오 개요·동영상 요약)",
    "when": "내가 올린 자료만으로 공부·정리할 때",
    "target": [
     "학생",
@@ -404,8 +404,8 @@ window.AI_DATA = {
    "region": "해외",
    "maker": "Google",
    "url": "https://notebooklm.google.com",
-   "added": "2026-12-14",
-   "checked": "2026-12-14",
+   "added": "2026-12-31",
+   "checked": "2026-12-31",
    "status": "운영중",
    "slug": "notebooklm"
   },
@@ -4645,6 +4645,173 @@ window.AI_DATA = {
    "checked": "2026-12-30",
    "status": "운영중",
    "slug": "clipstyles"
+  },
+  {
+   "id": 226,
+   "name": "MiniCPM-o 5.5",
+   "cat": "대화형 AI",
+   "feat": "OpenBMB의 오픈소스 풀듀플렉스 옴니모달 에이전트 모델 (12-28 Hugging Face 공개, Apache 2.0 — BF16·GGUF·GPTQ·AWQ·INT4 공개 / 35B-A3B MoE, 말하는 동안 계속 보고 듣고 생각하며 도구를 호출하는 OmniAgent-Flow — 끼어들기·의도 변경에 즉시 반응 / 100B 이하 옴니모델 SOTA 주장(Omni-StreamingEval 76.6·FDB v1.5 86.4), 82% 메모리 절감(LES 2.0)으로 M4 iPad에서 실시간 로컬 풀듀플렉스 / Codex·Claude Code 같은 백그라운드 에이전트와 병렬 실행(CPM-o Desktop·AgentBus) / 공식 데모·API(ModelBest, 음성 분당 $0.3·영상 분당 $0.45 수준의 유료)와 llama.cpp 등 로컬 추론 지원)",
+   "when": "내 맥·PC에서 오픈 모델로 실시간 음성·영상 대화와 도구 호출을 직접 돌리고 싶을 때",
+   "target": [
+    "개발자",
+    "연구자"
+   ],
+   "price": "부분무료",
+   "ko": "X",
+   "level": "고급",
+   "region": "해외",
+   "maker": "OpenBMB",
+   "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+   "added": "2026-12-31",
+   "checked": "2026-12-31",
+   "status": "운영중",
+   "slug": "minicpm-o-5-5"
+  },
+  {
+   "id": 227,
+   "name": "DT-OCR-1.0",
+   "cat": "업무 생산성",
+   "feat": "Ant Digital Technologies의 0.8B 경량 문서 OCR 모델 (12-28 Hugging Face·GitHub 공개, Apache 2.0 / Qwen3.5 기반 비전언어모델 — 인쇄 글자, 수식을 LaTeX로, 복잡한 표 구조를 인식(표는 OTSL→HTML 변환) / PP-DocLayoutV4 레이아웃 모델과 함께 PDF·PNG·JPEG·WebP·BMP·TIFF를 읽기 순서대로 Markdown·JSON(좌표·읽기 순서)으로 변환 — CLI·Python SDK·HTTP API / OmniDocBench v1.6 97.83(자사 평가), A800 한 장에서 초당 4.09쪽·HPS로 6.77쪽 / 중국어·영어 문서 위주, 글자 누락·숫자 분리·수식 오인식 가능해 원본 대조 필요)",
+   "when": "PDF·스캔 문서를 내 서버에서 Markdown·JSON으로 빠르게 옮기고 싶을 때",
+   "target": [
+    "개발자",
+    "직장인"
+   ],
+   "price": "무료",
+   "ko": "X",
+   "level": "고급",
+   "region": "해외",
+   "maker": "Ant Digital Technologies(앤트 디지털)",
+   "url": "https://huggingface.co/inclusionAI/DT-OCR-1.0",
+   "added": "2026-12-31",
+   "checked": "2026-12-31",
+   "status": "운영중",
+   "slug": "dt-ocr-1-0"
+  },
+  {
+   "id": 228,
+   "name": "LLaDA3.0-Live",
+   "cat": "음성·음악",
+   "feat": "Ant Group inclusionAI의 오픈소스 풀듀플렉스 음성 대화 모델 (12-28 Hugging Face 공개, Apache 2.0 / 말하는 동안 계속 듣고, 끼어들면 평균 0.6초 만에 멈추고 0.99초 만에 답하는 Full-Duplex-Bench v1.5 결과 / 중국어·영어 대화, Thinker(7.9B MoE·토큰당 1.3B 활성)와 Talker(24kHz 스트리밍, 음조·속도·감정·방언 제어) 분리 / 대화 중 외부 에이전트에 작업을 음성으로 위임(Agent-Venus 예시, Full-Duplex-Bench v3 53.0%) / 자기추측 디코딩으로 포워드당 평균 2.63토큰 / SGLang·Transformers로 1~2개 GPU에서 서빙, 웹 데모 제공 / 이름·숫자 오청취가 가능해 도구 실행 전 확인 필요)",
+   "when": "내 서버에서 오픈 모델로 끼어들기가 되는 실시간 음성 대화·에이전트 위임을 구현하고 싶을 때",
+   "target": [
+    "개발자",
+    "연구자"
+   ],
+   "price": "무료",
+   "ko": "X",
+   "level": "고급",
+   "region": "해외",
+   "maker": "Ant Group inclusionAI(앤트그룹)",
+   "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live",
+   "added": "2026-12-31",
+   "checked": "2026-12-31",
+   "status": "운영중",
+   "slug": "llada3-0-live"
+  },
+  {
+   "id": 229,
+   "name": "Stint Browser",
+   "cat": "코딩·개발",
+   "feat": "Rust로 만든 Apache 2.0 오픈소스 헤드리스 브라우저 (12-29 Product Hunt 15위, v0.1.0 — GitHub 12-28 공개 / 크로미엄 없이 V8로 페이지 자바스크립트를 실행해 텍스트·HTML·Markdown·JSON·스크린샷으로 반환 / Playwright·Puppeteer·Selenium·curl·MCP 클라이언트로 제어, `stint api`로 페이지가 부르는 요청을 찾아 클라이언트 코드 생성 / 페이지마다 시간·스크립트·용량 예산을 두고 넘기면 state: script-limit·truncated 표시 / 개발자 자체 벤치마크로 로컬 29개 페이지 중앙값 12.8ms(헤드리스 크롬 511ms) / 아직 웹 표준 일부만·CSS 레이아웃 부분 지원, 캡차 우회는 하지 않고 봇 검사 사이트에는 막힐 수 있음)",
+   "when": "크롤러·AI 에이전트가 무거운 크롬 없이 페이지 내용을 빠르게 읽게 하고 싶을 때",
+   "target": [
+    "개발자"
+   ],
+   "price": "무료",
+   "ko": "X",
+   "level": "중급",
+   "region": "해외",
+   "maker": "Vijaydeep Dhanda(오픈소스)",
+   "url": "https://github.com/vdsd82/stint",
+   "added": "2026-12-31",
+   "checked": "2026-12-31",
+   "status": "운영중",
+   "slug": "stint-browser"
+  },
+  {
+   "id": 230,
+   "name": "Callgeist",
+   "cat": "자동화·워크플로",
+   "feat": "여러 MCP 서버를 링크 하나로 묶어 Claude·ChatGPT·Codex·Cursor에 연결하는 MCP 게이트웨이 (12-29 Product Hunt 공개, MIT 오픈소스·자체 호스팅 가능 / https://www.callgeist.com/mcp 하나만 커스텀 커넥터로 추가하면 Callgeist가 각 MCP 서버 로그인을 대신하고 토큰을 암호화해 보관 / 서버가 제공하는 MCP 앱을 어느 AI에서나 열고, Stripe 매출 옆에 Linear 버그처럼 여러 서버를 조합한 인터랙티브 앱을 AI로 만들어 저장·다른 AI에서 다시 열기 / 계정은 이메일 없이 패스키·계정 키(cg_…)로, 호스팅판 무료)",
+   "when": "클로드·챗GPT·커서에서 여러 MCP 서버를 하나의 링크로 쓰고, 만든 앱을 다른 AI에서도 열고 싶을 때",
+   "target": [
+    "개발자",
+    "1인사업자"
+   ],
+   "price": "무료",
+   "ko": "X",
+   "level": "중급",
+   "region": "해외",
+   "maker": "Jürgen Brandstetter(오픈소스 MIT)",
+   "url": "https://www.callgeist.com/",
+   "added": "2026-12-31",
+   "checked": "2026-12-31",
+   "status": "운영중",
+   "slug": "callgeist"
+  },
+  {
+   "id": 231,
+   "name": "ShipQuest",
+   "cat": "AI 검색·리서치",
+   "feat": "코딩 에이전트 안에서 시장 수요를 검증하는 리서치 에이전트 (12-23 Show HN / MCP로 Claude Code·Cursor·Codex·Devin·Lovable에 연결 / 최근 90일 Reddit·Hacker News·GitHub 이슈·Stack Exchange·공개 포럼 글을 조사해 실제 인용·링크·날짜가 붙은 문제만 통과시키고, 근거가 없으면 빈 보고서를 냄 / 결제 의향 순위, 경쟁사 빈틈과 고객이 모이는 채널을 담은 배틀 플랜, 새 불만 알림, CSV·PDF 내보내기, Studio는 API·화이트라벨 / 첫 퀘스트 1회는 0원 체험(상위 2개 기회 미리보기) — Builder 주 $6(월 $9.99)·Pro 주 $9(월 $19.99)·Studio 주 $19(월 $49), 14일 환불 보장)",
+   "when": "코드를 쓰기 전에 진짜 불만이 있는 아이디어인지 근거와 함께 확인하고 싶을 때",
+   "target": [
+    "1인사업자",
+    "개발자"
+   ],
+   "price": "유료",
+   "ko": "X",
+   "level": "중급",
+   "region": "해외",
+   "maker": "ShipQuest",
+   "url": "https://shipquest.app/",
+   "added": "2026-12-31",
+   "checked": "2026-12-31",
+   "status": "운영중",
+   "slug": "shipquest"
+  },
+  {
+   "id": 232,
+   "name": "anvil Check",
+   "cat": "코딩·개발",
+   "feat": "AI 코딩 에이전트가 '다 했다'는 말을 코드로 검증하는 로컬 점검 도구 (12-30 Product Hunt, eddacraft 제작 / 나레이션 데모나 에이전트의 주장을 보여 주면 주장을 뽑아 내 프로젝트와 대조 — TypeScript 타입 검사, Rust 미완성 코드 표시 등을 브라우저 탭 안에서 확인 / 파일·녹화는 업로드되지 않고 로그인도 없음, Cargo나 프로젝트 코드는 실행하지 않음 / 공개 저장소는 GitHub에서 공개 파일만 직접 불러옴 / 결과는 이 스냅샷에 대한 점검으로 릴리스 인증은 아님 — 별도 CLI 제품 anvil은 초대제 베타)",
+   "when": "AI 코딩 에이전트가 말한 기능이 실제 코드에 있는지 합병 전에 확인하고 싶을 때",
+   "target": [
+    "개발자"
+   ],
+   "price": "무료",
+   "ko": "X",
+   "level": "중급",
+   "region": "해외",
+   "maker": "eddacraft",
+   "url": "https://check.eddacraft.ai/",
+   "added": "2026-12-31",
+   "checked": "2026-12-31",
+   "status": "운영중",
+   "slug": "anvil-check"
+  },
+  {
+   "id": 233,
+   "name": "Qwen 이미지(Qwen-Image 3.5)",
+   "cat": "이미지 생성·편집",
+   "feat": "알리바바 Qwen의 이미지 생성·편집 통합 모델 (12-30 공개 / 텍스트→이미지·이미지→이미지·다중 턴 편집, 한 요청에 최대 10장의 참조 이미지로 사람·물건·배경·스타일 합성 / 100라운드 넘게 편집해도 픽셀 일관성 유지 주장(자사 데모, consistent_edit 옵션은 기본 꺼짐이고 투명 배경 출력과 함께 쓸 수 없음) / 4채널 RGBA 투명 이미지 직접 출력, 한국어를 포함한 수십 개 언어 글자를 이미지에 렌더 / Arena 이미지 편집 리더보드 1481점(중국 모델 1위·전체 2위, 12-30) / Alibaba Cloud Model Studio·QwenCloud에서 유료 제공 — 1K 출력 $0.012·2K $0.024, 입력 이미지 장당 $0.008, 첫 10장 무료(90일) / 오픈 가중치 없음, Qwen Chat 탑재 여부는 미확인)",
+   "when": "같은 그림을 여러 번 고쳐도 글자·얼굴이 흐트러지지 않는 이미지 편집이 필요할 때",
+   "target": [
+    "크리에이터",
+    "마케터",
+    "개발자"
+   ],
+   "price": "부분무료",
+   "ko": "O",
+   "level": "중급",
+   "region": "해외",
+   "maker": "Alibaba Qwen(알리바바)",
+   "url": "https://qwen.ai/blog/qwen-image-3.5",
+   "added": "2026-12-31",
+   "checked": "2026-12-31",
+   "status": "운영중",
+   "slug": "qwen-qwen-image-3-5"
   }
  ],
  "ended": [
