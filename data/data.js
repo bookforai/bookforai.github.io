@@ -1,6 +1,6 @@
 /* 자동 생성 파일: scripts/build-data.mjs 로 다시 만드세요. */
 window.AI_DATA = {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "tools": [
   {
    "id": 1,
@@ -894,7 +894,7 @@ window.AI_DATA = {
    "id": 44,
    "name": "Ideogram",
    "cat": "이미지 생성·편집",
-   "feat": "글자(타이포그래피)가 정확한 이미지, Ideogram 4.6 Layerize(12-22 — 납작한 이미지를 배경·물체·텍스트 레이어로 분해하고 가려진 배경은 채워 넣기, 글자는 편집 가능한 SVG 레이어로 폰트·크기·색상까지 복원, 앱과 API에서 사용, API 이미지당 $0.04+앞쪽 레이어당 $0.03·최대 $0.94)",
+   "feat": "글자(타이포그래피)가 정확한 이미지, Ideogram 4.6 Layerize(12-22 — 납작한 이미지를 배경·물체·텍스트 레이어로 분해하고 가려진 배경은 채워 넣기, 글자는 편집 가능한 SVG 레이어로 폰트·크기·색상까지 복원, 앱과 API에서 사용, API 이미지당 $0.04+앞쪽 레이어당 $0.03·최대 $0.94); Ideogram Canvas(12-23 — 텍스트·이미지·영상·3D 모델을 노드로 연결해 반복 워크플로를 만드는 캔버스, Ideogram 4.6·Nano Banana 3·Seedream 5.5·Kling 4.0·Seedance 2.5·Tripo 3.1 등 선택, 모든 조합 일괄 실행·중간부터 다시 실행·팀 공유, 구독 없이 크레딧 종량제 — 1K 이미지 6크레딧 $0.06)",
    "when": "로고·포스터 등 문구가 들어간 이미지",
    "target": [
     "마케터",
@@ -906,8 +906,8 @@ window.AI_DATA = {
    "region": "해외",
    "maker": "Ideogram",
    "url": "https://ideogram.ai",
-   "added": "2026-12-24",
-   "checked": "2026-12-24",
+   "added": "2027-01-01",
+   "checked": "2027-01-01",
    "status": "운영중",
    "slug": "ideogram"
   },
@@ -2098,7 +2098,7 @@ window.AI_DATA = {
    "id": 103,
    "name": "Notion AI",
    "cat": "업무 생산성",
-   "feat": "노션 문서 작성·요약·워크스페이스 검색",
+   "feat": "노션 문서 작성·요약·워크스페이스 검색 (12-16 베타 'Custom Blocks' — 말로 설명해 노션 안에 대시보드·차트·폼·조직도 같은 상호작용 블록·커스텀 뷰·풀스크린 페이지를 만들고 실시간 노션 데이터에 연결, Notion AI·Claude Code·Codex·ntn CLI로 제작, Business·Enterprise 플랜과 Workers 활성화 필요, 베타 동안 Workers 추가 요금 없음, 뷰어 권한 밖 데이터는 못 보고 블록은 샌드박스에서 실행)",
    "when": "노션에서 정리·요약·회의록",
    "target": [
     "직장인",
@@ -2111,8 +2111,8 @@ window.AI_DATA = {
    "region": "해외",
    "maker": "Notion",
    "url": "https://www.notion.com/product/ai",
-   "added": "2026-12-14",
-   "checked": "2026-12-14",
+   "added": "2027-01-01",
+   "checked": "2027-01-01",
    "status": "운영중",
    "slug": "notion-ai"
   },
@@ -2540,7 +2540,7 @@ window.AI_DATA = {
    "id": 124,
    "name": "Cursor",
    "cat": "코딩·개발",
-   "feat": "AI 중심 코드 에디터",
+   "feat": "AI 중심 코드 에디터 (2026-11-30 'Grok Build'로 이름 변경 — 스페이스XSI가 8월 Cursor 인수를 마치고 Grok Build 브랜드로 통합, Cursor는 Grok Build 데스크톱 앱이 되고 Grok Build TUI가 터미널 동반 제품으로 합쳐짐 / 에이전트 창을 처음부터 다시 만들어 3~10배 빠르고 메모리 절감, 클라우드 에이전트·멀티플레이 Projects·로컬 컴퓨터 사용·SDK / 서드파티 모델(Claude·Gemini·오픈 모델) 선택 유지, 슬랙·GitHub 태그는 12-07부터 @Build / 요금: X 구독 Free·Plus $8·Premium $30(사용량 4배)·Super $100(15배)·Ultra $200(50배)/월, 기존 Cursor 요금제(Pro $20 등)는 레거시로 유지, 서드파티 모델은 별도 과금 / cursor.com 계속 연결)",
    "when": "프로젝트 전체를 AI와 함께 개발",
    "target": [
     "개발자"
@@ -2549,10 +2549,10 @@ window.AI_DATA = {
    "ko": "O",
    "level": "중급",
    "region": "해외",
-   "maker": "Anysphere",
+   "maker": "SpaceXSI(구 Anysphere)",
    "url": "https://cursor.com",
-   "added": "2026-12-14",
-   "checked": "2026-12-14",
+   "added": "2027-01-01",
+   "checked": "2027-01-01",
    "status": "운영중",
    "slug": "cursor"
   },
@@ -4812,6 +4812,173 @@ window.AI_DATA = {
    "checked": "2026-12-31",
    "status": "운영중",
    "slug": "qwen-qwen-image-3-5"
+  },
+  {
+   "id": 234,
+   "name": "Unsloth Creative Studio",
+   "cat": "이미지 생성·편집",
+   "feat": "Unsloth 데스크톱 앱의 로컬 이미지·영상·오디오 제작 스튜디오 (12-30 공개, 무료·오픈소스 — 코어 Apache 2.0·인터페이스 AGPL-3.0, Mac·Windows·Linux, 텔레메트리 없음 / 그림에 동그라미·메모로 편집 지시, 배경 제거, 사진→영상(MiniMax-H3·LTX-2.5 사운드 포함), 글을 목소리로 읽기·10초 목소리 복제·노래·효과음·녹음 전사, OpenAI 호환 로컬 API / FLUX.3·Qwen-Image-2.1·Kokoro·Qwen3 보이스 등 모델 선택과 내 사진·녹음으로 훈련 / 주의: MiniMax-H3 Community License는 한국·미국·EU·영국이 제외 지역이라 별도 라이선스 필요 / 12-31 Product Hunt 1위)",
+   "when": "내 컴퓨터에서 그림·영상·음을 외부 전송 없이 무료로 만들고 싶을 때",
+   "target": [
+    "크리에이터",
+    "개발자"
+   ],
+   "price": "무료",
+   "ko": "X",
+   "level": "중급",
+   "region": "해외",
+   "maker": "Unsloth",
+   "url": "https://www.unsloth.ai/creative",
+   "added": "2027-01-01",
+   "checked": "2027-01-01",
+   "status": "운영중",
+   "slug": "unsloth-creative-studio"
+  },
+  {
+   "id": 235,
+   "name": "0security",
+   "cat": "코딩·개발",
+   "feat": "AI 에이전트가 코드·AI 앱·에이전트의 보안 취약점을 찾아 고치는 오픈소스 보안 도구 (Apache-2.0 코어, 12-31 Product Hunt 2위·오늘의 런치 수상 — 스위스 응용 AI·사이버보안 연구소 0sec Labs / 저장소·PR 검토→근거 제시→브랜치에 수정 제안→프로젝트 테스트 실행, Docker·Podman이 있으면 격리 컨테이너에서 취약점 재현을 검증해 'Verified' 표시 / AI 레드팀·프롬프트·모델 비교 평가·에이전트 권한 검토 / CLI·브라우저 콘솔·GitHub Action(JSON·SARIF), npm 0security 또는 설치 스크립트·Docker / 내 API 키(Anthropic·OpenAI·DeepSeek·OpenRouter·xAI 등)나 Codex 로그인·로컬 Ollama 모델 사용, 커뮤니티 무료·Enterprise/On-Premise는 별도 견적 / 리눅스 커널 CVE 30건 이상 발굴 주장)",
+   "when": "AI 코딩 에이전트가 만든 코드와 AI 앱의 보안 취약점을 합병 전에 점검하고 싶을 때",
+   "target": [
+    "개발자"
+   ],
+   "price": "무료",
+   "ko": "X",
+   "level": "고급",
+   "region": "해외",
+   "maker": "0sec Labs",
+   "url": "https://0.security/",
+   "added": "2027-01-01",
+   "checked": "2027-01-01",
+   "status": "운영중",
+   "slug": "0security"
+  },
+  {
+   "id": 236,
+   "name": "Stem Fission",
+   "cat": "음성·음악",
+   "feat": "Meta가 공개한 오픈소스 음원 분리 모델 (MIT, 12-23 GitHub·Hugging Face 공개, 12-31 Product Hunt / 노래 한 곡을 보컬·드럼·베이스·기타(other) 4개 스템으로 분리 — MUSDB18-HQ 평균 cSDR 14.97dB로 공개 모델 최고 수준 주장 / v1-Large(10.3억 파라미터, bf16 7GB VRAM)·v1-Small(4.4억, 4GB, 약 40배 빠름)·보컬 리버브 제거 dereverb-v1-Large / CLI stem-fission·Python API, 품질 medium·high·highest, 가중치는 Hugging Face에서 자동 다운로드, Python 3.11+·GPU 권장)",
+   "when": "노래에서 보컬·드럼·베이스 반주를 내 컴퓨터에서 무료로 나누고 싶을 때",
+   "target": [
+    "크리에이터",
+    "개발자"
+   ],
+   "price": "무료",
+   "ko": "X",
+   "level": "고급",
+   "region": "해외",
+   "maker": "Meta(facebookresearch)",
+   "url": "https://github.com/facebookresearch/stem-fission",
+   "added": "2027-01-01",
+   "checked": "2027-01-01",
+   "status": "운영중",
+   "slug": "stem-fission"
+  },
+  {
+   "id": 237,
+   "name": "Firecrawl People Search",
+   "cat": "AI 검색·리서치",
+   "feat": "ChatGPT·Claude·MCP 에이전트에서 직무·회사·지역으로 사람을 찾는 Firecrawl 인물 검색 (12-28 공개, 12-31 Product Hunt 3위 — Firecrawl Alexandria 기반, 2.5억+ 직장 프로필 / 현재 직함·경력·기술을 한 번의 요청으로 정리, 65개 이상 인물·연락처 데이터 제공사(Apollo·FullEnrich·Hunter 등)를 한 Firecrawl 키로 자동 순차 조회 / Claude 커넥터·ChatGPT 플러그인·Cursor 등 MCP 클라이언트와 API / Firecrawl 계정·API 키 필요(키 없는 연결은 Alexandria 미포함), 호출마다 Firecrawl 크레딧 차감(1~300크레딧), 월 1,000크레딧 무료 / 실제 사람의 개인정보 조회이므로 수신 동의·개인정보 보호 확인 필요)",
+   "when": "영업·채용·제휴 상대를 직무·회사·지역으로 찾아 경력과 연락처를 AI에게 정리시키고 싶을 때",
+   "target": [
+    "마케터",
+    "1인사업자",
+    "직장인"
+   ],
+   "price": "부분무료",
+   "ko": "X",
+   "level": "중급",
+   "region": "해외",
+   "maker": "Firecrawl",
+   "url": "https://www.firecrawl.dev/",
+   "added": "2027-01-01",
+   "checked": "2027-01-01",
+   "status": "운영중",
+   "slug": "firecrawl-people-search"
+  },
+  {
+   "id": 238,
+   "name": "Tesser",
+   "cat": "코딩·개발",
+   "feat": "AI 코딩 에이전트·git 작업 트리마다 클라우드 리눅스 머신을 붙여 주는 개발 머신 서비스 (12-31 Product Hunt — 로컬 Claude Code·Codex·Gemini CLI·Copilot·Cursor가 tesser 명령으로 변경 파일을 동기화해 테스트·개발 서버 실행, 포트 포워딩으로 box-<id>.localhost:3000 / 작업 트리 5개를 병렬로 돌려도 포트·CPU 충돌 없음, 머신마다 Node 22·24·Bun·Docker·Compose, 새 박스 약 3초 / 쓰는 동안 초 단위 과금·유휴 3분(개발 서버 2시간) 뒤 잠들면 무과금, Free $5 크레딧·3대, Pro $20/월($20 사용량 포함·10대), Max $100·Ultra $500, small $0.045·standard $0.08·large $0.15·xlarge $0.29/시간 / Pro 이상은 내 AWS 계정·자체 리눅스 서버(BYO compute)로 옮기기 지원)",
+   "when": "AI 코딩 에이전트 여러 개를 병렬로 돌리며 테스트·미리보기 서버를 내 노트북 밖에서 돌리고 싶을 때",
+   "target": [
+    "개발자"
+   ],
+   "price": "부분무료",
+   "ko": "X",
+   "level": "중급",
+   "region": "해외",
+   "maker": "Tesser",
+   "url": "https://tesser.sh",
+   "added": "2027-01-01",
+   "checked": "2027-01-01",
+   "status": "운영중",
+   "slug": "tesser"
+  },
+  {
+   "id": 239,
+   "name": "Anvil",
+   "cat": "모델·개발 플랫폼",
+   "feat": "Claude Code·Codex 등 코딩 에이전트와 함께 오픈 모델을 내 컴퓨터에서 훈련·평가하는 오픈소스 데스크톱 앱 (MIT, sjanney/Anvil v2.0.31, 12-31 Product Hunt — 어제 추가한 anvil Check와는 다른 프로젝트 / 모델·데이터셋을 고르고 LoRA 파인튜닝, Mac은 MLX·NVIDIA GPU/CPU는 PEFT, 실행·체크포인트는 내 디스크에 저장 / 같은 조건의 시드별 실행을 묶어 우연을 제외하고 개선 여부를 판정, 학습·검증 손실 곡선과 코드 변경·로그 확인 / 21종 이상 에이전트(Claude Code·Codex·Cursor Agent·Gemini CLI·Copilot·Devin·Kimi Code 등)가 실행 시작·지표 읽기·재실행을 맡고 실행이 끝나면 최대 7일까지 알림 대기 / Runpod·Baseten 유료 GPU 실행은 실행·월 지출 한도를 정해야 켜지고 에이전트는 제안만 가능 / 표본 데이터 점검(중복·빈 행·이메일·API 키·카드번호))",
+   "when": "내 노트북·GPU에서 오픈 모델을 파인튜닝하고 코딩 에이전트에게 실험을 맡기고 싶을 때",
+   "target": [
+    "개발자",
+    "연구자"
+   ],
+   "price": "무료",
+   "ko": "X",
+   "level": "고급",
+   "region": "해외",
+   "maker": "sjanney(오픈소스)",
+   "url": "https://github.com/sjanney/Anvil",
+   "added": "2027-01-01",
+   "checked": "2027-01-01",
+   "status": "운영중",
+   "slug": "anvil"
+  },
+  {
+   "id": 240,
+   "name": "Xing4.1-Flash",
+   "cat": "모델·개발 플랫폼",
+   "feat": "중국전신(차이나텔레콤) 싱천 AGI 랩이 공개한 오픈 웨이트 에이전트·코딩 모델 (Apache 2.0, 12-30 Hugging Face 공개 — 285B 총 파라미터·토큰당 17B 활성 MoE, MLA·DSA·IndexShare 어텐션으로 1M 컨텍스트 / 8,192장 화웨이 어센드 910C 칩과 MindSpore로 학습하고 칩 특성에 맞춰 아키텍처를 공동 설계 / 3D·Blender 콘텐츠 생성, 사이버보안, 데이터 분석, 프런트엔드 웹 생성, 장문 이해에 강하고 Codex·OpenCode·Pi·Claude Code 에이전트 하네스와 호환 / Hugging Face에는 PyTorch(safetensors, 약 572GB) 변환 가중치를 제공해 Transformers·SGLang·vLLM으로 서빙, BF16 추론에 80GB GPU 약 8장 필요)",
+   "when": "오픈 웨이트 대형 에이전트 모델을 직접 서버에 올려 코딩·에이전트 작업에 쓰고 싶을 때",
+   "target": [
+    "개발자",
+    "연구자"
+   ],
+   "price": "무료",
+   "ko": "X",
+   "level": "고급",
+   "region": "해외",
+   "maker": "중국전신(차이나텔레콤·XingChen AGI)",
+   "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
+   "added": "2027-01-01",
+   "checked": "2027-01-01",
+   "status": "운영중",
+   "slug": "xing4-1-flash"
+  },
+  {
+   "id": 241,
+   "name": "Qwen 음성(Qwen-Audio-4)",
+   "cat": "음성·음악",
+   "feat": "알리바바 Qwen의 음성 API 4종 — 실시간 대화 Live·음성 인식 ASR·실시간 자막 ASR-Streaming·음성 합성 TTS (12-30 공개 / TTS 138개 언어·24개 방언, 목소리와 말투를 따로 제어·목소리 복제 여러 모드·재생 길이와 단어 강조 조절, 한국어 지원(영어 벤치마크 1위 주장, 중국어 3위) / ASR 153개 언어, 화자 라벨·타임스탬프, 실시간 스트리밍에 화자 분리 추가, ASR은 한 번에 5분까지 / Live는 네이티브 풀듀플렉스로 말하면서 듣기·Standby 모드, 백엔드 추론 모델 토큰은 별도 과금 / 요금: TTS 1만 자 $0.20·ASR 시간당 $0.108·스트리밍 $0.18·Live 활성 초당 $0.00065·대기 $0.000325, 싱가포르 리전 90일 무료 쿼터(소진 시 자동 종량 과금이라 Free Quota Only 설정 권장) / Alibaba Cloud Model Studio·QwenCloud API로만 제공)",
+   "when": "한국어 나레이션·회의록 전사·실시간 음성 상담을 API로 직접 붙이고 싶을 때",
+   "target": [
+    "개발자",
+    "크리에이터"
+   ],
+   "price": "부분무료",
+   "ko": "O",
+   "level": "고급",
+   "region": "해외",
+   "maker": "Alibaba Qwen(알리바바)",
+   "url": "https://www.qwencloud.com/models/qwen-audio-4-tts",
+   "added": "2027-01-01",
+   "checked": "2027-01-01",
+   "status": "운영중",
+   "slug": "qwen-qwen-audio-4"
   }
  ],
  "ended": [
