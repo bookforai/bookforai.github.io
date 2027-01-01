@@ -1,6 +1,6 @@
 /* 자동 생성 파일: scripts/build-data.mjs 로 다시 만드세요. */
 window.AI_DATA = {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "tools": [
   {
    "id": 1,
@@ -29,7 +29,7 @@ window.AI_DATA = {
    "id": 2,
    "name": "Claude",
    "cat": "대화형 AI",
-   "feat": "긴 문서 분석, 자연스러운 글쓰기, 코딩, 홈 화면 위젯(12-14 베타), 받아쓰기 60개 언어·실시간 통역·퀵 라이트(12-17 베타), Opus 5.6·Sonnet 5.6(12-21, 무료는 Sonnet 5.6 기본·Opus 5.6은 유료 플랜, 코딩·차트·3D·공간 이해 향상, API 100만 토큰 입력 $4·출력 $20), Claude 3D Builds(설명으로 3D 모델을 만들어 내보내기), 연말 유료 플랜 사용량 최대 2배(1/3까지), 프로젝트끼리 메시지(12-22 베타 — Pro·Max·Ultra, 보내는 프로젝트 대화에서 다른 프로젝트를 이름으로 지목해 질문·결정·작업 인계, 첫 메시지에 Allow once·Always allow·Deny 선택, 프로젝트 설정에서 끄면 허용 기록 삭제, 답은 보낸 대화에 돌아옴, 터미널 CLI·VS Code·JetBrains 확장 미지원), 저장 로그인(12-18 베타 — 웹·Mac·iOS의 클라우드 브라우저에서 저장해 둔 사이트 아이디·비밀번호로 Claude가 대신 로그인, 비밀번호는 채팅에 안 보이고 기본은 패스키로 매번 승인·'항상 허용'은 해제 전까지 자동 로그인, 미국 Pro·Max·Ultra 순차 제공, 은행·SSO 등 일부 사이트 제외, 저장한 비밀번호는 90일 뒤 만료)",
+   "feat": "긴 문서 분석, 자연스러운 글쓰기, 코딩, 홈 화면 위젯(12-14 베타), 받아쓰기 60개 언어·퀵 라이트(12-17 베타), 실시간 통역(12-17 베타, 1/1 Product Hunt 2위 — 아이폰·안드로이드 Pro·Max·Ultra, 보이스 모드 50개 언어 중 두 언어를 골라 한 폰을 사이에 두고 번갈아 말하면 화면과 소리로 통역, 헤드폰을 껴도 폰 스피커·마이크 사용, 대화는 텍스트로 채팅에 저장되고 오디오는 삭제·학습에 미사용, 사용량 한도에 포함, 의료·법률·응급에는 사용 금지), Opus 5.6·Sonnet 5.6(12-21, 무료는 Sonnet 5.6 기본·Opus 5.6은 유료 플랜, 코딩·차트·3D·공간 이해 향상, API 100만 토큰 입력 $4·출력 $20), Claude 3D Builds(설명으로 3D 모델을 만들어 내보내기), 연말 유료 플랜 사용량 최대 2배(1/3까지), 프로젝트끼리 메시지(12-22 베타 — Pro·Max·Ultra, 보내는 프로젝트 대화에서 다른 프로젝트를 이름으로 지목해 질문·결정·작업 인계, 첫 메시지에 Allow once·Always allow·Deny 선택, 프로젝트 설정에서 끄면 허용 기록 삭제, 답은 보낸 대화에 돌아옴, 터미널 CLI·VS Code·JetBrains 확장 미지원), 저장 로그인(12-18 베타 — 웹·Mac·iOS의 클라우드 브라우저에서 저장해 둔 사이트 아이디·비밀번호로 Claude가 대신 로그인, 비밀번호는 채팅에 안 보이고 기본은 패스키로 매번 승인·'항상 허용'은 해제 전까지 자동 로그인, 미국 Pro·Max·Ultra 순차 제공, 은행·SSO 등 일부 사이트 제외, 저장한 비밀번호는 90일 뒤 만료)",
    "when": "보고서·논문 등 긴 자료를 읽고 정리하거나 글 품질이 중요할 때",
    "target": [
     "직장인",
@@ -43,8 +43,8 @@ window.AI_DATA = {
    "region": "해외",
    "maker": "Anthropic",
    "url": "https://claude.ai",
-   "added": "2026-12-30",
-   "checked": "2026-12-30",
+   "added": "2027-01-02",
+   "checked": "2027-01-02",
    "status": "운영중",
    "slug": "claude"
   },
@@ -52,7 +52,7 @@ window.AI_DATA = {
    "id": 3,
    "name": "Gemini",
    "cat": "대화형 AI",
-   "feat": "구글 서비스(Gmail·캘린더·드라이브) 연동, 멀티모달, 제미나이 에이전트(한국 무료)·라이브 백그라운드 작업·제미나이 헬륨(12-18 기본 모델, 무료는 자동 선택)·제미나이 라이브 1·라이브 듀플렉스 1(12-16, 보고·듣고·말하기 동시에, 70+ 언어·2,000+ 목소리), Gems→스킬(Skills) 전환(12-17 Gemini 앱에서 Gems 제거 — 스킬은 SKILL.md 마크다운 오픈 표준, 채팅에서 / 또는 @로 호출·자동 적용·여러 스킬 조합, 개인 Google 계정 무료, 업무 계정은 2027-03·교육 계정은 2027-06 순차 전환, 스킬 파일 100MB 제한·일부 파일 형식 미이관, Canvas·Deep Research·영상·음악 생성 등 일부 기능 미지원), 12-27 Gemini Carbon·Neon에 암호 분석 안전장치 적용(널리 쓰는 암호 체계를 깨거나 약화하는 요청 차단, 양자내성암호 전환 같은 방어 보안·교육은 계속 지원)",
+   "feat": "구글 서비스(Gmail·캘린더·드라이브) 연동, 멀티모달, 제미나이 에이전트(한국 무료)·라이브 백그라운드 작업·제미나이 헬륨(12-18 기본 모델, 무료는 자동 선택)·제미나이 라이브 1·라이브 듀플렉스 1(12-16, 보고·듣고·말하기 동시에, 70+ 언어·2,000+ 목소리), Gems→스킬(Skills) 전환(12-17 Gemini 앱에서 Gems 제거 — 스킬은 SKILL.md 마크다운 오픈 표준, 채팅에서 / 또는 @로 호출·자동 적용·여러 스킬 조합, 개인 Google 계정 무료, 업무 계정은 2027-03·교육 계정은 2027-06 순차 전환, 스킬 파일 100MB 제한·일부 파일 형식 미이관, Canvas·Deep Research·영상·음악 생성 등 일부 기능 미지원), 12-27 Gemini Carbon·Neon에 암호 분석 안전장치 적용(널리 쓰는 암호 체계를 깨거나 약화하는 요청 차단, 양자내성암호 전환 같은 방어 보안·교육은 계속 지원) · Gemini 3.8·3.6 Flash API 가격 2배 인상(2027-01-01 적용 — 표준 입력 $0.75→$1.50·출력 $3.75→$7.50/100만 토큰, 캐시 입력 $0.075→$0.15, Batch·Flex 입력 $0.375→$0.75·출력 $1.875→$3.75, 무료 티어는 그대로)",
    "when": "구글 계정 자료와 연결해 쓰고 싶을 때",
    "target": [
     "입문자",
@@ -65,8 +65,8 @@ window.AI_DATA = {
    "region": "해외",
    "maker": "Google",
    "url": "https://gemini.google.com",
-   "added": "2026-12-29",
-   "checked": "2026-12-29",
+   "added": "2027-01-02",
+   "checked": "2027-01-02",
    "status": "운영중",
    "slug": "gemini"
   },
@@ -95,7 +95,7 @@ window.AI_DATA = {
    "id": 5,
    "name": "Grok",
    "cat": "대화형 AI",
-   "feat": "X(트위터) 실시간 정보 기반 대화",
+   "feat": "X(트위터) 실시간 정보 기반 대화, Grok 5 베타(12-31 공개 — 1.8조 파라미터 루프드 트랜스포머·100조 토큰 학습, 220,000개 NVIDIA GPU 11일, Artificial Analysis 지능지수 60(Claude Opus 5.6 65·GPT-6.3 Astra 61·Gemini 4 Neon 59), AA-Briefcase 에이전트 1위·환각률 6%, 자사 TeslaBench 85.3% 주장 / 무료로 베타 신청 가능, Ultra $200/월 구독자는 즉시 사용·Plus $8·Premium $30(사용량 4배)·Super $100(15배)·Ultra $200(50배)/월, iOS 앱 Grok Build에서는 Ultra $259.99 / API 베타 $1 입력·$3 출력/100만 토큰(정가 $2·$6의 50%), 256k 토큰 이상 요청은 2배, 문서 기준 576k 컨텍스트(1M은 발표문 기준·출시 예정) / API는 선별 기업만, 일반 출시일 미정)",
    "when": "실시간 이슈·트렌드를 빠르게 파악할 때",
    "target": [
     "마케터",
@@ -105,10 +105,10 @@ window.AI_DATA = {
    "ko": "O",
    "level": "입문",
    "region": "해외",
-   "maker": "xAI",
+   "maker": "SpaceXSI(구 xAI)",
    "url": "https://grok.com",
-   "added": "2026-12-14",
-   "checked": "2026-12-14",
+   "added": "2027-01-02",
+   "checked": "2027-01-02",
    "status": "운영중",
    "slug": "grok"
   },
@@ -4979,6 +4979,217 @@ window.AI_DATA = {
    "checked": "2027-01-01",
    "status": "운영중",
    "slug": "qwen-qwen-audio-4"
+  },
+  {
+   "id": 242,
+   "name": "Skope",
+   "cat": "프레젠테이션·디자인",
+   "feat": "AI 에이전트가 코딩 전에 참고할 디자인 레퍼런스를 MCP로 검색하는 라이브러리 (1/1 Product Hunt 1위·164표 — 웹사이트·앱 UI·UI 인터랙션·런치 영상·OG 이미지·브랜딩·일러스트·포스터·모션·3D·타이포·아이콘·SNS·인쇄물·제품·인포그래픽을 종류·스타일·색·주제·디자이너로 검색 / 모든 작품을 사람이 직접 검수하고 제작자 이름과 원본 링크를 표시, 왜 좋은지 사람이 쓴 짧은 해설을 붙임 / MCP 도구 4종(search·get·similar·saved)으로 읽기만 가능 — Claude·Claude Code·Codex·Cursor(Grok Build)·VS Code Copilot 등 원격 MCP·OAuth 클라이언트 연결, 영상은 시간 순 프레임 시트로 전달 / 마음에 드는 디자인을 저장하면 내 취향을 학습 / 작품은 참고용이며 복제가 아니라 원리만 빌리고 디자이너를 표기하도록 안내 / 가입 없이 무료로 둘러보기, 에이전트 연결 요금 정책은 미정)",
+   "when": "AI 코딩 에이전트가 만드는 화면이 밋밋할 때 실제 디자인 레퍼런스를 찾아 주고 싶을 때",
+   "target": [
+    "디자이너",
+    "개발자",
+    "크리에이터"
+   ],
+   "price": "무료",
+   "ko": "X",
+   "level": "중급",
+   "region": "해외",
+   "maker": "Skope",
+   "url": "https://skope.fyi/",
+   "added": "2027-01-02",
+   "checked": "2027-01-02",
+   "status": "운영중",
+   "slug": "skope"
+  },
+  {
+   "id": 243,
+   "name": "Metal",
+   "cat": "코딩·개발",
+   "feat": "맥용 에이전틱 개발 환경(ADE) — 쓰던 구독 그대로 AI 코딩 에이전트 여러 개를 병렬 실행 (1/1 Product Hunt 3위·119표 / Claude Code·Codex·OpenCode·Pi·Grok Build·Antigravity를 각자 스레드에서 동시에 실행 — 작업마다 에이전트·모델·권한 선택, 승인 요청 검토와 후속 지시 대기열 / Git 워크트리로 같은 저장소를 여러 에이전트가 충돌 없이 나눠 작업하고 자동 정리 / Fleets 베타: 목표를 주면 하위 에이전트 무리로 나눠 실행하고 결과를 한 대화로 합침 / SSH로 내 다른 맥·리눅스 머신에 연결해 에이전트 실행, 스케줄 프롬프트(일시정지·즉시 실행) / 파일 편집·터미널·웹·iOS·안드로이드 빌드 미리보기, 파일별 diff 검토·GitHub CLI PR 댓글·CI 상태 / 현재 macOS 무료, 에이전트 구독료는 별도(BYO), 클라우드 에이전트·웹·모바일 앱은 예정)",
+   "when": "클로드 코드·코덱스 등 여러 코딩 에이전트를 맥에서 동시에 돌리고 싶을 때",
+   "target": [
+    "개발자"
+   ],
+   "price": "무료",
+   "ko": "X",
+   "level": "중급",
+   "region": "해외",
+   "maker": "Metal Computers",
+   "url": "https://metalcomputers.com/",
+   "added": "2027-01-02",
+   "checked": "2027-01-02",
+   "status": "운영중",
+   "slug": "metal"
+  },
+  {
+   "id": 244,
+   "name": "Kelvin",
+   "cat": "코딩·개발",
+   "feat": "AI 에이전트와 함께 회로도·PCB를 설계하는 오픈소스 PCB 편집기 (1/1 Product Hunt 5위·91표 — Rust로 다시 쓴 KiCad 10 파일 호환 편집기, GPL-3.0-or-later, Windows·macOS(Apple silicon)·Linux / 에이전트 모드: Claude Code·Codex·Cursor·OpenCode 등 MCP 클라이언트가 회로도 작성·부품 선정·배선·보드 수정과 검사·렌더링을 수행, `kelvin mcp --attach`로 열린 화면에서 미리 보고 승인 / 내장 자동 라우터(21개 보드 중 19개 완료, Freerouting은 4개), 14개 툴 파일 가져오기, 6개 편집 화면을 한 창에 / '데이터시트 확인' 버튼으로 에이전트가 회로를 칩 데이터시트와 대조하고 인용 못 한 발견은 '입증 안 됨' 표시, 별도 에이전트가 케이스까지 설계 / 138개 작업에서 KiCad보다 빠르고 메모리 59% 적게 사용(자사 측정), 초기 베타라 크래시 가능 / AI 없이도 오프라인 무료, 에이전트 연결 시 제공사 요금만 별도)",
+   "when": "회로도·PCB 설계를 AI 에이전트와 함께 하고 싶거나 KiCad 파일을 더 빠르게 다루고 싶을 때",
+   "target": [
+    "개발자",
+    "연구자"
+   ],
+   "price": "무료",
+   "ko": "X",
+   "level": "고급",
+   "region": "해외",
+   "maker": "Hridya Agrawal(오픈소스)",
+   "url": "https://trykelvin.app/",
+   "added": "2027-01-02",
+   "checked": "2027-01-02",
+   "status": "운영중",
+   "slug": "kelvin"
+  },
+  {
+   "id": 245,
+   "name": "Graphify",
+   "cat": "코딩·개발",
+   "feat": "코드베이스·문서·업무 지식을 하나의 그래프로 묶어 팀과 AI 코딩 에이전트에 공유하는 코드 컨텍스트 (1/1 Product Hunt 6위·89표, YC S26 / 코드를 함수·클래스와 연결 관계 그래프로 만들고 /graphify 명령으로 Claude Code·Cursor·Codex·Copilot·Devin·Grok Bot·Antigravity 등 20개 이상 어시스턴트가 MCP로 질문 — '이 함수를 누가 부르나', '로그인이 DB까지 가는 경로'를 근거 경로와 함께 확인 / 변경 전 영향 범위(블래스트 레디어스)·PR 리뷰·문서 생성·데드 코드 탐지(Code Insights)·Jira 이슈 조사(AI SRE) / 코드는 내 컴퓨터에서 LLM 없이 파싱(오픈소스 Apache 2.0 CLI, PyPI graphifyy), 문서·PDF·이미지는 선택한 모델로 / GitHub 167,880스타·PyPI 다운로드 1,500만·개발자 20만 명(12-25) / 요금: Free 3개 저장소·25,000노드·PR 리뷰 월 10회, Pro $15/월(연 $120)·팀 $29/시트/월(연 $240, 첫 100팀 런치가), Enterprise 자체 호스팅)",
+   "when": "큰 저장소를 AI 코딩 에이전트가 매번 처음부터 헤매지 않게 코드 구조 지도를 공유하고 싶을 때",
+   "target": [
+    "개발자"
+   ],
+   "price": "부분무료",
+   "ko": "X",
+   "level": "중급",
+   "region": "해외",
+   "maker": "Graphify Labs",
+   "url": "https://graphify.com/",
+   "added": "2027-01-02",
+   "checked": "2027-01-02",
+   "status": "운영중",
+   "slug": "graphify"
+  },
+  {
+   "id": 246,
+   "name": "Omi TeamUp",
+   "cat": "AI 에이전트",
+   "feat": "역할마다 자기 클라우드 컴퓨터를 가진 AI 팀원에게 반복 업무를 맡기는 AI 팀 서비스 (1/1 Product Hunt 9위·72표 — 영업·견적·지원·마케팅·광고·리서치·운영·인보이스·경비·채용·버그 재현·비서 등 13개 역할이나 직접 만든 역할 / 팀원마다 이름·기억·루틴이 있고 가상 브라우저와 마우스가 있는 전용 컴퓨터에서 사이트에 직접 접속해 일한 뒤 문서·시트로 결과를 냄 / 한 번만 보여 주기: 공유한 탭에서 일하는 과정을 보고 있으면 단계를 적어 두고 다음부터 그대로 따라 함 / 보내기·결제·게시·삭제는 내 승인을 받은 뒤 실행, 고치면 규칙으로 기억 / 끝난 일을 다음 팀원에게 인계, 회의록을 결정·담당자·날짜 시트로 정리 / 무료는 팀원 1명·백그라운드 실행 주 5회·내 크롬 확장으로 컴퓨터 사용, Plus $20/월 또는 $200/년(1/6까지 연 판매 $20·첫 달 $5), Team $30/시트/월(2시트부터) — Omi CLI·Work·Done도 포함)",
+   "when": "반복되는 지원·견적·인보이스·리서치 일을 승인만 하며 AI 팀원에게 맡기고 싶을 때",
+   "target": [
+    "직장인",
+    "1인사업자"
+   ],
+   "price": "부분무료",
+   "ko": "X",
+   "level": "입문",
+   "region": "해외",
+   "maker": "BuildItOmi",
+   "url": "https://teamup.builditomi.com/",
+   "added": "2027-01-02",
+   "checked": "2027-01-02",
+   "status": "운영중",
+   "slug": "omi-teamup"
+  },
+  {
+   "id": 247,
+   "name": "Autumn",
+   "cat": "AI 에이전트",
+   "feat": "윈도우 11을 말로 조작하는 무료 오픈소스 AI 음성 비서 (1/1 Product Hunt 13위·69표 — Rust·MIT, ChatGPT 'Skydive'의 오픈소스 대안 / 앱 열기·검색·클릭·타이핑·스크롤·그림 그리기까지 별도 포인터로 대신 수행, 말을 끝내기 전에 이미 동작 시작 / AI 선택제: 내 ChatGPT Plus·Pro 플랜 로그인, Claude·Gemini·Grok·DeepSeek·Mistral·Groq·OpenRouter API 키 8종, Ollama·LM Studio·llama.cpp 로컬 모델 / 음성은 PC 안에서 글자로 바꾸고 소리는 저장·전송하지 않음, 메모리·타이머도 PC에만 / 삭제·전송·구매·설치 전에는 반드시 클릭 승인, 'Stop' 항상 동작 / 페인트에 그림 100여 종, 화면 위 메모, 두 목소리·6가지 말투 / 영어·힌디·펀자브·스페인·프랑스어 5개 언어(한국어 미지원), 마이크는 실행 중 열림·잠그면 닫힘 / 윈도우 11(x64)만, Microsoft Store 또는 GitHub zip, 계정·서버·통계 없음)",
+   "when": "돈 안 드는 음성 비서로 윈도우 PC를 말로 조작하고 싶을 때(ChatGPT Skydive의 무료 대안)",
+   "target": [
+    "입문자",
+    "직장인"
+   ],
+   "price": "무료",
+   "ko": "X",
+   "level": "입문",
+   "region": "해외",
+   "maker": "Rahul Sehjal(오픈소스)",
+   "url": "https://autumnbot.site/",
+   "added": "2027-01-02",
+   "checked": "2027-01-02",
+   "status": "운영중",
+   "slug": "autumn"
+  },
+  {
+   "id": 248,
+   "name": "StickFigure.ai",
+   "cat": "영상 생성·편집",
+   "feat": "스크립트·PDF·메모를 손그림 스틱맨 설명 영상으로 만들어 주는 브라우저 도구 (1/2 There's An AI For That 신규 출시 / 주제나 대본을 넣으면 AI가 스토리보드와 20가지 스틱맨 포즈·5가지 테마(화이트보드·칠판·Excalidraw 등)로 5~15분짜리 1080p MP4를 제작 / 100% 브라우저(HTML5 Canvas·WebCodecs)에서 벡터로 그려 글자가 또렷하고, 오타·포즈·차트 수정은 크레딧 0 / 막대그래프·전후 비교·4단계 흐름·대화 등 8가지 레이아웃, 16:9 유튜브와 9:16 쇼츠·자동 자막 / 대본은 GPT-5.2, 나레이션은 ElevenLabs Turbo v2.5(Gemini 3.8 Flash 음성 합성 예비) / 무료는 45초·720p, Creator $19/월·Channel Pro $39/월(1080p·워터마크 없음·상업적 수익화 권리)",
+   "when": "대본만으로 유튜브·교육용 손그림 스틱맨 설명 영상을 싸게 만들고 싶을 때",
+   "target": [
+    "크리에이터",
+    "교사",
+    "학생"
+   ],
+   "price": "부분무료",
+   "ko": "X",
+   "level": "입문",
+   "region": "해외",
+   "maker": "StickFigure.ai",
+   "url": "https://stickfigure.ai/",
+   "added": "2027-01-02",
+   "checked": "2027-01-02",
+   "status": "운영중",
+   "slug": "stickfigure-ai"
+  },
+  {
+   "id": 249,
+   "name": "Effct",
+   "cat": "음성·음악",
+   "feat": "영상에 맞춰 효과음·분위기·대사를 입혀 주는 AI 사운드 디자인 (1/2 There's An AI For That 신규 출시 / 편집본을 올리면 움직임을 따라 효과음과 앰비언스를 찾아 동기화하고 믹스, '버튼 소리를 더 부드럽게'처럼 말로 수정하거나 레이어별로 개별 소리를 옮기고 다듬기 / ChatGPT·Claude에서 'add sound @effct'로 영상에 소리를 입히고 대화로 조절(20분·90MiB까지), Premiere Pro 패널 / 대사 노이즈 제거·음성 강조(Dialogue Enhance)와 음악 생성은 Creator 이상, WAV 스템·AAF 내보내기 / 무료 5크레딧(30초까지), Starter $12/월(50크레딧)·Creator $29(120)·Pro $49(360)·Agency $149(800 공유) — 분석+첫 믹스 분당 4크레딧, 생성 음악 분당 2크레딧)",
+   "when": "광고·런치 영상·릴스에 효과음과 분위기를 손으로 싱크 맞추지 않고 빠르게 입히고 싶을 때",
+   "target": [
+    "크리에이터",
+    "마케터"
+   ],
+   "price": "부분무료",
+   "ko": "X",
+   "level": "중급",
+   "region": "해외",
+   "maker": "Effct",
+   "url": "https://www.effct.io/",
+   "added": "2027-01-02",
+   "checked": "2027-01-02",
+   "status": "운영중",
+   "slug": "effct"
+  },
+  {
+   "id": 250,
+   "name": "Mad Ronin",
+   "cat": "프레젠테이션·디자인",
+   "feat": "자료를 주면 대화로 기획하고 PPTX·PDF·웹 덱으로 만들어 주는 인도네시아 AI 프레젠테이션 스튜디오 (1/2 There's An AI For That 신규 출시 / 목적·청중·말투를 먼저 묻고 근거 있는 스토리라인을 제안한 뒤 슬라이드를 구성 — 참고 PDF·워드·엑셀·PPT·텍스트·이미지를 읽고 필요하면 웹 검색 / 슬라이드별 그림·일러스트 자동 생성, 편집 가능한 표·차트가 든 PowerPoint(PPTX)·PDF·슬라이드 전체를 그림으로 그린 이미지 PDF·애니메이션이 되는 HTML 웹 덱 / 데이터는 계정별 키로 암호화, 자체 서버·원하는 LLM에 설치하는 온프레미스 옵션, Claude·ChatGPT MCP 연결 / OpenAI GPT·Claude Opus·Moonshot Kimi 중 선택(기본 GPT) / 인터페이스 영어·인도네시아어 2종(한국어 미지원) / 구글 로그인 시 1,000크레딧 무료(3개월, 12장 덱 6~10개), 이후 Rp50,000(500크레딧)~Rp500,000(5,000) 충전 팩 일회성 구매·구독 없음·1년 유효)",
+   "when": "보고서·자료를 넣고 청중에게 먹히는 발표 덱을 대화로 기획해 PPT로 받고 싶을 때",
+   "target": [
+    "직장인",
+    "학생",
+    "교사"
+   ],
+   "price": "부분무료",
+   "ko": "X",
+   "level": "입문",
+   "region": "해외",
+   "maker": "Nyata.AI(PT Karya Nyata Teknologi)",
+   "url": "https://mad-ronin.app/en",
+   "added": "2027-01-02",
+   "checked": "2027-01-02",
+   "status": "운영중",
+   "slug": "mad-ronin"
+  },
+  {
+   "id": 251,
+   "name": "River-1-Base",
+   "cat": "모델·개발 플랫폼",
+   "feat": "xAI 공동창업자 이고르 바부슈킨이 이끄는 River AI가 공개한 2.66조 파라미터 오픈 웨이트 MoE 파운데이션 모델 (12-31 공개·1/1 화제 — 토큰당 52.8B 활성(50.4배 희소), 레이어마다 1,536개 전문가 중 16개 선택, 네이티브 100만 컨텍스트, Engram 조건부 메모리(약 2,350억 파라미터) / 15.42조 토큰을 2,304장 NVIDIA GB300에서 60일·4명 팀이 학습(57.3% MFU, 약 1.38M GPU시간·약 $750만), 254개 샤드·약 5.32TB BF16 가중치 / 사전학습 베이스 체크포인트라 채팅·지시 튜닝 모델이 아님 — 문서·코드 이어쓰기용, `[BOS]` 토큰 명시 / River Open Model License: 상업·연구·파인튜닝·증류·재배포 허용, 파생 모델 이름에 'River' 표기 조건 / Hugging Face `riverai-org/River-1-Base`에 공개, River API로 파인튜닝·강화학습 지원(유료) / 벤치마크는 자사 비공개 평가 기준, 독립 검증 전)",
+   "when": "직접 서버에서 대형 오픈 웨이트 모델을 파인튜닝·연구하고 싶을 때",
+   "target": [
+    "개발자",
+    "연구자"
+   ],
+   "price": "무료",
+   "ko": "X",
+   "level": "고급",
+   "region": "해외",
+   "maker": "River AI",
+   "url": "https://huggingface.co/riverai-org/River-1-Base",
+   "added": "2027-01-02",
+   "checked": "2027-01-02",
+   "status": "운영중",
+   "slug": "river-1-base"
   }
  ],
  "ended": [
