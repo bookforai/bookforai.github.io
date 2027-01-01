@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1월 6일 tts-1, 1월 14일 GPT-4o·GPT-4.1 API 종료 — 바꿀 모델과 먼저 볼 순서 | AI 대백과사전</title>
+<meta name="description" content="오픈AI API 문서 기준으로 1월 6일 음성 합성 모델 tts-1·tts-1-hd·gpt-4o-mini-tts가, 1월 14일에는…">
+<meta name="keywords" content="비교·가이드, AI 소식, AI 활용 팁, AI 대백과사전, ChatGPT, OpenAI Codex">
+<meta name="theme-color" content="#2563eb">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-site-verification" content="OUiOQ8rfa5LrKQBQZdyWCuLEYV6uMn1VMhVe3rSGSC8" />
+<meta name="google-site-verification" content="Xj9YN2uT4vPjVNYbcdf-9OwPBwtAD8JF3KMeQDG5Ghk" />
+<meta name="naver-site-verification" content="60650709e3237d4367c67299e1e57c3534e37768" />
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNBJVCD7XH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SNBJVCD7XH');
+</script>
+<link rel="alternate" type="application/rss+xml" title="AI 대백과사전 소식·팁" href="https://bookforai.github.io/rss.xml">
+<link rel="canonical" href="https://bookforai.github.io/news/openai-api-retirements-jan-2027.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI 대백과사전">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="1월 6일 tts-1, 1월 14일 GPT-4o·GPT-4.1 API 종료 — 바꿀 모델과 먼저 볼 순서 | AI 대백과사전">
+<meta property="og:description" content="오픈AI API 문서 기준으로 1월 6일 음성 합성 모델 tts-1·tts-1-hd·gpt-4o-mini-tts가, 1월 14일에는 gpt-4o·gpt-4.1과 미니 버전이 종료됩니다. GPT 계열은 권장 대체 모델로 ID를 바꾸면 되지만, 음성 모델은 /v1/audio/…">
+<meta property="og:url" content="https://bookforai.github.io/news/openai-api-retirements-jan-2027.html">
+<meta property="og:image" content="https://bookforai.github.io/assets/og-cover-fixed.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="1월 6일 tts-1, 1월 14일 GPT-4o·GPT-4.1 API 종료 — 바꿀 모델과 먼저 볼 순서 — AI 대백과사전">
+<meta property="article:published_time" content="2027-01-02T09:00:00+09:00">
+<meta property="article:modified_time" content="2027-01-02T09:00:00+09:00">
+<meta property="article:section" content="비교·가이드">
+<meta property="article:tag" content="ChatGPT">
+<meta property="article:tag" content="OpenAI Codex">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="1월 6일 tts-1, 1월 14일 GPT-4o·GPT-4.1 API 종료 — 바꿀 모델과 먼저 볼 순서 | AI 대백과사전">
+<meta name="twitter:description" content="오픈AI API 문서 기준으로 1월 6일 음성 합성 모델 tts-1·tts-1-hd·gpt-4o-mini-tts가, 1월 14일에는 gpt-4o·gpt-4.1과 미니 버전이 종료됩니다. GPT 계열은 권장 대체 모델로 ID를 바꾸면 되지만, 음성 모델은 /v1/audio/…">
+<meta name="twitter:image" content="https://bookforai.github.io/assets/og-cover-fixed.png">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/styles.css?v=84">
+<script>(function(){try{var k="aiwiki:theme",v=localStorage.getItem(k),t=v?JSON.parse(v):null;if(!t)t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}try{if(!(window.matchMedia&&matchMedia("(max-width:900px)").matches)&&localStorage.getItem("aiwiki:side")!=="0")document.documentElement.classList.add("side-open");}catch(e){}})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://bookforai.github.io/news/openai-api-retirements-jan-2027.html#article","headline":"1월 6일 tts-1, 1월 14일 GPT-4o·GPT-4.1 API 종료 — 바꿀 모델과 먼저 볼 순서","description":"오픈AI API 문서 기준으로 1월 6일 음성 합성 모델 tts-1·tts-1-hd·gpt-4o-mini-tts가, 1월 14일에는 gpt-4o·gpt-4.1과 미니 버전이 종료됩니다. GPT 계열은 권장 대체 모델로 ID를 바꾸면 되지만, 음성 모델은 /v1/audio/speech에서 바로 돌지 않아 Realtime API로 구조를 바꿔야 합니다.","url":"https://bookforai.github.io/news/openai-api-retirements-jan-2027.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://bookforai.github.io/news/openai-api-retirements-jan-2027.html"},"inLanguage":"ko","articleSection":"비교·가이드","datePublished":"2027-01-02T09:00:00+09:00","dateModified":"2027-01-02T09:00:00+09:00","image":{"@type":"ImageObject","url":"https://bookforai.github.io/assets/og-cover-fixed.png","width":1200,"height":630},"author":{"@type":"Organization","name":"AI 대백과사전","url":"https://bookforai.github.io/"},"publisher":{"@type":"Organization","name":"AI 대백과사전","url":"https://bookforai.github.io/","logo":{"@type":"ImageObject","url":"https://bookforai.github.io/assets/og-cover-fixed.png","width":1200,"height":630}},"isPartOf":{"@id":"https://bookforai.github.io/#website"},"keywords":"비교·가이드, ChatGPT, OpenAI Codex"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI 대백과사전","item":"https://bookforai.github.io/"},{"@type":"ListItem","position":2,"name":"AI 소식·팁","item":"https://bookforai.github.io/#/news"},{"@type":"ListItem","position":3,"name":"1월 6일 tts-1, 1월 14일 GPT-4o·GPT-4.1 API 종료 — 바꿀 모델과 먼저 볼 순서","item":"https://bookforai.github.io/news/openai-api-retirements-jan-2027.html"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3098318581184970"
+     crossorigin="anonymous"></script>
+<style>
+  .crumb{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--muted);margin:0 0 14px}
+  .crumb a{color:var(--muted)}.crumb a:hover{color:var(--pri)}
+  .article .news-meta{font-size:13px}
+  .article .lead{font-size:15px}
+  .card .tool-name{color:var(--fg)}
+  .card .tool-name:hover{color:var(--pri)}
+  .table-wrap{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+  .tbl{min-width:560px;border:none;border-radius:0}
+  .tbl th{white-space:normal}.tbl tbody th{width:92px;white-space:nowrap;color:var(--muted);font-weight:600}
+  @media (max-width:760px){
+  .table-wrap{overflow:visible;border:none;border-radius:0;background:transparent}
+  .tbl{display:block;width:100%;min-width:0;border:none;background:transparent;font-size:14px}
+  .tbl thead{display:none}
+  .tbl tbody{display:flex;flex-direction:column;gap:10px}
+  .tbl tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+  .tbl td{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;padding:7px 0;border:none;border-top:1px dashed var(--line);font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+  .tbl td::before{content:attr(data-label);color:var(--muted);font-size:12px;font-weight:700;line-height:1.75}
+  .tbl td:first-child{display:block;padding:0 0 6px;border-top:none;font-size:15px;font-weight:700}
+  .tbl td:first-child::before{display:none}
+  .tbl.tbl-cmp tr{padding:8px 12px 10px}
+  .tbl.tbl-cmp tbody th{display:block;width:auto;padding:0 0 2px;border:none;background:transparent;color:var(--muted);font-size:12px;font-weight:700;white-space:normal}
+  .tbl.tbl-cmp td{display:block;padding:8px 0 8px 10px;border:none;border-left:3px solid var(--pri);border-top:1px dashed var(--line);line-height:1.6}
+  .tbl.tbl-cmp td::before{display:block;color:var(--pri);font-size:12px;font-weight:800;line-height:1.4;margin-bottom:2px}
+  }
+  .share-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+  .share-row>b{font-size:13px;color:var(--muted);margin-right:2px}
+  .btn.sns{font-weight:700;color:#fff}
+  .btn.sns.x{background:#111827;border-color:#111827}
+  .btn.sns.naver{background:#03c75a;border-color:#03c75a}
+  .btn.sns.fb{background:#1877f2;border-color:#1877f2}
+  .btn.sns:hover{filter:brightness(1.07);text-decoration:none}
+  .btn.done{background:var(--ok);border-color:var(--ok);color:#fff}
+  .src{margin:14px 0 0;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="top">
+  <div class="top-in">
+    <div class="top-brand">
+      <button class="icon-btn side-toggle" type="button" id="sideToggle" data-side-toggle data-side-label-open="메뉴 열기" data-side-label-close="메뉴 접기" aria-controls="sideNav" aria-expanded="true" aria-label="메뉴 접기" title="메뉴 접기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <a class="logo" href="../"><span class="logo-mark">AI</span><span>대백과사전</span></a>
+    </div>
+    <div class="top-util">
+      <button class="icon-btn" id="themeBtn" aria-label="화면 테마 바꾸기">테마</button>
+    </div>
+  </div>
+</header>
+<aside class="side-panel" id="sideNav" aria-label="사이트 메뉴">
+  <div class="side-top"><span class="side-title">메뉴</span><button class="side-close" type="button" data-side-toggle data-side-label-open="메뉴 열기" data-side-label-close="메뉴 접기" aria-controls="sideNav" aria-expanded="true" aria-label="메뉴 접기" title="메뉴 접기">«</button></div>
+  <nav class="nav" aria-label="주 메뉴">
+    <p class="side-label">둘러보기</p>
+    <a href="../#/" data-nav="home">홈</a>
+    <a href="../#/finder" data-nav="finder">AI 추천받기</a>
+    <a href="../#/tools" data-nav="tools">전체 목록</a>
+    <a href="../tools/index.html">서비스별 상세 목록</a>
+    <a href="../#/guide" data-nav="guide">니즈별 가이드</a>
+    <a href="../#/sets" data-nav="sets">유형별 세트</a>
+    <p class="side-label">진단·도구</p>
+    <a href="../#/quiz" data-nav="quiz">조합 테스트</a>
+    <a href="../#/balance" data-nav="balance">🧠 성향 게임</a>
+    <a href="../#/mbti" data-nav="mbti">🧬 MBTI AI</a>
+    <a href="../#/saver" data-nav="saver">💸 구독료 절약</a>
+    <a href="../#/compare" data-nav="compare">AI 비교</a>
+    <p class="side-label">소식·보관</p>
+    <a href="../#/news" data-nav="news" class="on" aria-current="page">AI 소식·팁</a>
+    <a href="../news/index.html">AI 소식·팁 허브</a>
+    <a href="../#/saved" data-nav="saved">⭐ 찜 목록<span class="nav-badge" data-saved-count="nav" hidden></span></a>
+  </nav>
+  <p class="side-foot"><a href="../about.html">소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../contact.html">문의</a> · <a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보</a> · <a href="../tools/index.html">전체 목록</a> · <a href="../news/index.html">AI 소식 허브</a> · <a href="../rss.xml">RSS</a></p>
+</aside>
+<div class="side-backdrop" id="sideBackdrop"></div>
+<main id="main" class="wrap" tabindex="-1">
+  <nav class="crumb" aria-label="현재 위치"><a href="../">홈</a><span>›</span><a href="../#/news">AI 소식·팁</a><span>›</span><span aria-current="page">비교·가이드</span></nav>
+  <article class="article">
+    <div class="news-meta"><span class="tag kr">비교·가이드</span><time datetime="2027-01-02">2027.01.02</time><span>· 약 5분</span></div>
+    <h1>1월 6일 tts-1, 1월 14일 GPT-4o·GPT-4.1 API 종료 — 바꿀 모델과 먼저 볼 순서</h1>
+    <p class="lead">오픈AI API 문서 기준으로 1월 6일 음성 합성 모델 tts-1·tts-1-hd·gpt-4o-mini-tts가, 1월 14일에는 gpt-4o·gpt-4.1과 미니 버전이 종료됩니다. GPT 계열은 권장 대체 모델로 ID를 바꾸면 되지만, 음성 모델은 /v1/audio/speech에서 바로 돌지 않아 Realtime API로 구조를 바꿔야 합니다.</p>
+    <div class="article-body">
+          <p>오픈AI 개발자 문서 'Deprecations'(2027년 1월 2일 확인)에 따르면 오래된 API 모델 여러 개가 이달 안에 꺼집니다. ChatGPT 앱 화면 사용과 달리 API는 모델 ID를 직접 적어 쓰기 때문에, 자동화 도구와 앱에 적힌 ID를 미리 바꿔야 합니다. 가장 급한 것은 1월 6일 음성 합성 3종과 1월 14일 GPT-4o·GPT-4.1 계열입니다.</p>
+          <h2>1월 6일 — 음성 합성 3종</h2>
+          <ul>
+            <li>종료: tts-1, tts-1-hd, gpt-4o-mini-tts와 날짜가 붙은 스냅샷(gpt-4o-mini-tts-2025-03-20, 2025-12-15). 2026년 10월 1일 예고됐습니다.</li>
+            <li>권장 대체: gpt-realtime-2.1-mini. 다만 오픈AI는 이 대체 모델이 기존 /v1/audio/speech 엔드포인트에서 돌지 않아 Realtime API를 써야 한다고 강조합니다. 목소리, 오디오 형식, 데이터 보관 조건을 확인해야 하고 생성된 음성이 원문과 글자 하나까지 같지는 않을 수 있습니다.</li>
+            <li>그래서 '텍스트를 보내 MP3 파일을 받는' 방식이었다면 세션을 열고 글자를 보내 소리를 스트리밍으로 받는 구조로 바꿔야 합니다.</li>
+          </ul>
+          <h2>1월 14일 — GPT-4o·GPT-4.1 계열</h2>
+          <ul>
+            <li>종료: gpt-4o, gpt-4o-2024-08-06, gpt-4o-2024-11-20, gpt-4o-mini, gpt-4o-mini-2024-07-18, gpt-4.1, gpt-4.1-2025-04-14, gpt-4.1-mini, gpt-4.1-mini-2025-04-14. 2026년 10월 14일 예고됐습니다.</li>
+            <li>권장 대체: 네 모델 모두 gpt-6-luna입니다. 같은 엔드포인트에서 모델 ID만 바꾸는 방식이지만 다른 모델이므로 결과를 한 번 비교해 보세요.</li>
+            <li>GPT-4o·GPT-4.1을 기반으로 파인튜닝한 모델도 같은 날 함께 종료됩니다. 종료 뒤에는 model_not_found 오류가 납니다.</li>
+            <li>API 종료와 ChatGPT 화면의 기능 종료는 별개입니다. 오픈AI는 ChatGPT·코덱스 화면에서의 종료 공지가 API 종료일을 뜻하지는 않는다고 안내합니다.</li>
+          </ul>
+          <h2>그다음 줄줄이 끝나는 모델</h2>
+          <ul>
+            <li>1월 20일: gpt-realtime·gpt-realtime-mini 계열은 gpt-realtime-2.1·2.1-mini로, gpt-audio·gpt-4o-audio·gpt-4o-mini-audio 계열은 gpt-audio-1.5로 바뀝니다.</li>
+            <li>2월 1일: gpt-5.5-cyber-preview가 종료됩니다. 2월 10일: gpt-image-2·gpt-image-2-2026-04-21이 gpt-image-2.6-sunburst 또는 gpt-image-2.6-flare로 바뀝니다.</li>
+            <li>2월 26일: whisper-1, gpt-4o-transcribe, gpt-4o-mini-transcribe, gpt-4o-transcribe-diarize가 gpt-live-transcribe 또는 gpt-transcribe로 바뀝니다. /v1/audio/translations도 /v1/realtime/translations로 옮깁니다.</li>
+            <li>4월 1일: gpt-5.3-codex·gpt-5.1은 gpt-6.2-sol로, gpt-5.4-nano는 gpt-6-luna로 바뀝니다.</li>
+          </ul>
+          <h2>오늘 확인할 순서</h2>
+          <ul>
+            <li>코드·설정 파일에서 gpt-4o, gpt-4.1, tts-1, whisper-1 같은 모델 ID를 찾아 바꿉니다. 파인튜닝 모델 ID도 함께 봅니다.</li>
+            <li>Make·Zapier·n8n처럼 화면에서 모델을 고르는 자동화 도구도 목록에 숨은 채 옛 모델을 쓰고 있을 수 있으니 연결된 계정의 모델 설정을 확인합니다.</li>
+            <li>바꾼 뒤에는 같은 질문으로 답변 품질과 비용을 비교하고, 음성 모델은 파일이 아니라 스트리밍으로 받는 부분까지 시험합니다.</li>
+          </ul>
+          <div class="tip">날짜와 대체 모델은 오픈AI 공식 문서의 2027년 1월 2일 기준 내용입니다. 일정이 바뀔 수 있으니 배포 전에 developers.openai.com/api/docs/deprecations 페이지를 다시 확인하세요. 다른 클라우드를 통해 같은 모델을 쓰고 있다면 그 제공사의 종료 일정을 따로 확인해야 합니다.</div>
+    </div>
+    <section class="rel" aria-labelledby="rel-h">
+      <h2 id="rel-h">이 글에 나온 AI 서비스</h2>
+      <p class="note">이름을 누르면 사이트 안 상세 설명으로 이동합니다. 요금·기능은 바뀔 수 있으니 공식 사이트에서 확인하세요.</p>
+      <div class="grid">
+          <div class="card">
+            <div class="tool-head"><a class="tool-name" href="../#/tool/1" data-tool-link="1">ChatGPT</a></div>
+            <div class="tool-cat">대화형 AI · 해외 · 난이도 입문</div>
+            <p class="tool-when">무엇이든 처음 AI를 써볼 때, 만능 비서가 필요할 때</p>
+            <div class="tags"><span class="tag free">부분무료</span><span class="tag">한국어 지원</span></div>
+            <div class="tool-links"><a class="promo-more" href="../tools/chatgpt.html">상세 페이지 →</a> <a class="promo-more" href="https://chatgpt.com" target="_blank" rel="noopener nofollow" data-tool-out="1">공식 사이트 →</a></div>
+          </div>
+          <div class="card">
+            <div class="tool-head"><a class="tool-name" href="../#/tool/126" data-tool-link="126">OpenAI Codex</a></div>
+            <div class="tool-cat">코딩·개발 · 해외 · 난이도 고급</div>
+            <p class="tool-when">여러 개발 작업을 병렬로 위임</p>
+            <div class="tags"><span class="tag paid">유료</span><span class="tag">한국어 지원</span></div>
+            <div class="tool-links"><a class="promo-more" href="../tools/openai-codex.html">상세 페이지 →</a> <a class="promo-more" href="https://openai.com/codex" target="_blank" rel="noopener nofollow" data-tool-out="126">공식 사이트 →</a></div>
+          </div>
+      </div>
+      <h2>한 표로 비교하기</h2>
+        <div class="table-wrap">
+          <table class="tbl tbl-cmp">
+            <thead><tr><th>항목</th><th scope="col"><a href="../#/tool/1">ChatGPT</a></th><th scope="col"><a href="../#/tool/126">OpenAI Codex</a></th></tr></thead>
+            <tbody>
+            <tr><th scope="row">분류</th><td data-label="ChatGPT">대화형 AI</td><td data-label="OpenAI Codex">코딩·개발</td></tr>
+            <tr><th scope="row">요금</th><td data-label="ChatGPT">부분무료</td><td data-label="OpenAI Codex">유료</td></tr>
+            <tr><th scope="row">한국어</th><td data-label="ChatGPT">한국어 지원</td><td data-label="OpenAI Codex">한국어 지원</td></tr>
+            <tr><th scope="row">난이도</th><td data-label="ChatGPT">입문</td><td data-label="OpenAI Codex">고급</td></tr>
+            <tr><th scope="row">이럴 때 추천</th><td data-label="ChatGPT">무엇이든 처음 AI를 써볼 때, 만능 비서가 필요할 때</td><td data-label="OpenAI Codex">여러 개발 작업을 병렬로 위임</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <a class="cmp-promo" href="../#/compare?ids=1,126" data-cmp-link="openai-api-retirements-jan-2027">
+        <span class="cmp-promo-tag">이 글 속 AI 나란히 비교하기</span>
+        <span class="cmp-promo-name">ChatGPT <b class="vs">vs</b> OpenAI Codex</span>
+        <span class="cmp-promo-note">2개 서비스의 요금·한국어·난이도·추천 상황을 한 표에서 비교합니다.</span>
+        <span class="cmp-promo-go">비교표 바로가기 →</span>
+      </a>
+    </section>
+    <div class="share-row">
+      <b>이 글 공유</b>
+      <button class="btn pri" id="shareBtn" type="button" hidden>공유하기</button>
+      <button class="btn" id="copyBtn" type="button">링크 복사</button>
+      <a class="btn sns x" data-sns="x" href="https://twitter.com/intent/tweet?text=1%EC%9B%94%206%EC%9D%BC%20tts-1%2C%201%EC%9B%94%2014%EC%9D%BC%20GPT-4o%C2%B7GPT-4.1%20API%20%EC%A2%85%EB%A3%8C%20%E2%80%94%20%EB%B0%94%EA%BF%80%20%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EB%A8%BC%EC%A0%80%20%EB%B3%BC%20%EC%88%9C%EC%84%9C&url=https%3A%2F%2Fbookforai.github.io%2Fnews%2Fopenai-api-retirements-jan-2027.html" target="_blank" rel="noopener">X</a>
+      <a class="btn sns naver" data-sns="naver" href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fbookforai.github.io%2Fnews%2Fopenai-api-retirements-jan-2027.html&title=1%EC%9B%94%206%EC%9D%BC%20tts-1%2C%201%EC%9B%94%2014%EC%9D%BC%20GPT-4o%C2%B7GPT-4.1%20API%20%EC%A2%85%EB%A3%8C%20%E2%80%94%20%EB%B0%94%EA%BF%80%20%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EB%A8%BC%EC%A0%80%20%EB%B3%BC%20%EC%88%9C%EC%84%9C" target="_blank" rel="noopener">네이버</a>
+      <a class="btn sns fb" data-sns="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbookforai.github.io%2Fnews%2Fopenai-api-retirements-jan-2027.html" target="_blank" rel="noopener">페이스북</a>
+      <a class="btn" href="../#/news?id=openai-api-retirements-jan-2027">사이트에서 보기</a>
+    </div>
+    <p class="src">고정 주소: <a href="https://bookforai.github.io/news/openai-api-retirements-jan-2027.html">https://bookforai.github.io/news/openai-api-retirements-jan-2027.html</a> · <a href="../#/news">AI 소식·팁 전체 보기</a> · <a href="../">AI 대백과사전 홈</a></p>
+  </article>
+  <section class="next-read" aria-labelledby="next-h">
+    <h2 id="next-h">다음 읽을 글</h2>
+    <p class="note">이 글에서 이어 읽기 좋은 글을 골랐습니다.</p>
+    <div class="next-grid">
+      <a class="card next-card" href="ai-services-offline-jan-1.html">
+        <div class="news-meta"><span class="tag kr">비교·가이드</span><span>2027.01.01</span><span>· 약 5분</span></div>
+        <h3>12월 31일·1월 1일 문 닫은 AI — 구글 '줄스', 오픈AI '프리즘', '렉스', '맴' 정리와 갈아탈 곳</h3>
+        <p class="news-sum">연말연초를 넘기며 AI 서비스 네 곳이 문을 닫았거나 닫습니다. 구글 코딩 에이전트 '줄스'와 글쓰기 도구 '렉스'는 12월 31일 끝났고, 오픈AI 논문 작성 도구 '프리즘'은 1월 1일이 자료 요청 마감입니다. 메모 앱 '맴'은 1월 15일 종료를 앞두고 있어 남은 기간에 데이터를 내려받아 옮겨야 합니다.</p>
+        <span class="promo-more">이어 읽기 →</span>
+      </a>
+      <a class="card next-card" href="ai-pricing-2027-outlook.html">
+        <div class="news-meta"><span class="tag kr">비교·가이드</span><span>2026.12.31</span><span>· 약 6분</span></div>
+        <h3>2027년 AI 요금, 쓰는 값은 내리고 짓는 값은 오른다 — 토큰 89% 늘었는데 지출은 제자리</h3>
+        <p class="news-sum">테크크런치가 투자자·창업자들의 전망을 모아 2027년 AI 요금의 방향을 정리했습니다. 지난여름 이후 AI 토큰 사용량은 89% 늘었지만 지출은 제자리였고, 토큰당 평균 단가는 47% 내렸습니다. 기업은 여러 모델을 섞어 쓰고, 새해 1월 1일에는 Gemini Flash API 가격 인상과 미국 AI 칩 수출통제법 발효가 겹칩니다.</p>
+        <span class="promo-more">이어 읽기 →</span>
+      </a>
+      <a class="card next-card" href="quillbot-tools-retired.html">
+        <div class="news-meta"><span class="tag kr">비교·가이드</span><span>2026.12.30</span><span>· 약 4분</span></div>
+        <h3>퀼봇, 12월 28일부터 무료 생성형 도구 종료 — 남는 기능과 갈아탈 곳</h3>
+        <p class="news-sum">QuillBot이 12월 21일 공지한 대로 AI 채팅·Chat PDF·이미지 생성·읽어 주기·받아쓰기 등 여러 도구의 무료 접근이 12월 28일 끝났습니다. 바꿔쓰기·문법·요약은 남았고, 유료 구독자는 갱신 시점부터 순차 종료됩니다.</p>
+        <span class="promo-more">이어 읽기 →</span>
+      </a>
+    </div>
+    <div class="row"><a class="btn" href="../#/news">AI 소식·팁 전체 보기</a><a class="btn" href="../#/tools">전체 AI 목록</a></div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>AI 대백과사전 · 목록 갱신일 2027-01-02 · 서비스별 확인일은 각 상세 페이지에 표시합니다. 요금과 기능은 자주 바뀌므로 사용 전에 각 서비스 공식 사이트에서 확인해 주세요.</p>
+    <p class="foot-links"><a href="../about.html">사이트 소개</a> · <a href="../editorial-policy.html">편집 기준</a> · <a href="../tools/index.html">AI 서비스 전체 목록</a> · <a href="../news/index.html">AI 소식·팁 허브</a> · <a href="../contact.html">문의·제보</a> · <a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../rss.xml">RSS</a></p>
+    <p class="foot-since">Since Dec 14, 2026</p>
+    <p class="foot-copy">© 2026 AI 대백과사전. All rights reserved.</p>
+  </div>
+</footer>
+<script src="../assets/nav.js?v=84"></script>
+<script>
+(function(){
+  var root=document.documentElement, KEY="aiwiki:theme";
+  function track(name,p){try{if(window.gtag)gtag("event",name,p||{})}catch(e){}}
+  var themeBtn=document.getElementById("themeBtn");
+  function themeLabel(){themeBtn.textContent=root.getAttribute("data-theme")==="dark"?"밝게":"어둡게";}
+  themeBtn.addEventListener("click",function(){var n=root.getAttribute("data-theme")==="dark"?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem(KEY,JSON.stringify(n))}catch(e){}themeLabel();});
+  themeLabel();
+  var canon=document.querySelector('link[rel="canonical"]').getAttribute("href");
+  var ogTitle=document.querySelector('meta[property="og:title"]').getAttribute("content");
+  var ogDesc=document.querySelector('meta[property="og:description"]').getAttribute("content");
+  var copyBtn=document.getElementById("copyBtn"), shareBtn=document.getElementById("shareBtn");
+  function done(msg){copyBtn.textContent=msg;copyBtn.classList.add("done");setTimeout(function(){copyBtn.textContent="링크 복사";copyBtn.classList.remove("done");},1800);}
+  function copy(){
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(canon).then(function(){done("복사됨");track("share_click",{share_type:"news",target_url:canon,method:"copy_link"});},fallback);return;}
+    }catch(e){}
+    fallback();
+  }
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=canon;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.top="-1000px";document.body.appendChild(ta);ta.select();
+    var ok=false;try{ok=document.execCommand("copy")}catch(e){}
+    document.body.removeChild(ta);done(ok?"복사됨":"주소를 길게 눌러 복사하세요");if(ok)track("share_click",{share_type:"news",target_url:canon,method:"copy_link"});
+  }
+  copyBtn.addEventListener("click",copy);
+  if(navigator.share){
+    shareBtn.hidden=false;
+    shareBtn.addEventListener("click",function(){navigator.share({title:ogTitle,text:ogDesc,url:canon}).then(function(){track("share_click",{share_type:"news",target_url:canon,method:"native"});}).catch(function(){copy();});});
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-sns]"),function(a){a.addEventListener("click",function(){track("share_click",{share_type:"news",target_url:canon,method:a.getAttribute("data-sns")});});});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-cmp-link]"),function(a){a.addEventListener("click",function(){track("news_compare_click",{article_id:a.getAttribute("data-cmp-link")});});});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tool-link],[data-tool-out]"),function(a){a.addEventListener("click",function(){track("news_tool_click",{tool_id:a.getAttribute("data-tool-link")||a.getAttribute("data-tool-out")});});});
+})();
+</script>
+</body>
+</html>

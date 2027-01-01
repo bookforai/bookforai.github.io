@@ -1573,6 +1573,36 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://bookforai.github.io/news/claude-sift-chat-titles.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bookforai.github.io/news/codex-git-diff-upload-bug.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bookforai.github.io/news/openai-api-retirements-jan-2027.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bookforai.github.io/news/naver-bird-smartplace.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bookforai.github.io/news/k-agent-payment-protocol.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://bookforai.github.io/news/ai-2027-policy-calendar.html</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
