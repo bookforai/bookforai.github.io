@@ -98,6 +98,16 @@ const rssContentHtml = (a) => {
     if (b.type === "h") parts.push("<h2>" + xmlEsc(b.text) + "</h2>");
     else if (b.type === "ul") parts.push("<ul>" + (b.items || []).map((x) => "<li>" + xmlEsc(x) + "</li>").join("") + "</ul>");
     else if (b.type === "tip") parts.push("<blockquote>" + xmlEsc(b.text) + "</blockquote>");
+    else if (b.type === "img") {
+      if (b.src) parts.push("<figure><img src=\"" + xmlEsc(SITE + String(b.src).replace(/^\/+/, "")) + "\" alt=\"" + xmlEsc(b.alt || "") + "\">" + (b.caption ? "<figcaption>" + xmlEsc(b.caption) + "</figcaption>" : "") + "</figure>");
+    }
+    else if (b.type === "table") {
+      const head = Array.isArray(b.head) ? b.head : [];
+      const rows = Array.isArray(b.rows) ? b.rows.filter(Array.isArray) : [];
+      const th = head.map((h) => "<th>" + xmlEsc(h) + "</th>").join("");
+      const body = rows.map((r) => "<tr>" + r.map((c) => "<td>" + xmlEsc(c) + "</td>").join("") + "</tr>").join("");
+      parts.push((b.caption ? "<p><strong>" + xmlEsc(b.caption) + "</strong></p>" : "") + "<table>" + (th ? "<thead><tr>" + th + "</tr></thead>" : "") + "<tbody>" + body + "</tbody></table>");
+    }
     else if (b.text) parts.push("<p>" + xmlEsc(b.text) + "</p>");
   });
   return parts.join("\n");
@@ -188,6 +198,18 @@ function bodyHtml(a) {
     if (b.type === "h") return "          <h2>" + esc(b.text) + "</h2>";
     if (b.type === "ul") return "          <ul>\n" + (b.items || []).map((x) => "            <li>" + esc(x) + "</li>").join("\n") + "\n          </ul>";
     if (b.type === "tip") return '          <div class="tip">' + esc(b.text) + "</div>";
+    if (b.type === "img") {
+      if (!b.src) return "";
+      const dim = (b.w ? ' width="' + esc(b.w) + '"' : "") + (b.h ? ' height="' + esc(b.h) + '"' : "");
+      return '          <figure class="art-fig"><img src="../' + esc(String(b.src).replace(/^\/+/, "")) + '" alt="' + esc(b.alt || "") + '"' + dim + ' loading="lazy" decoding="async">' + (b.caption ? "<figcaption>" + esc(b.caption) + "</figcaption>" : "") + "</figure>";
+    }
+    if (b.type === "table") {
+      const head = Array.isArray(b.head) ? b.head : [];
+      const rows = Array.isArray(b.rows) ? b.rows.filter(Array.isArray) : [];
+      const thead = '<tr>' + head.map((h) => '<th scope="col">' + esc(h) + "</th>").join("") + "</tr>";
+      const tbody = rows.map((r) => '            <tr><th scope="row">' + esc(r[0] == null ? "" : r[0]) + "</th>" + r.slice(1).map((c, i) => '<td data-label="' + esc(head[i + 1] == null ? "" : head[i + 1]) + '">' + esc(c == null ? "" : c) + "</td>").join("") + "</tr>").join("\n");
+      return "        <div class=\"table-wrap\">\n          <table class=\"tbl tbl-art\">" + (b.caption ? "<caption>" + esc(b.caption) + "</caption>" : "") + "\n            <thead>" + thead + "</thead>\n            <tbody>\n" + tbody + "\n            </tbody>\n          </table>\n        </div>";
+    }
     return "          <p>" + esc(b.text) + "</p>";
   }).join("\n");
 }

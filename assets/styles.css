@@ -327,6 +327,28 @@ a.news-card{color:var(--fg);gap:8px}
 .article-body li{margin:6px 0}
 .article-body p{margin:10px 0}
 .tip{background:var(--pri-soft);border-left:3px solid var(--pri);border-radius:6px;padding:12px 14px;margin:16px 0;font-size:14px}
+/* 칼럼 본문: 실제 캡처 그림(figure.img)·비교 표(table) 블록 */
+.article-body .art-fig{margin:18px 0 8px;padding:0}
+.article-body .art-fig img{display:block;width:auto;max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.article-body .art-fig figcaption{margin-top:8px;font-size:13px;line-height:1.55;color:var(--muted)}
+.article-body .table-wrap{overflow-x:auto;margin:16px 0 8px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.article-body table.tbl{display:table;width:100%;min-width:560px;border:none;border-radius:0;border-collapse:collapse;background:transparent;font-size:14px}
+.article-body .tbl caption{caption-side:top;text-align:left;padding:12px 14px 6px;font-size:13px;font-weight:700;color:var(--muted);line-height:1.5}
+.article-body .tbl th,.article-body .tbl td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.55;overflow-wrap:anywhere;word-break:keep-all}
+.article-body .tbl thead th{background:var(--bg);font-size:13px;font-weight:700;color:var(--fg);white-space:nowrap}
+.article-body .tbl tbody th{width:112px;color:var(--muted);font-weight:600;white-space:normal}
+.article-body .tbl tbody tr:last-child th,.article-body .tbl tbody tr:last-child td{border-bottom:none}
+@media (max-width:760px){
+ .article-body .table-wrap{overflow:visible;border:none;border-radius:0;background:transparent}
+ .article-body table.tbl{display:block;width:100%;min-width:0;border:none;background:transparent}
+ .article-body .tbl thead{display:none}
+ .article-body .tbl caption{display:block;padding:0 0 8px}
+ .article-body .tbl tbody{display:flex;flex-direction:column;gap:10px}
+ .article-body .tbl tr{display:block;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:8px 12px 10px}
+ .article-body .tbl tbody th{display:block;width:auto;padding:0 0 2px;border:none;background:transparent;color:var(--muted);font-size:12px;font-weight:700}
+ .article-body .tbl td{display:block;padding:8px 0 8px 10px;border:none;border-left:3px solid var(--pri);border-top:1px dashed var(--line);line-height:1.6}
+ .article-body .tbl td::before{content:attr(data-label);display:block;color:var(--pri);font-size:12px;font-weight:800;line-height:1.4;margin-bottom:2px}
+}
 /* 공유 버튼 · 공유 패널 */
 .share-top{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .share-top .sh-ico{width:15px;height:15px}

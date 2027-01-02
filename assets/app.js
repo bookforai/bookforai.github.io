@@ -1570,6 +1570,20 @@
     if (b.type === "h") return "<h2>" + esc(b.text) + "</h2>";
     if (b.type === "ul") return "<ul>" + (b.items || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
     if (b.type === "tip") return '<div class="tip">' + esc(b.text) + "</div>";
+    if (b.type === "img") {
+      if (!b.src) return "";
+      var dim = (b.w ? ' width="' + esc(b.w) + '"' : "") + (b.h ? ' height="' + esc(b.h) + '"' : "");
+      return '<figure class="art-fig"><img src="' + esc(String(b.src).replace(/^\/+/, "")) + '" alt="' + esc(b.alt || "") + '"' + dim + ' loading="lazy" decoding="async">' + (b.caption ? "<figcaption>" + esc(b.caption) + "</figcaption>" : "") + "</figure>";
+    }
+    if (b.type === "table") {
+      var head = Array.isArray(b.head) ? b.head : [];
+      var rows = Array.isArray(b.rows) ? b.rows.filter(Array.isArray) : [];
+      var cols = head.map(function (h) { return '<th scope="col">' + esc(h == null ? "" : h) + "</th>"; }).join("");
+      var body = rows.map(function (r) {
+        return '<tr><th scope="row">' + esc(r[0] == null ? "" : r[0]) + "</th>" + r.slice(1).map(function (c, i) { return '<td data-label="' + esc(head[i + 1] == null ? "" : head[i + 1]) + '">' + esc(c == null ? "" : c) + "</td>"; }).join("") + "</tr>";
+      }).join("");
+      return '<div class="table-wrap"><table class="tbl tbl-art">' + (b.caption ? "<caption>" + esc(b.caption) + "</caption>" : "") + "<thead><tr>" + cols + "</tr></thead><tbody>" + body + "</tbody></table></div>";
+    }
     return "<p>" + esc(b.text) + "</p>";
   }
   function viewNews(params) {
