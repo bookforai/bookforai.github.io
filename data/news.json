@@ -1,7 +1,221 @@
 {
- "updated": "2027-01-02",
+ "updated": "2027-01-03",
  "note": "AI 소식·팁 칼럼 원본. 새 글은 articles 배열 맨 앞에 한 건씩 추가하고 node scripts/build-data.mjs 를 실행하세요. body 블록 type: p(문단) / h(소제목) / ul(목록) / tip(강조 상자) / img(실제 캡처 그림: src·alt·caption·w·h) / table(비교 표: caption·head·rows). tools 에 넣은 서비스명은 data/tools.csv 의 서비스명과 같아야 사이트에서 바로가기 버튼이 생깁니다.",
  "articles": [
+  {
+   "id": "free-translator-3way-real-test-2027",
+   "date": "2027-01-03",
+   "cat": "비교·가이드",
+   "title": "무료 번역 AI 3종 실전 테스트 — DeepL·파파고·구글 번역에 같은 비즈니스 메일을 넣어 봤다",
+   "summary": "2027년 1월 3일 새벽, 브라우저로 DeepL·네이버 파파고·구글 번역을 열어 같은 한국어 비즈니스 메일과 영어 관용 표현을 직접 번역해 봤습니다. 실제 번역문 원문과 캡처, 비로그인 글자 수 한도, 말투와 관용구에서 갈린 결과, 직접 겪은 시행착오를 그대로 기록했습니다.",
+   "minutes": 6,
+   "tools": [
+    "DeepL",
+    "파파고"
+   ],
+   "body": [
+    {
+     "type": "p",
+     "text": "AI 대백과사전이 2027년 1월 3일 새벽 3시 10분부터 3시 15분까지(한국 시간), 크롬 브라우저(Windows PC)에서 무료 번역 서비스 세 곳에 똑같은 글을 넣어 봤습니다. 회원가입·결제·개인정보 입력은 하지 않았고, 번역문은 대소문자와 문장부호까지 화면에 나온 그대로 옮겼습니다. 이 글에 실린 화면은 모두 그날 직접 캡처한 것입니다."
+    },
+    {
+     "type": "h",
+     "text": "테스트 방법과 입력한 글 2개"
+    },
+    {
+     "type": "ul",
+     "text": "",
+     "items": [
+      "일시·환경: 2027년 1월 3일 03:10~03:15, 크롬 브라우저(Windows PC), 한국어 UI. DeepL과 파파고는 로그인하지 않은 상태로 열었고, 구글 번역은 테스트 브라우저에 구글 계정이 이미 로그인돼 있어 그 상태로 확인했습니다.",
+      "시험 1(한국어→영어, 비즈니스 메일, 150자): “안녕하세요, 박서연 담당자님. 다음 주 화요일 오전 10시로 잡아 둔 계약 검토 회의를 목요일 오후 2시로 옮길 수 있을까요? 사내 일정이 겹쳐서 부득이하게 조정이 필요합니다. 불편을 드려 죄송하고, 가능하신 시간을 알려 주시면 바로 일정에 반영하겠습니다. 감사합니다.”",
+      "시험 2(영어→한국어, 관용 표현이 섞인 업무 메일, 213자): “Hi team, thanks for the quick turnaround. We're on the same page about the budget, but we'll need to circle back on the timeline after the board meeting. Could you keep us posted by Friday EOD? Best regards, Sarah”",
+      "순서: 서비스마다 시험 1을 먼저 넣어 결과를 확인하고, 언어 방향을 바꿔 시험 2를 넣었습니다. 세 곳 모두 '번역' 버튼 없이 입력을 마치자 1~3초 안에 결과가 바뀌었는데, 자동화 브라우저의 대기 시간으로 잰 체감값이라 초 단위 정밀 측정은 아닙니다."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "한눈에 보는 3종 실전 비교 (2027-01-03 직접 실행)"
+    },
+    {
+     "type": "table",
+     "text": "",
+     "caption": "같은 글을 넣은 결과 — 2027년 1월 3일 실제 화면 기준 (DeepL·파파고·구글 번역)",
+     "head": [
+      "항목",
+      "DeepL",
+      "파파고",
+      "구글 번역"
+     ],
+     "rows": [
+      [
+       "로그인 없이 쓰기",
+       "가능 — 쿠키 '거부'를 누르고 바로 입력",
+       "가능 — 오른쪽 위 '로그인' 버튼만 있고 입력창이 열림",
+       "로그인 요구 없음 — 단, 테스트 브라우저는 구글 계정 로그인 상태였음"
+      ],
+      [
+       "한 번에 넣는 글자 수",
+       "비로그인 1회 1,500자(무료 계정 5,000자)로 안내 — 화면에 카운터는 안 보임",
+       "입력창에 '150/3000' 표시 — 비로그인 3,000자",
+       "입력창 아래 '영문 기준 5,000자 중 150자' 표시"
+      ],
+      [
+       "한→영 비즈니스 메일",
+       "가장 매끄러움. '사내 일정이 겹쳐서'를 'I have a conflict with another internal meeting'으로 자연스럽게 풀어 씀",
+       "'My internal schedule has conflicted'가 어색하고, 앞의 'My'가 뒤에서 'We apologize'로 바뀜. '2 p.m?' 마침표 하나 빠짐",
+       "정확한 격식체. 원문에 없는 'or suggest a time…' 구절이 한 군데 덧붙음"
+      ],
+      [
+       "영→한 관용 표현",
+       "'circle back'→'다시 논의해야 할 것 같습니다', 'EOD'→'업무 종료 전까지', 'keep us posted'→'진행 상황을 알려 주실 수 있나요?' 모두 자연스러움",
+       "'circle back on the timeline'을 '일정에 다시 돌아가야 합니다'로 직역해 뜻이 통하지 않음. 'EOD'는 '업무 종료 전까지'로 잘 옮김",
+       "'다시 논의해야 할 것 같습니다', '진행 상황을 공유해 주실 수 있을까요?' 모두 자연스러움"
+      ],
+      [
+       "호칭·이름 표기",
+       "'담당자님'→'Ms.', 'Park Seo-yeon'",
+       "'담당자님'→'Ms.', 'Park Seoyeon'(하이픈 없음)",
+       "'담당자님'→'Ms.', 'Park Seo-yeon'"
+      ],
+      [
+       "결과 화면",
+       "한 덩어리 문단, 복사·다시 듣기 버튼",
+       "문단 아래 회색 발음 독음, '높임말' 토글",
+       "문장별로 나뉜 카드, '번역 저장'·'공유' 버튼"
+      ],
+      [
+       "무료로 열리는 편집 도구",
+       "격식/비격식·스타일 프로필·용어집 등 오른쪽 도구가 'Pro' 배지로 잠김",
+       "'높임말' 토글과 '용어집'",
+       "'텍스트 번역 모델: 고급' 버튼"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "1. DeepL — 비즈니스 메일이 가장 매끄러웠지만, 언어 방향이 저절로 바뀐다"
+    },
+    {
+     "type": "p",
+     "text": "deepl.com/ko/translator를 열면 쿠키 배너가 먼저 뜹니다. '거부'를 누르면 바로 입력창이 열리고, 로그인하지 않아도 번역이 됩니다. 한국어 원문을 넣자 입력을 마치자마자 영어 번역이 따라 나왔습니다."
+    },
+    {
+     "type": "p",
+     "text": "시험 1 실제 번역(원문): “Hello, Ms. Park Seo-yeon. Could we reschedule the contract review meeting, which is currently set for next Tuesday at 10:00 a.m., to Thursday at 2:00 p.m.? I have a conflict with another internal meeting, so I unfortunately need to reschedule. I apologize for the inconvenience, and if you could let me know a time that works for you, I’ll update the schedule right away. Thank you.” — 원문에 없는 'meeting'을 하나 보태긴 했지만, 한국어 비즈니스 메일의 완곡한 부탁이 영어권 업무 메일투로 자연스럽게 바뀌었습니다."
+    },
+    {
+     "type": "img",
+     "src": "assets/news/translation-3way-2027-deepl.webp",
+     "alt": "DeepL 번역기에 한국어 비즈니스 메일을 넣어 영어 번역이 나온 실제 화면",
+     "caption": "DeepL — 한국어 비즈니스 메일(150자)을 넣은 실제 화면. 로그인하지 않고 쿠키 '거부' 후 바로 번역됐다. 2027-01-03 03:11 직접 캡처.",
+     "w": 900,
+     "h": 401
+    },
+    {
+     "type": "p",
+     "text": "시험 2(영어→한국어) 실제 번역(원문): “팀 여러분, 신속하게 처리해 주셔서 감사합니다. 예산에 대해서는 의견이 일치하지만, 일정에 대해서는 이사회 회의가 끝난 후 다시 논의해야 할 것 같습니다. 금요일 업무 종료 전까지 진행 상황을 알려 주실 수 있나요? 감사합니다. 사라 드림” — 'circle back', 'EOD', 'on the same page' 같은 표현을 우리말 업무 메일투로 옮겼고, 손댈 곳이 없었습니다."
+    },
+    {
+     "type": "p",
+     "text": "시행착오: 시험 1 뒤에 영어 원문을 넣었더니 도착 언어가 영어에서 독일어로 저절로 바뀌었습니다. 한국어로 받으려면 도착 언어를 다시 한국어로 골라야 했습니다. 오른쪽 편집 도구의 '격식/비격식', '스타일 프로필', '용어집' 등은 'Pro' 배지가 붙어 무료로는 잠겨 있었습니다. 또 DeepL 도움말·요금 안내에 따르면 비로그인 무료 번역은 1회 1,500자, 무료 계정은 1회 5,000자(월 50,000자)입니다. 화면에 글자 수 카운터가 보이지 않으니 긴 메일은 단락별로 나눠 넣는 편이 안전합니다."
+    },
+    {
+     "type": "h",
+     "text": "2. 파파고 — 로그인 없이 3,000자까지, 한국어 관용 표현은 한 번 더 봐야 한다"
+    },
+    {
+     "type": "p",
+     "text": "papago.naver.com은 로그인 없이 열렸고, 왼쪽 입력창에 한국어를 넣으면 오른쪽에 영어 번역이 바로 나왔습니다. 입력창 아래 '150/3000'이라는 글자 수 카운터가 있어 한도를 눈으로 확인할 수 있었습니다. 결과창 아래에는 회색 글씨로 영어 발음 독음이 함께 붙었습니다."
+    },
+    {
+     "type": "img",
+     "src": "assets/news/translation-3way-2027-papago.webp",
+     "alt": "Papago에 한국어 비즈니스 메일을 넣어 영어로 번역된 실제 화면과 150/3000 글자 수 표시",
+     "caption": "파파고 — 한국어 비즈니스 메일(150자)을 넣은 실제 화면. 오른쪽 위에 '로그인' 버튼만 있고, 입력창 아래 150/3000 카운터가 보인다. 2027-01-03 03:12 직접 캡처.",
+     "w": 900,
+     "h": 387
+    },
+    {
+     "type": "p",
+     "text": "시험 1 실제 번역(원문): “Hello, Ms. Park Seoyeon. Could we move the contract review meeting, originally scheduled for next Tuesday at 10 a.m., to Thursday at 2 p.m? My internal schedule has conflicted, so an unavoidable adjustment is necessary. We apologize for the inconvenience, and if you could let us know what time works for you, we will update the schedule promptly. Thank you.” — 뜻은 통하지만 '사내 일정이 겹쳐서'가 'My internal schedule has conflicted'로 직역돼 어색하고, 앞에서는 'My'라던 화자가 뒤에서 'We apologize'로 바뀝니다. '2 p.m?'에는 마침표도 빠졌고, 이름도 'Park Seoyeon'처럼 하이픈 없이 붙여 썼습니다."
+    },
+    {
+     "type": "p",
+     "text": "시험 2 실제 번역(원문): “안녕하세요 팀, 빠른 처리에 감사드립니다. 예산에 대해서는 같은 입장이지만, 이사회 회의 후에 일정에 다시 돌아가야 합니다. 금요일 업무 종료 전까지 저희에게 소식을 전해 주시겠어요? 감사합니다, 사라 드림” — 'circle back on the timeline'을 '일정에 다시 돌아가야 합니다'로 옮겨 뜻이 어긋났습니다. '다시 논의하다'처럼 사람이 한 번 고쳐야 합니다."
+    },
+    {
+     "type": "p",
+     "text": "결과 화면의 '높임말' 토글을 눌러 보니 결과가 “안녕하세요, 빠른 처리에 감사드립니다. 팀 여러분. 예산에 대해서는 같은 입장이지만, 이사회 회의 후 일정에 다시 돌아가야 합니다. 금요일 마감일까지 저희에게 소식을 전해 주실 수 있나요? 감사합니다, 사라 드림”처럼 바뀌었습니다. 'EOD'가 '업무 종료'에서 '마감일'로도 달라져서, 토글을 눌러 둘 중 자기 상황에 맞는 문장을 고르면 됩니다."
+    },
+    {
+     "type": "p",
+     "text": "네이버 고객센터 안내와 화면 카운터 모두 로그인하지 않으면 3,000자까지라고 안내합니다. 그보다 긴 문서는 로그인해야 합니다."
+    },
+    {
+     "type": "h",
+     "text": "3. 구글 번역 — 관용 표현은 가장 매끄럽고, 문장을 잘게 나눠 보여 준다"
+    },
+    {
+     "type": "p",
+     "text": "translate.google.com은 로그인 요구 없이 열렸습니다. 다만 테스트에 쓴 브라우저에는 구글 계정이 이미 로그인돼 있어, 로그인하지 않았을 때와 한도가 달라지는지는 이번에 확인하지 못했습니다. 입력창 아래에는 '영문 기준 5,000자 중 150자 입력됨'이라는 카운터가 보였습니다."
+    },
+    {
+     "type": "p",
+     "text": "시험 1 실제 번역(원문): “Hello, Ms. Park Seo-yeon. Would it be possible to reschedule our contract review meeting—currently set for next Tuesday at 10:00 AM—to Thursday at 2:00 PM? An internal scheduling conflict has made this change necessary. I apologize for the inconvenience; please let me know if this works for you, or suggest a time that suits your schedule, and I will update the appointment accordingly. Thank you.” — 격식 있는 업무 메일투로 정확합니다. 다만 원문에 없는 'or suggest a time that suits your schedule'이 덧붙었고, '일정'을 'appointment'(약속·예약)로 옮긴 부분은 회의 일정에는 조금 어색합니다."
+    },
+    {
+     "type": "p",
+     "text": "시험 2 실제 번역(원문): “팀 여러분, 신속하게 대응해 주셔서 감사합니다. 예산과 관련해서는 의견이 일치합니다만, 일정은 이사회 이후에 다시 논의해야 할 것 같습니다. 금요일 업무 종료 전까지 진행 상황을 공유해 주실 수 있을까요? 감사합니다, 사라 드림.” — 'circle back', 'EOD' 같은 표현을 세 곳 가운데 가장 자연스럽게 옮겼습니다."
+    },
+    {
+     "type": "img",
+     "src": "assets/news/translation-3way-2027-google.webp",
+     "alt": "구글 번역에서 영어 업무 메일을 넣어 한국어로 번역된 실제 화면",
+     "caption": "구글 번역 — 영어 업무 메일(213자)을 한국어로 옮긴 실제 화면. 입력창 아래 213자 카운터와 '고급' 모델 표시가 보인다. 2027-01-03 03:13 직접 캡처.",
+     "w": 900,
+     "h": 275
+    },
+    {
+     "type": "p",
+     "text": "결과가 문장별로 나뉘어 나와서 문장 하나만 골라 복사하기도 편했습니다."
+    },
+    {
+     "type": "h",
+     "text": "직접 겪은 시행착오와 초보자 주의점"
+    },
+    {
+     "type": "ul",
+     "text": "",
+     "items": [
+      "'담당자님' 같은 호칭은 세 곳 모두 'Ms.'로만 바꿨습니다. 상대의 직함(과장님·매니저님)이 중요하면 영어로 'Manager Kim'처럼 직접 넣거나 번역 뒤에 손으로 보태세요.",
+      "이름 로마자 표기가 서비스마다 다릅니다. DeepL·구글은 'Park Seo-yeon', 파파고는 'Park Seoyeon'으로 나왔습니다. 명함에 적힌 표기를 쓰는 게 안전합니다.",
+      "영어 관용 표현은 직역이 섞일 수 있습니다. 파파고의 'circle back → 다시 돌아가야 합니다'처럼 말이 안 되는 곳은 꼭 원문과 대조하세요.",
+      "DeepL은 영어 원문을 넣자 도착 언어가 독일어로 저절로 바뀌었습니다. 언어 방향을 바꿔 쓸 때는 도착 언어를 한 번 더 확인하세요.",
+      "번역이 끝난 뒤에는 원문에 없는 말이 보태지거나(구글 'or suggest a time…', DeepL 'another internal meeting') 마침표가 빠질 수 있습니다(파파고 '2 p.m?'). 보내기 전에 한 번 읽어 보세요.",
+      "글자 수 한도: 비로그인 기준 파파고 3,000자, 구글 번역 5,000자, DeepL 1,500자(무료 계정 5,000자)입니다. 긴 문서는 나눠 넣거나 로그인하세요.",
+      "DeepL의 격식/비격식 말투 전환은 'Pro' 배지가 붙어 무료로는 잠겨 있었고, 파파고는 '높임말' 토글로 문장을 바꿀 수 있었습니다."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "어떤 상황에 무엇을 고를까"
+    },
+    {
+     "type": "ul",
+     "text": "",
+     "items": [
+      "영어 비즈니스 메일을 자연스럽게 쓰고 싶다 → DeepL. 다만 방향을 바꿀 때 도착 언어를 확인하고, 긴 글은 1,500자 안팎으로 나눠 넣으세요.",
+      "영어 → 한국어로 관용 표현까지 매끄럽게 읽고 싶다 → 구글 번역(또는 DeepL). 파파고는 직역이 나오면 한 번 더 다듬으세요.",
+      "한국어 결과를 높임말·반말 중 골라 받고 싶다 → 파파고. 로그인 없이 3,000자까지라 짧은 메일·메시지에 편합니다.",
+      "로그인 없이 한두 문장만 빨리 → 세 곳 다 문턱이 없으니 이미 켜 둔 곳을 그대로 쓰면 됩니다. 다만 구글 번역은 로그인 여부에 따른 한도 차이를 이번에 확인하지 못했습니다."
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "이 글의 번역문·한도·캡처는 2027년 1월 3일 03:10~03:15(한국 시간) 크롬 브라우저에서 직접 실행한 결과입니다. 회원가입·결제·개인정보 입력은 하지 않았습니다. 무료 한도와 화면은 자주 바뀌므로 직접 쓸 때는 그날 화면에서 다시 확인하세요."
+    }
+   ]
+  },
   {
    "id": "free-ai-3way-real-test-2027",
    "date": "2027-01-02",
