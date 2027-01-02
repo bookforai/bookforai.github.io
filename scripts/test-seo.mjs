@@ -28,6 +28,13 @@ const sitemap = read("sitemap.xml");
 const rss = read("rss.xml");
 const sw = read("sw.js");
 
+/* v85: 색인 허용(index)·sitemap 포함할 핵심 대표 서비스 목록은 scripts/build-data.mjs 의
+   CORE_INDEX_NAMES 하나로 관리합니다. 나머지 tools/*.html 은 noindex, follow + sitemap 제외. */
+const BUILD_SRC = read("scripts/build-data.mjs");
+const CORE = [...((BUILD_SRC.match(/const CORE_INDEX_NAMES = \[([\s\S]*?)\];/) || [])[1] || "").matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+const CORE_T = T.filter((t) => CORE.includes(t.name));
+const robotsOf = (h) => (h.match(/<meta name="robots" content="([^"]*)"/) || [])[1] || "";
+
 let pass = 0;
 const fails = [];
 function check(name, fn) {
@@ -512,12 +519,12 @@ check("칼럼 페이지 본문·AI 카드·비교표·다른 글 링크", () => 
   return bad.length ? { ok: false, why: bad.slice(0, 5).join(" / ") } : true;
 });
 
-check(`sitemap.xml URL ${1 + TRUST_FILES.length + 1 + T_ALL.length + FEATURE_SLUGS.length + 1 + news.length}개(홈·신뢰 페이지·전체 목록·서비스 상세·기능 안내·소식 허브·칼럼)`, () => {
+check(`sitemap.xml URL ${1 + TRUST_FILES.length + 1 + CORE_T.length + FEATURE_SLUGS.length + 1 + news.length}개(홈·신뢰 페이지·전체 목록·핵심 서비스 상세 ${CORE_T.length}·기능 안내·소식 허브·칼럼)`, () => {
   const locs = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
   const want = ["https://bookforai.github.io/"]
     .concat(TRUST_CANON)
     .concat([TOOLS_HUB_CANON])
-    .concat(T_ALL.map(toolCanon))
+    .concat(CORE_T.map(toolCanon))
     .concat(FEATURE_SLUGS.map(featCanon))
     .concat([NEWS_HUB_CANON])
     .concat(news.map(canonOf));
@@ -525,7 +532,7 @@ check(`sitemap.xml URL ${1 + TRUST_FILES.length + 1 + T_ALL.length + FEATURE_SLU
   const missing = want.filter((u) => !locs.includes(u));
   if (missing.length) return { ok: false, why: "빠짐: " + missing.join(", ") };
   const bad = [];
-  TRUST_CANON.concat([TOOLS_HUB_CANON], T_ALL.map(toolCanon)).concat([NEWS_HUB_CANON]).forEach((u) => {
+  TRUST_CANON.concat([TOOLS_HUB_CANON], CORE_T.map(toolCanon)).concat([NEWS_HUB_CANON]).forEach((u) => {
     const re = new RegExp("<loc>" + escRe(u) + "</loc>\\s*<lastmod>(\\d{4}-\\d{2}-\\d{2})</lastmod>");
     const m = sitemap.match(re);
     if (!m) bad.push(u + ": lastmod 없음");
@@ -674,6 +681,29 @@ check(`tools/*.html 운영 중 ${T.length}개 + 종료 기록 ${ENDED.length}개
   toolPages.set("index", read("tools/index.html"));
   return true;
 });
+check("v85: 핵심 대표 서비스만 index·sitemap 포함, 나머지 tools/*.html 은 noindex, follow + sitemap 제외", () => {
+  const bad = [];
+  if (CORE.length < 20 || CORE.length > 30) bad.push(`CORE_INDEX_NAMES ${CORE.length}개(20~30개 기대)`);
+  if (CORE_T.length !== CORE.length) bad.push("운영 중 서비스로 없는 CORE 이름: " + CORE.filter((n) => !T.some((t) => t.name === n)).join(", "));
+  const locs = new Set([...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]));
+  T_ALL.forEach((t) => {
+    const h = endedPages.get(t.slug) || toolPages.get(t.slug) || "";
+    const rb = robotsOf(h);
+    const inSitemap = locs.has(toolCanon(t));
+    if (CORE_T.includes(t)) {
+      if (!/^index,\s*follow/.test(rb)) bad.push(`${t.slug}: index 아님(${rb || "없음"})`);
+      if (!inSitemap) bad.push(`${t.slug}: 핵심인데 sitemap 누락`);
+    } else {
+      if (rb !== "noindex, follow") bad.push(`${t.slug}: noindex, follow 아님(${rb || "없음"})`);
+      if (inSitemap) bad.push(`${t.slug}: noindex인데 sitemap 포함`);
+    }
+  });
+  const hub = toolPages.get("index") || "";
+  if (!/^index,\s*follow/.test(robotsOf(hub))) bad.push("tools/index.html: index 아님");
+  if (!locs.has(TOOLS_HUB_CANON)) bad.push("tools/index.html: sitemap 누락");
+  if (endedPages.size && [...endedPages.values()].some((h) => !/^noindex,\s*follow$/.test(robotsOf(h)))) bad.push("종료 기록 페이지: noindex, follow 아님");
+  return bad.length ? { ok: false, why: bad.slice(0, 5).join(" / ") + ` (총 ${bad.length}건)` } : true;
+});
 check("서비스 상세 페이지 h1 1개·고유 title·description 40자 이상·canonical", () => {
   const bad = [];
   const titles = new Set(), descs = new Set();
@@ -692,7 +722,9 @@ check("서비스 상세 페이지 h1 1개·고유 title·description 40자 이�
     descs.add(d);
     if (!h.includes('<link rel="canonical" href="' + canon + '">')) bad.push(`${t.slug}: canonical`);
     if (!h.includes('href="../assets/styles.css?v=' + (html.match(/\?v=(\d+)/) || [])[1] + '"')) bad.push(`${t.slug}: 정적 자산 버전`);
-    if (!/index,\s*follow/.test((h.match(/<meta name="robots" content="([^"]*)"/) || [])[1] || "")) bad.push(`${t.slug}: robots meta`);
+    const rb = robotsOf(h);
+    if (CORE.includes(t.name)) { if (!/^index,\s*follow/.test(rb)) bad.push(`${t.slug}: 핵심 서비스인데 robots=${rb || "(없음)"}`); }
+    else if (rb !== "noindex, follow") bad.push(`${t.slug}: robots=${rb || "(없음)"} (noindex, follow 기대)`);
     if (!h.includes('name="naver-site-verification" content="' + meta("naver-site-verification") + '"')) bad.push(`${t.slug}: 네이버 소유확인`);
   });
   return bad.length ? { ok: false, why: bad.slice(0, 5).join(" / ") } : true;

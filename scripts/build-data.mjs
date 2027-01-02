@@ -935,6 +935,47 @@ const toolsHubUrl = SITE + "tools/index.html";
 const toolUrl = (t) => SITE + "tools/" + t.slug + ".html";
 
 /* =====================================================================
+   v85: 애드센스 재심사('가치가 별로 없는 콘텐츠') 대응 — 얇은 자동 생성 페이지 정리
+   - 핵심 대표 AI 서비스(CORE_INDEX_NAMES)만 <meta name="robots" content="index, follow, ...">
+     + sitemap.xml 포함으로 두고, 나머지 서비스 상세 페이지(tools/*.html)와 종료 기록 페이지는
+     파일을 지우지 않은 채 <meta name="robots" content="noindex, follow">로 두고 sitemap.xml에서 뺍니다.
+   - 사이트 안 링크·탐색·검색은 그대로 작동하며, 매일 최신화 루틴이 이 스크립트를 돌려도 규칙이 유지됩니다.
+   - 새 핵심 서비스를 검색에 노출하려면 아래 목록에 '서비스명'(data/tools.csv 서비스명과 똑같이)을 추가하세요.
+   ===================================================================== */
+const CORE_INDEX_NAMES = [
+  // 대화형 AI
+  "ChatGPT", "Claude", "Gemini", "Microsoft Copilot", "Grok", "DeepSeek", "뤼튼(wrtn)",
+  // AI 검색·리서치
+  "Perplexity", "NotebookLM",
+  // 글쓰기·번역
+  "DeepL",
+  // 이미지 생성·편집
+  "Midjourney", "Adobe Firefly",
+  // 영상 생성·편집
+  "Runway", "Google Veo(Flow)",
+  // 음성·음악
+  "ElevenLabs", "Suno", "Typecast",
+  // 프레젠테이션·디자인
+  "Canva", "Gamma",
+  // 업무 생산성
+  "Notion AI", "클로바노트",
+  // 데이터 분석
+  "Julius AI",
+  // 코딩·개발
+  "Cursor", "GitHub Copilot", "Claude Code", "v0",
+  // AI 에이전트
+  "Manus",
+  // 자동화·워크플로
+  "Zapier", "n8n",
+  // 모델·개발 플랫폼
+  "Hugging Face"
+];
+const CORE_INDEX_SET = new Set(CORE_INDEX_NAMES);
+const isCoreIndex = (t) => CORE_INDEX_SET.has(t.name);
+const coreIndexTools = tools.filter(isCoreIndex);
+const missingCoreIndex = CORE_INDEX_NAMES.filter((n) => !coreIndexTools.some((t) => t.name === n));
+
+/* =====================================================================
    v69: 서비스 상세 페이지 문장 생성 풀 (애드센스 '가치가 별로 없는 콘텐츠' 보완)
    - 같은 문장이 203개 페이지에서 되풀이되지 않도록, 실제 메타데이터 + 결정적 해시 +
      균등 분배(pickFrom)로 문장을 만들고, 분류별 체크리스트·프롬프트·주의점을 따로 둡니다.
@@ -1661,7 +1702,8 @@ function renderToolPage(t) {
   out.push('<meta name="description" content="' + esc(desc) + '">');
   out.push('<meta name="keywords" content="' + esc([t.name, t.cat, "AI 서비스", "AI 추천", t.region, "무료 AI"].join(", ")) + '">');
   out.push('<meta name="theme-color" content="#2563eb">');
-  out.push('<meta name="robots" content="index, follow, max-image-preview:large">');
+  /* v85: 핵심 대표 서비스만 색인 허용, 나머지는 noindex, follow (링크·탐색은 그대로) */
+  out.push('<meta name="robots" content="' + (isCoreIndex(t) ? "index, follow, max-image-preview:large" : "noindex, follow") + '">');
   GOOGLE_VERIFY.forEach((x) => out.push('<meta name="google-site-verification" content="' + esc(x) + '" />'));
   if (NAVER_VERIFY) out.push('<meta name="naver-site-verification" content="' + esc(NAVER_VERIFY) + '" />');
   out.push("<!-- Google tag (gtag.js) — GA4 -->");
@@ -1848,7 +1890,8 @@ function renderEndedPage(t) {
   out.push('<meta name="description" content="' + esc(desc) + '">');
   out.push('<meta name="keywords" content="' + esc([t.name, t.cat, "AI 서비스 종료", "AI 대백과사전"].join(", ")) + '">');
   out.push('<meta name="theme-color" content="#2563eb">');
-  out.push('<meta name="robots" content="index, follow, max-image-preview:large">');
+  /* v85: 종료 기록 페이지는 얇은 기록용 페이지이므로 색인하지 않고 링크만 따라가게 둡니다. */
+  out.push('<meta name="robots" content="noindex, follow">');
   GOOGLE_VERIFY.forEach((x) => out.push('<meta name="google-site-verification" content="' + esc(x) + '" />'));
   if (NAVER_VERIFY) out.push('<meta name="naver-site-verification" content="' + esc(NAVER_VERIFY) + '" />');
   out.push("<!-- Google tag (gtag.js) — GA4 -->");
@@ -2338,7 +2381,8 @@ writeFileSync(new URL("index.html", toolsDir), renderToolsHub());
 }
 
 // ---------- sitemap.xml ----------
-// 홈·신뢰 페이지·전체 목록 허브·서비스 상세·기능 안내·칼럼 정적 페이지 전부. (목록이 늘면 자동으로 함께 늘어납니다)
+// 홈·신뢰 페이지·전체 목록 허브·핵심 서비스 상세(v85: CORE_INDEX_NAMES만)·기능 안내·칼럼 정적 페이지.
+// v85부터 noindex, follow로 둔 tools/*.html(일반 서비스·종료 기록)은 sitemap.xml에서 뺍니다.
 const TRUST_PAGES = [
   { loc: SITE + "about.html", changefreq: "monthly", priority: "0.5" },
   { loc: SITE + "editorial-policy.html", changefreq: "monthly", priority: "0.5" },
@@ -2350,7 +2394,7 @@ const sitemapUrls = [
   { loc: SITE, lastmod: updated, changefreq: "weekly", priority: "1.0" }
 ].concat(TRUST_PAGES.map((p) => ({ loc: p.loc, lastmod: updated, changefreq: p.changefreq, priority: p.priority })))
   .concat([{ loc: toolsHubUrl, lastmod: updated, changefreq: "weekly", priority: "0.8" }])
-  .concat(tools.concat(ended).map((t) => ({ loc: toolUrl(t), lastmod: updated, changefreq: "monthly", priority: "0.6" })))
+  .concat(coreIndexTools.map((t) => ({ loc: toolUrl(t), lastmod: updated, changefreq: "monthly", priority: "0.6" })))
   .concat(FEATURES.map((f) => ({ loc: featureUrl(f.slug), lastmod: updated, changefreq: "monthly", priority: "0.8" })))
   .concat([{ loc: NEWS_HUB_URL, lastmod: updated, changefreq: "weekly", priority: "0.8" }])
   .concat(news.map((a) => ({ loc: newsUrl(a), lastmod: /^\d{4}-\d{2}-\d{2}$/.test(String(a.date)) ? a.date : updated, changefreq: "monthly", priority: "0.7" })));
@@ -2371,5 +2415,6 @@ const sitemap = [
 writeFileSync(new URL("../sitemap.xml", import.meta.url), sitemap);
 
 console.log(`완료: AI 운영중 ${tools.length}개(종료 ${ended.length}개 포함 전체 등재 ${tools.length + ended.length}개), 니즈 ${needs.length}개, 세트 ${sets.length}개, 칼럼 ${news.length}편 (목록 갱신일 ${updated})`);
-console.log(`rss.xml 생성: ${news.length}건 · sitemap.xml URL ${sitemapUrls.length}개 · 칼럼 정적 페이지 ${news.length}개 · 기능 안내 ${FEATURES.length}개 · AI 서비스 상세 ${tools.length + ended.length}개 (자산 v${ASSET_V})`);
+console.log(`rss.xml 생성: ${news.length}건 · sitemap.xml URL ${sitemapUrls.length}개 · 칼럼 정적 페이지 ${news.length}개 · 기능 안내 ${FEATURES.length}개 · AI 서비스 상세 ${tools.length + ended.length}개 (그중 index ${coreIndexTools.length}개 · noindex,follow ${tools.length + ended.length - coreIndexTools.length}개) (자산 v${ASSET_V})`);
+if (missingCoreIndex.length) console.warn(`⚠ CORE_INDEX_NAMES에 있지만 운영 중 서비스로 없는 이름: ${missingCoreIndex.join(", ")}`);
 if (removed.length) console.log(`정리한 옛 페이지: ${removed.join(", ")}`);
